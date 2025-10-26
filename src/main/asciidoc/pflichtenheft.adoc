@@ -1,4 +1,4 @@
-:project_name: Name des Projekts
+:project_name: Online-Kantine
 :toc: left
 :numbered:
 = Pflichtenheft __{project_name}__
@@ -47,7 +47,11 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|...  |...
+|User |Every person interacting with the system, regardless if authenticated or not.
+|Registered User |Representative for every user that has created an account and interacts with the system.
+|Unauthenticated User|Any user that isn't registered/authenticated yet.
+|Admin |Registered user with the role "ADMIN". Is responsible for administration of the application
+|Kitchen Staff|Any canteen employee with the role "STAFF" who can manage the menu.
 |===
 
 === Überblick Anwendungsfalldiagramm
