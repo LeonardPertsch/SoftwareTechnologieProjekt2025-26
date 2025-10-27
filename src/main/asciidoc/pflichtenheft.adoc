@@ -69,7 +69,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |ID                         |**<<UC0020>>**
 |Name                       |Register
 |Description                |An unauthenticated user shall be able to register into the system.
-|Actors                     |Unauthenticated User
+|Actors                     |Unregistered User
 |Trigger                    |User wants to create an account in the system.
 |Precondition(s)           a|-
 |Essential Steps           a|
@@ -78,7 +78,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 3.  User is authenticated.
 
 |Extensions                 |-
-|Functional Requirements    |F0020
+|Functional Requirements    |<<F0020>>
 |===
 
 [cols="1h, 3"]
@@ -87,7 +87,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |ID                         |**<<UC0010>>**
 |Name                       |Login
 |Description                |An authenticated user shall be able to log into the system.
-|Actors                     |Registered User
+|Actors                     |User
 |Trigger                    |User wants to enter the canteen system.
 |Precondition(s)           a|User is authenticated
 |Essential Steps           a|
@@ -105,7 +105,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |ID                         |**<<UC0011>>**
 |Name                       |Logout
 |Description                |An authenticated user shall be able to logout from the system.
-|Actors                     |Registered User
+|Actors                     |Authenticated User
 |Trigger                    |User wants to leave the cantine
 |Precondition(s)           a|User is authenticated
 |Essential Steps           a|
@@ -122,7 +122,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |ID                         |**<<UC0030>>**
 |Name                       |View Customers
 |Description                |An admin should be able to view the entire list of customers of the application.
-|Actors                     |Admin, Registered user
+|Actors                     |Admin
 |Trigger                    |Admin wants to view customer information.
 |Precondition(s)           a|User has role "ADMIN"
 |Essential Steps           a|
@@ -132,6 +132,107 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 
 |Extensions                 |-
 |Functional Requirements    |<<F0030>>
+|===
+
+[cols="1h, 3"]
+[[UC0100]]
+|===
+|ID                         |**<<UC0100>>**
+|Name                       |Order food
+|Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to order a dish from the menu.
+|Precondition(s)           a|The user orders the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Essential Steps           a|
+1. Registered user presses the order button for the desired dish.
+2. The System registers the new order
+3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
+|Extensions                 | kitchen staff can create orders for other users
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0101]]
+|===
+|ID                         |**<<UC0101>>**
+|Name                       |Cancel Order
+|Description                |A registered user can cancel a food order.
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to cancel an order he has previously done.
+|Precondition(s)           a|- The actor has an order that it can cancel
+- The user cancels the order the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Essential Steps           a|
+1. Registered user presses the cancel order button for the ordered dish.
+2. The System removes the order
+|Extensions                 | kitchen staff can cancel orders for other users
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0110]]
+|===
+|ID                         |**<<UC0110>>**
+|Name                       |Subscription Order
+|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day. The subscription order can be cancelled. Single dish orders can be cancelled or changed with a manual  order. Manual orders done before the subscription shouldn't be changed. The subscription can only order food for days that are at least 14 days after the subscription has been created (This deadline doesn't apply for kitchen staff).
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1. Registered user presses the subscritption order button.
+2. The System registers the new subscription
+3. The orders are automatically created for each day if there isn't already a manual order for the day.
+|Extensions                 | kitchen staff can create subscription orders for other users
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0111]]
+|===
+|ID                         |**<<UC0111>>**
+|Name                       |Cancel Subscription
+|Description                |A registered user can cancel a subscription order. Only orders for days at least 14 days after the cancellation get cancelled (This deadline doesn't apply for kitchen staff). 
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
+|Precondition(s)           a|The actor has created a subscription order that it can cancel
+|Essential Steps           a|
+1. Registered user presses the cancel subscription button.
+2. The System removes the order
+|Extensions                 | kitchen staff can cancel subscription orders for other users
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0120]]
+|===
+|ID                         |**<<UC0120>>**
+|Name                       |receive food
+|Description                |A registered user can receive the dish he has ordered for that day
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to receive food he has ordered
+|Precondition(s)           a|- The user has orered a dish for that day 
+- The canteen is open
+|Essential Steps           a|
+1. Registered user scans his chip card at the terminal.
+2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
+3. The user can receive the food he has ordered
+|Extensions                 |-
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0130]]
+|===
+|ID                         |**<<UC0130>>**
+|Name                       |View orders
+|Description                |Kitchen staff can view all orders at a specific time frame (e.g. day or week) so they can prepare the necessary amounts of food.
+|Actors                     |Kitchen staff
+|Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
+|Precondition(s)           a|- There are orders in the system
+|Essential Steps           a|1. A kitchen staff opens the orders view
+2. The system shows all orders
+3. the staff goes to the desired time frame (e.g. day or week) at which he wants to view all orders
+|Extensions                 |-
+|Functional Requirements    |-
 |===
 
 [cols="1h, 3"]
