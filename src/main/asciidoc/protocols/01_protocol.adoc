@@ -1,0 +1,51 @@
+= Protokoll Gruppe 29
+
+Treffen am 21.10.2025
+
+Ort:      MER/0E23/U +
+Beginn:   12:55 Uhr +
+Ende:     13:58 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+28.10.2025, 13:00 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Simon (Scrum-Master)
+- Fahri
+- Maria
+- Gordian
+- Ian (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen +
+
+- Pflichtenheft bis UseCase Description +
+- Backlog entwerfen +
+- Kontextdiagramm, Top Level Architecture, Use Case Diagramm
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+-
+
+
+== Aktueller Stand
+
+
+-
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
