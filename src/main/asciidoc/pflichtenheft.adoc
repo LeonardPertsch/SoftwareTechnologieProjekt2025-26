@@ -23,13 +23,21 @@ The project focuses on creating a practical solution for everyday use, emphasizi
 
 == Aufgabenstellung und Zielsetzung
 The main task is to design and implement an Online Canteen system that allows customers to register, manage their data, and order meals. The system should also enable administrators to view and manage orders while providing statistical insights into sales and consumption patterns.
+
 Key goals include:
+
 - Developing a web application to record customer data, including name, contact information, study program, and employment status.
+
 - Managing permissions so that customers can register independently, while administrators have read access and optionally editing rights.
+
 - Representing meal information, including the dish name, day, and allergen indicators, with vegetarian and vegan options.
+
 - Implementing a subscription ordering system allowing customers to select meals and cancel them up to 14 days before delivery, while administrative changes remain possible afterward.
+
 - Providing statistical evaluations such as order frequency, revenue, weekly overviews, and customer behavior analyses.
+
 - Ensuring consistent pricing for all meals and allowing optional images for dishes.
+
 The final objective is to deliver a stable, functional prototype that satisfies user needs, supports future expansion, and demonstrates the use of modern web technologies within a structured software development process.
 
 == Produktnutzung
