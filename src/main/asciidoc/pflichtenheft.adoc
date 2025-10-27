@@ -253,6 +253,81 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Functional Requirements    |<<F0010>>
 |===
 
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0200>>**
+|Name                       |View menu
+|Description                |An user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
+|Actors                     |User
+|Trigger                    |An user wants to to look up all the food that can be ordered this week.
+|Precondition(s)           a|-
+|Essential Steps           a|
+User clicks on "Menu" in the navigation bar.
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0210>>**
+|Name                       |Post menu
+|Description                |An admin / kitchen staff can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
+|Actors                     |Kitchen Staff, Admin
+|Trigger                    |Kitchen Staff / Admin wants to add the menu plan for a new week.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1. Kitchen Staff clicks on "Menu" in the navigation bar.
+2. On each day in the overview a meal can be added by clicking the "+" button.
+3. The kitchen staff is presented with a form that he fills out:
+    - Description
+    - Image (optional)
+    - Allergic components
+4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0211>>**
+|Name                       |Change menu
+|Description                |An admin / kitchen staff can change the menu by editing or deleting a meal or multiple meals.
+|Actors                     |Kitchen Staff, Admin
+|Trigger                    |Kitchen Staff / Admin wants to update the menu plan.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1. Kitchen Staff clicks on "Menu" in the navigation bar.
+2. On each day in the overview a meal can be edited by clicking the "Edit" button.
+3. The kitchen staff is presented with a form with the information they can change:
+- Description
+- Image (optional)
+- Allergic components
+4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0300>>**
+|Name                       |Request new chip card
+|Description                |An authenticated user can request a new chip card in case his old chip card has been lost. In that case the old card gets invalid.
+|Actors                     |Authenticated User
+|Trigger                    |A user lost his card and wants to get a new one.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1. User clicks on "Profile" in the navigation bar.
+2. User clicks on "Request new card" with a notice that says that his old card will get disabled.
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
 
 == Funktionale Anforderungen
 
