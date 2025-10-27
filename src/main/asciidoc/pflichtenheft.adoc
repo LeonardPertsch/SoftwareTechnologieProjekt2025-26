@@ -48,8 +48,8 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 |===
 |Name |Beschreibung
 |User |Every person interacting with the system, regardless if authenticated or not.
-|Registered User |Representative for every user that has created an account and interacts with the system.
-|Unauthenticated User|Any user that isn't registered/authenticated yet.
+|Registered/Authenticated User |Representative for every user that has created an account and interacts with the system.
+|Unregistered User|Any user that isn't registered/authenticated yet.
 |Admin |Registered user with the role "ADMIN". Is responsible for administration of the application
 |Kitchen Staff|Any canteen employee with the role "STAFF" who can manage the menu.
 |===
@@ -62,6 +62,96 @@ Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung m�
 Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
 Einfache Anwendungsfälle mit einem Absatz beschreiben.
 Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+
+[cols="1h, 3"]
+[[UC0020]]
+|===
+|ID                         |**<<UC0020>>**
+|Name                       |Register
+|Description                |An unauthenticated user shall be able to register into the system.
+|Actors                     |Unauthenticated User
+|Trigger                    |User wants to create an account in the system.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1.  User presses "Register" in the navigation bar
+2.  User is shown a document to fill in personal data.
+3.  User is authenticated.
+
+|Extensions                 |-
+|Functional Requirements    |F0020
+|===
+
+[cols="1h, 3"]
+[[UC0010]]
+|===
+|ID                         |**<<UC0010>>**
+|Name                       |Login
+|Description                |An authenticated user shall be able to log into the system.
+|Actors                     |Registered User
+|Trigger                    |User wants to enter the canteen system.
+|Precondition(s)           a|User is authenticated
+|Essential Steps           a|
+1.  User presses "Login" in the navigation bar
+2.  User is enters his credentials.
+3.  User is authenticated.
+
+|Extensions                 |-
+|Functional Requirements    |<<F0010>>
+|===
+
+[cols="1h, 3"]
+[[UC0011]]
+|===
+|ID                         |**<<UC0011>>**
+|Name                       |Logout
+|Description                |An authenticated user shall be able to logout from the system.
+|Actors                     |Registered User
+|Trigger                    |User wants to leave the cantine
+|Precondition(s)           a|User is authenticated
+|Essential Steps           a|
+1.  User presses "Logout" in the navigation bar
+2.  User is unauthenticated and is shown the home screen
+
+|Extensions                 |-
+|Functional Requirements    |<<F0010>>
+|===
+
+[cols="1h, 3"]
+[[UC0030]]
+|===
+|ID                         |**<<UC0030>>**
+|Name                       |View Customers
+|Description                |An admin should be able to view the entire list of customers of the application.
+|Actors                     |Admin, Registered user
+|Trigger                    |Admin wants to view customer information.
+|Precondition(s)           a|User has role "ADMIN"
+|Essential Steps           a|
+1.  User is logged into account with role "ADMIN"
+2.  Can select menu point "View customers"
+3.  Is presented with an overview of all registered users.
+
+|Extensions                 |-
+|Functional Requirements    |<<F0030>>
+|===
+
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0400>>**
+|Name                       |View statistics
+|Description                |An admin can view all the statistics.
+|Actors                     |Admin
+|Trigger                    |Admin wants to see business statistics.
+|Precondition(s)           a|User has role "ADMIN"
+|Essential Steps           a|
+1.  User is logged into account with role "ADMIN"
+2.  Can select menu point "View statistics"
+3.  Is presented with an overview of all statistics.
+
+|Extensions                 |-
+|Functional Requirements    |<<F0010>>
+|===
+
 
 == Funktionale Anforderungen
 
