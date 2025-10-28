@@ -51,10 +51,27 @@ Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforde
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
-Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
+
+
+NOTE: This context diagram is modeled in the UML syntax known from course Softwaretechnologie 1.
+
+.Context diagram in UML notation
+image::diagrams/Kontextdiagramm_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
+
+NOTE: This context diagram is modeled in the C4 syntax which has more details already and shows non abstract users.
+
+.Context diagram in C4 notation
+image::diagrams/Kontextdiagramm_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
 
 === Top-Level-Architektur
-Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
+
+Top Level view of the system.
+
+.Top Level Architecture in UML notation
+image::diagrams/TopLevelArchitecture_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
+.Top Level Architecture in C4 notation
+image::diagrams/TopLevelArchitecture_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
+
 
 == Anwendungsfälle
 
