@@ -1,5 +1,6 @@
 :project_name: Online-Kantine
 :toc: left
+:icons: font
 :numbered:
 = Pflichtenheft __{project_name}__
 
