@@ -46,7 +46,13 @@ The system is designed to be used by ordinary customers and by persons related t
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+The stakeholders of the project are:
+
+- the CLient, who will use the finished system
+- Customers, who register and order meals through the system
+- Administrators, who manage meals, view customer data, and perform statistical analysis
+- Persons from the described university
+- The project team
 
 == Systemgrenze und Top-Level-Architektur
 
