@@ -74,13 +74,9 @@ image::diagrams/TopLevelArchitecture_UML.png[alt="Context diagram of Online-Cant
 image::diagrams/TopLevelArchitecture_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
 
 
-== Anwendungsfälle
+== Use-Cases
 
-=== Akteure
-
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
-
+=== Actors
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 [cols="1,4"]
@@ -93,32 +89,11 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 |Kitchen Staff|Any canteen employee with the role "STAFF" who can manage the menu.
 |===
 
-=== Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+=== Use-Case Diagram
 
-=== Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900]
 
-[cols="1h, 3"]
-[[UC0020]]
-|===
-|ID                         |**<<UC0020>>**
-|Name                       |Register
-|Description                |An unauthenticated user shall be able to register into the system.
-|Actors                     |Unregistered User
-|Trigger                    |User wants to create an account in the system.
-|Precondition(s)           a|-
-|Essential Steps           a|
-1.  User presses "Register" in the navigation bar
-2.  User is shown a document to fill in personal data.
-3.  User is authenticated.
-
-|Extensions                 |-
-|Functional Requirements    |<<F0020>>
-|===
+=== Use-Case Descriptions
 
 [cols="1h, 3"]
 [[UC0010]]
@@ -135,7 +110,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 3.  User is authenticated.
 
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |
 |===
 
 [cols="1h, 3"]
@@ -152,7 +127,25 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 2.  User is unauthenticated and is shown the home screen
 
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0020]]
+|===
+|ID                         |**<<UC0020>>**
+|Name                       |Register
+|Description                |An unauthenticated user shall be able to register into the system.
+|Actors                     |Unregistered User
+|Trigger                    |User wants to create an account in the system.
+|Precondition(s)           a|-
+|Essential Steps           a|
+1.  User presses "Register" in the navigation bar
+2.  User is shown a document to fill in personal data.
+3.  User is authenticated.
+
+|Extensions                 |-
+|Functional Requirements    |
 |===
 
 [cols="1h, 3"]
@@ -170,7 +163,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 3.  Is presented with an overview of all registered users.
 
 |Extensions                 |-
-|Functional Requirements    |<<F0030>>
+|Functional Requirements    |
 |===
 
 [cols="1h, 3"]
@@ -181,12 +174,12 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to order a dish from the menu.
-|Precondition(s)           a|The user orders the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Precondition(s)           a|The user orders the dish at least 14 days before it is handed out
 |Essential Steps           a|
 1. Registered user presses the order button for the desired dish.
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
-|Extensions                 | kitchen staff can create orders for other users
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -198,12 +191,51 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |A registered user can cancel a food order.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel an order he has previously done.
-|Precondition(s)           a|- The actor has an order that it can cancel
-- The user cancels the order the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Precondition(s)           a|- The user has an order that he can cancel
+- The user cancels the order at least 14 days before it is handed out
 |Essential Steps           a|
 1. Registered user presses the cancel order button for the ordered dish.
 2. The System removes the order
-|Extensions                 | kitchen staff can cancel orders for other users
+|Extensions                 |
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0102]]
+|===
+|ID                         |**<<UC0102>>**
+|Name                       |Order food for user
+|Description                |An Admin can order a certain dish from the menu for another user. The 14 day order deadline doesn't apply. The order can be reverted by cancelling it.
+|Actors                     |Admin
+|Trigger                    |a user wants to order food but is unable to because of the deadline.
+|Precondition(s)           a|the user tries to order food after the deadline
+|Essential Steps           a|
+1. Registered user presses the request order button that replaces the order button after the 14 day deadline for the desired dish.
+2. The admin sees the request in an order request tab
+3. The admin accepts the request
+4. The System registers the new order for the user
+5. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
+|Extensions                 |
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0103]]
+|===
+|ID                         |**<<UC0103>>**
+|Name                       |Cancel user's order
+|Description                |An Admin can cancel an order for another user. The 14 day order deadline doesn't apply.
+|Actors                     |Admin
+|Trigger                    |a user wants to cancel an order but is unable to because of the deadline.
+|Precondition(s)           a|
+- The user has an order that he can cancel
+- The user tries to cancel the order after the deadline 
+|Essential Steps           a|
+1. Registered user presses the request cancel order button taht replaces the cancel order button after the deadline for the ordered dish.
+2. The admin sees the request in an order request tab
+3. The admin accepts the request
+4. The System removes the order for the user
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -212,15 +244,15 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0110>>**
 |Name                       |Subscription Order
-|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day. The subscription order can be cancelled. Single dish orders can be cancelled or changed with a manual  order. Manual orders done before the subscription shouldn't be changed. The subscription can only order food for days that are at least 14 days after the subscription has been created (This deadline doesn't apply for kitchen staff).
+|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day. The subscription order can be cancelled. Single dish orders can be cancelled or changed with a manual order. Manual orders done before the subscription shouldn't be changed. The subscription can only order food for days that are at least 14 days after the subscription has been created.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
 |Precondition(s)           a|-
 |Essential Steps           a|
-1. Registered user presses the subscritption order button.
+1. Registered user presses the subscription order button.
 2. The System registers the new subscription
 3. The orders are automatically created for each day if there isn't already a manual order for the day.
-|Extensions                 | kitchen staff can create subscription orders for other users
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -229,14 +261,14 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A registered user can cancel a subscription order. Only orders for days at least 14 days after the cancellation get cancelled (This deadline doesn't apply for kitchen staff). 
+|Description                |A registered user can cancel a subscription order. Only orders for days at least 14 days after the cancellation get cancelled. 
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
 |Precondition(s)           a|The actor has created a subscription order that it can cancel
 |Essential Steps           a|
 1. Registered user presses the cancel subscription button.
 2. The System removes the order
-|Extensions                 | kitchen staff can cancel subscription orders for other users
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -248,7 +280,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |A registered user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
-|Precondition(s)           a|- The user has orered a dish for that day 
+|Precondition(s)           a|- The user has ordered a dish for that day 
 - The canteen is open
 |Essential Steps           a|
 1. Registered user scans his chip card at the terminal.
@@ -263,43 +295,46 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0130>>**
 |Name                       |View orders
-|Description                |Kitchen staff can view all orders at a specific time frame (e.g. day or week) so they can prepare the necessary amounts of food.
+|Description                |Kitchen staff can view all orders (what has been ordered and in which amount) for a selected week so they can prepare the necessary amounts of food.
 |Actors                     |Kitchen staff
 |Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
-|Precondition(s)           a|- There are orders in the system
-|Essential Steps           a|1. A kitchen staff opens the orders view
+|Precondition(s)           a|There are orders in the system
+|Essential Steps           a|
+1. A kitchen staff opens the orders view
 2. The system shows all orders
-3. the staff goes to the desired time frame (e.g. day or week) at which he wants to view all orders
+3. the staff navigates to the desired week at which he wants to view all orders
 |Extensions                 |-
 |Functional Requirements    |-
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0140]]
 |===
-|ID                         |**<<UC0400>>**
-|Name                       |View statistics
-|Description                |An admin can view all the statistics.
-|Actors                     |Admin
-|Trigger                    |Admin wants to see business statistics.
-|Precondition(s)           a|User has role "ADMIN"
+|ID                         |**<<UC0140>>**
+|Name                       |late order
+|Description                |A registered user can order a dish direcly at the terminal on the day it is handed out
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to receive food when he has no order for that day
+|Precondition(s)           a|- The user has no order for that day 
+- The canteen is open
 |Essential Steps           a|
-1.  User is logged into account with role "ADMIN"
-2.  Can select menu point "View statistics"
-3.  Is presented with an overview of all statistics.
-
+1. Registered user scans his chip card at the terminal.
+2. The System checks if the chip card is valid and if the corresponding user has no order for that day.
+3. If the user has no order he is able to select a dish for that day to order
+4. the order gets registered by the system
+5. The user can receive the food he has ordered
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |-
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0200]]
 |===
 |ID                         |**<<UC0200>>**
 |Name                       |View menu
-|Description                |An user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
+|Description                |A user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
 |Actors                     |User
-|Trigger                    |An user wants to to look up all the food that can be ordered this week.
+|Trigger                    |A user wants to to look up all the food that can be ordered this week.
 |Precondition(s)           a|-
 |Essential Steps           a|
 User clicks on "Menu" in the navigation bar.
@@ -308,13 +343,13 @@ User clicks on "Menu" in the navigation bar.
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0210]]
 |===
 |ID                         |**<<UC0210>>**
 |Name                       |Post menu
-|Description                |An admin / kitchen staff can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
-|Actors                     |Kitchen Staff, Admin
-|Trigger                    |Kitchen Staff / Admin wants to add the menu plan for a new week.
+|Description                |An admin can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
+|Actors                     |Admin
+|Trigger                    |Admin wants to add the menu plan for a new week.
 |Precondition(s)           a|-
 |Essential Steps           a|
 1. Kitchen Staff clicks on "Menu" in the navigation bar.
@@ -329,13 +364,13 @@ User clicks on "Menu" in the navigation bar.
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0211]]
 |===
 |ID                         |**<<UC0211>>**
 |Name                       |Change menu
-|Description                |An admin / kitchen staff can change the menu by editing or deleting a meal or multiple meals.
-|Actors                     |Kitchen Staff, Admin
-|Trigger                    |Kitchen Staff / Admin wants to update the menu plan.
+|Description                |An admin can change the menu by editing or deleting a meal or multiple meals.
+|Actors                     |Admin
+|Trigger                    |Admin wants to update the menu plan.
 |Precondition(s)           a|-
 |Essential Steps           a|
 1. Kitchen Staff clicks on "Menu" in the navigation bar.
@@ -352,17 +387,53 @@ User clicks on "Menu" in the navigation bar.
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0300]]
 |===
 |ID                         |**<<UC0300>>**
 |Name                       |Request new chip card
-|Description                |An authenticated user can request a new chip card in case his old chip card has been lost. In that case the old card gets invalid.
+|Description                |An authenticated user can request a new chip card for example when his old chip card has been lost. In that case the old card gets invalid.
 |Actors                     |Authenticated User
-|Trigger                    |A user lost his card and wants to get a new one.
-|Precondition(s)           a|-
+|Trigger                    |A user needs a new card for example if the old one is lost or broken
+|Precondition(s)           a|The users chip card is lost or broken
 |Essential Steps           a|
 1. User clicks on "Profile" in the navigation bar.
 2. User clicks on "Request new card" with a notice that says that his old card will get disabled.
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0310]]
+|===
+|ID                         |**<<UC0310>>**
+|Name                       |send chip card
+|Description                |An Admin can send a new chip card to a user. In that case the old card gets invalid.
+|Actors                     |Admin
+|Trigger                    |A user needs a new chip card
+|Precondition(s)           a|A user has requested a new chip card
+|Essential Steps           a|
+1. User requests new chip card.
+2. The admin can accept the request by pressing an "Accept new chip card request" button
+3. The system invalidates the user's old chip card
+4. The user is assigned a new chip card id by the system
+5. The new chip card is scheduled to be ordered.
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0400>>**
+|Name                       |View statistics
+|Description                |An admin can view all the statistics.
+|Actors                     |Admin
+|Trigger                    |Admin wants to see business statistics.
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  Admin can select menu point "View statistics"
+2.  Is presented with an overview of all statistics.
+
 |Extensions                 |-
 |Functional Requirements    |
 |===
