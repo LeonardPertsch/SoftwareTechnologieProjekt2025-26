@@ -8,15 +8,8 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
+|0.2     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
 |===
-
-== Inhaltsverzeichnis
-1. Table of Contents
-2. Summary
-3. Task Description and Objectives
-4. Product Usage
-5. Stakeholders
 
 == Zusammenfassung
 The Online Canteen project is a web-based application developed as part of the Software Technology Practicum at TU Dresden. The system aims to provide an efficient and user-friendly platform for managing meal information, customer data, and subscription-based food orders. It supports both administrative and customer functionalities to improve organization and communication between users and canteen staff.
@@ -47,7 +40,13 @@ The system is designed to be used by ordinary customers and by persons related t
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+The stakeholders of the project are:
+
+- the CLient, who will use the finished system
+- Customers, who register and order meals through the system
+- Administrators, who manage meals, view customer data, and perform statistical analysis
+- Persons from the described university
+- The project team
 
 == Systemgrenze und Top-Level-Architektur
 
@@ -103,7 +102,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Description                |An authenticated user shall be able to log into the system.
 |Actors                     |User
 |Trigger                    |User wants to enter the canteen system.
-|Precondition(s)           a|User is authenticated
+|Precondition(s)           a|User has an account and is authenticated.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
 2.  User is enters his credentials.
@@ -138,11 +137,12 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Description                |An unauthenticated user shall be able to register into the system.
 |Actors                     |Unregistered User
 |Trigger                    |User wants to create an account in the system.
-|Precondition(s)           a|-
+|Precondition(s)           a|User must have received an initial registration letter 
 |Essential Steps           a|
-1.  User presses "Register" in the navigation bar
-2.  User is shown a document to fill in personal data.
-3.  User is authenticated.
+1. User presses "Register" in the navigation bar
+2. User must register with the login details included in the initial registration letter.
+3. The customer enters their name, email address, group classification (external, employee, student) and a personal password in a data form provided.
+4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
 |Functional Requirements    |
@@ -174,7 +174,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to order a dish from the menu.
-|Precondition(s)           a|The user orders the dish at least 14 days before it is handed out
+|Precondition(s)           a|The user orders the dish at least 14 days before Monday of the week it is handed out
 |Essential Steps           a|
 1. Registered user presses the order button for the desired dish.
 2. The System registers the new order
@@ -192,7 +192,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel an order he has previously done.
 |Precondition(s)           a|- The user has an order that he can cancel
-- The user cancels the order at least 14 days before it is handed out
+- The user cancels the order at least 14 days before the Monday of the week it is handed out
 |Essential Steps           a|
 1. Registered user presses the cancel order button for the ordered dish.
 2. The System removes the order
@@ -210,7 +210,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Trigger                    |a user wants to order food but is unable to because of the deadline.
 |Precondition(s)           a|the user tries to order food after the deadline
 |Essential Steps           a|
-1. Registered user presses the request order button that replaces the order button after the 14 day deadline for the desired dish.
+1. Registered user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
 2. The admin sees the request in an order request tab
 3. The admin accepts the request
 4. The System registers the new order for the user
@@ -231,7 +231,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 - The user has an order that he can cancel
 - The user tries to cancel the order after the deadline 
 |Essential Steps           a|
-1. Registered user presses the request cancel order button taht replaces the cancel order button after the deadline for the ordered dish.
+1. Registered user presses the request cancel order button taht replaces the cancel order button after the ordering deadline for the ordered dish.
 2. The admin sees the request in an order request tab
 3. The admin accepts the request
 4. The System removes the order for the user
@@ -261,7 +261,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A registered user can cancel a subscription order. Only orders for days at least 14 days after the cancellation get cancelled. 
+|Description                |A registered user can cancel a subscription order. Only orders for days before the ordering deadline get cancelled. 
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
 |Precondition(s)           a|The actor has created a subscription order that it can cancel
@@ -276,7 +276,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 [[UC0120]]
 |===
 |ID                         |**<<UC0120>>**
-|Name                       |receive food
+|Name                       |Receive food
 |Description                |A registered user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
@@ -358,6 +358,7 @@ User clicks on "Menu" in the navigation bar.
     - Description
     - Image (optional)
     - Allergic components
+    - Is the dish vegetarian?
 4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
 |Extensions                 |-
 |Functional Requirements    |
@@ -431,8 +432,9 @@ User clicks on "Menu" in the navigation bar.
 |Trigger                    |Admin wants to see business statistics.
 |Precondition(s)           a|
 |Essential Steps           a|
-1.  Admin can select menu point "View statistics"
-2.  Is presented with an overview of all statistics.
+1.  User is logged into account with role "ADMIN"
+2.  Can select menu point "View statistics"
+3.  Is presented with an overview of all statistics, including an overview of monthly revenues and sales, an evaluation of what food was ordered and when, number of orders in a week and a weekly overview of what different user groups (external, employee, student) have ordered in the past week.
 
 |Extensions                 |-
 |Functional Requirements    |
