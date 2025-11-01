@@ -40,14 +40,62 @@ The system is designed to be used by ordinary customers and by persons related t
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
 == Interessensgruppen (Stakeholders)
-The stakeholders of the project are:
+Here is every group or individual (real or juristical) listed, which/who has an impact on the requirements of the system.
+In the below table, these stakeholders are listed, a priority is assigned (in case requirements should clash this allows for easier decisions)
+and their high-level goals are described.
 
-- the CLient, who will use the finished system
-- Customers, who register and order meals through the system
-- Administrators, who manage meals, view customer data, and perform statistical analysis
-- Persons from the described university
-- The project team
+The assigned priorities range from 1 (lowest priority) to 5 (highest priority).
 
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priority (1..5)
+|Description
+|Goals
+
+|Weißbach-Küche (Company)
+|5
+|The primary client of this project.
+a|
+- Automate the ordering and management of meals
+- Reduce manual administrative effort
+- Improve accuracy of orders and customer data
+- Gain better insight through statistics (orders, revenue, popular meals, pickup behavior)
+- Offer a reliable system for both customers and administrators
+- Ensure smooth coordination between kitchen operations and customer orders
+
+|Customers
+|4
+|Persons who register and order meals through the system. They provide their personal information and manage their meal subscriptions.
+a|
+- Order meals easily
+- Cancel orders within the allowed period
+- Access accurate meal information (day, allergens, vegan/vegetarian)
+
+|Administrators
+|2
+|Persons who manage the system’s operational data. They can view customer information, edit meal data, and perform statistical analysis.
+a|
+- Maintain correct and complete customer and meal data
+- Analyze orders, revenues, and pickup patterns
+- Adjust orders when the customer deadline has passed
+
+|University students and Staff
+|4
+|Individuals connected to the university context in which the project is developed or used.
+a|
+- Ensure the system fulfills the needs of both university members and general customers
+- Support organized meal management processes
+
+|Developers
+|3
+|People who are either implementing the application or are responsible for maintenance later on.
+a|
+- Easily extendable application
+- Low maintenance effort
+- Good debugging mechanisms
+
+|===
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
