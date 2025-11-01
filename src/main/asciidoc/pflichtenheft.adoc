@@ -134,14 +134,14 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0020>>**
 |Name                       |Register
-|Description                |An unauthenticated user shall be able to register into the system.
+|Description                |An unauthenticated user shall be able to register into the system using the Login Data contained in the registration letter.
 |Actors                     |Unregistered User
 |Trigger                    |User wants to create an account in the system.
 |Precondition(s)           a|User must have received an initial registration letter 
 |Essential Steps           a|
 1. User presses "Register" in the navigation bar
-2. User must register with the login details included in the initial registration letter.
-3. The customer enters their name, email address, group classification (external, employee, student) and a personal password in a data form provided.
+2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
+3. The customer enters the login details of the letter, their first and last name, email address and group classification (external, employee, student) in a data form provided.
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
@@ -152,15 +152,63 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 [[UC0030]]
 |===
 |ID                         |**<<UC0030>>**
-|Name                       |View Customers
-|Description                |An admin should be able to view the entire list of customers of the application.
+|Name                       |View Customer data
+|Description                |An admin should be able to view the entire list of customers of the application and the associated data (name, email address, group classification).
 |Actors                     |Admin
 |Trigger                    |Admin wants to view customer information.
 |Precondition(s)           a|User has role "ADMIN"
 |Essential Steps           a|
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View customers"
-3.  Is presented with an overview of all registered users.
+3.  Is presented with an overview of all registered users and their data:
+- name
+- email address
+- group classification
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0031]]
+|===
+|ID                         |**<<UC0031>>**
+|Name                       |View own user data
+|Description                |An Authenticated User should be able to view their associated user data (name, email address, group classification).
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated User wants to view his own user data
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  User is logged into their account
+2.  Can select menu point "View profile"
+3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
+- name
+- email address
+- group classification
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0032]]
+|===
+|ID                         |**<<UC0032>>**
+|Name                       |Edit own user data
+|Description                |An Authenticated User should be able to edit their associated user data (name, email address, group classification, password).
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated User wants to edit his own user data
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  User is logged into their account
+2.  Can select menu point "View profile"
+3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
+- name
+- email address
+- group classification
+4. There is an edit button next to each data field and an edit password button that the user can press
+5. When the user presses the edit button next to a field the field can be edited. When pressing edit password, two text fields appear where the new password needs to be entered twice. The password letters are obfuscated when entering them
+6. When the change has been entered it can be saved or discarded with a button for each of those functions after which the field becomes uneditable again
 
 |Extensions                 |-
 |Functional Requirements    |
@@ -204,7 +252,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 [[UC0102]]
 |===
 |ID                         |**<<UC0102>>**
-|Name                       |Order food for user
+|Name                       |Order food for another user
 |Description                |An Admin can order a certain dish from the menu for another user. The 14 day order deadline doesn't apply. The order can be reverted by cancelling it.
 |Actors                     |Admin
 |Trigger                    |a user wants to order food but is unable to because of the deadline.
@@ -223,7 +271,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 [[UC0103]]
 |===
 |ID                         |**<<UC0103>>**
-|Name                       |Cancel user's order
+|Name                       |Cancel another user's order
 |Description                |An Admin can cancel an order for another user. The 14 day order deadline doesn't apply.
 |Actors                     |Admin
 |Trigger                    |a user wants to cancel an order but is unable to because of the deadline.
@@ -244,14 +292,15 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0110>>**
 |Name                       |Subscription Order
-|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day. The subscription order can be cancelled. Single dish orders can be cancelled or changed with a manual order. Manual orders done before the subscription shouldn't be changed. The subscription can only order food for days that are at least 14 days after the subscription has been created.
+|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day as long as it is within the ordering deadline. The subscription order can be cancelled by the user. The orders created by the system can be cancelled or changed by the user each day with a manual order within the ordering deadline like a normal user order. Manual orders done before the subscription shouldn't be changed.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
-|Precondition(s)           a|-
+|Precondition(s)           a|The user has no active subscription
 |Essential Steps           a|
 1. Registered user presses the subscription order button.
 2. The System registers the new subscription
-3. The orders are automatically created for each day if there isn't already a manual order for the day.
+3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
+4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
 |Extensions                 |
 |Functional Requirements    |-
 |===
@@ -261,13 +310,13 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A registered user can cancel a subscription order. Only orders for days before the ordering deadline get cancelled. 
+|Description                |A registered user can cancel a subscription order so no new orders are automatically done by the system.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
-|Precondition(s)           a|The actor has created a subscription order that it can cancel
+|Precondition(s)           a|The user has an active subscription order that he can cancel
 |Essential Steps           a|
 1. Registered user presses the cancel subscription button.
-2. The System removes the order
+2. The System removes the subscription from the user
 |Extensions                 |
 |Functional Requirements    |-
 |===
@@ -294,23 +343,6 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 [[UC0130]]
 |===
 |ID                         |**<<UC0130>>**
-|Name                       |View orders
-|Description                |Kitchen staff can view all orders (what has been ordered and in which amount) for a selected week so they can prepare the necessary amounts of food.
-|Actors                     |Kitchen staff
-|Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
-|Precondition(s)           a|There are orders in the system
-|Essential Steps           a|
-1. A kitchen staff opens the orders view
-2. The system shows all orders
-3. the staff navigates to the desired week at which he wants to view all orders
-|Extensions                 |-
-|Functional Requirements    |-
-|===
-
-[cols="1h, 3"]
-[[UC0140]]
-|===
-|ID                         |**<<UC0140>>**
 |Name                       |late order
 |Description                |A registered user can order a dish direcly at the terminal on the day it is handed out
 |Actors                     |Authenticated User
@@ -323,6 +355,42 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 3. If the user has no order he is able to select a dish for that day to order
 4. the order gets registered by the system
 5. The user can receive the food he has ordered
+|Extensions                 |-
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0140]]
+|===
+|ID                         |**<<UC0140>>**
+|Name                       |View orders
+|Description                |Kitchen staff can view all orders (what has been ordered and in which amount) for a selected week so they can prepare the necessary amounts of food.
+|Actors                     |Kitchen staff
+|Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
+|Precondition(s)           a|There are orders in the system
+|Essential Steps           a|
+1. A kitchen staff opens the orders view
+2. The system shows all orders
+3. the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
+|Extensions                 |-
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0141]]
+|===
+|ID                         |**<<UC0141>>**
+|Name                       |export orders
+|Description                |An Admin can export a machine readable list of all orders for a certain month containing the users's name, group, for which day the order is and what dish has been ordered
+|Actors                     |Admin
+|Trigger                    |Admin wants to see all orders for a month e.g. for billing purposes
+|Precondition(s)           a|There are orders in the system
+|Essential Steps           a|
+1. An Admin opens the orders view
+2. The Admin presses an "export orders" button
+3. The Admin can select the desired month with the last month being the default selection
+4. the "export" button is pressed
+5. a file containing the order list for the selected month in machine readable format gets downloaded
 |Extensions                 |-
 |Functional Requirements    |-
 |===
@@ -358,7 +426,7 @@ User clicks on "Menu" in the navigation bar.
     - Description
     - Image (optional)
     - Allergic components
-    - Is the dish vegetarian?
+    - Is the dish vegetarian or vegan?
 4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
 |Extensions                 |-
 |Functional Requirements    |
@@ -380,6 +448,7 @@ User clicks on "Menu" in the navigation bar.
 - Description
 - Image (optional)
 - Allergic components
+- Is the dish vegetarian or vegan?
 4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
 
@@ -434,7 +503,11 @@ User clicks on "Menu" in the navigation bar.
 |Essential Steps           a|
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View statistics"
-3.  Is presented with an overview of all statistics, including an overview of monthly revenues and sales, an evaluation of what food was ordered and when, number of orders in a week and a weekly overview of what different user groups (external, employee, student) have ordered in the past week.
+3.  Is presented with an overview of all statistics, including:
+- an overview of monthly revenues and sales (optional: show which days have the most revenue)
+- an evaluation of what food was ordered, when and by who 
+- number of orders in a week 
+- a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
 
 |Extensions                 |-
 |Functional Requirements    |
