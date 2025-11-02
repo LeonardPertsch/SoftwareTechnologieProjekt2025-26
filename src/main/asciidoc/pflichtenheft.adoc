@@ -101,24 +101,19 @@ a|
 === Kontextdiagramm
 
 
-NOTE: This context diagram is modeled in the UML syntax known from course Softwaretechnologie 1.
+NOTE: All diagrams in this document are modeled using the UML notation as taught in Softwaretechnologie 1.
+We decided to use UML consistently for all diagrams to ensure a uniform representation and to stay compatible with the modeling tools used in the course.
 
 .Context diagram in UML notation
-image::diagrams/Kontextdiagramm_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::diagrams/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
-NOTE: This context diagram is modeled in the C4 syntax which has more details already and shows non abstract users.
-
-.Context diagram in C4 notation
-image::diagrams/Kontextdiagramm_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
 
 === Top-Level-Architektur
 
 Top Level view of the system.
 
 .Top Level Architecture in UML notation
-image::diagrams/TopLevelArchitecture_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
-.Top Level Architecture in C4 notation
-image::diagrams/TopLevelArchitecture_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
+image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
 == Use-Cases
