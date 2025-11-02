@@ -23,7 +23,7 @@ public class UserManagement {
 
 	public User createUser(RegistrationForm form) {
 		var password = Password.UnencryptedPassword.of(form.getPassword());
-		var userAccount = userAccountManagement.create(form.getName(), password, USER_ROLE);
+		var userAccount = userAccountManagement.create(form.getEmail(), password, USER_ROLE);
 
 		return userRepository.save(new User(userAccount));
 	}
