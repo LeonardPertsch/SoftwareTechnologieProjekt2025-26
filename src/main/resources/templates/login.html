@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+</head>
+<body>
+<p>DEBUG: custom login page loaded</p>
+<section layout:fragment="content">
+    <form class="ui form" role="form" th:action="@{/login}" method="post">
+
+        <div class="field">
+            <label th:text="#{login.email}" for="email">E-Mail</label>
+            <input type="email" id="email" name="email" autofocus="autofocus"/> <br/>
+        </div>
+
+        <div class="field">
+            <label th:text="#{login.password}" for="password">Password</label>
+            <input type="password" id="password" name="password"/> <br/>
+        </div>
+
+        <button type="submit" th:text="#{login.login}" class="ui button">Log in</button>
+    </form>
+</section>
+</body>
+</html>
