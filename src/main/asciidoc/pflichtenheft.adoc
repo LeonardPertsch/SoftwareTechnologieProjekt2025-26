@@ -260,25 +260,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Functional Requirements    |
 |===
 
-[cols="1h, 3"]
-[[UC0022]]
-|===
-|ID                         |**<<UC0022>>**
-|Name                       |Request Registration Letter
-|Description                |A user sends a request for the registration letter including the information about the users name and group classification.
-|Actors                     |User
-|Trigger                    |A user wants to request the registration letter for the registation
-|Precondition(s)           a|
-|Essential Steps           a|
 
-1. User presses "Register" in the navigation bar
-2. User presses the Button "Request Registration Letter"
-3. Must fill out formular concerning name and group classification
-4. Can send the Request
-
-|Extensions                 |-
-|Functional Requirements    |
-|===
 
 [cols="1h, 3"]
 [[UC0030]]
