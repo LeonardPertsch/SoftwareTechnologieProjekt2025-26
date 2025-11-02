@@ -79,7 +79,7 @@ Key goals include:
 The final objective is to deliver a stable, functional prototype that satisfies user needs, supports future expansion, and demonstrates the use of modern web technologies within a structured software development process.
 
 == Product Usage
-The system is designed to be used by ordinary customers and by persons related to the described university. Customers can register and provide their personal information, such as name, contact data, study program, semester, and employee status. They can also select meals and manage their subscriptions, including cancelling orders up to 14 days before the selected date.
+The system is designed to be used by ordinary customers and by persons related to the described university. Customers can register and provide their personal information, such as name, contact data, study program, semester, and employee status. They can also select meals and manage their subscriptions, including cancelling orders up to 14 days before monday of the week the food is handed out in.
 
 The system shall be accessible and visually optimized for the following browsers:
 
@@ -467,7 +467,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has no order for that day.
 3. If the user has no order he is able to select a dish for that day to order
-4. the order gets authenticated by the system
+4. the order gets registered by the system
 5. The user can receive the food he has ordered
 |Extensions                 |-
 |Functional Requirements    |-
