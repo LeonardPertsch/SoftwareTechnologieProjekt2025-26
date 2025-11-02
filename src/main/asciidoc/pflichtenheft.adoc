@@ -81,6 +81,11 @@ The final objective is to deliver a stable, functional prototype that satisfies 
 == Product Usage
 The system is designed to be used by ordinary customers and by persons related to the described university. Customers can register and provide their personal information, such as name, contact data, study program, semester, and employee status. They can also select meals and manage their subscriptions, including cancelling orders up to 14 days before the selected date.
 
+The system shall be accessible and visually optimized for the following browsers:
+
+- Mozilla Firefox, version 144+
+- Google Chrome, version 141.0.7390+
+
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
 == Stakeholders
@@ -169,9 +174,9 @@ image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Cantee
 |===
 |Name |Beschreibung
 |User |Every person interacting with the system, regardless if authenticated or not.
-|Registered/Authenticated User |Representative for every user that has created an account and interacts with the system.
-|Unregistered User|Any user that isn't registered/authenticated yet.
-|Admin |Registered user with the role "ADMIN". Is responsible for administration of the application
+|Authenticated User |Representative for every user that has created an account and interacts with the system.
+|Unregistered User|Any user that isn't authenticated yet.
+|Admin |Authenticated user with the role "ADMIN". Is responsible for administration of the application
 |Kitchen Staff|Any canteen employee with the role "STAFF" who primarily use the system for viewing and preparing orders.
 |===
 
@@ -243,11 +248,11 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Description                |An admin can issue an initial registration letter for a new user. The letter contains a unique chip card ID and a temporary password for the first login.
 |Actors                     |Admin
 |Trigger                    |An admin wants to enable a new user to register for the first time.
-|Precondition(s)           a|User requested registration letter
+|Precondition(s)           a|
 |Essential Steps           a|
 1. The admin opens the "User Management" view.
-2. The admin selects a user who requested registration letter.
-3. The system generates a temporary password and includes the user's chip card ID.
+2. Admin presses "Create new Register Letter"
+3. The system generates a temporary password and includes the user's new chip card ID.
 4. The system creates a printable registration letter containing these details.
 5. The admin can print or export the letter for delivery to the user.
 
@@ -255,25 +260,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Functional Requirements    |
 |===
 
-[cols="1h, 3"]
-[[UC0022]]
-|===
-|ID                         |**<<UC0022>>**
-|Name                       |Request Registration Letter
-|Description                |A user sends a request for the registration letter including the information about the users name and group classification.
-|Actors                     |User
-|Trigger                    |A user wants to request the registration letter for the registation
-|Precondition(s)           a|
-|Essential Steps           a|
 
-1. User presses "Register" in the navigation bar
-2. User presses the Button "Request Registration Letter"
-3. Must fill out formular concerning name and group classification
-4. Can send the Request
-
-|Extensions                 |-
-|Functional Requirements    |
-|===
 
 [cols="1h, 3"]
 [[UC0030]]
@@ -287,7 +274,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Essential Steps           a|
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View customers"
-3.  Is presented with an overview of all registered users and their data:
+3.  Is presented with an overview of all authenticated users and their data:
 - name
 - email address
 - group classification
@@ -346,12 +333,12 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0100>>**
 |Name                       |Order food
-|Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
+|Description                |An authenticated user can order a certain dish from the menu. The order can be reverted by cancelling it.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to order a dish from the menu.
 |Precondition(s)           a|The user orders the dish at least 14 days before Monday of the week it is handed out
 |Essential Steps           a|
-1. Registered user presses the order button for the desired dish.
+1. Authenticated user presses the order button for the desired dish.
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
@@ -363,13 +350,13 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0101>>**
 |Name                       |Cancel Order
-|Description                |A registered user can cancel a food order.
+|Description                |An authenticated user can cancel a food order.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel an order he has previously done.
 |Precondition(s)           a|- The user has an order that he can cancel
 - The user cancels the order at least 14 days before the Monday of the week it is handed out
 |Essential Steps           a|
-1. Registered user presses the cancel order button for the ordered dish.
+1. Authenticated user presses the cancel order button for the ordered dish.
 2. The System removes the order
 |Extensions                 |
 |Functional Requirements    |-
@@ -385,7 +372,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Trigger                    |a user wants to order food but is unable to because of the deadline.
 |Precondition(s)           a|the user tries to order food after the deadline
 |Essential Steps           a|
-1. Registered user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
+1. Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
 2. The admin sees the request in an order request tab
 3. The admin accepts the request
 4. The System registers the new order for the user
@@ -406,7 +393,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 - The user has an order that he can cancel
 - The user tries to cancel the order after the deadline 
 |Essential Steps           a|
-1. Registered user presses the request cancel order button taht replaces the cancel order button after the ordering deadline for the ordered dish.
+1. Authenticated user presses the request cancel order button that replaces the cancel order button after the ordering deadline for the ordered dish.
 2. The admin sees the request in an order request tab
 3. The admin accepts the request
 4. The System removes the order for the user
@@ -419,12 +406,12 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0110>>**
 |Name                       |Subscription Order
-|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day as long as it is within the ordering deadline. The subscription order can be cancelled by the user. The orders created by the system can be cancelled or changed by the user each day with a manual order within the ordering deadline like a normal user order. Manual orders done before the subscription shouldn't be changed.
+|Description                |An authenticated user can create a subscription order that automatically orders the first food on the menu for each day as long as it is within the ordering deadline. The subscription order can be cancelled by the user. The orders created by the system can be cancelled or changed by the user each day with a manual order within the ordering deadline like a normal user order. Manual orders done before the subscription shouldn't be changed.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
 |Precondition(s)           a|The user has no active subscription
 |Essential Steps           a|
-1. Registered user presses the subscription order button.
+1. Authenticated user presses the subscription order button.
 2. The System registers the new subscription
 3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
 4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
@@ -437,12 +424,12 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A registered user can cancel a subscription order so no new orders are automatically done by the system.
+|Description                |A authenticated user can cancel a subscription order so no new orders are automatically done by the system.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
 |Precondition(s)           a|The user has an active subscription order that he can cancel
 |Essential Steps           a|
-1. Registered user presses the cancel subscription button.
+1. Authenticated user presses the cancel subscription button.
 2. The System removes the subscription from the user
 |Extensions                 |
 |Functional Requirements    |-
@@ -453,13 +440,13 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0120>>**
 |Name                       |Receive food
-|Description                |A registered user can receive the dish he has ordered for that day
+|Description                |An authenticated user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
 |Precondition(s)           a|- The user has ordered a dish for that day 
 - The canteen is open
 |Essential Steps           a|
-1. Registered user scans his chip card at the terminal.
+1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
 3. The user can receive the food he has ordered
 |Extensions                 |-
@@ -471,16 +458,16 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |===
 |ID                         |**<<UC0130>>**
 |Name                       |late order
-|Description                |A registered user can order a dish direcly at the terminal on the day it is handed out
+|Description                |A authenticated user can order a dish direcly at the terminal on the day it is handed out
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food when he has no order for that day
 |Precondition(s)           a|- The user has no order for that day 
 - The canteen is open
 |Essential Steps           a|
-1. Registered user scans his chip card at the terminal.
+1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has no order for that day.
 3. If the user has no order he is able to select a dish for that day to order
-4. the order gets registered by the system
+4. the order gets authenticated by the system
 5. The user can receive the food he has ordered
 |Extensions                 |-
 |Functional Requirements    |-
