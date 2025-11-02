@@ -11,12 +11,56 @@
 |0.2     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
 |===
 
-== Zusammenfassung
+== Purpose of this Document
 The Online Canteen project is a web-based application developed as part of the Software Technology Practicum at TU Dresden. The system aims to provide an efficient and user-friendly platform for managing meal information, customer data, and subscription-based food orders. It supports both administrative and customer functionalities to improve organization and communication between users and canteen staff.
 The project focuses on creating a practical solution for everyday use, emphasizing accessibility, data accuracy, and simple workflows for meal selection and cancellation. The application will serve as a foundation for future enhancements, such as personalized meal options or extended reporting functions.
 
-== Aufgabenstellung und Zielsetzung
+== Task Definition and Objectives
 The main task is to design and implement an Online Canteen system that allows customers to register, manage their data, and order meals. The system should also enable administrators to view and manage orders while providing statistical insights into sales and consumption patterns.
+
+'''
+
+Weißbach-Küche is a medium-sized company that prepares and serves lunch for several schools and a number of companies.
+Weißbach-Küche is always interested in improving its services and adapting to customer requirements.
+A customer survey revealed that the existing system for taking orders and serving meals was considered outdated and should be replaced.
+
+Until now, Weißbach-Küche has published the menus for the next three weeks
+on its website in advance. At the same time, schools and companies receive paper forms on which customers can enter their
+desired orders. The paper forms are returned to
+Weißbach-Küche 14 days before the week of serving and are evaluated. On the Friday before the week of distribution, the meal vouchers
+are transported back to the respective institution and distributed to customers there.
+When picking up their meals, customers bring the meal voucher for the current day and receive the meal they ordered in exchange for this
+voucher. In addition, there is a limited possibility to order meals on the day of distribution
+. The menu includes two to four meals every day, at least one of which is vegetarian.
+
+Customers want a modern solution with digital order entry and digital distribution.
+A website is to be created that covers the **collection of customer data**, **food ordering**,
+**customer management**, and **menu management**. In addition, a
+**dispensing system** is to be developed that represents an extension of the website and can be used in the
+facilities to check a customer's order and, if necessary,
+place late orders.
+
+The system should offer customers the option of placing a **subscription order**. This should automatically order a meal when
+a new meal plan is entered. The automatic order should be able to be changed by the customer up to
+a specified deadline. In addition to the distribution and orders,
+ **statistics** should also be kept that enable the Weißbach kitchen to
+view business management data.
+
+A partner has been found in  _Weißteich-Fachhochschule_, where the new system is to be introduced on a trial basis.
+An expansion to other institutions is being considered for the future.
+
+_Weißteich-Fachhochschule_ is a small technical college with currently 17 degree programs, each with
+approximately 40 students per semester. 
+In addition, there are lecturers, other employees, and external guests at the university who are also expected to order their meals through the system.
+Customers should receive a letter with access data in the beginning, which they can use to log in for the first time. When logging in for the first time,
+ customers should be able to enter their name, group assignment, and password
+independently, after which they can then order their meal.
+The letter with the access data also includes an RFID chip card on which a unique, permanently
+assigned 10-digit numerical code is stored. The chip card should be used for easier dispensing at the
+dispensing device. Losses and reissues of chip cards should also be handled via the
+system.
+
+'''
 
 Key goals include:
 
@@ -34,91 +78,113 @@ Key goals include:
 
 The final objective is to deliver a stable, functional prototype that satisfies user needs, supports future expansion, and demonstrates the use of modern web technologies within a structured software development process.
 
-== Produktnutzung
-The system is designed to be used by ordinary customers and by persons related to the described university. Customers can register and provide their personal information, such as name, contact data, study program, semester, and employee status. They can also select meals and manage their subscriptions, including cancelling orders up to 14 days before the selected date.
+== Product Usage
+The system is designed to be used by ordinary customers and by persons related to the described university. Customers can register and provide their personal information, such as name, contact data, study program, semester, and employee status. They can also select meals and manage their subscriptions, including cancelling orders up to 14 days before monday of the week the food is handed out in.
+
+The system shall be accessible and visually optimized for the following browsers:
+
+- Mozilla Firefox, version 144+
+- Google Chrome, version 141.0.7390+
 
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
-== Interessensgruppen (Stakeholders)
-The stakeholders of the project are:
+== Stakeholders
+Here is every group or individual (real or juristical) listed, which/who has an impact on the requirements of the system.
+In the below table, these stakeholders are listed, a priority is assigned (in case requirements should clash this allows for easier decisions)
+and their high-level goals are described.
 
-- the CLient, who will use the finished system
-- Customers, who register and order meals through the system
-- Administrators, who manage meals, view customer data, and perform statistical analysis
-- Persons from the described university
-- The project team
+The assigned priorities range from 1 (lowest priority) to 5 (highest priority).
 
-== Systemgrenze und Top-Level-Architektur
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priority (1..5)
+|Description
+|Goals
 
-=== Kontextdiagramm
+|Weißbach-Küche (Company)
+|5
+|The primary client of this project.
+a|
+- Automate the ordering and management of meals
+- Reduce manual administrative effort
+- Improve accuracy of orders and customer data
+- Gain better insight through statistics (orders, revenue, popular meals, pickup behavior)
+- Offer a reliable system for both customers and administrators
+- Ensure smooth coordination between kitchen operations and customer orders
+
+|Customers
+|4
+|Persons who register and order meals through the system. They provide their personal information and manage their meal subscriptions.
+a|
+- Order meals easily
+- Cancel orders within the allowed period
+- Access accurate meal information (day, allergens, vegan/vegetarian)
+
+|Administrators
+|2
+|Persons who manage the system’s operational data. They can view customer information, edit meal data, and perform statistical analysis.
+a|
+- Maintain correct and complete customer and meal data
+- Analyze orders, revenues, and pickup patterns
+- Adjust orders when the customer deadline has passed
+
+|University students and Staff
+|4
+|Individuals connected to the university context in which the project is developed or used.
+a|
+- Ensure the system fulfills the needs of both university members and general customers
+- Support organized meal management processes
+
+|Developers
+|3
+|People who are either implementing the application or are responsible for maintenance later on.
+a|
+- Easily extendable application
+- Low maintenance effort
+- Good debugging mechanisms
+
+|===
+== System Boundaries and Component Structure
+
+=== System Context Diagram
 
 
-NOTE: This context diagram is modeled in the UML syntax known from course Softwaretechnologie 1.
+NOTE: All diagrams in this document are modeled using the UML notation as taught in Softwaretechnologie 1.
+We decided to use UML consistently for all diagrams to ensure a uniform representation and to stay compatible with the modeling tools used in the course.
 
 .Context diagram in UML notation
-image::diagrams/Kontextdiagramm_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::diagrams/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
-NOTE: This context diagram is modeled in the C4 syntax which has more details already and shows non abstract users.
 
-.Context diagram in C4 notation
-image::diagrams/Kontextdiagramm_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
-
-=== Top-Level-Architektur
+=== Top-level architecture
 
 Top Level view of the system.
 
 .Top Level Architecture in UML notation
-image::diagrams/TopLevelArchitecture_UML.png[alt="Context diagram of Online-Canteen in UML", width=900]
-.Top Level Architecture in C4 notation
-image::diagrams/TopLevelArchitecture_C4.png[alt="Context diagram of Online-Canteen in C4", width=900]
+image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
-== Anwendungsfälle
+== Use-Cases
 
-=== Akteure
-
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
-
+=== Actors
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 [cols="1,4"]
 |===
 |Name |Beschreibung
 |User |Every person interacting with the system, regardless if authenticated or not.
-|Registered/Authenticated User |Representative for every user that has created an account and interacts with the system.
-|Unregistered User|Any user that isn't registered/authenticated yet.
-|Admin |Registered user with the role "ADMIN". Is responsible for administration of the application
-|Kitchen Staff|Any canteen employee with the role "STAFF" who can manage the menu.
+|Authenticated User |Representative for every user that has created an account and interacts with the system.
+|Unregistered User|Any user that isn't authenticated yet.
+|Admin |Authenticated user with the role "ADMIN". Is responsible for administration of the application
+|Kitchen Staff|Any canteen employee with the role "STAFF" who primarily use the system for viewing and preparing orders.
 |===
 
-=== Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+=== Use-Case Diagram
 
-=== Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900]
 
-[cols="1h, 3"]
-[[UC0020]]
-|===
-|ID                         |**<<UC0020>>**
-|Name                       |Register
-|Description                |An unauthenticated user shall be able to register into the system.
-|Actors                     |Unregistered User
-|Trigger                    |User wants to create an account in the system.
-|Precondition(s)           a|User must have received an initial registration letter 
-|Essential Steps           a|
-1.  User presses "Register" in the navigation bar
-2.  User must register with the login details included in the initial registration letter.
-3.  The customer enters their name, email address, group classification (external, employee, student) and a personal password in a data form provided.
-4. The user is authenticated and can proceed with ordering.
-
-|Extensions                 |-
-|Functional Requirements    |<<F0020>>
-|===
+=== Use-Case Descriptions
 
 [cols="1h, 3"]
 [[UC0010]]
@@ -131,11 +197,11 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Precondition(s)           a|User has an account and is authenticated.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
-2.  User is enters his credentials.
+2.  User is enters his credentials (email address and password).
 3.  User is authenticated.
 
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |
 |===
 
 [cols="1h, 3"]
@@ -152,25 +218,114 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 2.  User is unauthenticated and is shown the home screen
 
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |
 |===
+
+[cols="1h, 3"]
+[[UC0020]]
+|===
+|ID                         |**<<UC0020>>**
+|Name                       |Register
+|Description                |An unauthenticated user shall be able to register into the system using the Login Data contained in the registration letter.
+|Actors                     |Unregistered User
+|Trigger                    |User wants to create an account in the system.
+|Precondition(s)           a|User must have received an initial registration letter 
+|Essential Steps           a|
+1. User presses "Register" in the navigation bar
+2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
+3. The customer enters the login details of the letter, their first and last name, email address and group classification (external, employee, student) in a data form provided.
+4. The user is authenticated and can proceed with ordering.
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0021]]
+|===
+|ID                         |**<<UC0021>>**
+|Name                       |Issue Registration Letter
+|Description                |An admin can issue an initial registration letter for a new user. The letter contains a unique chip card ID and a temporary password for the first login.
+|Actors                     |Admin
+|Trigger                    |An admin wants to enable a new user to register for the first time.
+|Precondition(s)           a|
+|Essential Steps           a|
+1. The admin opens the "User Management" view.
+2. Admin presses "Create new Register Letter"
+3. The system generates a temporary password and includes the user's new chip card ID.
+4. The system creates a printable registration letter containing these details.
+5. The admin can print or export the letter for delivery to the user.
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+
 
 [cols="1h, 3"]
 [[UC0030]]
 |===
 |ID                         |**<<UC0030>>**
-|Name                       |View Customers
-|Description                |An admin should be able to view the entire list of customers of the application.
+|Name                       |View Customer data
+|Description                |An admin should be able to view the entire list of customers of the application and the associated data (name, email address, group classification).
 |Actors                     |Admin
 |Trigger                    |Admin wants to view customer information.
 |Precondition(s)           a|User has role "ADMIN"
 |Essential Steps           a|
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View customers"
-3.  Is presented with an overview of all registered users.
+3.  Is presented with an overview of all authenticated users and their data:
+- name
+- email address
+- group classification
 
 |Extensions                 |-
-|Functional Requirements    |<<F0030>>
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0031]]
+|===
+|ID                         |**<<UC0031>>**
+|Name                       |View own user data
+|Description                |An Authenticated User should be able to view their associated user data (name, email address, group classification).
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated User wants to view his own user data
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  User is logged into their account
+2.  Can select menu point "View profile"
+3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
+- name
+- email address
+- group classification
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0032]]
+|===
+|ID                         |**<<UC0032>>**
+|Name                       |Edit own user data
+|Description                |An Authenticated User should be able to edit their associated user data (name, email address, group classification, password).
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated User wants to edit his own user data
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  User is logged into their account
+2.  Can select menu point "View profile"
+3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
+- name
+- email address
+- group classification
+4. There is an edit button next to each data field and an edit password button that the user can press
+5. When the user presses the edit button next to a field the field can be edited. When pressing edit password, two text fields appear where the new password needs to be entered twice. The password letters are obfuscated when entering them
+6. When the change has been entered it can be saved or discarded with a button for each of those functions after which the field becomes uneditable again
+
+|Extensions                 |-
+|Functional Requirements    |
 |===
 
 [cols="1h, 3"]
@@ -178,15 +333,15 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0100>>**
 |Name                       |Order food
-|Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
+|Description                |An authenticated user can order a certain dish from the menu. The order can be reverted by cancelling it.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to order a dish from the menu.
-|Precondition(s)           a|The user orders the dish at least 14 days before Monday of the week it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Precondition(s)           a|The user orders the dish at least 14 days before Monday of the week it is handed out
 |Essential Steps           a|
-1. Registered user presses the order button for the desired dish.
+1. Authenticated user presses the order button for the desired dish.
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
-|Extensions                 | kitchen staff can create orders for other users
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -195,15 +350,54 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0101>>**
 |Name                       |Cancel Order
-|Description                |A registered user can cancel a food order.
+|Description                |An authenticated user can cancel a food order.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel an order he has previously done.
-|Precondition(s)           a|- The actor has an order that it can cancel
-- The user cancels the order the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Precondition(s)           a|- The user has an order that he can cancel
+- The user cancels the order at least 14 days before the Monday of the week it is handed out
 |Essential Steps           a|
-1. Registered user presses the cancel order button for the ordered dish.
+1. Authenticated user presses the cancel order button for the ordered dish.
 2. The System removes the order
-|Extensions                 | kitchen staff can cancel orders for other users
+|Extensions                 |
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0102]]
+|===
+|ID                         |**<<UC0102>>**
+|Name                       |Order food for another user
+|Description                |An Admin can order a certain dish from the menu for another user. The 14 day order deadline doesn't apply. The order can be reverted by cancelling it.
+|Actors                     |Admin
+|Trigger                    |a user wants to order food but is unable to because of the deadline.
+|Precondition(s)           a|the user tries to order food after the deadline
+|Essential Steps           a|
+1. Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
+2. The admin sees the request in an order request tab
+3. The admin accepts the request
+4. The System registers the new order for the user
+5. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
+|Extensions                 |
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0103]]
+|===
+|ID                         |**<<UC0103>>**
+|Name                       |Cancel another user's order
+|Description                |An Admin can cancel an order for another user. The 14 day order deadline doesn't apply.
+|Actors                     |Admin
+|Trigger                    |a user wants to cancel an order but is unable to because of the deadline.
+|Precondition(s)           a|
+- The user has an order that he can cancel
+- The user tries to cancel the order after the deadline 
+|Essential Steps           a|
+1. Authenticated user presses the request cancel order button that replaces the cancel order button after the ordering deadline for the ordered dish.
+2. The admin sees the request in an order request tab
+3. The admin accepts the request
+4. The System removes the order for the user
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -212,15 +406,16 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0110>>**
 |Name                       |Subscription Order
-|Description                |A registered user can create a subscription order that automatically orders the first food on the menu for each day. The subscription order can be cancelled. Single dish orders can be cancelled or changed with a manual  order. Manual orders done before the subscription shouldn't be changed. The subscription can only order food for days that are at least 14 days after the subscription has been created (This deadline doesn't apply for kitchen staff).
+|Description                |An authenticated user can create a subscription order that automatically orders the first food on the menu for each day as long as it is within the ordering deadline. The subscription order can be cancelled by the user. The orders created by the system can be cancelled or changed by the user each day with a manual order within the ordering deadline like a normal user order. Manual orders done before the subscription shouldn't be changed.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
-|Precondition(s)           a|-
+|Precondition(s)           a|The user has no active subscription
 |Essential Steps           a|
-1. Registered user presses the subscritption order button.
+1. Authenticated user presses the subscription order button.
 2. The System registers the new subscription
-3. The orders are automatically created for each day if there isn't already a manual order for the day.
-|Extensions                 | kitchen staff can create subscription orders for other users
+3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
+4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -229,14 +424,14 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A registered user can cancel a subscription order. Only orders for days at least 14 days after the cancellation get cancelled (This deadline doesn't apply for kitchen staff). 
+|Description                |A authenticated user can cancel a subscription order so no new orders are automatically done by the system.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
-|Precondition(s)           a|The actor has created a subscription order that it can cancel
+|Precondition(s)           a|The user has an active subscription order that he can cancel
 |Essential Steps           a|
-1. Registered user presses the cancel subscription button.
-2. The System removes the order
-|Extensions                 | kitchen staff can cancel subscription orders for other users
+1. Authenticated user presses the cancel subscription button.
+2. The System removes the subscription from the user
+|Extensions                 |
 |Functional Requirements    |-
 |===
 
@@ -245,13 +440,13 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0120>>**
 |Name                       |Receive food
-|Description                |A registered user can receive the dish he has ordered for that day
+|Description                |An authenticated user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
-|Precondition(s)           a|- The user has orered a dish for that day 
+|Precondition(s)           a|- The user has ordered a dish for that day 
 - The canteen is open
 |Essential Steps           a|
-1. Registered user scans his chip card at the terminal.
+1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
 3. The user can receive the food he has ordered
 |Extensions                 |-
@@ -262,34 +457,56 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 [[UC0130]]
 |===
 |ID                         |**<<UC0130>>**
-|Name                       |View orders
-|Description                |Kitchen staff can view all orders at a specific time frame (e.g. day or week) so they can prepare the necessary amounts of food.
-|Actors                     |Kitchen staff
-|Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
-|Precondition(s)           a|- There are orders in the system
-|Essential Steps           a|1. A kitchen staff opens the orders view
-2. The system shows all orders
-3. The staff goes to the desired time frame (e.g. day or week) at which he wants to view all orders
+|Name                       |late order
+|Description                |A authenticated user can order a dish direcly at the terminal on the day it is handed out
+|Actors                     |Authenticated User
+|Trigger                    |Authenticated user wants to receive food when he has no order for that day
+|Precondition(s)           a|- The user has no order for that day 
+- The canteen is open
+|Essential Steps           a|
+1. Authenticated user scans his chip card at the terminal.
+2. The System checks if the chip card is valid and if the corresponding user has no order for that day.
+3. If the user has no order he is able to select a dish for that day to order
+4. the order gets registered by the system
+5. The user can receive the food he has ordered
 |Extensions                 |-
 |Functional Requirements    |-
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0140]]
 |===
-|ID                         |**<<UC0400>>**
-|Name                       |View statistics
-|Description                |An admin can view all the statistics.
-|Actors                     |Admin
-|Trigger                    |Admin wants to see business statistics.
-|Precondition(s)           a|User has role "ADMIN"
+|ID                         |**<<UC0140>>**
+|Name                       |View orders
+|Description                |Kitchen staff can view all orders (what has been ordered and in which amount) for a selected week so they can prepare the necessary amounts of food.
+|Actors                     |Kitchen staff
+|Trigger                    |Kitchen staff wants to see what has been ordered and how much it has been ordered.
+|Precondition(s)           a|There are orders in the system
 |Essential Steps           a|
-1.  User is logged into account with role "ADMIN"
-2.  Can select menu point "View statistics"
-3.  Is presented with an overview of all statistics, including an overview of monthly revenues and sales, an evaluation of what food was ordered and when, number of orders in a week and a weekly overview of what different user groups (external, employee, student) have ordered in the past week.
-
+1. A kitchen staff opens the orders view
+2. The system shows all orders
+3. the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
 |Extensions                 |-
-|Functional Requirements    |<<F0010>>
+|Functional Requirements    |-
+|===
+
+[cols="1h, 3"]
+[[UC0141]]
+|===
+|ID                         |**<<UC0141>>**
+|Name                       |export orders
+|Description                |An Admin can export a machine readable list of all orders for a certain month containing the users's name, group, for which day the order is and what dish has been ordered
+|Actors                     |Admin
+|Trigger                    |Admin wants to see all orders for a month e.g. for billing purposes
+|Precondition(s)           a|There are orders in the system
+|Essential Steps           a|
+1. An Admin opens the orders view
+2. The Admin presses an "export orders" button
+3. The Admin can select the desired month with the last month being the default selection
+4. the "export" button is pressed
+5. a file containing the order list for the selected month in machine readable format gets downloaded
+|Extensions                 |-
+|Functional Requirements    |-
 |===
 
 [cols="1h, 3"]
@@ -297,9 +514,9 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |===
 |ID                         |**<<UC0200>>**
 |Name                       |View menu
-|Description                |An user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
+|Description                |A user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
 |Actors                     |User
-|Trigger                    |An user wants to to look up all the food that can be ordered this week.
+|Trigger                    |A user wants to to look up all the food that can be ordered this week.
 |Precondition(s)           a|-
 |Essential Steps           a|
 User clicks on "Menu" in the navigation bar.
@@ -312,19 +529,19 @@ User clicks on "Menu" in the navigation bar.
 |===
 |ID                         |**<<UC0210>>**
 |Name                       |Post menu
-|Description                |An admin / kitchen staff can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
-|Actors                     |Kitchen Staff, Admin
-|Trigger                    |Kitchen Staff / Admin wants to add the menu plan for a new week.
+|Description                |An admin can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
+|Actors                     |Admin
+|Trigger                    |Admin wants to add the menu plan for a new week.
 |Precondition(s)           a|-
 |Essential Steps           a|
-1. Kitchen Staff clicks on "Menu" in the navigation bar.
+1. The admin clicks on "Menu" in the navigation bar.
 2. On each day in the overview a meal can be added by clicking the "+" button.
-3. The kitchen staff is presented with a form that he fills out:
+3. The admin is presented with a form that he fills out:
     - Description
     - Image (optional)
     - Allergic components
-    - Is the dish vegetarian?
-4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+    - Is the dish vegetarian or vegan?
+4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 |Extensions                 |-
 |Functional Requirements    |
 |===
@@ -334,18 +551,19 @@ User clicks on "Menu" in the navigation bar.
 |===
 |ID                         |**<<UC0211>>**
 |Name                       |Change menu
-|Description                |An admin / kitchen staff can change the menu by editing or deleting a meal or multiple meals.
-|Actors                     |Kitchen Staff, Admin
-|Trigger                    |Kitchen Staff / Admin wants to update the menu plan.
+|Description                |An admin can change the menu by editing or deleting a meal or multiple meals.
+|Actors                     |Admin
+|Trigger                    |Admin wants to update the menu plan.
 |Precondition(s)           a|-
 |Essential Steps           a|
-1. Kitchen Staff clicks on "Menu" in the navigation bar.
+1. The admin clicks on "Menu" in the navigation bar.
 2. On each day in the overview a meal can be edited by clicking the "Edit" button.
-3. The kitchen staff is presented with a form with the information they can change:
+3. The admin is presented with a form with the information they can change:
 - Description
 - Image (optional)
 - Allergic components
-4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+- Is the dish vegetarian or vegan?
+4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
 
 |Extensions                 |-
@@ -357,10 +575,10 @@ User clicks on "Menu" in the navigation bar.
 |===
 |ID                         |**<<UC0300>>**
 |Name                       |Request new chip card
-|Description                |An authenticated user can request a new chip card in case his old chip card has been lost. In that case the old card gets invalid.
+|Description                |An authenticated user can request a new chip card for example when his old chip card has been lost. In that case the old card gets invalid.
 |Actors                     |Authenticated User
-|Trigger                    |A user lost his card and wants to get a new one.
-|Precondition(s)           a|-
+|Trigger                    |A user needs a new card for example if the old one is lost or broken
+|Precondition(s)           a|The users chip card is lost or broken
 |Essential Steps           a|
 1. User clicks on "Profile" in the navigation bar.
 2. User clicks on "Request new card" with a notice that says that his old card will get disabled.
@@ -368,37 +586,79 @@ User clicks on "Menu" in the navigation bar.
 |Functional Requirements    |
 |===
 
+[cols="1h, 3"]
+[[UC0310]]
+|===
+|ID                         |**<<UC0310>>**
+|Name                       |send chip card
+|Description                |An Admin can send a new chip card to a user. In that case the old card gets invalid.
+|Actors                     |Admin
+|Trigger                    |A user needs a new chip card
+|Precondition(s)           a|A user has requested a new chip card
+|Essential Steps           a|
+1. User requests new chip card.
+2. The admin can accept the request by pressing an "Accept new chip card request" button
+3. The system invalidates the user's old chip card
+4. The user is assigned a new chip card id by the system
+5. The new chip card is scheduled to be ordered.
+|Extensions                 |-
+|Functional Requirements    |
+|===
 
-== Funktionale Anforderungen
+[cols="1h, 3"]
+[[UC0400]]
+|===
+|ID                         |**<<UC0400>>**
+|Name                       |View statistics
+|Description                |An admin can view all the statistics.
+|Actors                     |Admin
+|Trigger                    |Admin wants to see business statistics.
+|Precondition(s)           a|
+|Essential Steps           a|
+1.  User is logged into account with role "ADMIN"
+2.  Can select menu point "View statistics"
+3.  Is presented with an overview of all statistics, including:
+- an overview of monthly revenues and sales (optional: show which days have the most revenue)
+- an evaluation of what food was ordered, when and by who 
+- number of orders in a week 
+- a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
 
-=== Muss-Kriterien
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+
+== Functional Requirements
+
+
+=== Mandatory Requirements
 Was das zu erstellende Programm auf alle Fälle leisten muss.
 
-=== Kann-Kriterien
+=== Optional Requirements
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
 
-== Nicht-Funktionale Anforderungen
+== Non-Functional Requirements
 
-=== Qualitätsziele
+=== Quality Demands
 
 Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
 
-=== Konkrete Nicht-Funktionale Anforderungen
+=== Concrete NF Requirements
 
 Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
 Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
 
-== GUI Prototyp
+== GUI Prototype
 
 In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des Systems erstellt werden.
 Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
-=== Überblick: Dialoglandkarte
+=== Overview: Dialog Map
 Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
 //Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
 
-=== Dialogbeschreibung
+=== Dialog Description
 Für jeden Dialog:
 
 1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
@@ -406,12 +666,12 @@ Für jeden Dialog:
 3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
 4. Evtl. Maskendetails, spezielle Widgets
 
-== Datenmodell
+== Data Model
 
-=== Überblick: Klassendiagramm
+=== Overview: Class Diagram
 UML-Analyseklassendiagramm
 
-=== Klassen und Enumerationen
+=== Classes and Enumerations
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
@@ -421,7 +681,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |…                  |…            |
 |===
 
-== Akzeptanztestfälle
+== Acceptance Testing
 Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch
 erfüllt.
 Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden.
@@ -429,11 +689,11 @@ D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Seque
 Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
 Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
 
-== Glossar
+== Glossary
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
 Stakeholder essenziell ist, sollten hier aufgeführt werden.
 Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
 Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
 
-== Offene Punkte
+== Open Issues
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
