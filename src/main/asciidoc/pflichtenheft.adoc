@@ -191,7 +191,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0010>>**
 |Name                       |Login
-|Description                |An authenticated user shall be able to log into the system.
+|Description                |A registered user shall be able to log into the system.
 |Actors                     |User
 |Trigger                    |User wants to enter the canteen system.
 |Precondition(s)           a|User has an account and is authenticated.
