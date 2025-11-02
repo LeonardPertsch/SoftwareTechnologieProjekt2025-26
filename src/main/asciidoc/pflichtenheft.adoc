@@ -128,7 +128,7 @@ image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Cantee
 |Registered/Authenticated User |Representative for every user that has created an account and interacts with the system.
 |Unregistered User|Any user that isn't registered/authenticated yet.
 |Admin |Registered user with the role "ADMIN". Is responsible for administration of the application
-|Kitchen Staff|Any canteen employee with the role "STAFF" who can manage the menu.
+|Kitchen Staff|Any canteen employee with the role "STAFF" who primarily use the system for viewing and preparing orders.
 |===
 
 === Use-Case Diagram
@@ -186,6 +186,46 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
 3. The customer enters the login details of the letter, their first and last name, email address and group classification (external, employee, student) in a data form provided.
 4. The user is authenticated and can proceed with ordering.
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0021]]
+|===
+|ID                         |**<<UC0021>>**
+|Name                       |Issue Registration Letter
+|Description                |An admin can issue an initial registration letter for a new user. The letter contains a unique chip card ID and a temporary password for the first login.
+|Actors                     |Admin
+|Trigger                    |An admin wants to enable a new user to register for the first time.
+|Precondition(s)           a|User requested registration letter
+|Essential Steps           a|
+1. The admin opens the "User Management" view.
+2. The admin selects a user who requested registration letter.
+3. The system generates a temporary password and includes the user's chip card ID.
+4. The system creates a printable registration letter containing these details.
+5. The admin can print or export the letter for delivery to the user.
+
+|Extensions                 |-
+|Functional Requirements    |
+|===
+
+[cols="1h, 3"]
+[[UC0022]]
+|===
+|ID                         |**<<UC0022>>**
+|Name                       |Request Registration Letter
+|Description                |A user sends a request for the registration letter including the information about the users name and group classification.
+|Actors                     |User
+|Trigger                    |A user wants to request the registration letter for the registation
+|Precondition(s)           a|
+|Essential Steps           a|
+
+1. User presses "Register" in the navigation bar
+2. User presses the Button "Request Registration Letter"
+3. Must fill out formular concerning name and group classification
+4. Can send the Request
 
 |Extensions                 |-
 |Functional Requirements    |
@@ -463,14 +503,14 @@ User clicks on "Menu" in the navigation bar.
 |Trigger                    |Admin wants to add the menu plan for a new week.
 |Precondition(s)           a|-
 |Essential Steps           a|
-1. Kitchen Staff clicks on "Menu" in the navigation bar.
+1. The admin clicks on "Menu" in the navigation bar.
 2. On each day in the overview a meal can be added by clicking the "+" button.
-3. The kitchen staff is presented with a form that he fills out:
+3. The admin is presented with a form that he fills out:
     - Description
     - Image (optional)
     - Allergic components
     - Is the dish vegetarian or vegan?
-4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 |Extensions                 |-
 |Functional Requirements    |
 |===
@@ -485,14 +525,14 @@ User clicks on "Menu" in the navigation bar.
 |Trigger                    |Admin wants to update the menu plan.
 |Precondition(s)           a|-
 |Essential Steps           a|
-1. Kitchen Staff clicks on "Menu" in the navigation bar.
+1. The admin clicks on "Menu" in the navigation bar.
 2. On each day in the overview a meal can be edited by clicking the "Edit" button.
-3. The kitchen staff is presented with a form with the information they can change:
+3. The admin is presented with a form with the information they can change:
 - Description
 - Image (optional)
 - Allergic components
 - Is the dish vegetarian or vegan?
-4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
+4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
 
 |Extensions                 |-
