@@ -8,15 +8,8 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
+|0.2     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
 |===
-
-== Inhaltsverzeichnis
-1. Table of Contents
-2. Summary
-3. Task Description and Objectives
-4. Product Usage
-5. Stakeholders
 
 == Zusammenfassung
 The Online Canteen project is a web-based application developed as part of the Software Technology Practicum at TU Dresden. The system aims to provide an efficient and user-friendly platform for managing meal information, customer data, and subscription-based food orders. It supports both administrative and customer functionalities to improve organization and communication between users and canteen staff.
@@ -116,11 +109,12 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |An unauthenticated user shall be able to register into the system.
 |Actors                     |Unregistered User
 |Trigger                    |User wants to create an account in the system.
-|Precondition(s)           a|-
+|Precondition(s)           a|User must have received an initial registration letter 
 |Essential Steps           a|
 1.  User presses "Register" in the navigation bar
-2.  User is shown a document to fill in personal data.
-3.  User is authenticated.
+2.  User must register with the login details included in the initial registration letter.
+3.  The customer enters their name, email address, group classification (external, employee, student) and a personal password in a data form provided.
+4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
 |Functional Requirements    |<<F0020>>
@@ -134,7 +128,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |An authenticated user shall be able to log into the system.
 |Actors                     |User
 |Trigger                    |User wants to enter the canteen system.
-|Precondition(s)           a|User is authenticated
+|Precondition(s)           a|User has an account and is authenticated.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
 2.  User is enters his credentials.
@@ -187,7 +181,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Description                |A registered user can order a certain dish from the menu. The order can be reverted by cancelling it.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to order a dish from the menu.
-|Precondition(s)           a|The user orders the dish at least 14 days before it is handed out (This deadline is ignored if the user is Kitchen Staff)
+|Precondition(s)           a|The user orders the dish at least 14 days before Monday of the week it is handed out (This deadline is ignored if the user is Kitchen Staff)
 |Essential Steps           a|
 1. Registered user presses the order button for the desired dish.
 2. The System registers the new order
@@ -250,7 +244,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 [[UC0120]]
 |===
 |ID                         |**<<UC0120>>**
-|Name                       |receive food
+|Name                       |Receive food
 |Description                |A registered user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
@@ -275,7 +269,7 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Precondition(s)           a|- There are orders in the system
 |Essential Steps           a|1. A kitchen staff opens the orders view
 2. The system shows all orders
-3. the staff goes to the desired time frame (e.g. day or week) at which he wants to view all orders
+3. The staff goes to the desired time frame (e.g. day or week) at which he wants to view all orders
 |Extensions                 |-
 |Functional Requirements    |-
 |===
@@ -292,14 +286,14 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Essential Steps           a|
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View statistics"
-3.  Is presented with an overview of all statistics.
+3.  Is presented with an overview of all statistics, including an overview of monthly revenues and sales, an evaluation of what food was ordered and when, number of orders in a week and a weekly overview of what different user groups (external, employee, student) have ordered in the past week.
 
 |Extensions                 |-
 |Functional Requirements    |<<F0010>>
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0200]]
 |===
 |ID                         |**<<UC0200>>**
 |Name                       |View menu
@@ -314,7 +308,7 @@ User clicks on "Menu" in the navigation bar.
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0210]]
 |===
 |ID                         |**<<UC0210>>**
 |Name                       |Post menu
@@ -329,13 +323,14 @@ User clicks on "Menu" in the navigation bar.
     - Description
     - Image (optional)
     - Allergic components
+    - Is the dish vegetarian?
 4. The kitchen staff clicks "Done" when finished or "Cancel" when reverting changes.
 |Extensions                 |-
 |Functional Requirements    |
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0211]]
 |===
 |ID                         |**<<UC0211>>**
 |Name                       |Change menu
@@ -358,7 +353,7 @@ User clicks on "Menu" in the navigation bar.
 |===
 
 [cols="1h, 3"]
-[[UC0400]]
+[[UC0300]]
 |===
 |ID                         |**<<UC0300>>**
 |Name                       |Request new chip card
