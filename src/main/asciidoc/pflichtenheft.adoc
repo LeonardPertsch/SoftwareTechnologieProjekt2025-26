@@ -197,7 +197,7 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Precondition(s)           a|User has an account and is authenticated.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
-2.  User is enters his credentials.
+2.  User is enters his credentials (email address and password).
 3.  User is authenticated.
 
 |Extensions                 |-
