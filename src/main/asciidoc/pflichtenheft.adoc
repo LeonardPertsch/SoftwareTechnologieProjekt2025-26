@@ -248,11 +248,11 @@ image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900
 |Description                |An admin can issue an initial registration letter for a new user. The letter contains a unique chip card ID and a temporary password for the first login.
 |Actors                     |Admin
 |Trigger                    |An admin wants to enable a new user to register for the first time.
-|Precondition(s)           a|User requested registration letter
+|Precondition(s)           a|
 |Essential Steps           a|
 1. The admin opens the "User Management" view.
-2. The admin selects a user who requested registration letter.
-3. The system generates a temporary password and includes the user's chip card ID.
+2. Admin presses "Create new Register Letter"
+3. The system generates a temporary password and includes the user's new chip card ID.
 4. The system creates a printable registration letter containing these details.
 5. The admin can print or export the letter for delivery to the user.
 
