@@ -154,7 +154,7 @@ NOTE: All diagrams in this document are modeled using the UML notation as taught
 We decided to use UML consistently for all diagrams to ensure a uniform representation and to stay compatible with the modeling tools used in the course.
 
 .Context diagram in UML notation
-image::diagrams/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::models/analysis/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
 === Top-level architecture
@@ -162,7 +162,7 @@ image::diagrams/context.png[alt="Context diagram of Online-Canteen in UML", widt
 Top Level view of the system.
 
 .Top Level Architecture in UML notation
-image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::models/analysis/top_level_architecture.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
 == Use-Cases
@@ -182,7 +182,7 @@ image::diagrams/top_level_architecture.png[alt="Context diagram of Online-Cantee
 
 === Use-Case Diagram
 
-image::diagrams/use_case.png[alt="use-case diagram of Online-Canteen", width=900]
+image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", width=900]
 
 === Use-Case Descriptions
 
