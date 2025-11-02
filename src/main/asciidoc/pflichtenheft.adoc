@@ -89,7 +89,7 @@ The system shall be accessible and visually optimized for the following browsers
 Administrators can view customer data, manage meal information such as dish names, days, allergens, and vegan or vegetarian attributes, and perform statistical evaluations. These evaluations include order quantities, weekly revenues, and pickup characteristics. The system is intended to support the organization of meal offerings and to simplify administrative work related to meal planning and ordering.
 
 == Stakeholders
-Here is every group or individual (real or juristical) listed, which/who has an impact on the requirements of the system.
+Here is every group or individual (real or juridical) listed, which/who has an impact on the requirements of the system.
 In the below table, these stakeholders are listed, a priority is assigned (in case requirements should clash this allows for easier decisions)
 and their high-level goals are described.
 
@@ -197,7 +197,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Precondition(s)           a|User has an account and is authenticated.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
-2.  User is enters his credentials (email address and password).
+2.  User enters his credentials (email address and password).
 3.  User is authenticated.
 
 |Extensions                 |-
@@ -209,9 +209,9 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0011>>**
 |Name                       |Logout
-|Description                |An authenticated user shall be able to logout from the system.
+|Description                |An authenticated user shall be able to log out from the system.
 |Actors                     |Authenticated User
-|Trigger                    |User wants to leave the cantine
+|Trigger                    |User wants to leave the canteen
 |Precondition(s)           a|User is authenticated
 |Essential Steps           a|
 1.  User presses "Logout" in the navigation bar
@@ -424,7 +424,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0111>>**
 |Name                       |Cancel Subscription
-|Description                |A authenticated user can cancel a subscription order so no new orders are automatically done by the system.
+|Description                |An authenticated user can cancel a subscription order so no new orders are automatically done by the system.
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to cancel subscription order he has previously done.
 |Precondition(s)           a|The user has an active subscription order that he can cancel
@@ -457,8 +457,8 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 [[UC0130]]
 |===
 |ID                         |**<<UC0130>>**
-|Name                       |late order
-|Description                |A authenticated user can order a dish direcly at the terminal on the day it is handed out
+|Name                       |Late order
+|Description                |An authenticated user can order a dish directly at the terminal on the day it is handed out
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food when he has no order for that day
 |Precondition(s)           a|- The user has no order for that day 
@@ -494,7 +494,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 [[UC0141]]
 |===
 |ID                         |**<<UC0141>>**
-|Name                       |export orders
+|Name                       |Export orders
 |Description                |An Admin can export a machine readable list of all orders for a certain month containing the users's name, group, for which day the order is and what dish has been ordered
 |Actors                     |Admin
 |Trigger                    |Admin wants to see all orders for a month e.g. for billing purposes
@@ -516,7 +516,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Name                       |View menu
 |Description                |A user can view the menu. The menu is displayed like a weekly calendar, each day filled out with boxes describing the meals that will be offered on this day.
 |Actors                     |User
-|Trigger                    |A user wants to to look up all the food that can be ordered this week.
+|Trigger                    |A user wants to look up all the food that can be ordered this week.
 |Precondition(s)           a|-
 |Essential Steps           a|
 User clicks on "Menu" in the navigation bar.
@@ -529,7 +529,7 @@ User clicks on "Menu" in the navigation bar.
 |===
 |ID                         |**<<UC0210>>**
 |Name                       |Post menu
-|Description                |An admin can post the menu. Their menu looks like the menu of an user, but with other options for each meal.
+|Description                |An admin can post the menu. Their menu looks like the menu of a user, but with other options for each meal.
 |Actors                     |Admin
 |Trigger                    |Admin wants to add the menu plan for a new week.
 |Precondition(s)           a|-
@@ -578,7 +578,7 @@ User clicks on "Menu" in the navigation bar.
 |Description                |An authenticated user can request a new chip card for example when his old chip card has been lost. In that case the old card gets invalid.
 |Actors                     |Authenticated User
 |Trigger                    |A user needs a new card for example if the old one is lost or broken
-|Precondition(s)           a|The users chip card is lost or broken
+|Precondition(s)           a|The user's chip card is lost or broken
 |Essential Steps           a|
 1. User clicks on "Profile" in the navigation bar.
 2. User clicks on "Request new card" with a notice that says that his old card will get disabled.
@@ -619,7 +619,7 @@ User clicks on "Menu" in the navigation bar.
 2.  Can select menu point "View statistics"
 3.  Is presented with an overview of all statistics, including:
 - an overview of monthly revenues and sales (optional: show which days have the most revenue)
-- an evaluation of what food was ordered, when and by who 
+- an evaluation of what food was ordered, when and by whom
 - number of orders in a week 
 - a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
 
