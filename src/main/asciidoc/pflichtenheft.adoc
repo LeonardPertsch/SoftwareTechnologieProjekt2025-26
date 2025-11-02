@@ -15,6 +15,11 @@
 The Online Canteen project is a web-based application developed as part of the Software Technology Practicum at TU Dresden. The system aims to provide an efficient and user-friendly platform for managing meal information, customer data, and subscription-based food orders. It supports both administrative and customer functionalities to improve organization and communication between users and canteen staff.
 The project focuses on creating a practical solution for everyday use, emphasizing accessibility, data accuracy, and simple workflows for meal selection and cancellation. The application will serve as a foundation for future enhancements, such as personalized meal options or extended reporting functions.
 
+== Task Definition and Objectives
+The main task is to design and implement an Online Canteen system that allows customers to register, manage their data, and order meals. The system should also enable administrators to view and manage orders while providing statistical insights into sales and consumption patterns.
+
+'''
+
 Weißbach-Küche is a medium-sized company that prepares and serves lunch for several schools and a number of companies.
 Weißbach-Küche is always interested in improving its services and adapting to customer requirements.
 A customer survey revealed that the existing system for taking orders and serving meals was considered outdated and should be replaced.
@@ -55,8 +60,7 @@ assigned 10-digit numerical code is stored. The chip card should be used for eas
 dispensing device. Losses and reissues of chip cards should also be handled via the
 system.
 
-== Task Definition and Objectives
-The main task is to design and implement an Online Canteen system that allows customers to register, manage their data, and order meals. The system should also enable administrators to view and manage orders while providing statistical insights into sales and consumption patterns.
+'''
 
 Key goals include:
 
