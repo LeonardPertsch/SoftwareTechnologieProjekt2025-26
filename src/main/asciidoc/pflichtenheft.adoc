@@ -174,8 +174,8 @@ image::models/analysis/top_level_architecture.png[alt="Context diagram of Online
 |===
 |Name |Beschreibung
 |User |Every person interacting with the system, regardless if authenticated or not.
-|Authenticated User |Representative for every user that has created an account and interacts with the system.
-|Unregistered User|Any user that isn't authenticated yet.
+|Authenticated User |Representative for every user that has created an account, is logged in and interacts with the system.
+|Unregistered User|Any user that hasn't created an account yet.
 |Admin |Authenticated user with the role "ADMIN". Is responsible for administration of the application
 |Kitchen Staff|Any canteen employee with the role "STAFF" who primarily use the system for viewing and preparing orders.
 |===
@@ -191,10 +191,10 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0010>>**
 |Name                       |Login
-|Description                |An authenticated user shall be able to log into the system.
+|Description                |A registered user shall be able to log into the system.
 |Actors                     |User
 |Trigger                    |User wants to enter the canteen system.
-|Precondition(s)           a|User has an account and is authenticated.
+|Precondition(s)           a|User has an account(is registered) and is not logged in.
 |Essential Steps           a|
 1.  User presses "Login" in the navigation bar
 2.  User enters his credentials (email address and password).
