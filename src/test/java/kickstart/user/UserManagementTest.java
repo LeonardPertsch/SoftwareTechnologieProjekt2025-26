@@ -40,9 +40,9 @@ public class UserManagementTest {
 		User created = sut.createUser(form);
 
 		// THEN
-		verify(uam, times(1)) //
-			.create(eq(form.getEmail()), //
-				eq(Password.UnencryptedPassword.of(form.getPassword())), //
+		verify(uam, times(1))
+			.create(eq(form.getEmail()),
+				eq(Password.UnencryptedPassword.of(form.getPassword())),
 				eq(UserManagement.USER_ROLE));
 
 		verify(repository, times(1)).save(any(User.class));

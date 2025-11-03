@@ -7,6 +7,7 @@ import jakarta.persistence.OneToOne;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.util.Assert;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -21,6 +22,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 
 	public User(UserAccount userAccount) {
+		Assert.notNull(userAccount, "UserAccount must not be null!");
 		this.userAccount = userAccount;
 	}
 
