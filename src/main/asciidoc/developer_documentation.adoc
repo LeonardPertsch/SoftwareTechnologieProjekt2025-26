@@ -175,7 +175,7 @@ JPA (Java Persistence API)
 |Spring |...| The core module of the Spring Framework. It provides the fundamental Dependency Injection (DI) container (the ApplicationContext) and manages "Beans" (@Configuration, @Bean).
 |Spring Security|Security|A powerful and customizable framework for handling authentication (who you are) and authorization (what you are allowed to do). It's used here to configure login/logout paths and security rules.
 |springframework.web|Web|The module used for building web applications. It provides the Model-View-Controller (MVC) architecture. @Controller and @GetMapping are part of this.
-
+|===
 
 == Bausteinsicht
 * Package-Diagramm
