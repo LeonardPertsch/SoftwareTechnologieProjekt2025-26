@@ -155,13 +155,15 @@ image::models/analysis/top_level_architecture.png[alt="Context diagram of Online
 * Verwendete Muster
 * Persistenz
 * Benutzeroberfläche
-* Verwendung externer Frameworks
+=== Use of external frameworks
 
-[options="header", cols="1,2,3"]
+[options="header"]
 |===
-|Externes Package |Verwendet von |Warum
-|... |... |...
-|===
+|External library|Category|Description
+|Spring Boot|General purpose|…
+|Spring Data JPA|Persistence|…
+|Spring Security|Security|…
+
 
 == Bausteinsicht
 * Package-Diagramm
