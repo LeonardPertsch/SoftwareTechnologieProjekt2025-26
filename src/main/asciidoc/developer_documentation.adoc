@@ -153,16 +153,28 @@ image::models/analysis/top_level_architecture.png[alt="Context diagram of Online
 
 ==== Design Patterns
 * Verwendete Muster
+Spring MVC
+Dependency Injection (DI) / Inversion of Control (IoC)
+Singleton
+Front Controller
+Builder
+Proxy
+
 * Persistenz
+JPA (Java Persistence API)
+
 * Benutzeroberfläche
 === Use of external frameworks
 
 [options="header"]
 |===
 |External library|Category|Description
-|Spring Boot|General purpose|…
+|Spring Boot|General purpose|A module of Spring that simplifies building and running stand-alone, production-grade Spring applications. It includes an embedded web server (like Tomcat).
+|Salespoint Framework|...|A specialized framework based on Spring Boot, designed to build e-commerce or Point-of-Sale (POS) applications. @EnableSalespoint initializes its specific features.
 |Spring Data JPA|Persistence|…
-|Spring Security|Security|…
+|Spring |...| The core module of the Spring Framework. It provides the fundamental Dependency Injection (DI) container (the ApplicationContext) and manages "Beans" (@Configuration, @Bean).
+|Spring Security|Security|A powerful and customizable framework for handling authentication (who you are) and authorization (what you are allowed to do). It's used here to configure login/logout paths and security rules.
+|springframework.web|Web|The module used for building web applications. It provides the Model-View-Controller (MVC) architecture. @Controller and @GetMapping are part of this.
 
 
 == Bausteinsicht
