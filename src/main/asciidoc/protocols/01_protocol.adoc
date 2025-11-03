@@ -27,7 +27,19 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 - Pflichtenheft bis UseCase Description +
 - Backlog entwerfen +
 - Kontextdiagramm, Top Level Architecture, Use Case Diagramm
+- Verschiebung des Treffens auf 2. Time Slot
 
+Zusammenfassung Kundengespräch
+
+- Erfassung Kundendaten: Name/ Vorname, Kontakt (Email), (Bestellungen), Semesterzuordnung + Fachrichtung, Mitabeiterstatus +
+- Verwaltungssrechte: Kunden bei Erstanmeldung selbst eingeben, von Admin reicht Lesen (Bearbeiten wäre schön, aber optional) +
+- Infos Speiseplan: Essen, Tag, Allergene abbilden (Checkbox), Vegan/Vegetarisch +
+- Abo-Bestellung: Irgendeins der Essen ausgewählt, erste Option (später vielleicht Auswahl nur vegetarisch, etc.), Kunde kann bis 14 Tage vorher abbestellen, nach 14 Tagen kann nurnoch Admin Bestellung anpassen
+- Statistik: Auswertung welches Essen wann bestellt, Anzahl Bestellungen in einer Woche, Einnahmen, Umsatz (schön wäre zeitliche Auflistung, z.B Montags bester Tag), Abholcharakteristik (wann holt welche Gruppe Essen ab), Übersicht Woche( welcher Kunde hat welches Essen bestellt)
+- Preis der Gerichte für alle gleich
+- Bild vom Essen wäre schön, aber nicht nötig; Textbezeichnung ist muss
+
+→ Hinweis bei Fragestellung: Kunden nehmen sehr schnell Vorschläge an
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
