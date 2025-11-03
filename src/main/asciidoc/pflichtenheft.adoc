@@ -201,7 +201,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3.  User is authenticated.
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0010>>
 |===
 
 [cols="1h, 3"]
@@ -218,7 +218,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2.  User is unauthenticated and is shown the home screen
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0010>>
 |===
 
 [cols="1h, 3"]
@@ -237,7 +237,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0020>>, <<F0021>
 |===
 
 [cols="1h, 3"]
@@ -257,10 +257,8 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 5. The admin can print or export the letter for delivery to the user.
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0022>>
 |===
-
-
 
 [cols="1h, 3"]
 [[UC0030]]
@@ -280,7 +278,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 - group classification
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0030>>
 |===
 
 [cols="1h, 3"]
@@ -301,7 +299,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 - group classification
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0031>>
 |===
 
 [cols="1h, 3"]
@@ -325,7 +323,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 6. When the change has been entered it can be saved or discarded with a button for each of those functions after which the field becomes uneditable again
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    | <<F0032>>
 |===
 
 [cols="1h, 3"]
@@ -629,6 +627,84 @@ User clicks on "Menu" in the navigation bar.
 
 
 == Functional Requirements
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Description
+
+|[[F0010]]<<F0010>>
+|v0.1
+|Authentication
+a|
+The system shall be separated into publicly accessible parts (viewing the menu), and parts which
+require authentication to be accessed (ordering food). If a User is existent in the system (authenticated user), he or she shall be able to authenticate by providing the
+following information:
+
+* Email
+* Password
+
+|[[F0020]]<<F0020>>
+|v0.1
+|Registration
+a|
+The system shall provide an Unregistered User the ability to register after
+accessing the navigation element named "Register". ). The customer enters their information in a data form provided. 
+
+
+The following information has to be provided:
+
+Received from the initial registration letter (<<F0022>>)
+
+* 10 digit number code associated with the user’s chip card
+* randomly generated password (can and should be changed later by the user themself)
+
+User fills out this information on their own:
+
+* First Name
+* Last Name
+* Email
+* Group classification
+
+The system shall validate the provided data (<<F0021>>). The user shall be registered in the system as authenticated user and he shall be able to log into their account (<<F0010>>) after successful validation.
+
+|[[F0021]]<<F0021>>
+|v0.1
+|Validate Registration
+a|
+The system shall be able to validate the provided data of an unregistered user.
+
+The entered login data must match the login details included in the initial registration letter (<<F0022>>).
+
+|[[F0022]]<<F0022>>
+|v0.1
+|Generate Registration Information
+a|
+The system must be able to generate unique login details consisting of a unique 10-digit code and a password, which are sent by post to the unregistered user.
+
+|[[F0030]]<<F0030>>
+|v0.1
+|View customer data
+a|
+The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
+
+|[[F0031]]<<F0031>>
+|v0.1
+|View own user data
+a|
+The system shall provide an authenticated user the functionality to view their individual data registered in the system. This information includes first and last name, group classification and email address.
+
+|[[F0032]]<<F0032>>
+|v0.1
+|Edit own user data
+a|
+The system shall provide an authenticated user the functionality to edit their individual data registered in the system. The changeable information includes first and last name, group classification, email address as well as the password.
+
+|===
+
+
+
 
 
 === Mandatory Requirements
