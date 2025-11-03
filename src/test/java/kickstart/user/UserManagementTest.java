@@ -1,0 +1,52 @@
+package kickstart.user;
+
+import kickstart.customer.RegistrationForm;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.salespointframework.useraccount.Password;
+import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
+
+import java.lang.reflect.Constructor;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.*;
+
+public class UserManagementTest {
+
+	@Test
+	void createsUserAccountWhenCratingAUser() {
+
+		// GIVEN
+		// User Repository returning users handed into save(...),
+		UserRepository repository = mock(UserRepository.class);
+		when(repository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+
+		// Account Manager
+		UserAccountManagement uam = mock(UserAccountManagement.class);
+
+
+		UserAccount ua = mock(UserAccount.class); // cannot Mock UserAccount,
+
+
+		when(uam.create(any(), any(), any(Role.class))).thenReturn(ua);
+
+		// WHEN
+		// a registration Form is committed
+		UserManagement sut = new UserManagement(repository, uam);
+		RegistrationForm form = new RegistrationForm("TestName", "test@example.de", "TestPassword");
+		User created = sut.createUser(form);
+
+		// THEN
+		verify(uam, times(1)) //
+			.create(eq(form.getEmail()), //
+				eq(Password.UnencryptedPassword.of(form.getPassword())), //
+				eq(UserManagement.USER_ROLE));
+
+		verify(repository, times(1)).save(any(User.class));
+
+		assertThat(created).isNotNull();
+	}
+}
