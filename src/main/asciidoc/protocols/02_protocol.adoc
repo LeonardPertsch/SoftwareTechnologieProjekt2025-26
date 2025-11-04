@@ -1,0 +1,66 @@
+= Protokoll Gruppe 29
+
+Treffen am 28.10.2025
+
+Ort:      MER/0E23/U +
+Beginn:   13:34 Uhr +
+Ende:     14:29 Uhr
+
+__Schriftführer:__ Leonard
+
+*Nächstes Treffen:* +
+04.11.2025, 13:30 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+- Kommentare im Code, Dokumentation, Commits und Pflichtenheft müssen in einer Sprache (Englisch) gehalten sein.
+- Pflichtenheft: Rückmeldung durch Tutor am Donnerstagabend erwartet.
+- Interessengruppen im Pflichtenheft als Tabelle darstellen.
+- Branch Management im Team besprechen.
+- Protokolle: Kundengespräch-Notizen unter Bemerkungen eintragen.
+
+**Bis nächstes Treffen:**
+
+- #1 Milestone
+- Pflichtenheft bis Punkt 8 (idealerweise bis Punkt 10)
+- Implementierung 1. Feature
+
+**Kundengespräch:**
+
+- Speiseplan: nur Verwaltung darf Menü nachträglich geändert werden
+- Speiseplan auch von unangemeldeten Personen einsehbar
+- Admin Aufgaben: Statistik und Chipkarte zurücksenden, Menü ändern, (Bestellung nachträglich ändern - Kann-Kriterium mit hoher Priorität)
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+Noch kein abgeschlossener Sprint.
+
+
+== Aktueller Stand
+- Issue-Namen sollen vereinheitlicht werden.
+- Titel und Überschriften im Pflichtenheft auf Englisch umstellen.
+- Punkt 3 des Pflichtenhefts als Fließtext formulieren.
+- Nur ein Inhaltsverzeichnis wird benötigt
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#43 |Standard User Login     |Registrierte Benutzer können sich mit ihrem Benutzernamen oder ihrer E-Mail-Adresse und ihrem Passwort anmelden.            |Alle Gruppenmitglieder                |In progress
+|===
