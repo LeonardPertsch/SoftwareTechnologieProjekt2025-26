@@ -340,7 +340,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    | <<F0200>>
+|Functional Requirements    | <<F0010>>, <<F0200>>
 |===
 
 [cols="1h, 3"]
@@ -698,6 +698,18 @@ The system shall provide an authenticated user the functionality to view their i
 a|
 The system shall provide an authenticated user the functionality to edit their individual data registered in the system. The changeable information includes first and last name, group classification, email address as well as the password.
 
+|[[F0100]]<<F0100>>
+|v0.1
+|Order food
+a|
+The system shall provide an authenticated user the functionality to order food until 14 days before the week the meal is served. The order receives the status "OPEN". 14 days before the week the meal is served, the status changes to "LOCKED".
+
+|[[F0101]]<<F0101>>
+|v0.1
+|Cancel order
+a|
+The system shall provide an authenticated user the functionality to cancel an open order until 14 days before the week the meal is served. The order is removed from the users open orders.
+
 |[[F0200]]<<F0200>>
 |v0.1
 |View menu
@@ -709,10 +721,11 @@ Any user shall be able to view the menu for the next three weeks.
 |Post menu
 a|
 Users with the role "ADMIN" shall be able to post a new menu, after entering the following information:
-- Description
-- Image (optional)
-- Allergic components
-- Is the dish vegetarian or vegan?
+
+ * Description
+ * Image (optional)
+ * Allergic components
+ * Is the dish vegetarian or vegan?
 
 |[[F0220]]<<F0220>>
 |v0.1
@@ -752,6 +765,24 @@ Anforderungen die das Programm leisten können soll, aber für den korrekten Bet
 a|
 The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
 
+|[[F0110]]<<F0110>>
+|v0.2
+|Subscription order
+a|
+The system shall provide an authenticated user the functionality to sign up for subscription orders.
+
+|[[F0111]]<<F0111>>
+|v0.2
+|Cancel subscription
+a|
+The system shall provide an authenticated user the functionality to to unsubscribe from  subscription orders.
+
+|[[F0112]]<<F0112>>
+|v0.2
+|Add order to subscription
+a|
+The system shall be able to add a newly posted dish to the orders of a user signed up for subscription orders.
+
 |[[F0400]]<<F0400>>
 |v0.2
 |View statistics
@@ -763,10 +794,11 @@ The system shall provide an admin the functionality to view the statistics of th
 |Collect statistics
 a|
 The System should store certain information required for the statistics, including:
-- an overview of monthly revenues and sales (optional: show which days have the most revenue)
-- an evaluation of what food was ordered, when and by whom
-- number of orders in a week
-- a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
+
+ * an overview of monthly revenues and sales (optional: show which days have the most revenue)
+ * an evaluation of what food was ordered, when and by whom
+ * number of orders in a week
+ * a weekly overview of what different user groups (external, employee, student) have ordered    in the past week and when those groups commonly get their food.
 
 |===
 
