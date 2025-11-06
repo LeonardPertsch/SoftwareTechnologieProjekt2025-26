@@ -540,6 +540,7 @@ User clicks on "Menu" in the navigation bar.
     - Allergic components
     - Is the dish vegetarian or vegan?
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
+5. When the menu is posted, the system automatically orders the first dish for each day of the new menu for every user that has an active subscription order
 |Extensions                 |-
 |Functional Requirements    |<<F0210>>
 |===
@@ -563,6 +564,7 @@ User clicks on "Menu" in the navigation bar.
 - Is the dish vegetarian or vegan?
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
+6. If a dish got removed, every order for that dish gets cancelled and if a subscription is active the first dish of that day gets automatically ordered instead 
 
 |Extensions                 |-
 |Functional Requirements    |<<F0210>>, <<F0220>>
