@@ -376,7 +376,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The System registers the new order for the user
 5. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    |<<F0100>>, <<F0102>>
+|Functional Requirements    |<<F0102>>
 |===
 
 [cols="1h, 3"]
@@ -720,7 +720,7 @@ The system shall provide an authenticated user the functionality to scan their c
 |v0.2
 |Check order
 a|
-The system shall be able to check if an order was made for the present day and what the received dish shall be, after scanned at the terminal.
+The system shall be able to check if an order was made for the present day and what the received dish shall be, after the chip card is scanned at the terminal.
 
 |[[F0140]]<<F0140>>
 |v0.1
