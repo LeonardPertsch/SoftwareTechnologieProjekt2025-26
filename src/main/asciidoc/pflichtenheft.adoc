@@ -710,6 +710,12 @@ The system shall provide an authenticated user the functionality to order food u
 a|
 The system shall provide an authenticated user the functionality to cancel an open order until 14 days before the week the meal is served. The order is removed from the users open orders.
 
+|[[F0140]]<<F0140>>
+|v0.1
+|View orders
+a|
+The system shall provide an authenticated user the functionality view their open orders.
+
 |[[F0200]]<<F0200>>
 |v0.1
 |View menu
@@ -765,6 +771,18 @@ Anforderungen die das Programm leisten können soll, aber für den korrekten Bet
 a|
 The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
 
+|[[F0102]]<<F0102>>
+|v0.2
+|Order food for another user
+a|
+The system shall provide an admin the functionality to order food for another authenticated user.
+
+|[[F0103]]<<F0103>>
+|v0.2
+|Cancel another user's order
+a|
+The system shall provide an admin the functionality to cancel an open order of another user, after a request is sent.
+
 |[[F0110]]<<F0110>>
 |v0.2
 |Subscription order
@@ -782,6 +800,18 @@ The system shall provide an authenticated user the functionality to to unsubscri
 |Add order to subscription
 a|
 The system shall be able to add a newly posted dish to the orders of a user signed up for subscription orders.
+
+|[[F0130]]<<F0130>>
+|v0.2
+|Late order
+a|
+The system shall provide an authenticated user the option to order a dish the day it is served if the user has no open order for that day.
+
+|[[F0141]]<<F0141>>
+|v0.2
+|Export orders
+a|
+The system shall provide an admin the functionality to export a machine readable list of all orders for a certain month containing the users’s name, group, for which day the order is and what dish has been ordered
 
 |[[F0400]]<<F0400>>
 |v0.2
