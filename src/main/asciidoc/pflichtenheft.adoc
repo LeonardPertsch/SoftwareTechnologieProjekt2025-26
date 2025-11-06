@@ -237,7 +237,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
-|Functional Requirements    | <<F0020>>, <<F0021>
+|Functional Requirements    | <<F0020>>, <<F0021>>
 |===
 
 [cols="1h, 3"]
@@ -340,7 +340,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    | <<F0010>>, <<F0200>>
+|Functional Requirements    | <<F0010>>, <<F0100>>, <<F0200>>
 |===
 
 [cols="1h, 3"]
@@ -357,7 +357,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1. Authenticated user presses the cancel order button for the ordered dish.
 2. The System removes the order
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0100>>, <<F0101>>, <<F0140>> 
 |===
 
 [cols="1h, 3"]
@@ -376,7 +376,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The System registers the new order for the user
 5. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0100>>, <<F0102>>
 |===
 
 [cols="1h, 3"]
@@ -396,7 +396,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3. The admin accepts the request
 4. The System removes the order for the user
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0103>>, <<F0142>>
 |===
 
 [cols="1h, 3"]
@@ -414,7 +414,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
 4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
 |Extensions                 |
-|Functional Requirements    |<<F0210>>
+|Functional Requirements    |<<F0110>>, <<F0112>>, <<F0210>>
 |===
 
 [cols="1h, 3"]
@@ -430,7 +430,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1. Authenticated user presses the cancel subscription button.
 2. The System removes the subscription from the user
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0111>>
 |===
 
 [cols="1h, 3"]
@@ -448,7 +448,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
 3. The user can receive the food he has ordered
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0120>>, <<F0121>>
 |===
 
 [cols="1h, 3"]
@@ -468,7 +468,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. the order gets registered by the system
 5. The user can receive the food he has ordered
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0121>>, <<F0130>>
 |===
 
 [cols="1h, 3"]
@@ -485,7 +485,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The system shows all orders
 3. the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0142>>
 |===
 
 [cols="1h, 3"]
@@ -504,7 +504,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. the "export" button is pressed
 5. a file containing the order list for the selected month in machine readable format gets downloaded
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0141>>
 |===
 
 [cols="1h, 3"]
@@ -565,7 +565,7 @@ User clicks on "Menu" in the navigation bar.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
 
 |Extensions                 |-
-|Functional Requirements    |<<F0211>>
+|Functional Requirements    |<<F0210>>, <<F0220>>
 |===
 
 [cols="1h, 3"]
@@ -710,11 +710,29 @@ The system shall provide an authenticated user the functionality to order food u
 a|
 The system shall provide an authenticated user the functionality to cancel an open order until 14 days before the week the meal is served. The order is removed from the users open orders.
 
+|[[F0120]]<<F0120>>
+|v0.2
+|Receive food
+a|
+The system shall provide an authenticated user the functionality to scan their chip card at the terminal and receive the dish he or she ordered for that day.
+
+|[[F0121]]<<F0121>>
+|v0.2
+|Check order
+a|
+The system shall be able to check if an order was made for the present day and what the received dish shall be, after scanned at the terminal.
+
 |[[F0140]]<<F0140>>
 |v0.1
 |View orders
 a|
 The system shall provide an authenticated user the functionality view their open orders.
+
+|[[F0142]]<<F0142>>
+|v0.2
+|View orders of users
+a|
+The system shall provide users with the role "STAFF" and users with the role "ADMIN" the functionality to view the orders of individual users.
 
 |[[F0200]]<<F0200>>
 |v0.1
@@ -805,7 +823,7 @@ The system shall be able to add a newly posted dish to the orders of a user sign
 |v0.2
 |Late order
 a|
-The system shall provide an authenticated user the option to order a dish the day it is served if the user has no open order for that day.
+The system shall provide an authenticated user the option to order a dish at the terminal the day it is served if the user has no open order for that day.
 
 |[[F0141]]<<F0141>>
 |v0.2
