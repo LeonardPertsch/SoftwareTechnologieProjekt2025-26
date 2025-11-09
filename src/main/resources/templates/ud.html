@@ -2,8 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
-    <title>Mein Profil</title>
+    <title>My Profile</title>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         .card {
@@ -14,6 +15,8 @@
         }
 
         .row {
+            display: flex;
+            align-items: center;
             margin: 8px 0;
         }
 
@@ -55,6 +58,12 @@
     <div class="row">
         <div class="k">E-Mail (Login)</div>
         <div th:text="${ua.username}">email@example.com</div>
+    </div>
+
+    <!-- Placeholder für Passwort bzw Passwortändern, kein Zugriff auf decrypted Passwort–––-->
+    <div class="row">
+        <div class="k">Passwort</div>
+        <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
     </div>
 
 
