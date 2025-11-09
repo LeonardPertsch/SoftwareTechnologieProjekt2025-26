@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.salespointframework.core.DataInitializer;
@@ -31,10 +32,10 @@ public class MenuDataInitializer implements DataInitializer {
 		LOG.info("Creating default menu entries");
 
 		List.of(
-			new Dish("Pizza", "Pizza", "none", false, false),
-			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", "none", true, false),
-			new Dish("Dish3", "sdfsdfsdc", "none", true, false),
-			new Dish("Dish4", "sdfsdfsdc", "none", false, true)
+			new Dish("Pizza", "Pizza", new ArrayList<>(List.of(Allergens.GLUTEN)), false, false),
+			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
+			new Dish("Dish3", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
+			new Dish("Dish4", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
 		).forEach(menuManagement::addDish);
 
 		Dish pizzaDish = menuManagement.findDishByName("Pizza", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);

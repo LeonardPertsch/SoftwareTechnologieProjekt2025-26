@@ -1,9 +1,8 @@
 package kickstart.menu;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.time.temporal.WeekFields;
-import java.util.Date;
 
 public class Week {
 
@@ -15,28 +14,21 @@ public class Week {
 		this.year = year;
 	}
 
-	public Week(Date date) {
+	public Week(LocalDate date) {
 		fromDate(date);
 	}
 
 	public void increment(){
-		if(calendarWeek < 51){
-			calendarWeek++;
-		}else{
-			calendarWeek = 1;
-			year++;
-		}
+		var date = getDate().plusWeeks(1);
+		fromDate(date);
 	}
 
 	public void decrement(){
-		if(calendarWeek > 1){
-			calendarWeek--;
-		}else{
-			calendarWeek = 51;
-			year--;
-		}
+		var date = getDate().minusWeeks(1);
+		fromDate(date);
 	}
 
+	@Override
 	public String toString(){
 		return Integer.valueOf(year).toString() + "_" + Byte.valueOf(calendarWeek).toString();
 	}
@@ -59,26 +51,20 @@ public class Week {
 		return Integer.valueOf(calendarWeek).toString();
 	}
 
-	public void fromDate(Date date){
-		LocalDate localDate = date.toInstant()
-			.atZone(ZoneId.systemDefault())
-			.toLocalDate();
-
+	public void fromDate(LocalDate date){
 		WeekFields weekFields = WeekFields.ISO;
 
-		year = localDate.get(weekFields.weekBasedYear());
-		calendarWeek = (byte)localDate.get(weekFields.weekOfYear());
+		year = date.get(weekFields.weekBasedYear());
+		calendarWeek = (byte)date.get(weekFields.weekOfYear());
 	}
 
-	public Date getDate() {
+	public LocalDate getDate() {
 
 		WeekFields weekFields = WeekFields.ISO;
 
-		LocalDate localDate = LocalDate
+		return LocalDate
 			.now()
 			.withYear(year)
 			.with(weekFields.weekOfYear(), calendarWeek);
-
-		return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
 	}
 }

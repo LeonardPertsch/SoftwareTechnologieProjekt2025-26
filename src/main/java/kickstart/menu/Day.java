@@ -1,9 +1,7 @@
 package kickstart.menu;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.temporal.WeekFields;
-import java.util.Date;
 
 public class Day {
 
@@ -15,7 +13,7 @@ public class Day {
 		this.weekDay = (byte)weekDay;
 	}
 
-	public Day(Date date) {
+	public Day(LocalDate date) {
 		fromDate(date);
 	}
 
@@ -31,27 +29,21 @@ public class Day {
 		return weekDay;
 	}
 
-	public void fromDate(Date date){
-		LocalDate localDate = date.toInstant()
-			.atZone(ZoneId.systemDefault())
-			.toLocalDate();
-
+	public void fromDate(LocalDate date){
 		WeekFields weekFields = WeekFields.ISO;
 
-		week.fromDate(date);
-		weekDay = (byte)localDate.get(weekFields.dayOfWeek());
+		week = new Week(date);
+		weekDay = (byte)date.get(weekFields.dayOfWeek());
 	}
 
-	public Date getDate() {
+	public LocalDate getDate() {
 
 		WeekFields weekFields = WeekFields.ISO;
 
-		LocalDate localDate = LocalDate
+		return LocalDate
 			.now()
 			.withYear(week.getYear())
 			.with(weekFields.weekOfYear(), week.getCalendarWeek())
 			.with(weekFields.dayOfWeek(), weekDay);
-
-		return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
 	}
 }

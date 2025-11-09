@@ -6,6 +6,8 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
 
 @Service
@@ -39,12 +41,20 @@ public class MenuManagement {
 		dishRepository.delete(dish);
 	}
 
-	public Streamable<MenuEntry> findEntryByDate(Date date, Sort sort){
+	public Streamable<MenuEntry> findEntryByDate(LocalDate date, Sort sort){
 		return entryRepository.findByDate(date, sort);
 	}
 
 	public Streamable<MenuEntry> findEntryByDay(Day day, Sort sort){
 		return entryRepository.findByDate(day.getDate(), sort);
+	}
+
+	public ArrayList<MenuEntry> entryList(Day day){
+		return new ArrayList<MenuEntry>(findEntryByDay(day, Sort.by(Sort.Direction.DESC, "date")).stream().toList());
+	}
+
+	public Streamable<Dish> findAllDishes(){
+		return dishRepository.findAll();
 	}
 
 	public Streamable<Dish> findDishByName(String name, Sort sort){

@@ -4,12 +4,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 interface MenuEntryRepository extends CrudRepository<MenuEntry, MenuEntry.MenuEntryIdentifier> {
 
 	@Override
 	Streamable<MenuEntry> findAll();
 
-	Streamable<MenuEntry> findByDate(Date date, Sort sort);
+	Streamable<MenuEntry> findByDate(LocalDate date, Sort sort);
 }

@@ -3,8 +3,10 @@ package kickstart.menu;
 import jakarta.persistence.*;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +17,8 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 	@ManyToOne
 	private Dish dish;
 	@Temporal(TemporalType.DATE)
-	java.util.Date date;
+	@DateTimeFormat(pattern="dd-MM-yyyy")
+	LocalDate date;
 
 	public MenuEntry(Dish dish, Day day) {
 		this.dish = dish;

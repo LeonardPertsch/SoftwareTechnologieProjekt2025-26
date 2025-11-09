@@ -4,40 +4,49 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 	<head>
 		<meta charset="utf-8">
-		<link rel="stylesheet" th:href="@{/resources/css/style.css}">
+        <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}"></script>
+        <script th:src="@{/webjars/hyperscript.org/dist/_hyperscript.min.js}"></script>
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
+        <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 		<title th:text="#{menu.title}">Menu</title>
 	</head>
 	<body>
 		<h1 th:text="#{menu.title}">Menu</h1>
 		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()})}"></p>
-        <div style="display: flex; justify-content:flex-start; gap:0.5rem;">
+        <div style="display: flex; justify-content:flex-start;">
             <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
                 <button type="submit" class="ui button" th:text="'<'">previous week</button>
             </form>
             <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
                 <button type="submit" class="ui button" th:text="'>'">next week</button>
             </form>
+            <form class="ui form" method="post" th:action="@{/menu/add}">
+                <button type="submit" class="ui button" th:text="'+'">create</button>
+            </form>
         </div>
         <table class="ui celled table">
             <thead>
-            <tr>
-                <th th:each="day : ${menu.keySet()}" th:text="${day}">day</th>
-            </tr>
+                <tr>
+                    <th th:each="column : ${#numbers.sequence(0, 4)}">
+                        <h2 th:text="#{menu.day.__${menu[column].getKey()}__}"></h2>
+                    </th>
+                </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td th:each="entries : ${menu.values()}">
-                        <ul>
-                            <li th:each="entry : ${entries}" th:text="${entry.getDish().getName()}"></li>
-                        </ul>
+               <tr th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
+                    <td th:each="column : ${#numbers.sequence(0, 4)}">
+                        <div th:if="${row < menu.get(column).getValue().size()}">
+                           <form class="ui form" method="post" th:action="@{/menu/delete/{year}_{week}_{column}_{row}
+                           (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
+                                <button type="submit" class="ui button btn-cancel float-right no-margin" >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                            <div class="dishName" th:text="${menu.get(column).getValue().get(row).getDish().getName()}"></div>
+                            <div class="dishDesc" th:text="${menu.get(column).getValue().get(row).getDish().getDescription()}"></div>
+                        </div>
                     </td>
-                </tr>
-
-               <!-- <tr th:each="rowIndex : ${#numbers.sequence(0, ${menu.values().stream().mapToInt(list -&gt; list.size()).max().orElse(0)} - 1)}">
-                    <td th:each="entries : ${menu.values()}"
-                        th:text="${rowIndex < entries.size()} ? ${entries[rowIndex].getDish().getName()} : ''">
-                    </td>
-                </tr>-->
+               </tr>
             </tbody>
         </table>
 
