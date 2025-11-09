@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+	<head>
+		<meta charset="utf-8">
+		<link rel="stylesheet" th:href="@{/resources/css/style.css}">
+		<title th:text="#{menu.title}">Menu</title>
+	</head>
+	<body>
+		<h1 th:text="#{menu.title}">Menu</h1>
+		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()})}"></p>
+        <div style="display: flex; justify-content:flex-start; gap:0.5rem;">
+            <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+                <button type="submit" class="ui button" th:text="'<'">previous week</button>
+            </form>
+            <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+                <button type="submit" class="ui button" th:text="'>'">next week</button>
+            </form>
+        </div>
+        <table class="ui celled table">
+            <thead>
+            <tr>
+                <th th:each="day : ${menu.keySet()}" th:text="${day}">day</th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td th:each="entries : ${menu.values()}">
+                        <ul>
+                            <li th:each="entry : ${entries}" th:text="${entry.getDish().getName()}"></li>
+                        </ul>
+                    </td>
+                </tr>
+
+               <!-- <tr th:each="rowIndex : ${#numbers.sequence(0, ${menu.values().stream().mapToInt(list -&gt; list.size()).max().orElse(0)} - 1)}">
+                    <td th:each="entries : ${menu.values()}"
+                        th:text="${rowIndex < entries.size()} ? ${entries[rowIndex].getDish().getName()} : ''">
+                    </td>
+                </tr>-->
+            </tbody>
+        </table>
+
+    </body>
+</html>
