@@ -36,7 +36,7 @@ public class UserManagementTest {
 		// WHEN
 		// a registration Form is committed
 		UserManagement sut = new UserManagement(repository, uam);
-		RegistrationForm form = new RegistrationForm("TestName", "test@example.de", "TestPassword");
+		RegistrationForm form = new RegistrationForm("0123456789","TestName", "test@example.de", "TestPassword");
 		User created = sut.createUser(form);
 
 		// THEN

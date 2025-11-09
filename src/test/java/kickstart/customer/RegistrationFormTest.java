@@ -24,7 +24,7 @@ class RegistrationFormValidationTest {
 	@Test
 	void validFormHasNoViolations() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("Bob", "bob@example.com", "pw123");
+		RegistrationForm form = new RegistrationForm("0123456789","Bob", "bob@example.com", "pw123");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);
@@ -36,7 +36,7 @@ class RegistrationFormValidationTest {
 	@Test
 	void emptyFieldsCauseViolations() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("", "", "");
+		RegistrationForm form = new RegistrationForm("","", "", "");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);

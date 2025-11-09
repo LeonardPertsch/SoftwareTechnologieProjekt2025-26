@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+</head>
+<body>
+<section layout:fragment="content">
+    <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${registrationForm}">
+
+        <h3 class="ui dividing header" th:text="#{register.userdata}">Nutzerdaten</h3>
+
+        <div class="ui negative message" th:if="${#fields.hasErrors('*')}">
+            <p>Einige Angaben sind nicht korrekt.</p>
+        </div>
+
+        <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/><br/>
+            <div class="ui negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
+                <p>Der Name darf nicht leer sein.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <label th:text="#{register.email}" for="email">E-Mail</label>
+            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="email"
+                   required="required"/><br/>
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail-Adresse darf
+                nicht leer sein.</p>
+        </div>
+        <div class="field">
+            <label th:text="#{register.password}" for="password">Passwort</label>
+            <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password"
+                   required="required"/><br/>
+            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Das Passwort darf
+                nicht leer sein.</p>
+        </div>
+
+        <div class="field">
+            <label th:text="#{register.cardID}" for="cardID">Passwort</label>
+            <input id="cardID" name="cardID" th:field="*{cardID}" th:errorclass="fieldError" type="number"
+                   required="required"/><br/>
+            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Das Passwort darf
+                nicht leer sein.</p>
+        </div>
+
+        <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
+    </form>
+</section>
+</body>
+</html>

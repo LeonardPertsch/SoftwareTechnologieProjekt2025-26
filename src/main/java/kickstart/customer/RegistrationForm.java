@@ -3,12 +3,13 @@ package kickstart.customer;
 import jakarta.validation.constraints.NotEmpty;
 
 public class RegistrationForm {
-	private final @NotEmpty String name, email, password;
+	private final @NotEmpty String cardID, name, email, password;
 
-	public RegistrationForm(String name, String email, String password) {
+	public RegistrationForm(String cardID, String name, String email, String password) {
 		this.name = name;
 		this.email = email;
 		this.password = password;
+		this.cardID = cardID;
 	}
 
 	public String getName() {
@@ -21,5 +22,9 @@ public class RegistrationForm {
 
 	public String getPassword() {
 		return password;
+	}
+
+	public String getCardID() {
+		return cardID;
 	}
 }
