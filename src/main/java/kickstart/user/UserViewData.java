@@ -25,7 +25,7 @@ public class UserViewData {
 			.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 		model.addAttribute("user", user);
 
-		return "ud";
+		return "userdata";
 	}
 
 }

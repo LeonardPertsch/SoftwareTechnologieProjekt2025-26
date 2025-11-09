@@ -41,6 +41,7 @@
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
         Nicht eingeloggt
         <a class="btn" th:href="@{/login}">Login</a>
+        <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
 

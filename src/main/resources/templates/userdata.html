@@ -53,6 +53,11 @@
 
 <div class="card" th:with="ua=${user.userAccount}">
 
+    <!--NAME -->
+    <div class="row">
+        <div class="k">Name</div>
+        <div th:text="${ua.getFirstname()}">email@example.com</div>
+    </div>
 
     <!--EMAIL -->
     <div class="row">
