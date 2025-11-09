@@ -1,12 +1,53 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<link rel="stylesheet" th:href="@{/resources/css/style.css}">
-		<title th:text="#{welcome.title}">Welcome!</title>
-	</head>
-	<body>
-		<h1 th:text="#{welcome.title}">Welcome!</h1>
-		<p th:text="#{welcome.text}"></p>
-	</body>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title th:text="#{welcome.title}">Welcome!</title>
+    <style>
+        .statusbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 5px;
+            background: lightgrey;
+            padding: 10px 20px;
+
+        }
+        a.btn {
+            border: 1px solid darkgrey;
+            border-radius: 6px;
+            padding: 4px 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="statusbar">
+
+    <!-- Eingeloggt -->
+
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        Eingeloggt als <strong th:text="${#authentication.name}">username</strong>
+        <a class="btn" th:href="@{/UserData}">Meine Daten</a>
+
+        <a class="btn" th:href="@{/logout}">Logout</a>
+    </div>
+
+
+    <!-- Ausgeloggt-->
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+        Nicht eingeloggt
+        <a class="btn" th:href="@{/login}">Login</a>
+    </div>
+</div>
+
+<!--unser alter Willkommens-Inhalt -->
+<h1>Welcome!</h1>
+<p th:text="#{welcome.text}"></p>
+<p>Schön, dass du da bist.</p>
+
+</body>
 </html>
