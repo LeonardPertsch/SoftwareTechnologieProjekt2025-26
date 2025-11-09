@@ -19,12 +19,27 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 	@OneToOne
 	private UserAccount userAccount;
+	private String name;
 
 
-	public User(UserAccount userAccount) {
+	public User(){
+
+	}
+	//Damit die Tests nicht failen
+	public User(UserAccount userAccount, String name) {
 		Assert.notNull(userAccount, "UserAccount must not be null!");
 		this.userAccount = userAccount;
+		this.name = name;
 	}
+	public User(UserAccount userAccount) {
+		Assert.notNull(userAccount, "UserAccount must not be null");
+
+		this.userAccount = userAccount;
+		this.name = "Unnamed";
+		this.id = new UserIdentifier(UUID.randomUUID());
+	}
+
+
 
 	public UserIdentifier getId() {
 		return id;
@@ -45,5 +60,13 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		UserIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
 	}
 }
