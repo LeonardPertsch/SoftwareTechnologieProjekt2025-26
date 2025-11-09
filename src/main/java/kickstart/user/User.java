@@ -19,7 +19,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 	@OneToOne
 	private UserAccount userAccount;
-
+	public User() {}
 
 	public User(UserAccount userAccount) {
 		Assert.notNull(userAccount, "UserAccount must not be null!");
