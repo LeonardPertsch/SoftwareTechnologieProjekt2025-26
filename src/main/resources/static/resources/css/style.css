@@ -11,6 +11,29 @@ body {
 	font: 13px/22px Helvetica, Arial, sans-serif;
 	background: #f0f0f0;
 }
+.statusbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    background: lightgrey;
+    padding: 10px 20px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+
+}
+.statusbar .admin-wrapper { display: contents; }
+.statusbar a.btn:link,
+.statusbar a.btn:visited {
+    color: indigo;
+}
+.statusbar a.btn {
+    display: inline-block;
+    border: 1px solid darkgrey;
+    border-radius: 6px;
+    padding: 4px 8px;
+    text-decoration: none;
+}
 
 h1 {
 	font-size: 3em;

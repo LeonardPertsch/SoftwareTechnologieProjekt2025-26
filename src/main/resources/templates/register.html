@@ -60,9 +60,15 @@
 </style>
 <body>
 
+
+<div class="statusbar">
+    <div class="admin-wrapper">
+        <a class="btn" href="/">Home</a>
+
+    </div>
+</div>
+
 <h1>Register</h1>
-
-
 <div class="card">
 <section layout:fragment="content">
     <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${registrationForm}">
@@ -113,7 +119,7 @@
 
 
         <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
-        <a class="btn" href="/">Home</a>
+
 
     </form>
 </section>

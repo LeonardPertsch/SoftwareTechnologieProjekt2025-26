@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="utf-8">
     <title>My Profile</title>
@@ -50,6 +50,16 @@
 </head>
 <body>
 
+
+
+<div class="statusbar">
+    <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+        <a class="btn" th:href="@{/admin}">Admin</a>
+    </div>
+    <a class="btn" href="/">Home</a>
+    <a class="btn" href="/logout">Logout</a>
+</div>
+
 <h1>My Data</h1>
 
 <div class="card" th:with="ua=${user.userAccount}">
@@ -83,10 +93,7 @@
 
 
 
-    <div class="actions">
-        <a class="btn" href="/"    >Home</a>
-        <a class="btn" href="/logout">Logout</a>
-    </div>
+
 </div>
 
 </body>

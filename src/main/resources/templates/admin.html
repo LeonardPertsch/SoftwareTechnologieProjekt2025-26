@@ -7,6 +7,8 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+
+
         .card {
             border: 1px solid grey;
             border-radius: 8px;
@@ -53,8 +55,18 @@
 </head>
 <body>
 
-<h1>Admin</h1>
 
+<div class="statusbar">
+    <div class="admin-wrapper">
+        <a class="btn" href="/">Home</a>
+
+        <a class="btn" href="/UserData">MyData</a>
+
+        <a class="btn" href="/logout">Logout</a>
+
+    </div>
+</div>
+<h1>Admin</h1>
 <div class="card">
 
     <div class="row">
@@ -74,9 +86,7 @@
         <ol reversed style="list-style-position: inside; text-align: center;">
             <li th:each="c : ${codes}" th:text="${c.code}">Code</li>
         </ol>
-    <div class="actions">
-        <a class="btn" href="/"    >Home</a>
-    </div>
+
 </div>
 
 </body>
