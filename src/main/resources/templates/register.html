@@ -96,13 +96,21 @@
                 nicht leer sein.</p>
         </div>
 
+        <!--passwords need to be identical -->
         <div class="field">
-            <label th:text="#{register.cardID}" for="cardID">Passwort</label>
-            <input id="cardID" name="cardID" th:field="*{cardID}" th:errorclass="fieldError" type="number"
-                   required="required"/><br/>
-            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Die Card - ID darf
-                nicht leer sein.</p>
+            <label th:text="#{register.passwordCheck}" for="passwordCheck">Passwort bestätigen</label>
+            <input id="passwordCheck" name="passwordCheck" th:field="*{passwordCheck}" th:errorclass="fieldError" type="passwordCheck" required="required"/><br/>
+            <p th:if="${#fields.hasErrors('passwordCheck')}" th:errors="*{passwordCheck}">Die Passwortbestätigung stimmt nicht überein.</p>
         </div>
+
+
+        <div class="field">
+            <label th:text="#{register.cardID}" for="cardID">Card ID</label>
+            <input id="cardID" name="cardID" th:field="*{cardID}" th:errorclass="fieldError" type="text" maxlength="10"
+                   pattern="\d{10}" title="Die Card-ID muss genau 10 Ziffern enthalten" required="required"/><br/>
+            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Die Card-ID muss 10 Ziffern enthalten.</p>
+        </div>
+
 
         <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
         <a class="btn" href="/">Home</a>
