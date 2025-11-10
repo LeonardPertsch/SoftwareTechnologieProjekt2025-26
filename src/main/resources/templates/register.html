@@ -3,8 +3,67 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
+    <title>
+        Register
+    </title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+
 </head>
+<style>
+    .card {
+        border: 1px solid grey;
+        border-radius: 8px;
+        padding: 16px 24px;
+        margin: 40px auto;
+        max-width: 400px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 100%;
+        padding: 6px 8px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 6px 12px;
+        border: 1px solid grey;
+        border-radius: 6px;
+        background: white;
+    }
+    button:hover{
+        background: lightblue;
+    }
+
+    a.btn {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 3px 12px;
+        border: 1px solid grey;
+        border-radius: 6px;
+        background: white;
+        text-decoration: none;
+        color: black;
+        text-align: center;
+    }
+    a.btn:hover {
+        background: lightblue;
+    }
+</style>
 <body>
+
+<h1>Register</h1>
+
+
+<div class="card">
 <section layout:fragment="content">
     <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${registrationForm}">
 
@@ -46,7 +105,10 @@
         </div>
 
         <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
+        <a class="btn" href="/">Home</a>
+
     </form>
 </section>
+</div>
 </body>
 </html>
