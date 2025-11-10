@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,15 +44,19 @@ public class MenuDataInitializer implements DataInitializer {
 		Dish dish3 = menuManagement.findDishByName("Dish3", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 		Dish dish4 = menuManagement.findDishByName("Dish4", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 
+		Week week = new Week(LocalDate.now());
+
 		List.of(
-			new MenuEntry(pizzaDish, new Day(new Week(1, 2025), 1)),
-			new MenuEntry(spaghettiDish, new Day(new Week(1, 2025), 1)),
-			new MenuEntry(dish3, new Day(new Week(1, 2025), 1)),
-			new MenuEntry(pizzaDish, new Day(new Week(1, 2025), 2)),
-			new MenuEntry(dish3, new Day(new Week(1, 2025), 2)),
-			new MenuEntry(dish4, new Day(new Week(1, 2025), 2)),
-			new MenuEntry(dish3, new Day(new Week(1, 2025), 3)),
-			new MenuEntry(spaghettiDish, new Day(new Week(1, 2025), 3))
+			new MenuEntry(pizzaDish, new Day(1, week)),
+			new MenuEntry(spaghettiDish, new Day(1, week)),
+			new MenuEntry(dish3, new Day(1, week)),
+			new MenuEntry(pizzaDish, new Day(2, week)),
+			new MenuEntry(dish3, new Day(2, week)),
+			new MenuEntry(dish4, new Day(2, week)),
+			new MenuEntry(dish3, new Day(3, week)),
+			new MenuEntry(spaghettiDish, new Day(3, week))
 		).forEach(menuManagement::addEntry);
+
+		menuManagement.postMenu(week);
 	}
 }

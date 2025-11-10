@@ -10,16 +10,32 @@
 	</head>
 	<body>
 		<h1 th:text="#{menu.title}">Menu</h1>
-		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()})}"></p>
+		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
         <div style="display: flex; justify-content:flex-start;">
             <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
-                <button type="submit" class="ui button" th:text="'<'">previous week</button>
+                <button type="submit" class="ui button">
+                    <i class="fa-solid fa-caret-left"></i>
+                </button>
             </form>
             <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
-                <button type="submit" class="ui button" th:text="'>'">next week</button>
+                <button type="submit" class="ui button">
+                    <i class="fa-solid fa-caret-right"></i>
+                </button>
             </form>
-            <form class="ui form" method="post" th:action="@{/menu/add}">
-                <button type="submit" class="ui button" th:text="'+'">create</button>
+            <form class="ui form" method="get" th:action="@{/menu/create}">
+                <button type="submit" class="ui button btn-green">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
+                <button type="submit" class="ui button btn-green">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+            <form th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+                <button type="submit" class="ui button btn-yellow">
+                    <i class="fa-solid fa-pencil"></i>
+                </button>
             </form>
         </div>
         <table class="ui celled table">
@@ -27,30 +43,52 @@
                 <tr>
                     <th th:each="column : ${#numbers.sequence(0, 4)}">
                         <h2 th:text="#{menu.day.__${menu[column].getKey()}__}"></h2>
+                        <div th:text="${week.dateString(column)}"></div>
                     </th>
                 </tr>
             </thead>
             <tbody>
-               <tr th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
+                <tr th:if="${rowCount > 0}" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
                     <td th:each="column : ${#numbers.sequence(0, 4)}">
                         <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="dish=${menu.get(column).getValue().get(row).getDish()}">
-                           <form class="ui form" method="post" th:action="@{/menu/delete/{year}_{week}_{column}_{row}
+                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{year}_{week}_{column}_{row}
                            (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
-                                <button type="submit" class="ui button btn-cancel dish-delete" >
+                                <button type="submit" class="ui button btn-red dish-delete" >
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <div class="dishName" th:text="${dish.getName()}"></div>
-                            <div class="dishDesc" th:text="${dish.getDescription()}"></div>
+                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{year}_{week}_{column}_{row}
+                            (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
+                                <button type="submit" class="ui button btn-yellow dish-edit">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                            </form>
+                            <form th:if="${!editing}" class="ui form" method="post" th:action="@{/menu/order/{year}_{week}_{column}_{row}
+                           (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
+                                <button type="submit" class="ui button btn-green dish-order" >
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </button>
+                            </form>
+                            <div class="dish-name" th:text="${dish.getName()}"></div>
+                            <div class="dish-desc" th:text="${dish.getDescription()}"></div>
+                            <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(dish.getAllergens().![symbol()], ', ')}"></div>
                             <div class="dish-foot">
                                 <i th:if="${dish.isVegetarian()}" class="fa-solid fa-leaf"></i>
                                 <i th:if="${dish.isVegan()}" class="fa-solid fa-leaf"></i>
                             </div>
                         </div>
                     </td>
-               </tr>
+                </tr>
+                <tr th:if="${editing}">
+                    <td class="invisible" th:each="column : ${#numbers.sequence(0, 4)}">
+                        <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column})}">
+                            <button type="submit" class="ui button btn-green fill-width no-margin">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
             </tbody>
         </table>
-
     </body>
 </html>

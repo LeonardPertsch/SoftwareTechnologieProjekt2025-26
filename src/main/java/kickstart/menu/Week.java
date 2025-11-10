@@ -1,6 +1,7 @@
 package kickstart.menu;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.WeekFields;
 
@@ -31,6 +32,24 @@ public class Week {
 	@Override
 	public String toString(){
 		return Integer.valueOf(year).toString() + "_" + Byte.valueOf(calendarWeek).toString();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == this) {
+			return true;
+		}
+
+		if (!(obj instanceof Week other)) {
+			return false;
+		}
+
+		return this.calendarWeek == other.calendarWeek && this.year == other.year;
+	}
+
+	@Override
+	public int hashCode() {
+		return toString().hashCode();
 	}
 
 	public int getYear(){
@@ -66,5 +85,9 @@ public class Week {
 			.now()
 			.withYear(year)
 			.with(weekFields.weekOfWeekBasedYear(), calendarWeek);
+	}
+
+	public String dateString(int dayOffset){
+		return getDate().plusDays(dayOffset).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}
 }

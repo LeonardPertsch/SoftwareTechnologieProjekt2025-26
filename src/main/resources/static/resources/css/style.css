@@ -1,5 +1,18 @@
 /* CSS RESET */
 
+:root{
+    --white: #f0f0f0;
+    --light-gray: #cfcfcf;
+    --accent: cornflowerblue;
+    --dark-accent: #3d6093;
+    --red: crimson;
+    --dark-red: #a60827;
+    --green: #368f36;
+    --dark-green: #285e28;
+    --yellow: #e6b310;
+    --dark-yellow: #c67313;
+}
+
 * {
 	margin:0;
 	padding:0;
@@ -11,7 +24,7 @@ body {
 	width:90%;
     min-width:800px;
 	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
-	background:#f0f0f0;
+	background: var(--white);
 }
 
 h1 {
@@ -30,20 +43,21 @@ table {
     border-collapse:separate;
     table-layout:fixed;
     width:100%;
-}
-
-table td {
-    background: #cfcfcf;
-    border-radius:0.5vmax;
-    padding:0.5vmax;
-    vertical-align:top;
+    border-spacing:0.25vmax;
 }
 
 table th {
-    background:cornflowerblue;
-    color:#f0f0f0;
+    background:var(--accent);
+    color:var(--white);
     border-radius:0.5vmax;
     padding:0.5vmax;
+}
+
+table td {
+    background:var(--light-gray);
+    border-radius:0.5vmax;
+    padding:0.5vmax;
+    vertical-align:top;
 }
 
 .float-right {
@@ -59,13 +73,23 @@ table th {
     margin:0 !important;
 }
 
+.fill-width{
+    width:100% !important;
+}
+
+.invisible{
+    /*opacity:0;*/
+    background-color:#00000000 !important;
+    padding:0 !important;
+}
+
 .button{
     display:inline-flex;
     box-sizing:border-box;
     align-items:center;
     justify-content: center;
-    background:cornflowerblue;
-    color:#f0f0f0;
+    background:var(--accent);
+    color:var(--white);
     padding:0 0.2vmax;
     margin:0.15vmax;
     border:0.25vmax solid transparent;
@@ -86,28 +110,58 @@ table th {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+
+    transition: transform 0.1s ease;
 }
 
 .button:hover {
-    background: #3d6093;
+    background: var(--dark-accent);
 }
 
-.button:focus {
-    background: #3d6093;
-    border-color:cornflowerblue;
+.button:active {
+    background:var(--dark-accent);
+    border-color:var(--accent);
+
+    transform: scale(0.95);
 }
 
-.btn-cancel {
-    background: crimson;
+.btn-red {
+    background: var(--red);
 }
 
-.btn-cancel:hover {
-    background: #a60827;
+.btn-red:hover {
+    background:var(--dark-red);
 }
 
-.btn-cancel:focus {
-    background: #a60827;
-    border-color: crimson;
+.btn-red:active {
+    background: var(--dark-red);
+    border-color: var(--red);
+}
+
+.btn-green {
+    background:var(--green);
+}
+
+.btn-green:hover {
+    background:var(--dark-green);
+}
+
+.btn-green:active {
+    background: var(--dark-green);
+    border-color:var(--green);
+}
+
+.btn-yellow {
+    background:var(--yellow);
+}
+
+.btn-yellow:hover {
+    background:var(--dark-yellow);
+}
+
+.btn-yellow:active {
+    background: var(--dark-yellow);
+    border-color:var(--yellow);
 }
 
 .menu-entry{
@@ -118,7 +172,7 @@ table th {
     position: relative;
 }
 
-.dishName {
+.dish-name {
     font-size:1.75vmax;
     line-height:2vmax;
     text-align:left;
@@ -126,23 +180,48 @@ table th {
     top:0;
 }
 
-.dishDesc {
+.dish-desc {
     font-size:1.1vmax;
     line-height:1.2vmax;
     text-align:left;
 }
 
 .dish-delete {
+    margin:0;
     position: absolute;
     right:0;
     top:0;
 }
 
+.dish-edit {
+    margin:0;
+    position: absolute;
+    right:2.5vmax;
+    top:0;
+}
+
+.dish-order {
+    margin:0;
+    position: absolute;
+    right:0;
+    top:0;
+}
+
+.dish-allergens{
+    font-size:1.0vmax;
+    line-height:1.2vmax;
+    text-align:right;
+    position:absolute;
+    right:0.2vw;
+    bottom:0;
+    max-width:11vw;
+}
+
 .dish-foot{
-    color: #368f36;
+    color:var(--green);
     position:absolute;
     bottom:0;
-    font-size:1.5vmax;
-    line-height:1.5vmax;
+    font-size:1.5vw;
+    line-height:1.5vw;
 }
 

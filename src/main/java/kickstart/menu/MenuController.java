@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.*;
 
 @Controller
@@ -14,20 +15,18 @@ public class MenuController {
 
 	private static final Logger logger = LoggerFactory.getLogger(MenuController.class);
 
-	private Week currentWeek = new Week(1, 2025);
-
 	MenuController(MenuManagement menuManagement) {
 		this.menuManagement = menuManagement;
 	}
 
 	@GetMapping("/menu")
 	String menu(Model model){
-		return "redirect:/menu/" + currentWeek.toString();
+		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
 	}
 
 	@PostMapping("/menu")
 	String enterMenu(Model model){
-		return "redirect:/menu/" + currentWeek.toString();
+		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
 	}
 
 	@GetMapping("/menu/{weekString}")
@@ -48,7 +47,7 @@ public class MenuController {
 		}
 
 		Week week = new Week(calendarWeek, year);
-		currentWeek = week;
+		menuManagement.setCurrentWeek(week);
 
 		if(subStrings.length == 3) {
 			if(subStrings[2].equals("next")) {
@@ -65,55 +64,65 @@ public class MenuController {
 		}
 
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>>(5);
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("monday", menuManagement.entryList(new Day(week, 1))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("tuesday", menuManagement.entryList(new Day(week, 2))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("wednesday", menuManagement.entryList(new Day(week, 3))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("thursday", menuManagement.entryList(new Day(week, 4))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("friday", menuManagement.entryList(new Day(week, 5))));
+		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("monday", menuManagement.entryList(new Day(1, week))));
+		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("tuesday", menuManagement.entryList(new Day(2, week))));
+		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("wednesday", menuManagement.entryList(new Day(3, week))));
+		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("thursday", menuManagement.entryList(new Day(4, week))));
+		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("friday", menuManagement.entryList(new Day(5, week))));
 
-		int rowCount = 1;
+		int rowCount = 0;
 		for(var day : menu){
 			rowCount = Math.max(rowCount, day.getValue().size());
 		}
 
 		model.addAttribute("week", week);
 		model.addAttribute("menu", menu);
+		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
 		model.addAttribute("rowCount", rowCount);
 
 		return "menu";
 	}
 
-	@PostMapping("/menu/add")
-	public String startCreatingDish(){
-		return "redirect:/menu/create";
+	@GetMapping("/menu/post")
+	String postMenu(Model model){
+		menuManagement.postMenu(menuManagement.getCurrentWeek());
+		return "redirect:/menu";
 	}
 
-	@GetMapping("/menu/create")
-	public String createDish(Model model, MenuForm menuForm){
+	@GetMapping("/menu/edit")
+	String editMenu(Model model){
+		menuManagement.editMenu(menuManagement.getCurrentWeek());
+		return "redirect:/menu";
+	}
+
+	@GetMapping({"/menu/create/{dayIndex}", "/menu/create"})
+	public String createDish(@PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
+		LocalDate date;
+		if(dayIndex != null && !dayIndex.isEmpty()) {
+			int day;
+			try {
+				day = Integer.parseInt(dayIndex) + 1;
+			} catch (NumberFormatException e) {
+				return "redirect:/menu";
+			}
+
+			date = new Day(day, menuManagement.getCurrentWeek()).getDate();
+		}else{
+			date = LocalDate.now();
+		}
+
+		menuForm.setServeDate(date);
 		model.addAttribute("menuForm", menuForm);
 		return "menuForm";
 	}
 
 	@PostMapping("/menu/create")
 	public String dishCreated(@ModelAttribute("menuForm") MenuForm menuForm){
-		var title = menuForm.getTitle();
-		var description = menuForm.getDescription();
-		var serveDate = menuForm.getServeDate();
-		var allergens = menuForm.getAllergens();
-		var vegan = menuForm.getVegan();
-		var vegetarian = menuForm.getVegetarian();
-
-		ArrayList<Allergens> newAllergens = new ArrayList<>();
-		if(!allergens.isEmpty()){
-			for(String element : allergens){
-				newAllergens.add(Allergens.valueOf(element));
-			}
-		}
-
-		Dish dish = new Dish(title, description, newAllergens, vegan, vegetarian);
-		Day day = new Day(serveDate);
+		Dish dish = menuForm.toDish();
+		Day day = new Day(menuForm.getServeDate());
 		menuManagement.addDish(dish);
 		menuManagement.addEntry(new MenuEntry(dish, day));
+		menuManagement.setCurrentWeek(day.getWeek());
 
 		logger.info("Created new custom dish for week {} of year {}", day.getWeek().getCalendarWeek(), day.getWeek().getYear());
 		return "redirect:menu";
@@ -137,7 +146,7 @@ public class MenuController {
 
 			byte weekDay = (byte)(col + 1);
 
-			Day day = new Day(new Week(calendarWeek, year), weekDay);
+			Day day = new Day(weekDay, new Week(calendarWeek, year));
 			menuManagement.removeEntry(menuManagement.entryList(day).get(row));
 		}
 

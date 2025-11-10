@@ -14,5 +14,25 @@ public enum Allergens {
 	SESAME,  //N
 	SULPHUR, //O
 	LUPIN, //P
-	MOLLUSCS //R ...
+	MOLLUSCS; //R ...
+
+	public String symbol(){
+		return switch (this) {
+			case GLUTEN -> "A";
+			case CRUSTACEANS -> "B";
+			case EGGS -> "C";
+			case FISH -> "D";
+			case PEANUTS -> "E";
+			case SOY -> "F";
+			case MILK -> "G";
+			case NUTS -> "H";
+			case CELERY -> "L";
+			case MUSTARD -> "M";
+			case SESAME -> "N";
+			case SULPHUR -> "O";
+			case LUPIN -> "P";
+			case MOLLUSCS -> "R";
+			default -> "?";
+		};
+	}
 }

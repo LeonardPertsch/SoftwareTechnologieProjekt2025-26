@@ -8,9 +8,9 @@ public class Day {
 	private Week week;
 	private byte weekDay;
 
-	public Day(Week week, int weekDay) {
-		this.week = week;
+	public Day(int weekDay, Week week) {
 		this.weekDay = (byte)weekDay;
+		this.week = week;
 	}
 
 	public Day(LocalDate date) {

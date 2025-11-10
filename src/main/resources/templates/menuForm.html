@@ -12,17 +12,17 @@
         <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/create}">
 
             <div class="field">
-                <label for="title" th:text="#{menu.form.name}" >Title</label>
+                <label for="title" th:text="#{menu.form.name}">title</label>
                 <input type="text" th:field="*{title}" autofocus="autofocus" required="required"/> <br/>
             </div>
 
             <div class="field">
-                <label for="description" th:text="#{menu.form.description}" >Description</label>
+                <label for="description" th:text="#{menu.form.description}">description</label>
                 <input type="text" th:field="*{description}" required="required"/> <br/>
             </div>
 
             <div class="field">
-                <label for="date" th:text="#{menu.form.serveDate}" >Description</label>
+                <label for="date" th:text="#{menu.form.serveDate}">date</label>
                 <input type="date" th:field="*{serveDate}" required="required"/> <br/>
             </div>
 
@@ -96,8 +96,8 @@
                 <input type="checkbox" th:field="*{vegetarian}"/> <br/>
             </div>
 
-            <button type="submit" th:text="#{menu.form.create}" class="ui button">Create Meal</button>
-            <a class="ui button btn-cancel" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
+            <button type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
+            <a class="ui button btn-red" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
         </form>
     </section>
 
