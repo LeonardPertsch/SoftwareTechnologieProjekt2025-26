@@ -33,7 +33,29 @@ body {
     border-radius: 6px;
     padding: 4px 8px;
     text-decoration: none;
+    color: indigo;
+    background: white;
 }
+button:hover{
+    background: lightblue;
+}
+
+a.btn {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 3px 12px;
+    border: 1px solid grey;
+    border-radius: 6px;
+    background: white;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+}
+a.btn:hover {
+    background: lightblue;
+}
+
+
 
 h1 {
 	font-size: 3em;
