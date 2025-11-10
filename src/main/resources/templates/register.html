@@ -100,7 +100,7 @@
             <label th:text="#{register.cardID}" for="cardID">Passwort</label>
             <input id="cardID" name="cardID" th:field="*{cardID}" th:errorclass="fieldError" type="number"
                    required="required"/><br/>
-            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Das Passwort darf
+            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Die Card - ID darf
                 nicht leer sein.</p>
         </div>
 
