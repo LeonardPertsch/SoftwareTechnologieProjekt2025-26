@@ -1,26 +1,28 @@
 /* CSS RESET */
 
 * {
-	margin: 0;
-	padding: 0;
+	margin:0;
+	padding:0;
 }
 
 body {
-	margin: 10px auto;
-	width: 940px;
-	font: 13px/22px Helvetica, Arial, sans-serif;
-	background: #f0f0f0;
+	margin:10px auto;
+	/*width:940px;*/
+	width:90%;
+    min-width:800px;
+	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
+	background:#f0f0f0;
 }
 
 h1 {
-	font-size: 2em;
-	line-height: 2.2em;
+	font-size:3vmax;
+	line-height:3.2vmax;
 	text-align:center;
 }
 
 h2 {
-    font-size: 1.25em;
-    line-height: 1.5em;
+    font-size:1.8vmax;
+    line-height:1.9vmax;
     text-align:center;
 }
 
@@ -28,25 +30,29 @@ table {
     border-collapse:separate;
     table-layout:fixed;
     width:100%;
-    border-radius:5px;
 }
 
 table td {
     background: #cfcfcf;
-    border-radius:5px;
-    padding:6px;
-    vertical-align: top;
+    border-radius:0.5vmax;
+    padding:0.5vmax;
+    vertical-align:top;
 }
 
 table th {
     background:cornflowerblue;
-    color: #f0f0f0;
-    border-radius:5px;
-    padding:6px;
+    color:#f0f0f0;
+    border-radius:0.5vmax;
+    padding:0.5vmax;
 }
 
 .float-right {
     float:right !important;
+}
+
+.right{
+    position: absolute;
+    right:0;
 }
 
 .no-margin {
@@ -60,16 +66,16 @@ table th {
     justify-content: center;
     background:cornflowerblue;
     color:#f0f0f0;
-    padding:0 4px;
-    margin:2px;
-    border:2px solid transparent;
-    border-radius:5px;
-    min-width:25px;
-    min-height:25px;
+    padding:0 0.2vmax;
+    margin:0.15vmax;
+    border:0.25vmax solid transparent;
+    border-radius:0.5vmax;
+    min-width:2vmax;
+    min-height:2vmax;
     vertical-align:middle;
     text-decoration:none;
-    font-size:1.0em;
-    line-height:1.2em;
+    font-size:1vmax;
+    line-height:1.1vmax;
     text-align:center;
     font-family:Helvetica, Arial, sans-serif;
     cursor: pointer;
@@ -88,7 +94,7 @@ table th {
 
 .button:focus {
     background: #3d6093;
-    border:2px solid cornflowerblue;
+    border-color:cornflowerblue;
 }
 
 .btn-cancel {
@@ -104,16 +110,39 @@ table th {
     border-color: crimson;
 }
 
+.menu-entry{
+    display:flex;
+    flex-direction:column;
+    height:5vmax;
+    padding-top:2.8vmax;
+    position: relative;
+}
+
 .dishName {
-    font-size: 1.4em;
-    line-height: 1.4em;
+    font-size:1.75vmax;
+    line-height:2vmax;
     text-align:left;
-    margin-bottom:5px;
+    position:absolute;
+    top:0;
 }
 
 .dishDesc {
-    font-size: 0.8em;
-    line-height: 1.1em;
+    font-size:1.1vmax;
+    line-height:1.2vmax;
     text-align:left;
+}
+
+.dish-delete {
+    position: absolute;
+    right:0;
+    top:0;
+}
+
+.dish-foot{
+    color: #368f36;
+    position:absolute;
+    bottom:0;
+    font-size:1.5vmax;
+    line-height:1.5vmax;
 }
 

@@ -2,10 +2,6 @@ package kickstart.menu;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.util.Pair;
-import org.springframework.data.util.Streamable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -87,12 +83,6 @@ public class MenuController {
 		return "menu";
 	}
 
-	@GetMapping
-	String findAllDishes(Model model){
-		model.addAttribute("menu", menuManagement.findAllDishes());
-		return "menu";
-	}
-
 	@PostMapping("/menu/add")
 	public String startCreatingDish(){
 		return "redirect:/menu/create";
@@ -121,10 +111,11 @@ public class MenuController {
 		}
 
 		Dish dish = new Dish(title, description, newAllergens, vegan, vegetarian);
+		Day day = new Day(serveDate);
 		menuManagement.addDish(dish);
-		menuManagement.addEntry(new MenuEntry(dish, new Day(serveDate)));
+		menuManagement.addEntry(new MenuEntry(dish, day));
 
-		logger.info("Created new custom dish");
+		logger.info("Created new custom dish for week {} of year {}", day.getWeek().getCalendarWeek(), day.getWeek().getYear());
 		return "redirect:menu";
 	}
 

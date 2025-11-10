@@ -4,8 +4,6 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 	<head>
 		<meta charset="utf-8">
-        <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}"></script>
-        <script th:src="@{/webjars/hyperscript.org/dist/_hyperscript.min.js}"></script>
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
         <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 		<title th:text="#{menu.title}">Menu</title>
@@ -35,15 +33,19 @@
             <tbody>
                <tr th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
                     <td th:each="column : ${#numbers.sequence(0, 4)}">
-                        <div th:if="${row < menu.get(column).getValue().size()}">
+                        <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="dish=${menu.get(column).getValue().get(row).getDish()}">
                            <form class="ui form" method="post" th:action="@{/menu/delete/{year}_{week}_{column}_{row}
                            (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
-                                <button type="submit" class="ui button btn-cancel float-right no-margin" >
+                                <button type="submit" class="ui button btn-cancel dish-delete" >
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <div class="dishName" th:text="${menu.get(column).getValue().get(row).getDish().getName()}"></div>
-                            <div class="dishDesc" th:text="${menu.get(column).getValue().get(row).getDish().getDescription()}"></div>
+                            <div class="dishName" th:text="${dish.getName()}"></div>
+                            <div class="dishDesc" th:text="${dish.getDescription()}"></div>
+                            <div class="dish-foot">
+                                <i th:if="${dish.isVegetarian()}" class="fa-solid fa-leaf"></i>
+                                <i th:if="${dish.isVegan()}" class="fa-solid fa-leaf"></i>
+                            </div>
                         </div>
                     </td>
                </tr>

@@ -55,7 +55,7 @@ public class Week {
 		WeekFields weekFields = WeekFields.ISO;
 
 		year = date.get(weekFields.weekBasedYear());
-		calendarWeek = (byte)date.get(weekFields.weekOfYear());
+		calendarWeek = (byte)date.get(weekFields.weekOfWeekBasedYear());
 	}
 
 	public LocalDate getDate() {
@@ -65,6 +65,6 @@ public class Week {
 		return LocalDate
 			.now()
 			.withYear(year)
-			.with(weekFields.weekOfYear(), calendarWeek);
+			.with(weekFields.weekOfWeekBasedYear(), calendarWeek);
 	}
 }
