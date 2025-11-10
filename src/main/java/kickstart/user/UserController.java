@@ -1,5 +1,7 @@
 package kickstart.user;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.util.Assert;
 import org.springframework.ui.Model;
 import jakarta.validation.Valid;
@@ -7,6 +9,7 @@ import kickstart.customer.RegistrationForm;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -21,18 +24,29 @@ public class UserController {
 	}
 
 	@PostMapping("/register")
-	String registerNew(@Valid RegistrationForm form, Errors result) {
+	String registerNew(@ModelAttribute("registrationForm") @Valid RegistrationForm form, Errors result, HttpServletRequest request) {
 		if(result.hasErrors()) {
 			return "register";
 		}
 
 		userManagement.createUser(form);
 
-		return "redirect:/";
+		//Automatisches Einloggen nach Registrierung
+		try{
+			request.login(form.getEmail(), form.getPassword());
+			return "redirect:/";
+		}
+		catch (ServletException exception) {
+			result.reject("login.failed", "Automatic login has failed: " + exception.getMessage());
+			return "register";
+		}
+
+
 	}
 
 	@GetMapping("/register")
 	String register(Model model, RegistrationForm registrationForm) {
 		return "register";
 	}
+
 }
