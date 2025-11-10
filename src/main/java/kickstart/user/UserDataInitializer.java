@@ -27,8 +27,13 @@ public class UserDataInitializer implements DataInitializer {
 
 		var password = "123";
 
+
 		List.of(
 				new RegistrationForm("0123456789","Iain Müller", "iain.mueller@gmail.com", password)
 		).forEach(userManagement::createUser);
+
+		userManagement.createAdmin(
+				new RegistrationForm("9876543210", "Admin User", "admin@gmail.com", password)
+		);
 	}
 }

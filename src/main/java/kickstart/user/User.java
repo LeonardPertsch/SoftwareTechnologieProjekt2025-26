@@ -8,6 +8,7 @@ import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -25,12 +26,14 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 	public User(){
 
 	}
+
 	//Damit die Tests nicht failen
 	public User(UserAccount userAccount, String name) {
 		Assert.notNull(userAccount, "UserAccount must not be null!");
 		this.userAccount = userAccount;
 		this.name = name;
 	}
+
 	public User(UserAccount userAccount) {
 		Assert.notNull(userAccount, "UserAccount must not be null");
 

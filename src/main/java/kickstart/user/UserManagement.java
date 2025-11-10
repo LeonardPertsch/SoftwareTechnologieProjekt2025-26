@@ -12,6 +12,7 @@ import org.salespointframework.useraccount.UserAccountManagement;
 public class UserManagement {
 
 	public static final Role USER_ROLE = Role.of("USER");
+	public static final Role ADMIN_ROLE = Role.of("ADMIN");
 
 	private final UserAccountManagement userAccountManagement;
 	private final UserRepository userRepository;
@@ -21,9 +22,21 @@ public class UserManagement {
 		this.userRepository = userRepository;
 	}
 
+	//keine wirkliche Bedeutung gerade, brauchte es aber mal zur absicherung
+	public boolean existsByEmail(String email) {
+		return userAccountManagement.findByUsername(email).isPresent();
+	}
+
 	public User createUser(RegistrationForm form) {
 		var password = Password.UnencryptedPassword.of(form.getPassword());
 		var userAccount = userAccountManagement.create(form.getEmail(), password, USER_ROLE);
 		return userRepository.save(new User(userAccount, form.getName()));
 	}
+
+	public User createAdmin(RegistrationForm form) {
+		var password = Password.UnencryptedPassword.of(form.getPassword());
+		var userAccount = userAccountManagement.create(form.getEmail(), password, ADMIN_ROLE);
+		return userRepository.save(new User(userAccount, form.getName()));
+	}
+
 }
