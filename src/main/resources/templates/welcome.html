@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
@@ -14,6 +17,18 @@
             padding: 10px 20px;
 
         }
+        .statusbar .admin-wrapper { display: contents; }
+        .statusbar a.btn:link,
+        .statusbar a.btn:visited {
+            color: indigo;
+        }
+        .statusbar a.btn {
+            display: inline-block;
+            border: 1px solid darkgrey;
+            border-radius: 6px;
+            padding: 4px 8px;
+            text-decoration: none;
+        }
         a.btn {
             border: 1px solid darkgrey;
             border-radius: 6px;
@@ -27,14 +42,22 @@
 
 <div class="statusbar">
 
+
     <!-- Eingeloggt -->
 
     <div th:if="${#authorization.expression('isAuthenticated()')}">
         Eingeloggt als <strong th:text="${#authentication.name}">username</strong>
-        <a class="btn" th:href="@{/UserData}">Meine Daten</a>
+
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}">Admin</a>
+        </div>
+
+
+        <a class="btn" th:href="@{/UserData}">MyData</a>
 
         <a class="btn" th:href="@{/logout}">Logout</a>
     </div>
+
 
 
     <!-- Ausgeloggt-->
