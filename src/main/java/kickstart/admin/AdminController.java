@@ -1,24 +1,31 @@
 package kickstart.admin;
 
+import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
 import kickstart.admin.RegistrationLetter.RegistrationCodeService;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
 
 	private RegistrationCodeService registrationCodeService;
+	private final RegistrationCodeRepository repository;
 
-	public AdminController(RegistrationCodeService registrationCodeService) {
-		this.registrationCodeService = registrationCodeService;
+	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository) {
+		this.registrationCodeService = service;
+		this.repository = repository;
 	}
 
 
 	@GetMapping
-	public String adminPage() {
+	public String adminPage(Model model) {
+		var codes = repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+		model.addAttribute("codes", codes);
 		return "admin";
 	}
 

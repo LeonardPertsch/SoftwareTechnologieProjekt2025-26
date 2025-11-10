@@ -19,6 +19,9 @@
             align-items: center;
             margin: 8px 0;
         }
+        .row p {
+            margin-right: 20px;
+        }
 
         .k {
             font-weight: bold;
@@ -52,13 +55,24 @@
 <h1>Admin</h1>
 
 <div class="card">
-    <div class="row">
 
+    <div class="row">
+        <p>
+            Issue Registration Letter
+        </p>
         <form th:action="@{/admin/registration-codes}" method="post" style="display:inline;">
-            <button class="btn" type="submit">create</button>
+            <button class="btn" type="submit">Create Code </button>
         </form>
+
+
     </div>
 
+        <!-- List of the Registration Codes for easy copy paste :) -->
+        <p th:text="${msg}" th:if="${msg}"></p>
+
+        <ol reversed style="list-style-position: inside; text-align: center;">
+            <li th:each="c : ${codes}" th:text="${c.code}">Code</li>
+        </ol>
     <div class="actions">
         <a class="btn" href="/"    >Home</a>
     </div>
