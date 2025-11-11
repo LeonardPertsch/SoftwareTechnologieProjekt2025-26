@@ -11,7 +11,7 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class RegistrationFormValidationTest {
+class RegistrationFormTest {
 
 	private Validator validator;
 
