@@ -180,7 +180,7 @@ JPA (Java Persistence API)
 
 ==== User Interface
 [[user-interface]]
-image::.src/main/asciidoc/models/analysis/dialog_landkarte.png[context diagram c4, 100%, 100%, pdfwidth=100%, title= "Dialog Map of the Videoshop", align=center]
+image::models/analysis/dialog_landkarte.png[context diagram c4, 100%, 100%, pdfwidth=100%, title= "Dialog Map of the Videoshop", align=center]
 
 
 
