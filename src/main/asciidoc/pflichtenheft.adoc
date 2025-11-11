@@ -129,13 +129,6 @@ a|
 - Analyze orders, revenues, and pickup patterns
 - Adjust orders when the customer deadline has passed
 
-|University students and Staff
-|4
-|Individuals connected to the university context in which the project is developed or used.
-a|
-- Ensure the system fulfills the needs of both university members and general customers
-- Support organized meal management processes
-
 |Developers
 |3
 |People who are either implementing the application or are responsible for maintenance later on.
