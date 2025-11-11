@@ -83,6 +83,10 @@ public class MenuManagement {
 		dishRepository.delete(dish);
 	}
 
+	public void removeDishById(Dish.DishIdentifier id) {
+		dishRepository.deleteById(id);
+	}
+
 	public Streamable<MenuEntry> findEntryByDate(LocalDate date, Sort sort){
 		return entryRepository.findByDate(date, sort);
 	}

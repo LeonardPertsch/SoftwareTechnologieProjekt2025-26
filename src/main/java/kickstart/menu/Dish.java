@@ -3,21 +3,25 @@ package kickstart.menu;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import org.jmolecules.ddd.types.Identifier;
+import org.salespointframework.core.AbstractAggregateRoot;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
-public class Dish {
+public class Dish extends AbstractAggregateRoot<Dish.DishIdentifier> {
 
 	private @EmbeddedId DishIdentifier id = new DishIdentifier();
-
-	private @NotBlank String name, description;
-	private ArrayList<Allergens> allergens;
+	@NotBlank
+	private String name, description;
+	@ElementCollection
+	@Enumerated(EnumType.STRING)
+	private List<Allergens> allergens = new ArrayList<>();
 	private boolean vegetarian, vegan;
 
-	public Dish(String name, String description, ArrayList<Allergens>  allergens, boolean vegetarian, boolean vegan) {
+	public Dish(String name, String description, ArrayList<Allergens> allergens, boolean vegetarian, boolean vegan) {
 		this.name = name;
 		this.description = description;
 		this.allergens = allergens;
@@ -45,8 +49,13 @@ public class Dish {
 		return description;
 	}
 
-	public ArrayList<Allergens>  getAllergens() {
+	public List<Allergens> getAllergens() {
 		return allergens;
+	}
+
+	public void setAllergens(List<Allergens> allergens) {
+		this.allergens.clear();
+		this.allergens.addAll(allergens);
 	}
 
 	public boolean isVegetarian() {
@@ -67,6 +76,11 @@ public class Dish {
 
 		public DishIdentifier(UUID identifier) {
 			this.identifier = identifier;
+		}
+
+		@Override
+		public String toString() {
+			return identifier.toString();
 		}
 
 		@Override

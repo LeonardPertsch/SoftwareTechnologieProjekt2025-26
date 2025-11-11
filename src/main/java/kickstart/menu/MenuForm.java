@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import jakarta.persistence.ElementCollection;
 import jakarta.validation.constraints.NotEmpty;
 import org.springframework.format.annotation.DateTimeFormat;
 

@@ -50,31 +50,29 @@
             <tbody>
                 <tr th:if="${rowCount > 0}" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
                     <td th:each="column : ${#numbers.sequence(0, 4)}">
-                        <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="dish=${menu.get(column).getValue().get(row).getDish()}">
-                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{year}_{week}_{column}_{row}
-                           (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
+                        <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="entry=${menu.get(column).getValue().get(row)}">
+                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-red dish-delete" >
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{year}_{week}_{column}_{row}
-                            (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
+                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-edit">
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
                             </form>
-                            <form th:if="${!editing}" class="ui form" method="post" th:action="@{/menu/order/{year}_{week}_{column}_{row}
-                           (year=${week.getYearString()},week=${week.getCalendarWeekString()}, column=${column}, row=${row})}">
-                                <button type="submit" class="ui button btn-green dish-order" >
+                            <form th:if="${!editing}" class="ui form" method="post" th:action="@{/menu/order/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-yellow dish-order" >
+                                    <div class="dish-order-text" th:text="#{menu.order}"></div>
                                     <i class="fa-solid fa-cart-shopping"></i>
                                 </button>
                             </form>
-                            <div class="dish-name" th:text="${dish.getName()}"></div>
-                            <div class="dish-desc" th:text="${dish.getDescription()}"></div>
-                            <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(dish.getAllergens().![symbol()], ', ')}"></div>
+                            <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
+                            <div class="dish-desc" th:text="${entry.getDish().getDescription()}"></div>
+                            <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
                             <div class="dish-foot">
-                                <i th:if="${dish.isVegetarian()}" class="fa-solid fa-leaf"></i>
-                                <i th:if="${dish.isVegan()}" class="fa-solid fa-leaf"></i>
+                                <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf"></i>
+                                <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf"></i>
                             </div>
                         </div>
                     </td>

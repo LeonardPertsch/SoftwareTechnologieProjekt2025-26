@@ -205,16 +205,22 @@ table td {
     position: absolute;
     right:0;
     top:0;
+    width:8vw;
+}
+
+.dish-order-text{
+    margin-right:0.5vw;
 }
 
 .dish-allergens{
-    font-size:1.0vmax;
-    line-height:1.2vmax;
+    font-size:0.9vmax;
+    line-height:1.1vmax;
     text-align:right;
     position:absolute;
     right:0.2vw;
     bottom:0;
     max-width:11vw;
+    word-break: break-word;
 }
 
 .dish-foot{

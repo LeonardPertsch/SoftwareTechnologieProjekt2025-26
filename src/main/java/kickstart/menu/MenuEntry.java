@@ -12,7 +12,7 @@ import java.util.UUID;
 @Entity
 public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifier> {
 
-	private @EmbeddedId MenuEntryIdentifier id = new MenuEntryIdentifier();
+ 	private @EmbeddedId MenuEntryIdentifier id = new MenuEntryIdentifier();
 
 	@ManyToOne
 	private Dish dish;
@@ -50,6 +50,11 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 
 		public MenuEntryIdentifier(UUID identifier) {
 			this.identifier = identifier;
+		}
+
+		@Override
+		public String toString() {
+			return identifier.toString();
 		}
 
 		@Override

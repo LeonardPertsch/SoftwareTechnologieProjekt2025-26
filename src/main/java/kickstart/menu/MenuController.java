@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -128,28 +129,22 @@ public class MenuController {
 		return "redirect:menu";
 	}
 
-	@PostMapping("/menu/delete/{deleteInfo}")
-	public String deleteDish(@PathVariable String deleteInfo){
-		String[] subStrings = deleteInfo.split("_");
-		if(subStrings.length == 4) {
-			int year;
-			byte calendarWeek;
-			int col, row;
-			try {
-				year = Integer.parseInt(subStrings[0]);
-				calendarWeek = Byte.parseByte(subStrings[1]);
-				col = Integer.parseInt(subStrings[2]);
-				row = Integer.parseInt(subStrings[3]);
-			} catch (NumberFormatException e) {
-				return "redirect:/menu";
-			}
+	@PostMapping("/menu/delete/{entry}")
+	public String deleteDish(@PathVariable MenuEntry entry){
+		menuManagement.removeEntry(entry);
 
-			byte weekDay = (byte)(col + 1);
+		return "redirect:/menu";
+	}
 
-			Day day = new Day(weekDay, new Week(calendarWeek, year));
-			menuManagement.removeEntry(menuManagement.entryList(day).get(row));
-		}
+	@PostMapping("/menu/edit/{entry}")
+	public String editDish(@PathVariable MenuEntry entry){
 
+		return "redirect:/menu";
+	}
+
+	@PostMapping("/menu/order/{entry}")
+	public String orderDish(@PathVariable MenuEntry entry){
+		
 		return "redirect:/menu";
 	}
 }
