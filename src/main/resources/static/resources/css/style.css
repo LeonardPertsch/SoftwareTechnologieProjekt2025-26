@@ -295,6 +295,13 @@ table td {
     border-color:#ccc;
 }
 
+.ascii{
+    white-space: pre;
+    font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    line-height: 1;
+    font-size: clamp(8px, 1.2vw, 12px);
+}
+
 
 
 
