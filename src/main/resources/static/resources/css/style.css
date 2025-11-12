@@ -11,6 +11,15 @@ body {
 	font: 13px/22px Helvetica, Arial, sans-serif;
 	background: #f0f0f0;
 }
+
+h1 {
+    font-size: 3em;
+    line-height: 3.2em;
+    text-align:center;
+}
+
+
+
 .statusbar {
     display: flex;
     justify-content: flex-end;
@@ -22,22 +31,23 @@ body {
     border-bottom-right-radius: 12px;
 
 }
-.statusbar .admin-wrapper { display: contents; }
-.statusbar a.btn:link,
-.statusbar a.btn:visited {
-    color: indigo;
-}
-.statusbar a.btn {
-    display: inline-block;
-    border: 1px solid darkgrey;
-    border-radius: 6px;
-    padding: 4px 8px;
-    text-decoration: none;
-    color: indigo;
-    background: white;
-}
-button:hover{
-    background: lightblue;
+            .statusbar a.btn {
+                display: inline-block;
+                border: 1px solid darkgrey;
+                border-radius: 6px;
+                padding: 4px 8px;
+                text-decoration: none;
+                color: indigo;
+                background: white;
+            }
+            .statusbar .admin-wrapper { display: contents; }
+            .statusbar a.btn:link,
+            .statusbar a.btn:visited {
+                color: indigo;
+            }
+
+            button:hover{
+                background: lightblue;
 }
 
 a.btn {
@@ -51,14 +61,10 @@ a.btn {
     color: black;
     text-align: center;
 }
-a.btn:hover {
-    background: lightblue;
-}
+    a.btn:hover {
+        background: lightblue;
+    }
 
 
 
-h1 {
-	font-size: 3em;
-	line-height: 3.2em;
-	text-align:center;
-}
+
