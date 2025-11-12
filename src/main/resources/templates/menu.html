@@ -56,7 +56,7 @@
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-edit">
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>

@@ -40,13 +40,13 @@ public class MenuManagement {
 	public void addEntry(MenuEntry entry) {
 		entryRepository.save(entry);
 
-		menuStatuses.put(entry.getDate().getWeek(), MenuStatus.EDITING);
+		menuStatuses.put(entry.getServeDay().getWeek(), MenuStatus.EDITING);
 	}
 
 	public void removeEntry(MenuEntry entry) {
 		entryRepository.delete(entry);
 
-		menuStatuses.put(entry.getDate().getWeek(), MenuStatus.EDITING);
+		menuStatuses.put(entry.getServeDay().getWeek(), MenuStatus.EDITING);
 	}
 
 	public void postMenu(Week week){
@@ -75,7 +75,7 @@ public class MenuManagement {
 		return menuStatuses.getOrDefault(week, MenuStatus.EMPTY);
 	}
 
-	public void addDish(Dish dish) {
+	public void saveDish(Dish dish) {
 		dishRepository.save(dish);
 	}
 

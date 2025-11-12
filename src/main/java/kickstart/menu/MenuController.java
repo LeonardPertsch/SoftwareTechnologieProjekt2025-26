@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -84,18 +83,6 @@ public class MenuController {
 		return "menu";
 	}
 
-	@GetMapping("/menu/post")
-	String postMenu(Model model){
-		menuManagement.postMenu(menuManagement.getCurrentWeek());
-		return "redirect:/menu";
-	}
-
-	@GetMapping("/menu/edit")
-	String editMenu(Model model){
-		menuManagement.editMenu(menuManagement.getCurrentWeek());
-		return "redirect:/menu";
-	}
-
 	@GetMapping({"/menu/create/{dayIndex}", "/menu/create"})
 	public String createDish(@PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
 		LocalDate date;
@@ -114,18 +101,33 @@ public class MenuController {
 
 		menuForm.setServeDate(date);
 		model.addAttribute("menuForm", menuForm);
+		model.addAttribute("editing", false);
+
 		return "menuForm";
 	}
 
-	@PostMapping("/menu/create")
-	public String dishCreated(@ModelAttribute("menuForm") MenuForm menuForm){
-		Dish dish = menuForm.toDish();
-		Day day = new Day(menuForm.getServeDate());
-		menuManagement.addDish(dish);
-		menuManagement.addEntry(new MenuEntry(dish, day));
-		menuManagement.setCurrentWeek(day.getWeek());
+	@PostMapping({"/menu/create/{entry}", "/menu/create"})
+	public String dishCreated(@PathVariable(required = false) MenuEntry entry, @ModelAttribute("menuForm") MenuForm menuForm, @RequestParam(value="action", required=true) String action){
+		if(entry == null) {
+			if(action.equals("create")) {
+				Dish dish = menuForm.toDish();
+				Day day = new Day(menuForm.getServeDate());
+				menuManagement.saveDish(dish);
+				menuManagement.addEntry(new MenuEntry(dish, day));
+				menuManagement.setCurrentWeek(day.getWeek());
+			}
+		}else if(action.equals("save")) {
+			entry.getDish().fromForm(menuForm);
+			menuManagement.saveDish(entry.getDish());
+		}else if(action.equals("to_new")) {
+			menuManagement.removeEntry(entry);
 
-		logger.info("Created new custom dish for week {} of year {}", day.getWeek().getCalendarWeek(), day.getWeek().getYear());
+			Dish dish = menuForm.toDish();
+			Day day = new Day(menuForm.getServeDate());
+			menuManagement.saveDish(dish);
+			menuManagement.addEntry(new MenuEntry(dish, day));
+		}
+
 		return "redirect:menu";
 	}
 
@@ -136,10 +138,25 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
-	@PostMapping("/menu/edit/{entry}")
-	public String editDish(@PathVariable MenuEntry entry){
-
+	@GetMapping("/menu/post")
+	String postMenu(Model model){
+		menuManagement.postMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
+	}
+
+	@GetMapping("/menu/edit")
+	String editMenu(Model model){
+		menuManagement.editMenu(menuManagement.getCurrentWeek());
+		return "redirect:/menu";
+	}
+
+	@GetMapping("/menu/edit/{entry}")
+	public String editDish(@PathVariable MenuEntry entry, Model model, MenuForm menuForm){
+		menuForm.fromEntry(entry);
+		model.addAttribute("menuForm", menuForm);
+		model.addAttribute("editing", true);
+		model.addAttribute("entryId", entry.getId());
+		return "menuForm";
 	}
 
 	@PostMapping("/menu/order/{entry}")

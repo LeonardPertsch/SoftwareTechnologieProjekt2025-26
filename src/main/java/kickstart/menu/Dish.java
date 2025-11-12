@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Entity
 public class Dish extends AbstractAggregateRoot<Dish.DishIdentifier> {
@@ -64,6 +65,14 @@ public class Dish extends AbstractAggregateRoot<Dish.DishIdentifier> {
 
 	public boolean isVegan() {
 		return vegan;
+	}
+
+	public void fromForm(MenuForm form){
+		name = form.getName();
+		description = form.getDescription();
+		allergens = form.getAllergens().stream().map(Allergens::valueOf).collect(Collectors.toCollection(ArrayList::new));;
+		vegetarian = form.getVegetarian();
+		vegan = form.getVegan();
 	}
 
 	@Embeddable

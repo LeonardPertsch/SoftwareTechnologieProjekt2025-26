@@ -37,7 +37,7 @@ public class MenuDataInitializer implements DataInitializer {
 			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
 			new Dish("Dish3", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
 			new Dish("Dish4", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
-		).forEach(menuManagement::addDish);
+		).forEach(menuManagement::saveDish);
 
 		Dish pizzaDish = menuManagement.findDishByName("Pizza", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 		Dish spaghettiDish = menuManagement.findDishByName("Spaghetti", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);

@@ -84,7 +84,8 @@ public class Week {
 		return LocalDate
 			.now()
 			.withYear(year)
-			.with(weekFields.weekOfWeekBasedYear(), calendarWeek);
+			.with(weekFields.weekOfWeekBasedYear(), calendarWeek)
+			.with(weekFields.dayOfWeek(), 1);
 	}
 
 	public String dateString(int dayOffset){

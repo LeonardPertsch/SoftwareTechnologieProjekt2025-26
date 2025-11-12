@@ -173,15 +173,17 @@ table td {
 }
 
 .dish-name {
-    font-size:1.75vmax;
-    line-height:2vmax;
+    font-size:1.2vmax;
+    line-height:1.4vmax;
     text-align:left;
     position:absolute;
     top:0;
+    word-break: break-word;
+    max-width:10vw;
 }
 
 .dish-desc {
-    font-size:1.1vmax;
+    font-size:1.0vmax;
     line-height:1.2vmax;
     text-align:left;
 }
@@ -205,7 +207,6 @@ table td {
     position: absolute;
     right:0;
     top:0;
-    width:8vw;
 }
 
 .dish-order-text{

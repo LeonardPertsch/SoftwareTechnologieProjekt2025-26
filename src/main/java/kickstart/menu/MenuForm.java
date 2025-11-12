@@ -1,22 +1,22 @@
 package kickstart.menu;
 
-import jakarta.persistence.ElementCollection;
 import jakarta.validation.constraints.NotEmpty;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class MenuForm {
 	@NotEmpty
-	private String title, description;
+	private String name, description;
 	@DateTimeFormat(pattern="yyyy-MM-dd")
 	private LocalDate serveDate;
 	private ArrayList<String> allergens;
 	private Boolean vegetarian, vegan;
 
-	public MenuForm(String title, String description, LocalDate serveDate, Boolean vegetarian, Boolean vegan) {
-		this.title = title;
+	public MenuForm(String name, String description, LocalDate serveDate, Boolean vegetarian, Boolean vegan) {
+		this.name = name;
 		this.description = description;
 		this.serveDate = serveDate;
 		this.allergens = new ArrayList<>();
@@ -28,12 +28,12 @@ public class MenuForm {
 		this.allergens = allergens;
 	}
 
-	public String getTitle(){
-		return title;
+	public String getName(){
+		return name;
 	}
 
-	public void setTitle(String title) {
-		this.title = title;
+	public void setName(String title) {
+		this.name = title;
 	}
 
 	public String getDescription(){
@@ -71,6 +71,16 @@ public class MenuForm {
 			}
 		}
 
-		return new Dish(title, description, newAllergens, vegetarian, vegan);
+		return new Dish(name, description, newAllergens, vegetarian, vegan);
+	}
+
+	public void fromEntry(MenuEntry entry) {
+		Dish dish = entry.getDish();
+		this.name = dish.getName();
+		this.description = dish.getDescription();
+		this.serveDate = entry.getDate();
+		this.allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
+		this.vegetarian = dish.isVegetarian();
+		this.vegan = dish.isVegan();
 	}
 }

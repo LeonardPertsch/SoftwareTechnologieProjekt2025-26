@@ -36,9 +36,11 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 		return dish;
 	}
 
-	public Day getDate() {
+	public Day getServeDay() {
 		return new Day(date);
 	}
+
+	public LocalDate getDate() { return date; }
 
 	@Embeddable
 	public static final class MenuEntryIdentifier implements Identifier, Serializable {
