@@ -11,7 +11,7 @@ Welche Aufgabe/Problemstellung löst die Anwendung.
 [options="header"]
 |===
 |Pfad |Parameter |Beschreibung |Rückgabe
-| … | … | … | … |
+| … | … | … | …
 |===
 
 == Sonstiges

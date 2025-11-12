@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+        <title th:text="#{menu.form.title}">Create dish</title>
+    </head>
+    <body>
+    <section layout:fragment="content">
+        <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/create}">
+
+            <div class="field">
+                <label th:for="title" th:text="#{menu.form.name}">title</label>
+                <input type="text" th:field="*{title}" autofocus="autofocus" required="required"/>
+            </div>
+
+            <div class="field">
+                <label th:for="description" th:text="#{menu.form.description}">description</label>
+                <input type="text" th:field="*{description}" required="required"/>
+            </div>
+
+            <div class="field">
+                <label th:for="date" th:text="#{menu.form.serveDate}">date</label>
+                <input type="date" th:field="*{serveDate}" required="required"/>
+            </div>
+
+            <h3 th:text="#{menu.form.allergens}">Allergene</h3>
+
+            <div class="allergens">
+                <input type="checkbox" value="GLUTEN" th:field="*{allergens}"/>
+                <label th:for="gluten" th:text="#{menu.form.gluten}" >Gluten</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="CRUSTACEANS" th:field="*{allergens}">
+                <label th:for="crustaceans" th:text="#{menu.form.crustaceans}" >Crustaceans</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{allergens}" value="EGGS"/>
+                <label th:for="eggs" th:text="#{menu.form.eggs}" >Eggs</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{allergens}" value="FISH"/>
+                <label th:for="fish" th:text="#{menu.form.fish}" >Fish</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="PEANUTS" th:field="*{allergens}"/>
+                <label th:for="peanuts" th:text="#{menu.form.peanuts}" >Peanuts</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SOY" th:field="*{allergens}"/>
+                <label th:for="soy" th:text="#{menu.form.soy}" >Soy</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MILK" th:field="*{allergens}"/>
+                <label th:for="milk" th:text="#{menu.form.milk}" >Milk</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="NUTS" th:field="*{allergens}"/>
+                <label th:for="nuts" th:text="#{menu.form.nuts}" >Nuts</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="CELERY" th:field="*{allergens}"/>
+                <label th:for="celery" th:text="#{menu.form.celery}" >Celery</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MUSTARD" th:field="*{allergens}"/>
+                <label th:for="mustard" th:text="#{menu.form.mustard}" >Mustard</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SESAME" th:field="*{allergens}"/>
+                <label th:for="sesame" th:text="#{menu.form.sesame}" >Sesame</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SULPHUR" th:field="*{allergens}"/>
+                <label th:for="sulphur" th:text="#{menu.form.sulphur}" >Sulphur dioxide and sulphites</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="LUPIN" th:field="*{allergens}"/>
+                <label th:for="lupin" th:text="#{menu.form.lupin}" >Lupin</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MOLLUSCS" th:field="*{allergens}"/>
+                <label th:for="molluscs" th:text="#{menu.form.molluscs}" >Molluscs</label>
+            </div>
+
+            <h3> Vegan/Vegetarisch</h3>
+
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{vegan}"/>
+                <label th:for="vegan" th:text="#{menu.form.vegan}" >Vegan</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{vegetarian}"/>
+                <label th:for="vegetarian" th:text="#{menu.form.vegetarian}" >Vegetarian</label>
+            </div>
+
+            <button type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
+            <a class="ui button btn-red" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
+        </form>
+    </section>
+
+    </body>
+</html>

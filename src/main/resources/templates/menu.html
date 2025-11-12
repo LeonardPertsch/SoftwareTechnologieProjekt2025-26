@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+	<head>
+		<meta charset="utf-8">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
+        <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+		<title th:text="#{menu.title}">Menu</title>
+	</head>
+	<body>
+		<h1 th:text="#{menu.title}">Menu</h1>
+		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
+        <div style="display: flex; justify-content:flex-start;">
+            <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+                <button type="submit" class="ui button">
+                    <i class="fa-solid fa-caret-left"></i>
+                </button>
+            </form>
+            <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+                <button type="submit" class="ui button">
+                    <i class="fa-solid fa-caret-right"></i>
+                </button>
+            </form>
+            <form class="ui form" method="get" th:action="@{/menu/create}">
+                <button type="submit" class="ui button btn-green">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
+                <button type="submit" class="ui button btn-green">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+            <form th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+                <button type="submit" class="ui button btn-yellow">
+                    <i class="fa-solid fa-pencil"></i>
+                </button>
+            </form>
+        </div>
+        <table class="ui celled table">
+            <thead>
+                <tr>
+                    <th th:each="column : ${#numbers.sequence(0, 4)}">
+                        <h2 th:text="#{menu.day.__${menu[column].getKey()}__}"></h2>
+                        <div th:text="${week.dateString(column)}"></div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${rowCount > 0}" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
+                    <td th:each="column : ${#numbers.sequence(0, 4)}">
+                        <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="entry=${menu.get(column).getValue().get(row)}">
+                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-red dish-delete" >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-yellow dish-edit">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                            </form>
+                            <form th:if="${!editing}" class="ui form" method="post" th:action="@{/menu/order/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-yellow dish-order" >
+                                    <div class="dish-order-text" th:text="#{menu.order}"></div>
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </button>
+                            </form>
+                            <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
+                            <div class="dish-desc" th:text="${entry.getDish().getDescription()}"></div>
+                            <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
+                            <div class="dish-foot">
+                                <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf"></i>
+                                <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf"></i>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${editing}">
+                    <td class="invisible" th:each="column : ${#numbers.sequence(0, 4)}">
+                        <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column})}">
+                            <button type="submit" class="ui button btn-green fill-width no-margin">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>
