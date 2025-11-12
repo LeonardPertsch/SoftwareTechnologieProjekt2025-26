@@ -9,6 +9,28 @@
 		<title th:text="#{menu.title}">Menu</title>
 	</head>
 	<body>
+        <!-- Ergänzung von Statusbar :) -->
+        <div class="statusbar">
+
+            <!-- LINKS: Menu & Home -->
+            <a class="btn menu-left disabled" href="/menu/meals">Menu</a>
+            <a class="btn menu-left" href="/">Home</a>
+            <div th:if="${#authorization.expression('isAuthenticated()')}">
+                <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+                <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+                    <a class="btn" th:href="@{/admin}">Admin</a>
+                </div>
+                <a class="btn" th:href="@{/UserData}">Profile</a>
+                <a class="btn" href="/logout">Logout</a>
+            </div>
+            <!-- Ausgeloggt -->
+            <div th:unless="${#authorization.expression('isAuthenticated()')}">
+                Not logged in
+                <a class="btn" th:href="@{/login}">Login</a>
+                <a class="btn" th:href="@{/register}">Register</a>
+            </div>
+        </div>
+
 		<h1 th:text="#{menu.title}">Menu</h1>
 		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
         <div style="display: flex; justify-content:flex-start;">

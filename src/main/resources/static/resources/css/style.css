@@ -19,7 +19,7 @@
 }
 
 body {
-	margin:10px auto;
+    margin: 0 auto;
 	/*width:940px;*/
 	width:90%;
     min-width:800px;
@@ -31,6 +31,7 @@ h1 {
 	font-size:3vmax;
 	line-height:3.2vmax;
 	text-align:center;
+    margin: 1.5vmax 0;
 }
 
 h2 {
@@ -236,48 +237,64 @@ table td {
 
 .statusbar {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
-    gap: 5px;
-    background: lightgrey;
-    padding: 10px 20px;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
+    gap: 10px;
+    max-width:1300px;
+    background: var(--light-gray);
+    padding: 7px 15px;
+    border-bottom-left-radius: 0.5vmax;
+    border-bottom-right-radius: 0.5vmax;
+    margin: auto;
 
 }
+            .statusbar .menu-left:not(:last-of-type) {
+                margin-right: 0px;
+            }
+
+
+            .statusbar .menu-left:last-of-type {
+                margin-right: auto;
+            }
+            .statusbar .menu-left.disabled{
+                pointer-events:none;
+                cursor:default;
+                opacity:0.7;
+                background:#eee;
+                color:#666;
+                border-color:#ccc;
+            }
             .statusbar a.btn {
                 display: inline-block;
                 border: 1px solid darkgrey;
+                margin-top: 5px;
                 border-radius: 6px;
-                padding: 4px 8px;
+                padding: 3px 8px;
                 text-decoration: none;
-                color: indigo;
-                background: white;
+                color: var(--accent);
+                background: var(--white);
             }
+
+
+
             .statusbar .admin-wrapper { display: contents; }
-            .statusbar a.btn:link,
-            .statusbar a.btn:visited {
-                color: indigo;
-            }
+
 
             button:hover{
-                background: lightblue;
+                background: var(--light-gray);
 }
 
-a.btn {
-    display: inline-block;
-    margin-top: 5px;
-    padding: 3px 12px;
-    border: 1px solid grey;
-    border-radius: 6px;
-    background: white;
-    text-decoration: none;
-    color: black;
-    text-align: center;
+
+
+.statusbar a.btn.disabled {
+    pointer-events:none;
+    cursor:default;
+    opacity:0.7;
+    background:#eee;
+    color:#666;
+    border-color:#ccc;
 }
-    a.btn:hover {
-        background: lightblue;
-    }
+
 
 
 

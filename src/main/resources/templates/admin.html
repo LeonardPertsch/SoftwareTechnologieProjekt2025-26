@@ -26,23 +26,6 @@
             margin-right: 20px;
         }
 
-        .k {
-            font-weight: bold;
-            margin-right: 8px;
-            display: inline-block;
-            width: 140px;
-        }
-
-        .badge {
-            border: 1px solid grey;
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-size: 0.9em;
-        }
-
-        .actions {
-            margin-top: 12px;
-        }
 
         a.btn {
             border: 1px solid grey;
@@ -57,13 +40,21 @@
 
 
 <div class="statusbar">
-    <div class="admin-wrapper">
-        <a class="btn" href="/">Home</a>
 
-        <a class="btn" href="/UserData">MyData</a>
-
+    <!-- LINKS: Menu & Home -->
+    <a class="btn menu-left" href="/menu/meals">Menu</a>
+    <a class="btn menu-left" href="/">Home</a>
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+        <a class="btn disabled" th:href="@{/admin}">Admin</a>
+        <a class="btn" th:href="@{/UserData}">Profile</a>
         <a class="btn" href="/logout">Logout</a>
-
+    </div>
+    <!-- Ausgeloggt -->
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+        Not logged in
+        <a class="btn" th:href="@{/login}">Login</a>
+        <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
 <h1>Admin</h1>
