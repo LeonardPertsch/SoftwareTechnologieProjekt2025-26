@@ -81,43 +81,73 @@
         <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/{path}(path=${editing} ? 'edit/' + ${entryId} : 'create' + ${dayIndex})}">
 
 
-            <!-- Title-->
-            <div class="input-group">
-                <label class="label"th:text="#{menu.form.name}" >Title</label>
-                <input required="required" th:field="*{title}" autofocus="autofocus" type="text" class="input">
-            <div class="field">
-                <label th:for="title" th:text="#{menu.form.name}">title</label>
-                <input type="text" th:field="*{name}" autofocus="autofocus" required="required" th:errorclass="invalid-field"/>
-                <div th:if="${#fields.hasErrors('name')}" th:text="#{menu.form.name.required}" class="error"></div>
+
+            <!-- Name/Title -->
+            <div class="field input-group">
+                <label class="label" th:for="name" th:text="#{menu.form.name}">Title</label>
+                <input id="name"
+                       class="input"
+                       type="text"
+                       th:field="*{name}"
+                       required="required"
+                       autofocus="autofocus"
+                       th:errorclass="invalid-field"/>
+                <div class="error"
+                     th:if="${#fields.hasErrors('name')}"
+                     th:text="#{menu.form.name.required}"></div>
             </div>
 
-            <!-- Description-->
-            <div class="input-group">
+
+
+            <!-- Description -->
+            <div class="field input-group">
                 <label class="label" th:for="description" th:text="#{menu.form.description}">Description</label>
-                <textarea required="required" th:field="*{description}" class="input" rows="3"></textarea>
-            <div class="field">
-                <label th:for="description" th:text="#{menu.form.description}">description</label>
-                <input type="text" th:field="*{description}" required="required" th:errorclass="invalid-field"/>
-                <div th:if="${#fields.hasErrors('description')}" th:text="#{menu.form.description.required}" class="error"></div>
+                <textarea id="description"
+                          class="input"
+                          rows="3"
+                          th:field="*{description}"
+                          required="required"
+                          th:errorclass="invalid-field"></textarea>
+                <div class="error"
+                     th:if="${#fields.hasErrors('description')}"
+                     th:text="#{menu.form.description.required}"></div>
             </div>
 
-            <div class="field">
-                <label th:if="${!editing}" th:for="serveDate" th:text="#{menu.form.serveDate}">date</label>
-                <input th:type="${editing} ? 'hidden' : 'date'" th:field="*{serveDate}" required="required" th:errorclass="invalid-field"/>
-                <div th:if="${#fields.hasErrors('serveDate')}" th:text="#{menu.form.date.required}" class="error"></div>
+
+
+            <!-- Price -->
+            <div class="field input-group">
+                <label class="label" th:for="price" th:text="#{menu.form.price}">Price</label>
+                <input class="input"
+                       type="number"
+                       th:field="*{price}"
+                       step="0.01" min="0"
+                       required="required"
+                       th:errorclass="invalid-field"/>
+                <div class="error"
+                     th:if="${#fields.hasErrors('price')}"
+                     th:text="#{menu.form.price.required}"></div>
             </div>
 
-            <div class="field">
-                <label th:for="price" th:text="#{menu.form.price}">price</label>
-                <input type="number" th:field="*{price}" step="0.01" min="0" required="required" th:errorclass="invalid-field"/>
-                <div th:if="${#fields.hasErrors('price')}" th:text="#{menu.form.price.required}" class="error"></div>
             <!-- Date-->
-            <div class="input-group">
-                <label class="label" th:for="date" th:text="#{menu.form.serveDate}" >Date</label>
-                <input required="required" th:field="*{serveDate}" type="date" class="input">
-            </div>
+                <!-- Date -->
+                <div class="field input-group">
+                    <label class="label"
+                           th:if="${!editing}"
+                           th:for="serveDate"
+                           th:text="#{menu.form.serveDate}">Date</label>
+                    <input class="input"
+                           th:type="${editing} ? 'hidden' : 'date'"
+                           th:field="*{serveDate}"
+                           required="required"
+                           th:errorclass="invalid-field"/>
+                    <div class="error"
+                         th:if="${#fields.hasErrors('serveDate')}"
+                         th:text="#{menu.form.date.required}"></div>
+                </div>
 
-            <h3 style="margin-top: 30px;"th:text="#{menu.form.allergens}">Allergene</h3>
+
+                <h3 style="margin-top: 30px;"th:text="#{menu.form.allergens}">Allergene</h3>
 
             <div class="allergens">
                 <input type="checkbox" value="GLUTEN" th:field="*{allergens}"/>
