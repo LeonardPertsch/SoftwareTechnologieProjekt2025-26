@@ -92,57 +92,84 @@
 <h1>Register</h1>
 <div class="card">
 <section layout:fragment="content">
-    <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${registrationForm}">
+    <form method="post" role="form" class="ui form" id="form"
+          th:action="@{/register}" th:object="${registrationForm}">
 
 
 
-        <div class="ui negative message" th:if="${#fields.hasErrors('*')}">
-            <p>Einige Angaben sind nicht korrekt.</p>
+
+        <!-- Name -->
+        <div class="input-group">
+            <label class="label" for="name" th:text="#{register.name}">Name</label>
+            <input autocomplete="off" id="name" class="input" type="text"
+                   th:field="*{name}" th:errorclass="fieldError" required="required">
+
         </div>
 
-        <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/><br/>
-            <div class="ui negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
-                <p>Der Name darf nicht leer sein.</p>
+        <!-- E-Mail -->
+        <div class="input-group">
+            <label class="label" for="email" th:text="#{register.email}">Email address</label>
+            <input autocomplete="on" id="email" class="input" type="email"
+                   th:field="*{email}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- Passwort -->
+        <div class="input-group">
+            <label class="label" for="password" th:text="#{register.password}">Password</label>
+            <input autocomplete="off" id="password" class="input" type="password"
+                   th:field="*{password}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- Passwort bestätigen -->
+        <div class="input-group">
+            <label class="label" for="passwordCheck" th:text="#{register.passwordCheck}">Password confirm</label>
+            <input autocomplete="off" id="passwordCheck" class="input" type="password"
+                   th:field="*{passwordCheck}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- CardID -->
+        <div class="input-group">
+            <label class="label" for="cardID" th:text="#{register.cardID}">Card ID</label>
+            <input autocomplete="off" id="cardID" class="input" type="text"
+                   th:field="*{cardID}" th:errorclass="fieldError"
+                   maxlength="10" pattern="\d{10}"
+                   title="Die Card-ID muss genau 10 Ziffern enthalten" required="required">
+
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error" th:if="${#fields.hasErrors('*')}" id="errorBanner">
+            <div class="error__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 24 24" height="24" fill="none">
+                    <path fill="#393a37"
+                          d="m13 13h-2v-6h2zm0 4h-2v-2h2zm-1-15c-1.3132 0-2.61358.25866-3.82683.7612-1.21326.50255-2.31565 1.23915-3.24424 2.16773-1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711.92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683-.5026-1.21326-1.2391-2.31565-2.1677-3.24424-.9286-.92858-2.031-1.66518-3.2443-2.16773-1.2132-.50254-2.5136-.7612-3.8268-.7612z">
+                    </path>
+                </svg>
             </div>
-        </div>
 
-        <div class="field">
-            <label th:text="#{register.email}" for="email">E-Mail</label>
-            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="email"
-                   required="required"/><br/>
-            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail-Adresse darf
-                nicht leer sein.</p>
-        </div>
-        <div class="field">
-            <label th:text="#{register.password}" for="password">Passwort</label>
-            <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password"
-                   required="required"/><br/>
-            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Das Passwort darf
-                nicht leer sein.</p>
-        </div>
+            <div class="error__title" style="flex:1;">
+                <div class="error__list" style="margin:0; padding-left:1rem;">
+                    <div th:each="err : ${#fields.errors('*')}" th:text="${err}"></div>
+                    <!-- globale Errors -->
+                    <div th:each="gerr : ${#fields.globalErrors()}" th:text="${gerr}"></div>
+                </div>
+            </div>
 
-        <!--passwords need to be identical -->
-        <div class="field">
-            <label th:text="#{register.passwordCheck}" for="passwordCheck">Passwort bestätigen</label>
-            <input id="passwordCheck" name="passwordCheck" th:field="*{passwordCheck}" th:errorclass="fieldError" type="passwordCheck" required="required"/><br/>
-            <p th:if="${#fields.hasErrors('passwordCheck')}" th:errors="*{passwordCheck}">Die Passwortbestätigung stimmt nicht überein.</p>
+
         </div>
 
 
-        <div class="field">
-            <label th:text="#{register.cardID}" for="cardID">Card ID</label>
-            <input id="cardID" name="cardID" th:field="*{cardID}" th:errorclass="fieldError" type="text" maxlength="10"
-                   pattern="\d{10}" title="Die Card-ID muss genau 10 Ziffern enthalten" required="required"/><br/>
-            <p th:if="${#fields.hasErrors('cardID')}" th:errors="*{cardID}">Die Card-ID muss 10 Ziffern enthalten.</p>
-        </div>
+
 
 
         <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
 
 
     </form>
+
 </section>
 </div>
 </body>
