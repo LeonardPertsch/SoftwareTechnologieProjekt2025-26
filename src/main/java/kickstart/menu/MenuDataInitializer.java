@@ -15,6 +15,9 @@ import org.springframework.util.Assert;
 
 import static org.salespointframework.core.Currencies.*;
 
+/**
+ *
+ */
 @Component
 @Order(10)
 public class MenuDataInitializer implements DataInitializer {
