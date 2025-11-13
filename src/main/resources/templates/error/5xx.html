@@ -1,56 +1,51 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-
-<title>Page not found</title>
-<style>
-    body { font-family: system-ui; margin: 40px; }
-    .card { max-width: 640px; margin: auto; border: 1px solid white; border-radius: 10px; padding: 20px; }
-    a.btn {
-        display:inline-block;
-        margin-top:12px;
-        padding:8px 12px;
-        border:1px solid lightgray;
-        border-radius:6px;
-        text-decoration:none;
-        color: black; }
-    a.btn:hover {
-        background:lightblue;
-    }
-    .dim { color:grey; font-size:.8em; }
-</style>
-
 <head>
-    <title>Title</title>
+    <meta charset="utf-8">
+    <title>500 – Server Error</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+
+    <style>
+
+
+        .dim { color: grey; font-size: .8em; }
+    </style>
 </head>
 <body>
-<div class="statusbar">
 
+
+<div class="statusbar">
     <!-- LINKS: Menu & Home -->
-    <a class="btn menu-left disabled" href="/menu/meals">Menu</a>
-    <a class="btn menu-left" href="/">Home</a>
+    <a class="btn menu-left" th:href="@{/menu/meals}">Menu</a>
+    <a class="btn menu-left" th:href="@{/}">Home</a>
+
     <div th:if="${#authorization.expression('isAuthenticated()')}">
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
+
         <a class="btn" th:href="@{/UserData}">Profile</a>
-        <a class="lBtn"href="/logout">
 
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-
+        <a class="lBtn" th:href="@{/logout}">
+            <div class="sign">
+                <svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg>
+            </div>
             <div class="text">Logout</div>
         </a>
     </div>
-    <!-- Ausgeloggt -->
+
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
         Not logged in
         <a class="btn" th:href="@{/login}">Login</a>
         <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
+<h1>500 – Server Error</h1>
 <div class="card">
-    <h1>500 – Server Error</h1>
+
     <p>The requestes content could not be delivered.</p>
 
 
@@ -80,8 +75,7 @@
     </p>
 
 
-    <a class="btn" href="/">Home</a>
 </div>
-</statusbar>
+
 </body>
 </html>
