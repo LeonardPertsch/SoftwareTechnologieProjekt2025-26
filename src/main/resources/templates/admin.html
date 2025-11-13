@@ -48,7 +48,12 @@
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
         <a class="btn disabled" th:href="@{/admin}">Admin</a>
         <a class="btn" th:href="@{/UserData}">Profile</a>
-        <a class="btn" href="/logout">Logout</a>
+        <a class="lBtn"href="/logout">
+
+            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+
+            <div class="text">Logout</div>
+        </a>
     </div>
     <!-- Ausgeloggt -->
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
@@ -61,15 +66,26 @@
 <div class="card">
 
     <div class="row">
+
         <p>
             Issue Registration Letter
         </p>
-        <form th:action="@{/admin/registration-codes}" method="post" style="display:inline;">
-            <button class="btn" type="submit">Create Code </button>
+        <form th:action="@{/admin/registration-codes}" method="post" style="display:flex; justify-content:center;">
+            <button class="ui user btn" type="submit">Create Code</button>
+
+            <label class="container">
+                <input checked="checked" type="checkbox">
+                <svg viewBox="0 0 384 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="clipboard"><path d="M280 64h40c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128C0 92.7 28.7 64 64 64h40 9.6C121 27.5 153.3 0 192 0s71 27.5 78.4 64H280zM64 112c-8.8 0-16 7.2-16 16V448c0 8.8 7.2 16 16 16H320c8.8 0 16-7.2 16-16V128c0-8.8-7.2-16-16-16H304v24c0 13.3-10.7 24-24 24H192 104c-13.3 0-24-10.7-24-24V112H64zm128-8a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"></path></svg>
+                <svg viewBox="0 0 384 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="clipboard-check"><path d="M192 0c-41.8 0-77.4 26.7-90.5 64H64C28.7 64 0 92.7 0 128V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H282.5C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM305 273L177 401c-9.4 9.4-24.6 9.4-33.9 0L79 337c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 239c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"></path></svg>
+            </label>
+
         </form>
 
 
+
     </div>
+
+
 
         <!-- List of the Registration Codes for easy copy paste :) -->
         <p th:text="${msg}" th:if="${msg}"></p>

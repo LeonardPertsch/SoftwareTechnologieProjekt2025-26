@@ -258,7 +258,7 @@ table td {
             }
 
             .statusbar .menu-left:not(:last-of-type) {
-                margin-right: 0px;
+                margin-right: 0;
             }
 
 
@@ -276,12 +276,22 @@ table td {
             .statusbar a.btn {
                 display: inline-block;
                 border: 1px solid darkgrey;
-                margin-top: 0px;
+                margin-top: 0;
                 border-radius: 6px;
                 padding: 3px 8px;
                 text-decoration: none;
                 color: var(--accent);
                 background: var(--white);
+
+
+                font-family: inherit;
+
+                font-weight: 900;
+                font-size: 18px;
+
+                box-shadow: 0.1em 0.1em;
+                cursor: pointer;
+
             }
 
 
@@ -289,23 +299,136 @@ table td {
             .statusbar .admin-wrapper { display: contents; }
 
 
-            button:hover{
-                background: var(--light-gray);
+            a.btn:hover{
+
+                transform: translate(-0.05em, -0.05em);
+                box-shadow: 0.15em 0.15em;
+            }
+            a.btn:active {
+                transform: translate(0.05em, 0.05em);
+                box-shadow: 0.05em 0.05em;
+            }
+
+
+
+            .a.statusbar a.btn.disabled {
+                pointer-events:none;
+                cursor:default;
+                opacity:0.7;
+                background:#eee;
+                color:var(--accent);
+                border-color:#ccc;
+                transform: translate(0.05em, 0.05em);
+                box-shadow: 0.05em 0.05em;
+            }
+            /*Experimental Logout*/
+
+.row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.statusbar .lBtn {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    justify-content: flex-start;
+    width: 40px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: width .3s;
+    font-family: inherit;
+    box-shadow: 0.1em 0.1em var(--dark-red);
+    background-color: var(--red);
+    text-decoration: none;
+
+}
+
+.statusbar .lBtn .sign {
+    width: 100%;
+    transition: width .3s, padding-left .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.statusbar .lBtn .sign svg { width: 17px; }
+.statusbar .lBtn .sign svg path { fill: #fff; }
+
+.statusbar .lBtn .text {
+    position: absolute;
+    font-family: inherit;
+    right: 0%;
+    width: 0%;
+    opacity: 0;
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: 550;
+    transition: opacity .3s, width .3s, padding-right .3s;
+}
+
+/* Hover-Effekte */
+.statusbar .lBtn:hover {
+    width: 110px;
+    border-radius: 6px;
+    transform: translate(-0.05em, -0.05em);
+    box-shadow: 0.15em 0.15em var(--dark-red);
+}
+.statusbar .lBtn:hover .sign {
+    width: 30%;
+    padding-left: 5px;
+}
+.statusbar .lBtn:hover .text {
+    opacity: 1;
+    width: 70%;
+    padding-right: 0px;
+    padding-left: 10px;
+}
+
+/* Click */
+.statusbar .lBtn:active {
+    transform: translate(0.05em, 0.05em);
+    box-shadow: 0.05em 0.05em var(--dark-red);
 }
 
 
 
-.statusbar a.btn.disabled {
-    pointer-events:none;
-    cursor:default;
-    opacity:0.7;
-    background:#eee;
-    color:#666;
-    border-color:#ccc;
-}
 
-.ui.button {
+
+
+
+
+
+
+
+.ui.user.btn {
     margin-top:15px;
+    border: 1px solid darkgrey;
+
+    border-radius: 6px;
+    background: var(--accent);
+    font-family: inherit;
+    padding: 0.6em 1.3em;
+    font-weight: 900;
+    font-size: 14px;
+
+    box-shadow: 0.1em 0.1em var(--dark-accent);
+    cursor: pointer;
+    color:white;
+}
+
+
+.ui.user.btn:hover {
+    transform: translate(-0.05em, -0.05em);
+    box-shadow: 0.15em 0.15em var(--dark-accent);
+}
+.ui.user.btn:active {
+    transform: translate(0.05em, 0.05em);
+    box-shadow: 0.05em 0.05em var(--dark-accent);
 }
 
 
@@ -363,8 +486,8 @@ table td {
     align-items: center;
     justify-content: start;
     background: #EF665B;
-    border-radius: 8px;
-    box-shadow: 0px 0px 5px -3px #111;
+    border-radius: 6px;
+    box-shadow: 0 0 5px -3px #111;
 }
 
 .error__icon {
@@ -393,6 +516,64 @@ table td {
 
 .error__close path {
     fill: #fff;
+}
+
+
+
+/* Copy*/
+
+.container {
+    --color: #a5a5b0;
+    --size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    font-size: var(--size);
+    user-select: none;
+    fill: var(--color);
+}
+
+.container .clipboard {
+    position: absolute;
+    animation: keyframes-fill .5s;
+}
+
+.container .clipboard-check {
+    position: absolute;
+    display: none;
+    animation: keyframes-fill .5s;
+}
+
+/* ------ On check event ------ */
+.container input:checked ~ .clipboard {
+    display: none;
+}
+
+.container input:checked ~ .clipboard-check {
+    display: block;
+}
+
+/* ------ Hide the default checkbox ------ */
+.container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* ------ Animation ------ */
+@keyframes keyframes-fill {
+    0% {
+        transform: rotate(0deg) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: rotate(-10deg) scale(1.2);
+    }
 }
 
 
