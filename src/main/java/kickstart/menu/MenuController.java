@@ -39,7 +39,7 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu")
-	public String menu(Model model){
+	String menu(Model model){
 		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
 	}
 
@@ -50,7 +50,7 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/menu")
-	public String enterMenu(Model model){
+	String enterMenu(Model model){
 		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
 	}
 
@@ -62,7 +62,7 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu/{weekString}")
-	public String menu(@PathVariable String weekString, Model model) {
+	String menu(@PathVariable String weekString, Model model) {
 
 		String[] subStrings = weekString.split("_");
 		if(subStrings.length < 2) {
