@@ -311,7 +311,7 @@ table td {
 
 
 
-            .a.statusbar a.btn.disabled {
+            a.btn.disabled {
                 pointer-events:none;
                 cursor:default;
                 opacity:0.7;
@@ -521,61 +521,6 @@ table td {
 
 
 /* Copy*/
-
-.container {
-    --color: #a5a5b0;
-    --size: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    cursor: pointer;
-    font-size: var(--size);
-    user-select: none;
-    fill: var(--color);
-}
-
-.container .clipboard {
-    position: absolute;
-    animation: keyframes-fill .5s;
-}
-
-.container .clipboard-check {
-    position: absolute;
-    display: none;
-    animation: keyframes-fill .5s;
-}
-
-/* ------ On check event ------ */
-.container input:checked ~ .clipboard {
-    display: none;
-}
-
-.container input:checked ~ .clipboard-check {
-    display: block;
-}
-
-/* ------ Hide the default checkbox ------ */
-.container input {
-    position: absolute;
-    opacity: 0;
-    cursor: pointer;
-    height: 0;
-    width: 0;
-}
-
-/* ------ Animation ------ */
-@keyframes keyframes-fill {
-    0% {
-        transform: rotate(0deg) scale(0);
-        opacity: 0;
-    }
-
-    50% {
-        transform: rotate(-10deg) scale(1.2);
-    }
-}
-
 
 
 
