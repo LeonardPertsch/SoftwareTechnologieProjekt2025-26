@@ -3,6 +3,7 @@ package kickstart.menu;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -85,6 +86,7 @@ public class MenuController {
 		return "menu";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping({"/menu/create", "/menu/create/{dayIndex}"})
 	public String createDish(@PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
 		LocalDate date;
@@ -109,6 +111,7 @@ public class MenuController {
 		return "menuForm";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create", "/menu/create/{dayIndex}", "/menu/edit/{entry}"})
 	public String dishCreated(
 		@PathVariable(required = false) MenuEntry entry,
@@ -149,6 +152,7 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
 		menuManagement.removeEntry(entry);
@@ -156,18 +160,21 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/post")
 	public String postMenu(){
 		menuManagement.postMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/edit")
 	public String editMenu(){
 		menuManagement.editMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/edit/{entry}")
 	public String editDish(@PathVariable MenuEntry entry, Model model, MenuForm menuForm){
 		menuForm.fromEntry(entry);
@@ -177,6 +184,7 @@ public class MenuController {
 		return "menuForm";
 	}
 
+	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry){
 		

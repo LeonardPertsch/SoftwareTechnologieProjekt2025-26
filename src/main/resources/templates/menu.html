@@ -49,17 +49,17 @@
                     <i class="fa-solid fa-caret-right"></i>
                 </button>
             </form>
-            <form class="ui form" method="get" th:action="@{/menu/create}">
+            <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
                 <button type="submit" class="ui button btn-green">
                     <i class="fa-solid fa-plus"></i>
                 </button>
             </form>
-            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
+            <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
                 <button type="submit" class="ui button btn-green">
                     <i class="fa-solid fa-check"></i>
                 </button>
             </form>
-            <form th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+            <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
                 <button type="submit" class="ui button btn-yellow">
                     <i class="fa-solid fa-pencil"></i>
                 </button>
@@ -75,15 +75,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:if="${rowCount > 0}" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
+                <tr th:if="${rowCount > 0} and (${#authorization.expression('hasRole(''ADMIN'')')} or !${editing})" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
                     <td th:each="column : ${#numbers.sequence(0, 4)}">
                         <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="entry=${menu.get(column).getValue().get(row)}">
-                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
-                                <button type="submit" class="ui button btn-red dish-delete" >
+                           <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-red dish-delete">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                            <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-edit">
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
@@ -105,7 +105,7 @@
                         </div>
                     </td>
                 </tr>
-                <tr th:if="${editing}">
+                <tr sec:authorize="hasRole('ADMIN')" th:if="${editing}">
                     <td class="invisible" th:each="column : ${#numbers.sequence(0, 4)}">
                         <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column} + 1)}">
                             <button type="submit" class="ui button btn-green fill-width no-margin">
