@@ -9,8 +9,35 @@
 		<title th:text="#{menu.title}">Menu</title>
 	</head>
 	<body>
-        <h1 th:text="#{menu.title}">Menu</h1>
-        <p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
+        <!-- Ergänzung von Statusbar :) -->
+        <div class="statusbar">
+
+            <!-- LINKS: Menu & Home -->
+            <a class="btn menu-left disabled" href="/menu/meals">Menu</a>
+            <a class="btn menu-left" href="/">Home</a>
+            <div th:if="${#authorization.expression('isAuthenticated()')}">
+                <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+                <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+                    <a class="btn" th:href="@{/admin}">Admin</a>
+                </div>
+                <a class="btn" th:href="@{/UserData}">Profile</a>
+                <a class="lBtn"href="/logout">
+
+                    <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+
+                    <div class="text">Logout</div>
+                </a>
+            </div>
+            <!-- Ausgeloggt -->
+            <div th:unless="${#authorization.expression('isAuthenticated()')}">
+                Not logged in
+                <a class="btn" th:href="@{/login}">Login</a>
+                <a class="btn" th:href="@{/register}">Register</a>
+            </div>
+        </div>
+
+		<h1 th:text="#{menu.title}">Menu</h1>
+		<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
         <div style="display: flex; justify-content:flex-start;">
             <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
                 <button type="submit" class="ui button">
@@ -22,17 +49,17 @@
                     <i class="fa-solid fa-caret-right"></i>
                 </button>
             </form>
-            <form class="ui form" method="get" th:action="@{/menu/create}">
+            <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
                 <button type="submit" class="ui button btn-green">
                     <i class="fa-solid fa-plus"></i>
                 </button>
             </form>
-            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
+            <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
                 <button type="submit" class="ui button btn-green">
                     <i class="fa-solid fa-check"></i>
                 </button>
             </form>
-            <form th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+            <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
                 <button type="submit" class="ui button btn-yellow">
                     <i class="fa-solid fa-pencil"></i>
                 </button>
@@ -48,15 +75,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:if="${rowCount > 0}" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
+                <tr th:if="${rowCount > 0} and (${#authorization.expression('hasRole(''ADMIN'')')} or !${editing})" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
                     <td th:each="column : ${#numbers.sequence(0, 4)}">
                         <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="entry=${menu.get(column).getValue().get(row)}">
-                           <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
-                                <button type="submit" class="ui button btn-red dish-delete" >
+                           <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-red dish-delete">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                            <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-edit">
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
@@ -78,7 +105,7 @@
                         </div>
                     </td>
                 </tr>
-                <tr th:if="${editing}">
+                <tr sec:authorize="hasRole('ADMIN')" th:if="${editing}">
                     <td class="invisible" th:each="column : ${#numbers.sequence(0, 4)}">
                         <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column} + 1)}">
                             <button type="submit" class="ui button btn-green fill-width no-margin">
