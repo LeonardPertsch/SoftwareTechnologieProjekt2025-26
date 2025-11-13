@@ -157,13 +157,13 @@ public class MenuController {
 	}
 
 	@GetMapping("/menu/post")
-	String postMenu(Model model){
+	public String postMenu(){
 		menuManagement.postMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
 	}
 
 	@GetMapping("/menu/edit")
-	String editMenu(Model model){
+	public String editMenu(){
 		menuManagement.editMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
 	}

@@ -52,7 +52,7 @@ public class MenuManagement {
 	public void postMenu(Week week){
 		boolean empty = true;
 		for(int i = 1; i <= 5; i++) {
-			if(!findEntryByDay(new Day(i, week), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
+			if(!findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
 				empty = false;
 				break;
 			}
@@ -91,12 +91,8 @@ public class MenuManagement {
 		return entryRepository.findByDate(date, sort);
 	}
 
-	public Streamable<MenuEntry> findEntryByDay(Day day, Sort sort){
-		return entryRepository.findByDate(day.getDate(), sort);
-	}
-
 	public ArrayList<MenuEntry> entryList(Day day){
-		return new ArrayList<MenuEntry>(findEntryByDay(day, Sort.by(Sort.Direction.DESC, "date")).stream().toList());
+		return new ArrayList<MenuEntry>(findEntryByDate(day.getDate(), Sort.by(Sort.Direction.DESC, "date")).stream().toList());
 	}
 
 	public Streamable<Dish> findAllDishes(){

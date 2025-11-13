@@ -53,7 +53,6 @@ public class Week {
 	}
 
 	public int getYear(){
-
 		return year;
 	}
 
@@ -62,7 +61,6 @@ public class Week {
 	}
 
 	public byte getCalendarWeek(){
-
 		return calendarWeek;
 	}
 

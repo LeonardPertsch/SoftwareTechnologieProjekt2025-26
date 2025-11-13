@@ -1,7 +1,5 @@
 package kickstart.menu;
 
-import java.util.ArrayList;
-
 public enum Allergens {
 	GLUTEN, //A
 	CRUSTACEANS, //B

@@ -37,6 +37,10 @@ public class MenuForm {
 		this.allergens = new ArrayList<>();
 		this.vegetarian = vegetarian;
 		this.vegan = vegan;
+
+		if(vegan != null && vegan){
+			this.vegetarian = true;
+		}
 	}
 
 	public void setAllergens(ArrayList<String> allergens) {
@@ -47,8 +51,8 @@ public class MenuForm {
 		return name;
 	}
 
-	public void setName(String title) {
-		this.name = title;
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public String getDescription(){
