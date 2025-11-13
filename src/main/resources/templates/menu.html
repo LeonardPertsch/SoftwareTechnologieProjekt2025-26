@@ -83,7 +83,7 @@
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
-                            <form th:if="${editing}" class="ui form" method="post" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-edit">
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
@@ -96,6 +96,7 @@
                             </form>
                             <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
                             <div class="dish-desc" th:text="${entry.getDish().getDescription()}"></div>
+                            <div class="dish-price" th:text="${entry.getDish().getPriceString()}"></div>
                             <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
                             <div class="dish-foot">
                                 <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf"></i>
@@ -106,7 +107,7 @@
                 </tr>
                 <tr th:if="${editing}">
                     <td class="invisible" th:each="column : ${#numbers.sequence(0, 4)}">
-                        <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column})}">
+                        <form class="ui form" method="get" th:action="@{/menu/create/{dayIndex}(dayIndex=${column} + 1)}">
                             <button type="submit" class="ui button btn-green fill-width no-margin">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
@@ -115,5 +116,30 @@
                 </tr>
             </tbody>
         </table>
+        <div class="legend">
+            <div class="legend-text" th:text="#{menu.form.vegetarian} + ':'"></div>
+            <i class="fa-solid fa-leaf green"></i>
+            <div class="legend-text" th:text="#{menu.form.vegan} + ':'"></div>
+            <i class="fa-solid fa-leaf green"></i>
+            <i class="fa-solid fa-leaf green"></i>
+            <br/>
+            <div class="legend-text" th:text="
+                    #{menu.form.allergens}  + ': '
+                    +   'A: ' + #{menu.form.gluten}
+                    + ', B: ' + #{menu.form.crustaceans}
+                    + ', C: ' + #{menu.form.eggs}
+                    + ', D: ' + #{menu.form.fish}
+                    + ', E: ' + #{menu.form.peanuts}
+                    + ', F: ' + #{menu.form.soy}
+                    + ', G: ' + #{menu.form.milk}
+                    + ', H: ' + #{menu.form.nuts}
+                    + ', L: ' + #{menu.form.celery}
+                    + ', M: ' + #{menu.form.mustard}
+                    + ', N: ' + #{menu.form.sesame}
+                    + ', O: ' + #{menu.form.sulphur}
+                    + ', P: ' + #{menu.form.lupin}
+                    + ', R: ' + #{menu.form.molluscs}">
+            </div>
+        </div>
     </body>
 </html>

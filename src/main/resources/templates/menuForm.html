@@ -38,8 +38,7 @@
     <head>
         <meta charset="utf-8">
         <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-        <title th:text="#{menu.form.title}">Create dish</title>
-
+        <title th:text="${editing} ? #{menu.form.edit} : #{menu.form.title}">Create dish</title>
     </head>
     <body>
 
@@ -79,21 +78,39 @@
 
 <div class="card">
     <section layout:fragment="content">
-        <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/create}">
+        <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/{path}(path=${editing} ? 'edit/' + ${entryId} : 'create' + ${dayIndex})}">
 
 
             <!-- Title-->
             <div class="input-group">
                 <label class="label"th:text="#{menu.form.name}" >Title</label>
                 <input required="required" th:field="*{title}" autofocus="autofocus" type="text" class="input">
+            <div class="field">
+                <label th:for="title" th:text="#{menu.form.name}">title</label>
+                <input type="text" th:field="*{name}" autofocus="autofocus" required="required" th:errorclass="invalid-field"/>
+                <div th:if="${#fields.hasErrors('name')}" th:text="#{menu.form.name.required}" class="error"></div>
             </div>
 
             <!-- Description-->
             <div class="input-group">
                 <label class="label" th:for="description" th:text="#{menu.form.description}">Description</label>
                 <textarea required="required" th:field="*{description}" class="input" rows="3"></textarea>
+            <div class="field">
+                <label th:for="description" th:text="#{menu.form.description}">description</label>
+                <input type="text" th:field="*{description}" required="required" th:errorclass="invalid-field"/>
+                <div th:if="${#fields.hasErrors('description')}" th:text="#{menu.form.description.required}" class="error"></div>
             </div>
 
+            <div class="field">
+                <label th:if="${!editing}" th:for="serveDate" th:text="#{menu.form.serveDate}">date</label>
+                <input th:type="${editing} ? 'hidden' : 'date'" th:field="*{serveDate}" required="required" th:errorclass="invalid-field"/>
+                <div th:if="${#fields.hasErrors('serveDate')}" th:text="#{menu.form.date.required}" class="error"></div>
+            </div>
+
+            <div class="field">
+                <label th:for="price" th:text="#{menu.form.price}">price</label>
+                <input type="number" th:field="*{price}" step="0.01" min="0" required="required" th:errorclass="invalid-field"/>
+                <div th:if="${#fields.hasErrors('price')}" th:text="#{menu.form.price.required}" class="error"></div>
             <!-- Date-->
             <div class="input-group">
                 <label class="label" th:for="date" th:text="#{menu.form.serveDate}" >Date</label>
@@ -159,7 +176,7 @@
                 <label th:for="molluscs" th:text="#{menu.form.molluscs}" >Molluscs</label>
             </div>
 
-            <h3> Vegan/Vegetarisch</h3>
+            <h3 th:text="#{menu.form.vegan_or_vegetarian}">Vegan/Vegetarian</h3>
 
             <div class="checkboxes">
                 <input type="checkbox" th:field="*{vegan}"/>
@@ -170,7 +187,9 @@
                 <label th:for="vegetarian" th:text="#{menu.form.vegetarian}" >Vegetarian</label>
             </div>
 
-            <button type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
+            <button th:if="${!editing}" name="action" value="create" type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
+            <button th:if="${editing}" name="action" value="save" type="submit" th:text="#{menu.form.save}" class="ui button btn-green">Create Meal</button>
+            <button th:if="${editing}" name="action" value="to_new" type="submit" th:text="#{menu.form.to_new}" class="ui button btn-green">Create Meal</button>
             <a class="ui button btn-red" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
         </form>
     </section>

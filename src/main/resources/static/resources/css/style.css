@@ -5,6 +5,7 @@
     --light-gray: #cfcfcf;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
+    --light-red: #ea5776;
     --red: crimson;
     --dark-red: #a60827;
     --green: #368f36;
@@ -21,11 +22,23 @@
 
 body {
     margin: 0 auto;
+    padding: 0;
 	/*width:940px;*/
 	width:90%;
-    min-width:800px;
+    /*min-width:800px;*/
 	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
 	background: var(--white);
+}
+
+input.invalid-field {
+    border-color:var(--red) !important;
+    background:var(--light-red) !important;
+}
+
+.error {
+    font-size:0.8vmax;
+    line-height:1.0vmax;
+    color:var(--red) !important;
 }
 
 h1 {
@@ -39,6 +52,14 @@ h2 {
     font-size:1.8vmax;
     line-height:1.9vmax;
     text-align:center;
+}
+
+input {
+    background:var(--light-gray);
+    font-size:0.9vmax;
+    line-height:1.0vmax;
+    border-radius:0.5vmax;
+    border:0.25vmax solid transparent;
 }
 
 table {
@@ -169,23 +190,35 @@ table td {
 .menu-entry{
     display:flex;
     flex-direction:column;
-    height:5vmax;
+    height:7vmax;
     padding-top:2.8vmax;
     position: relative;
 }
 
 .dish-name {
-    font-size:1.75vmax;
-    line-height:2vmax;
+    font-size:1.2vw;
+    line-height:1.4vw;
     text-align:left;
     position:absolute;
     top:0;
+    word-break: break-word;
+    max-width:10vw;
 }
 
 .dish-desc {
-    font-size:1.1vmax;
-    line-height:1.2vmax;
+    font-size:1.0vw;
+    line-height:1.2vw;
     text-align:left;
+    word-break: break-word;
+}
+
+.dish-price{
+    font-size:1.2vw;
+    line-height:1.4vw;
+    text-align:right;
+    position:absolute;
+    right:0.2vw;
+    bottom:1.3vmax;
 }
 
 .dish-delete {
@@ -231,6 +264,21 @@ table td {
     bottom:0;
     font-size:1.5vw;
     line-height:1.5vw;
+}
+
+.legend{
+    padding-top: 2vh;
+    padding-bottom: 2vh;
+}
+
+.legend-text{
+    display:inline-block;
+    font-size:0.9vmax;
+    line-height:1.1vmax;
+}
+
+.green{
+    color:var(--green);
 }
 
 

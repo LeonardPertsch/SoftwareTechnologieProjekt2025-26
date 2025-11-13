@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +12,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
+
+import static org.salespointframework.core.Currencies.*;
 
 @Component
 @Order(10)
@@ -33,11 +36,11 @@ public class MenuDataInitializer implements DataInitializer {
 		LOG.info("Creating default menu entries");
 
 		List.of(
-			new Dish("Pizza", "Pizza", new ArrayList<>(List.of(Allergens.GLUTEN)), false, false),
-			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
-			new Dish("Dish3", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
-			new Dish("Dish4", "sdfsdfsdc", new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
-		).forEach(menuManagement::addDish);
+			new Dish("Pizza", "Pizza", Money.of(4.20, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), false, false),
+			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", Money.of(1.23, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
+			new Dish("Dish3", "sdfsdfsdc", Money.of(13.37, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
+			new Dish("Dish4", "sdfsdfsdc", Money.of(2, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
+		).forEach(menuManagement::saveDish);
 
 		Dish pizzaDish = menuManagement.findDishByName("Pizza", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 		Dish spaghettiDish = menuManagement.findDishByName("Spaghetti", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);

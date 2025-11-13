@@ -40,19 +40,19 @@ public class MenuManagement {
 	public void addEntry(MenuEntry entry) {
 		entryRepository.save(entry);
 
-		menuStatuses.put(entry.getDate().getWeek(), MenuStatus.EDITING);
+		menuStatuses.put(entry.getServeDay().getWeek(), MenuStatus.EDITING);
 	}
 
 	public void removeEntry(MenuEntry entry) {
 		entryRepository.delete(entry);
 
-		menuStatuses.put(entry.getDate().getWeek(), MenuStatus.EDITING);
+		menuStatuses.put(entry.getServeDay().getWeek(), MenuStatus.EDITING);
 	}
 
 	public void postMenu(Week week){
 		boolean empty = true;
 		for(int i = 1; i <= 5; i++) {
-			if(!findEntryByDay(new Day(i, week), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
+			if(!findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
 				empty = false;
 				break;
 			}
@@ -75,7 +75,7 @@ public class MenuManagement {
 		return menuStatuses.getOrDefault(week, MenuStatus.EMPTY);
 	}
 
-	public void addDish(Dish dish) {
+	public void saveDish(Dish dish) {
 		dishRepository.save(dish);
 	}
 
@@ -91,12 +91,8 @@ public class MenuManagement {
 		return entryRepository.findByDate(date, sort);
 	}
 
-	public Streamable<MenuEntry> findEntryByDay(Day day, Sort sort){
-		return entryRepository.findByDate(day.getDate(), sort);
-	}
-
 	public ArrayList<MenuEntry> entryList(Day day){
-		return new ArrayList<MenuEntry>(findEntryByDay(day, Sort.by(Sort.Direction.DESC, "date")).stream().toList());
+		return new ArrayList<MenuEntry>(findEntryByDate(day.getDate(), Sort.by(Sort.Direction.DESC, "date")).stream().toList());
 	}
 
 	public Streamable<Dish> findAllDishes(){

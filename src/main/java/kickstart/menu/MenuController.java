@@ -1,10 +1,11 @@
 package kickstart.menu;
 
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.Errors;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -84,25 +85,13 @@ public class MenuController {
 		return "menu";
 	}
 
-	@GetMapping("/menu/post")
-	String postMenu(Model model){
-		menuManagement.postMenu(menuManagement.getCurrentWeek());
-		return "redirect:/menu";
-	}
-
-	@GetMapping("/menu/edit")
-	String editMenu(Model model){
-		menuManagement.editMenu(menuManagement.getCurrentWeek());
-		return "redirect:/menu";
-	}
-
-	@GetMapping({"/menu/create/{dayIndex}", "/menu/create"})
+	@GetMapping({"/menu/create", "/menu/create/{dayIndex}"})
 	public String createDish(@PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
 		LocalDate date;
+		int day = 0;
 		if(dayIndex != null && !dayIndex.isEmpty()) {
-			int day;
 			try {
-				day = Integer.parseInt(dayIndex) + 1;
+				day = Integer.parseInt(dayIndex);
 			} catch (NumberFormatException e) {
 				return "redirect:/menu";
 			}
@@ -114,19 +103,50 @@ public class MenuController {
 
 		menuForm.setServeDate(date);
 		model.addAttribute("menuForm", menuForm);
+		model.addAttribute("editing", false);
+		model.addAttribute("dayIndex", day <= 0 ? "" : "/" + day);
+
 		return "menuForm";
 	}
 
-	@PostMapping("/menu/create")
-	public String dishCreated(@ModelAttribute("menuForm") MenuForm menuForm){
-		Dish dish = menuForm.toDish();
-		Day day = new Day(menuForm.getServeDate());
-		menuManagement.addDish(dish);
-		menuManagement.addEntry(new MenuEntry(dish, day));
-		menuManagement.setCurrentWeek(day.getWeek());
+	@PostMapping({"/menu/create", "/menu/create/{dayIndex}", "/menu/edit/{entry}"})
+	public String dishCreated(
+		@PathVariable(required = false) MenuEntry entry,
+		@PathVariable(required = false) String dayIndex,
+		Model model,
+		@Valid @ModelAttribute("menuForm") MenuForm menuForm,
+		BindingResult bindingResult,
+		@RequestParam(value="action", required=true) String action
+	){
+		if(bindingResult.hasErrors()) {
+			if(entry == null) {
+				return createDish(dayIndex, model, menuForm);
+			}else{
+				return editDish(entry, model, menuForm);
+			}
+		}
 
-		logger.info("Created new custom dish for week {} of year {}", day.getWeek().getCalendarWeek(), day.getWeek().getYear());
-		return "redirect:menu";
+		if(entry == null) {
+			if(action.equals("create")) {
+				Dish dish = menuForm.toDish();
+				Day day = new Day(menuForm.getServeDate());
+				menuManagement.saveDish(dish);
+				menuManagement.addEntry(new MenuEntry(dish, day));
+				menuManagement.setCurrentWeek(day.getWeek());
+			}
+		}else if(action.equals("save")) {
+			entry.getDish().fromForm(menuForm);
+			menuManagement.saveDish(entry.getDish());
+		}else if(action.equals("to_new")) {
+			menuManagement.removeEntry(entry);
+
+			Dish dish = menuForm.toDish();
+			Day day = new Day(menuForm.getServeDate());
+			menuManagement.saveDish(dish);
+			menuManagement.addEntry(new MenuEntry(dish, day));
+		}
+
+		return "redirect:/menu";
 	}
 
 	@PostMapping("/menu/delete/{entry}")
@@ -136,10 +156,25 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
-	@PostMapping("/menu/edit/{entry}")
-	public String editDish(@PathVariable MenuEntry entry){
-
+	@GetMapping("/menu/post")
+	public String postMenu(){
+		menuManagement.postMenu(menuManagement.getCurrentWeek());
 		return "redirect:/menu";
+	}
+
+	@GetMapping("/menu/edit")
+	public String editMenu(){
+		menuManagement.editMenu(menuManagement.getCurrentWeek());
+		return "redirect:/menu";
+	}
+
+	@GetMapping("/menu/edit/{entry}")
+	public String editDish(@PathVariable MenuEntry entry, Model model, MenuForm menuForm){
+		menuForm.fromEntry(entry);
+		model.addAttribute("menuForm", menuForm);
+		model.addAttribute("editing", true);
+		model.addAttribute("entryId", entry.getId());
+		return "menuForm";
 	}
 
 	@PostMapping("/menu/order/{entry}")

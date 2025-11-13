@@ -53,7 +53,6 @@ public class Week {
 	}
 
 	public int getYear(){
-
 		return year;
 	}
 
@@ -62,7 +61,6 @@ public class Week {
 	}
 
 	public byte getCalendarWeek(){
-
 		return calendarWeek;
 	}
 
@@ -84,7 +82,8 @@ public class Week {
 		return LocalDate
 			.now()
 			.withYear(year)
-			.with(weekFields.weekOfWeekBasedYear(), calendarWeek);
+			.with(weekFields.weekOfWeekBasedYear(), calendarWeek)
+			.with(weekFields.dayOfWeek(), 1);
 	}
 
 	public String dateString(int dayOffset){
