@@ -2,6 +2,39 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+
+
+<style>
+
+    .input{
+        width: 370px;
+    }
+    textarea.input {
+        min-height: 60px;
+        max-height: 400px;
+
+        resize: vertical;
+        padding: 0.6rem 1rem;
+        border: 2px solid transparent;
+        border-radius: .5rem;
+        background-color: var(--input-gray);
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.4;
+        transition: border-color .3s, color .3s, background .2s;
+        overflow: auto;
+        width:370px;
+    }
+
+    textarea.input:hover,
+    textarea.input:focus {
+        outline: none;
+        border-color: black;
+    }
+
+
+</style>
     <head>
         <meta charset="utf-8">
         <link rel="stylesheet" th:href="@{/resources/css/style.css}">
@@ -44,26 +77,30 @@
     <h1 th:text="#{menu.form.title}">Create dish</h1>
 
 
-
+<div class="card">
     <section layout:fragment="content">
         <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/create}">
 
-            <div class="field">
-                <label th:for="title" th:text="#{menu.form.name}">title</label>
-                <input type="text" th:field="*{title}" autofocus="autofocus" required="required"/>
+
+            <!-- Title-->
+            <div class="input-group">
+                <label class="label"th:text="#{menu.form.name}" >Title</label>
+                <input required="required" th:field="*{title}" autofocus="autofocus" type="text" class="input">
             </div>
 
-            <div class="field">
-                <label th:for="description" th:text="#{menu.form.description}">description</label>
-                <input type="text" th:field="*{description}" required="required"/>
+            <!-- Description-->
+            <div class="input-group">
+                <label class="label" th:for="description" th:text="#{menu.form.description}">Description</label>
+                <textarea required="required" th:field="*{description}" class="input" rows="3"></textarea>
             </div>
 
-            <div class="field">
-                <label th:for="date" th:text="#{menu.form.serveDate}">date</label>
-                <input type="date" th:field="*{serveDate}" required="required"/>
+            <!-- Date-->
+            <div class="input-group">
+                <label class="label" th:for="date" th:text="#{menu.form.serveDate}" >Date</label>
+                <input required="required" th:field="*{serveDate}" type="date" class="input">
             </div>
 
-            <h3 th:text="#{menu.form.allergens}">Allergene</h3>
+            <h3 style="margin-top: 30px;"th:text="#{menu.form.allergens}">Allergene</h3>
 
             <div class="allergens">
                 <input type="checkbox" value="GLUTEN" th:field="*{allergens}"/>
@@ -137,6 +174,6 @@
             <a class="ui button btn-red" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
         </form>
     </section>
-
+</div>
     </body>
 </html>

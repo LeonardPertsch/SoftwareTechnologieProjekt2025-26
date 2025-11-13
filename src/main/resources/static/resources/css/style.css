@@ -11,6 +11,7 @@
     --dark-green: #285e28;
     --yellow: #e6b310;
     --dark-yellow: #c67313;
+    --input-gray: #05060f0a;
 }
 
 * {
@@ -235,6 +236,15 @@ table td {
 
 
 
+.card {
+    border: 1px solid grey;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin: 40px auto;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
 .statusbar {
     display: flex;
     justify-content: flex-start;
@@ -445,13 +455,14 @@ table td {
 .input {
     max-width: 400px;
     height: 40px;
-    background-color: #05060f0a;
+    background-color: var(--input-gray);
     border-radius: .5rem;
     padding: 0 1rem;
     border: 2px solid transparent;
     font-size: 1rem;
 
-    transition: border-color .3s cubic-bezier(.25,.01,.25,1) 0s, color .3s cubic-bezier(.25,.01,.25,1) 0s,background .2s cubic-bezier(.25,.01,.25,1) 0s;
+    transition: border-color .3s cubic-bezier(.25,.01,.25,1) 0s, color .3s
+    cubic-bezier(.25,.01,.25,1) 0s,background .2s cubic-bezier(.25,.01,.25,1) 0s;
 }
 
 .label {
@@ -520,7 +531,7 @@ table td {
 
 
 
-/* Copy*/
+
 
 
 
