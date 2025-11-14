@@ -184,7 +184,7 @@ public class MenuController {
 				Dish dish = menuForm.toDish();
 				Day day = new Day(menuForm.getServeDate());
 				menuManagement.saveDish(dish);
-				menuManagement.addEntry(new MenuEntry(dish, day));
+				menuManagement.saveEntry(new MenuEntry(dish, day));
 				menuManagement.setCurrentWeek(day.getWeek());
 			}
 		}else if(action.equals("save")) {
@@ -196,7 +196,7 @@ public class MenuController {
 			Dish dish = menuForm.toDish();
 			Day day = new Day(menuForm.getServeDate());
 			menuManagement.saveDish(dish);
-			menuManagement.addEntry(new MenuEntry(dish, day));
+			menuManagement.saveEntry(new MenuEntry(dish, day));
 		}
 
 		return "redirect:/menu";
