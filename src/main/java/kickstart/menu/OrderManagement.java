@@ -1,7 +1,10 @@
 package kickstart.menu;
 
 import jakarta.transaction.Transactional;
+import kickstart.user.User;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -17,6 +20,9 @@ public class OrderManagement {
 			if(userOrders.getOrder().hasId(order.getOrder().getId())){
 				throw new RuntimeException("Order already exists");
 			}
+			if(userOrders.getDate().isEqual(order.getDate())){
+				throw new RuntimeException("There is already an order placed for this date.");
+			}
 		}
 		orderRepository.save(order);
 	}
@@ -28,5 +34,9 @@ public class OrderManagement {
 				break;
 			}
 		}
+	}
+
+	public List<MenuOrder> getUserOrders(User value) {
+		return orderRepository.findByUser(value).toList();
 	}
 }

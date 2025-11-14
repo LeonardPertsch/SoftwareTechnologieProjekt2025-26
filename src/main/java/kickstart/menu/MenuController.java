@@ -5,8 +5,6 @@ import kickstart.user.User;
 import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -201,9 +199,7 @@ public class MenuController {
 			user.ifPresent(value -> {
 				MenuOrder menuOrder = new MenuOrder(entry, value);
 				orderManagement.addOrder(menuOrder);
-				model.addAttribute("order", menuOrder);
 			});
-
 			return "redirect:/menu";
 		});
 		return "redirect:/menu";
