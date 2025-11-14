@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+
+
+<style>
+
+    .input{
+        width: 370px;
+    }
+    textarea.input {
+        min-height: 40px;
+        max-height: 250px;
+
+        resize: vertical;
+        padding: 0.6rem 1rem;
+        border: 2px solid transparent;
+        border-radius: .5rem;
+        background-color: var(--input-gray);
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.4;
+        transition: border-color .3s, color .3s, background .2s;
+        overflow: auto;
+        width:370px;
+    }
+
+    textarea.input:hover,
+    textarea.input:focus {
+        outline: none;
+        border-color: black;
+    }
+
+
+</style>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+        <title th:text="${editing} ? #{menu.form.edit} : #{menu.form.title}">Create dish</title>
+    </head>
+    <body>
+
+
+    <!-- Für Statusbar :) -->
+    <div class="statusbar">
+
+        <!-- LINKS: Menu & Home -->
+        <a class="btn menu-left" href="/menu/meals">Menu</a>
+        <a class="btn menu-left" href="/">Home</a>
+
+
+        <div th:if="${#authorization.expression('isAuthenticated()')}">
+            <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+
+            <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+                <a class="btn" th:href="@{/admin}">Admin</a>
+            </div>
+
+
+            <a class="btn" th:href="@{/UserData}">Profile</a>
+
+            <a class="btn" href="/logout">Logout</a>
+        </div>
+
+        <!-- Ausgeloggt -->
+        <div th:unless="${#authorization.expression('isAuthenticated()')}">
+            Not logged in
+            <a class="btn" th:href="@{/login}">Login</a>
+            <a class="btn" th:href="@{/register}">Register</a>
+        </div>
+    </div>
+
+
+    <h1 th:text="#{menu.form.title}">Create dish</h1>
+
+
+<div class="card">
+    <section layout:fragment="content">
+        <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{/menu/{path}(path=${editing} ? 'edit/' + ${entryId} : 'create' + ${dayIndex})}">
+
+
+
+            <!-- Name/Title -->
+            <div class="field input-group">
+                <label class="label" th:for="name" th:text="#{menu.form.name}">Title</label>
+                <input id="name"
+                       class="input"
+                       type="text"
+                       th:field="*{name}"
+                       required="required"
+                       autofocus="autofocus"
+                       th:errorclass="invalid-field"/>
+                <div class="error"
+                     th:if="${#fields.hasErrors('name')}"
+                     th:text="#{menu.form.name.required}"></div>
+            </div>
+
+
+
+            <!-- Description -->
+            <div class="field input-group">
+                <label class="label" th:for="description" th:text="#{menu.form.description}">Description</label>
+                <textarea id="description"
+                          class="input"
+                          rows="3"
+                          th:field="*{description}"
+                          required="required"
+                          th:errorclass="invalid-field"></textarea>
+                <div class="error"
+                     th:if="${#fields.hasErrors('description')}"
+                     th:text="#{menu.form.description.required}"></div>
+            </div>
+
+
+
+            <!-- Price -->
+            <div class="field input-group">
+                <label class="label" th:for="price" th:text="#{menu.form.price}">Price</label>
+                <input class="input"
+                       type="number"
+                       th:field="*{price}"
+                       step="0.01" min="0"
+                       required="required"
+                       th:errorclass="invalid-field"/>
+                <div class="error"
+                     th:if="${#fields.hasErrors('price')}"
+                     th:text="#{menu.form.price.required}"></div>
+            </div>
+
+            <!-- Date-->
+                <!-- Date -->
+                <div class="field input-group">
+                    <label class="label"
+                           th:if="${!editing}"
+                           th:for="serveDate"
+                           th:text="#{menu.form.serveDate}">Date</label>
+                    <input class="input"
+                           th:type="${editing} ? 'hidden' : 'date'"
+                           th:field="*{serveDate}"
+                           required="required"
+                           th:errorclass="invalid-field"/>
+                    <div class="error"
+                         th:if="${#fields.hasErrors('serveDate')}"
+                         th:text="#{menu.form.date.required}"></div>
+                </div>
+
+
+                <h3 style="margin-top: 30px;"th:text="#{menu.form.allergens}">Allergene</h3>
+
+            <div class="allergens">
+                <input type="checkbox" value="GLUTEN" th:field="*{allergens}"/>
+                <label th:for="gluten" th:text="#{menu.form.gluten}" >Gluten</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="CRUSTACEANS" th:field="*{allergens}">
+                <label th:for="crustaceans" th:text="#{menu.form.crustaceans}" >Crustaceans</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{allergens}" value="EGGS"/>
+                <label th:for="eggs" th:text="#{menu.form.eggs}" >Eggs</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{allergens}" value="FISH"/>
+                <label th:for="fish" th:text="#{menu.form.fish}" >Fish</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="PEANUTS" th:field="*{allergens}"/>
+                <label th:for="peanuts" th:text="#{menu.form.peanuts}" >Peanuts</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SOY" th:field="*{allergens}"/>
+                <label th:for="soy" th:text="#{menu.form.soy}" >Soy</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MILK" th:field="*{allergens}"/>
+                <label th:for="milk" th:text="#{menu.form.milk}" >Milk</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="NUTS" th:field="*{allergens}"/>
+                <label th:for="nuts" th:text="#{menu.form.nuts}" >Nuts</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="CELERY" th:field="*{allergens}"/>
+                <label th:for="celery" th:text="#{menu.form.celery}" >Celery</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MUSTARD" th:field="*{allergens}"/>
+                <label th:for="mustard" th:text="#{menu.form.mustard}" >Mustard</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SESAME" th:field="*{allergens}"/>
+                <label th:for="sesame" th:text="#{menu.form.sesame}" >Sesame</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="SULPHUR" th:field="*{allergens}"/>
+                <label th:for="sulphur" th:text="#{menu.form.sulphur}" >Sulphur dioxide and sulphites</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="LUPIN" th:field="*{allergens}"/>
+                <label th:for="lupin" th:text="#{menu.form.lupin}" >Lupin</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" value="MOLLUSCS" th:field="*{allergens}"/>
+                <label th:for="molluscs" th:text="#{menu.form.molluscs}" >Molluscs</label>
+            </div>
+
+            <h3 th:text="#{menu.form.vegan_or_vegetarian}">Vegan/Vegetarian</h3>
+
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{vegan}"/>
+                <label th:for="vegan" th:text="#{menu.form.vegan}" >Vegan</label>
+            </div>
+            <div class="checkboxes">
+                <input type="checkbox" th:field="*{vegetarian}"/>
+                <label th:for="vegetarian" th:text="#{menu.form.vegetarian}" >Vegetarian</label>
+            </div>
+
+            <button th:if="${!editing}" name="action" value="create" type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
+            <button th:if="${editing}" name="action" value="save" type="submit" th:text="#{menu.form.save}" class="ui button btn-green">Create Meal</button>
+            <button th:if="${editing}" name="action" value="to_new" type="submit" th:text="#{menu.form.to_new}" class="ui button btn-green">Create Meal</button>
+            <a class="ui button btn-red" th:href="@{/menu}" th:text="#{menu.cancel}" th:draggable="false">Cancel</a>
+        </form>
+    </section>
+</div>
+    </body>
+</html>
