@@ -920,15 +920,17 @@ Für jeden Dialog:
 == Data Model
 
 === Overview: Class Diagram
-UML-Analyseklassendiagramm
+The (analysis) class diagram is supposed to give an overview of the domain in the context of the system, which shall be developed in the scope of this project.
+
+image::models/analysis/domain_model.png[alt="analysis class diagram of Online-Canteen", width=900]
 
 === Classes and Enumerations
-Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
+The following table gives an overview of the classes/enumerations used in the domain model. Therefore, this section is a subset of the <<Glossary, glossary>> and shall be used to provide every stakeholder a common understanding of central terms and concepts of the domain of the system.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Klasse/Enumeration |Beschreibung |
+|Class/Enumeration |Description |
 |…                  |…            |
 |===
 
