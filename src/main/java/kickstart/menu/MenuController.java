@@ -1,6 +1,10 @@
 package kickstart.menu;
 
 import jakarta.validation.Valid;
+import kickstart.user.User;
+import kickstart.user.UserManagement;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,9 +21,13 @@ public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private static final Logger logger = LoggerFactory.getLogger(MenuController.class);
+	private final UserManagement userManagement;
+	private final OrderManagement orderManagement;
 
-	MenuController(MenuManagement menuManagement) {
+	MenuController(MenuManagement menuManagement, UserManagement userManagement, OrderManagement orderManagement) {
 		this.menuManagement = menuManagement;
+		this.userManagement = userManagement;
+		this.orderManagement = orderManagement;
 	}
 
 	@GetMapping("/menu")
@@ -186,8 +194,19 @@ public class MenuController {
 
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order/{entry}")
-	public String orderDish(@PathVariable MenuEntry entry){
-		
+	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount, Model model){
+
+		userAccount.map(account -> {
+
+			Optional<User> user = userManagement.findUser(userAccount.get());
+			user.ifPresent(value -> {
+				MenuOrder menuOrder = new MenuOrder(entry, value);
+				orderManagement.addOrder(menuOrder);
+				model.addAttribute("order", menuOrder);
+			});
+
+			return "redirect:/menu";
+		});
 		return "redirect:/menu";
 	}
 }

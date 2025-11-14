@@ -3,10 +3,13 @@ package kickstart.user;
 import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
 import kickstart.customer.RegistrationForm;
 import jakarta.transaction.Transactional;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
+
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -47,6 +50,10 @@ public class UserManagement {
 		var password = Password.UnencryptedPassword.of(form.getPassword());
 		var userAccount = userAccountManagement.create(form.getEmail(), password, ADMIN_ROLE);
 		return userRepository.save(new User(userAccount, form.getName()));
+	}
+
+	public Optional<User> findUser(UserAccount userAccount) {
+		return userRepository.findByUserAccount(userAccount);
 	}
 
 }
