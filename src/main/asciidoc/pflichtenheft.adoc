@@ -930,8 +930,36 @@ The following table gives an overview of the classes/enumerations used in the do
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Class/Enumeration |Description |
-|…                  |…            |
+|Class/Enumeration |Description
+|Canteen |Central class of the system representing the online canteen.
+|User    |General representation of a person interacting with the system.
+|Registered User   |Representation of a User that is registered in the system and is authenticated.
+|Role | The role of a registered user inside the institution that uses the canteen system (e.g. school or company). This role is separate from the separation into customer, admin and kitchen staff.
+|Customer | A user that is registered as a customer of the canteen.
+|Admin | A user that is registered as an administrator of the canteen system.
+|Kitchen Staff | A user that is registered as a kitchen staff of the canteen.
+|Card id | Represents a unique identifier linked to a customers RFID card. Is required for registering. Can be created by an admin to allow new users to register into the system.
+|Dish |Represents and holds information to a single dish (name, description, price, ...).
+|Dish Repository | Persistently stores all dishes in the system.
+|Allergen |Represents a type of allergen. It is used for labeling what allergens are inside a dish. (not all allergens are present in the diagram for brevity)
+|Menu Entry |Representing a food offering of a certain dish on a certain day that can be ordered by customers. Multiple entries can reference the same dish to allow the same dish to be offered on multiple days without needing to create it multiple times.
+|Menu Entry Repository | Persistently stores all menu entries in the system.
+|Menu | Represents all menu entries in a specific week
+|Menu Status | Status of a menu. +
+EMPTY: There are no menu entries in the week of the menu. +
+EDITING: The menu is currently being edited by an admin. Normal customers can't see and interact with the menu in this state. +
+POSTED: The menu has been posted. In this state the customers can see it and interact with it (e.g. order). The menu cannot be edited in this state.
+|Date | Represents a certain date/time frame
+|Order | Represents an order in the system, containing which menu entry has been ordered, when and for who. Orders can be created by the customer themselves for themselves, by a Subscription and by an admin for another customer.
+|Order Status | current status of an order. +
+OPEN: The order has been created but the customer hasn't received his food yet. +
+COMPLETE: The order has been created and the customer has received his food or the serve date of the ordered menu entry has passed. +
+CANCELLED: The previously create order has been cancelled. +
+PAID: The order is complete and the food has been paid for
+|Orders | Stores and manages all orders in the system. Provides information on how many orders have been placed for a menu entry and how many dishes have been made for that entry so kitchen staff know how much food they have to make and the system can check if a late order is possible when there is food left. The orders can be exported by an admin in a machine readable format.
+|Statistics | Keeps track of certain statistics useful for the company, e.g. the earnings, which dish gets ordered how often, the ordering habits of the different user roles, etc.
+|Subscription | Represents a subscription that can be created and cancelled by a customer which, when active, automatically orders the first dish of each day when a new menu is posted.
+|Menu Form | Represents a form where an admin can input and change information for creating or editing dishes and menu entries.
 |===
 
 == Acceptance Testing
