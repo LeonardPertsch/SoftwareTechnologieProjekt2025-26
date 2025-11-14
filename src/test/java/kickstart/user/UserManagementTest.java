@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.*;
 public class UserManagementTest {
 
 	@Test
-	void createsUserAccountWhenCratingAUser() {
+	void createsUserAccountWhenCreatingAUser() {
 
 		// GIVEN
 		// User Repository returning users handed into save(...),
