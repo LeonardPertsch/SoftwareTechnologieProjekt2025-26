@@ -20,7 +20,6 @@ import java.util.*;
 public class MenuController {
 	private final MenuManagement menuManagement;
 
-	private static final Logger logger = LoggerFactory.getLogger(MenuController.class);
 	private final UserManagement userManagement;
 	private final OrderManagement orderManagement;
 
@@ -74,12 +73,12 @@ public class MenuController {
 			return "redirect:/menu";
 		}
 
-		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>>(5);
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("monday", menuManagement.entryList(new Day(1, week))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("tuesday", menuManagement.entryList(new Day(2, week))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("wednesday", menuManagement.entryList(new Day(3, week))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("thursday", menuManagement.entryList(new Day(4, week))));
-		menu.add(new AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>("friday", menuManagement.entryList(new Day(5, week))));
+		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
+		menu.add(new AbstractMap.SimpleEntry<>("monday", menuManagement.entryList(new Day(1, week))));
+		menu.add(new AbstractMap.SimpleEntry<>("tuesday", menuManagement.entryList(new Day(2, week))));
+		menu.add(new AbstractMap.SimpleEntry<>("wednesday", menuManagement.entryList(new Day(3, week))));
+		menu.add(new AbstractMap.SimpleEntry<>("thursday", menuManagement.entryList(new Day(4, week))));
+		menu.add(new AbstractMap.SimpleEntry<>("friday", menuManagement.entryList(new Day(5, week))));
 
 		int rowCount = 0;
 		for(var day : menu){

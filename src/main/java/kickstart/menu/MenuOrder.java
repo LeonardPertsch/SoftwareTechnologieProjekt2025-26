@@ -7,11 +7,10 @@ import org.salespointframework.core.AbstractAggregateRoot;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-public class MenuOrder{
+public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifier> {
 
 	private @EmbeddedId MenuOrderIdentifier id = new MenuOrderIdentifier();
 
@@ -52,10 +51,6 @@ public class MenuOrder{
 
 	public MenuOrderIdentifier getId() {
 		return id;
-	}
-
-	public LocalDate getOrderDate() {
-		return order.getDate();
 	}
 
 	@Embeddable

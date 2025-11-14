@@ -1,13 +1,12 @@
 package kickstart.menu;
 
 import kickstart.user.User;
-import org.springframework.data.domain.Sort;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 
-import java.time.LocalDate;
-
 interface MenuOrderRepository extends CrudRepository<MenuOrder, MenuOrder.MenuOrderIdentifier> {
+	@NotNull
 	@Override
 	Streamable<MenuOrder> findAll();
 

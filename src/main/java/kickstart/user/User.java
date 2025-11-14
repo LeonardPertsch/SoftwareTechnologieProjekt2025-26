@@ -1,32 +1,25 @@
 package kickstart.user;
 
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.io.Serializable;
 import java.util.UUID;
 
 @Entity
-public class User extends AbstractAggregateRoot<User.UserIdentifier> {
+public class User extends AbstractAggregateRoot<kickstart.user.User.UserIdentifier> {
 
-	private @EmbeddedId UserIdentifier id = new UserIdentifier();
+	private @EmbeddedId kickstart.user.User.UserIdentifier id = new kickstart.user.User.UserIdentifier();
 
 	@OneToOne
 	private UserAccount userAccount;
 	private String name;
 	private String cardID;
 
-
-	public User(){
-
-	}
+	public User(){}
 
 	//Damit die Tests nicht failen
 	public User(UserAccount userAccount, String name) {
@@ -47,12 +40,12 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 		this.userAccount = userAccount;
 		this.name = "Unnamed";
-		this.id = new UserIdentifier(UUID.randomUUID());
+		this.id = new kickstart.user.User.UserIdentifier(UUID.randomUUID());
 	}
 
 
 
-	public UserIdentifier getId() {
+	public kickstart.user.User.UserIdentifier getId() {
 		return id;
 	}
 
@@ -81,3 +74,4 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.name = name;
 	}
 }
+
