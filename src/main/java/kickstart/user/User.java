@@ -8,7 +8,6 @@ import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.io.Serializable;
 import java.util.UUID;
