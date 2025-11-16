@@ -970,11 +970,162 @@ D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Seque
 Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
 Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
 
+[[Glossary]]
 == Glossary
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
-Stakeholder essenziell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
+
+The glossary contains all important terms used in the *OnlineKantine* project,
+which require a shared understanding among all stakeholders.
+
+Please also consult:
+- the list of <<actors, actors>>,
+- the list of <<Stakeholders, stakeholders>>,
+- and the <<classes_enumerations, domain model>>.
+
+NOTE: Even frequently used terms can cause misunderstandings if they originate from 
+different domains (canteen management, IT, customer service).  
+This glossary standardizes the vocabulary used in the OnlineKantine system.
+
+:Customer_Description: A registered user of the OnlineKantine who can place and manage food orders.
+:System_Description: The web-based OnlineKantine software providing menu planning, ordering and administrative functionality.
+
+[options="header", cols="1h,4"]
+[[glossar]]
+|===
+|Term |Description
+
+|System | General term for the *OnlineKantine* software ({System_Description}).
+
+|Unregistered User  
+| A visitor who is not logged in. Can view the menu, start registration or log in.
+
+|User  
+| A general user of the system (registered or not). In most cases identical with *Customer*.
+
+|Authenticated User  
+| A successfully logged-in user. Can access all customer features (e.g. ordering).
+
+|Customer  
+| {Customer_Description}
+
+|Admin  
+| User with administrative rights. Manages customers, menu and statistics.
+
+|Kitchen Staff  
+| Staff that handles food dispensing, RFID interactions and late orders.
+
+|Login  
+| Authentication by entering valid credentials. Grants access to customer functions.
+
+|Logout  
+| Ending the authenticated session.
+
+|Register / Registration  
+| Process of creating a new user account (customer).  
+
+|View own user data  
+| Customer function to view personal stored data.
+
+|Edit user data  
+| Customer function to change own profile information.
+
+|Customer Management  
+| Admin functionality to view, edit or manage customer accounts.
+
+|Chipcard  
+| A physical RFID card used for food dispensing and identification.
+
+|Request new chipcard  
+| User function to request a replacement card.
+
+|Send chipcard  
+| Admin or system action confirming chipcard approval/shipment.
+
+|RFID read  
+| Function for Kitchen Staff. Reads RFID and processes dispensing/late orders.
+
+|RFID lost  
+| User reports lost chipcard; triggers new card request.
+
+|Order  
+| A request for a specific dish on a specific day.
+
+|MenuOrder  
+| Domain object holding User + MenuEntry + Date.
+
+|Order food  
+| Core use case: Customer orders a dish for a day.
+
+|Cancel order  
+| Customer cancels one of his own orders.
+
+|Cancel another user's order  
+| Admin function to correct or remove orders of other customers.
+
+|Order for another user  
+| Customer orders a meal for another user (e.g. child, colleague).
+
+|Late order  
+| Ordering after normal ordering deadline (rules defined by the system).
+
+|Subscription order  
+| Automatically repeating weekly order for the same dishes.
+
+|Cancel subscription  
+| Stops an existing subscription order.
+
+|Receive food  
+| Kitchen Staff confirms that a user receives the ordered dish (via RFID).
+
+|Export orders  
+| Admin function to export order lists.
+
+|View orders  
+| Customer: sees own orders. Admin: sees all orders.
+
+|Menu  
+| The plan of dishes available per day of one week.
+
+|MenuEntry  
+| A dish assigned to a concrete day.
+
+|Dish  
+| A single meal with name, description, allergens, price and dietary attributes.
+
+|Allergens  
+| Standardized list of allergens defined by the canteen (from the Dish entity).
+
+|Menu Management  
+| Admin functionality to edit, publish and update weekly menus.
+
+|View menu  
+| Customer function to browse the weekly menu.
+
+|Change menu  
+| Admin function to edit dishes of a specific week/day.
+
+|Post menu  
+| Admin function to publish a weekly menu (sets it to POSTED state).
+
+|MenuStatus  
+| Status of a weekly menu: EMPTY, EDITING, POSTED.
+
+|Week  
+| Calendar week used for menu planning.
+
+|Day  
+| Representation of a weekday (Monday–Friday) together with the corresponding date.
+
+|ServeDate  
+| LocalDate on which a dish is offered.
+
+|Price / Money  
+| Monetary representation of a dish’s price (using JSR 354 Money API).
+
+|Statistics  
+| Admin functionality to view aggregated usage, order numbers, trends etc.
+
+|===
+
 
 == Open Issues
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
