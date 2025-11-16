@@ -5,7 +5,7 @@
     --light-gray: #cfcfcf;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
-    --light-red: #ea5776;
+    --light-red: rgba(234, 87, 118, 0.47); /* Hab ich mal Transparent gemacht für die Errors*/
     --red: crimson;
     --dark-red: #a60827;
     --green: #368f36;
@@ -35,11 +35,6 @@ input.invalid-field {
     background:var(--light-red) !important;
 }
 
-.error {
-    font-size:0.8vmax;
-    line-height:1.0vmax;
-    color:var(--red) !important;
-}
 
 h1 {
 	font-size:3vmax;
@@ -556,12 +551,58 @@ table td {
 .error__icon {
     width: 20px;
     height: 20px;
-    transform: translateY(-2px);
+    flex-shrink:0;
     margin-right: 8px;
+    background-color: white;
+
+
+    -webkit-mask: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>\
+  <path fill='white' d='\
+    m13 13h-2v-6h2z\
+    m0 4h-2v-2h2z\
+    m-1-15\
+    c-1.3132 0-2.61358.25866-3.82683.7612\
+    -1.21326.50255-2.31565 1.23915-3.24424 2.16773\
+    -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107\
+    0 2.6522 1.05357 5.1957 2.92893 7.0711\
+    .92859.9286 2.03098 1.6651 3.24424 2.1677\
+    1.21325.5025 2.51363.7612 3.82683.7612\
+    2.6522 0 5.1957-1.0536 7.0711-2.9289\
+    1.8753-1.8754 2.9289-4.4189 2.9289-7.0711\
+    0-1.3132-.2587-2.61358-.7612-3.82683\
+    -.5026-1.21326-1.2391-2.31565-2.1677-3.24424\
+    -.9286-.92858-2.031-1.66518-3.2443-2.16773\
+    -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/>\
+</svg>") no-repeat center;
+    -webkit-mask-size: contain;
+
+    mask: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>\
+  <path fill='white' d='\
+    m13 13h-2v-6h2z\
+    m0 4h-2v-2h2z\
+    m-1-15\
+    c-1.3132 0-2.61358.25866-3.82683.7612\
+    -1.21326.50255-2.31565 1.23915-3.24424 2.16773\
+    -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107\
+    0 2.6522 1.05357 5.1957 2.92893 7.0711\
+    .92859.9286 2.03098 1.6651 3.24424 2.1677\
+    1.21325.5025 2.51363.7612 3.82683.7612\
+    2.6522 0 5.1957-1.0536 7.0711-2.9289\
+    1.8753-1.8754 2.9289-4.4189 2.9289-7.0711\
+    0-1.3132-.2587-2.61358-.7612-3.82683\
+    -.5026-1.21326-1.2391-2.31565-2.1677-3.24424\
+    -.9286-.92858-2.031-1.66518-3.2443-2.16773\
+    -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/>\
+</svg>") no-repeat center;
+    mask-size: contain;
+
 }
 
+
 .error__icon path {
-    fill: #fff;
+    fill: white;
 }
 
 .error__title {
@@ -570,16 +611,7 @@ table td {
     color: #fff;
 }
 
-.error__close {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    margin-left: auto;
-}
 
-.error__close path {
-    fill: #fff;
-}
 
 
 

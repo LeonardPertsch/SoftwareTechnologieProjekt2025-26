@@ -37,7 +37,7 @@
 </style>
     <head>
         <meta charset="utf-8">
-        <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
         <title th:text="${editing} ? #{menu.form.edit} : #{menu.form.title}">Create dish</title>
     </head>
     <body>
@@ -92,9 +92,10 @@
                        required="required"
                        autofocus="autofocus"
                        th:errorclass="invalid-field"/>
-                <div class="error"
-                     th:if="${#fields.hasErrors('name')}"
-                     th:text="#{menu.form.name.required}"></div>
+                <div class="error" th:if="${#fields.hasErrors('name')}">
+                    <div class="error__icon"></div>
+                    <div class="error__title" th:text="#{menu.form.name.required}"></div>
+                </div>
             </div>
 
 
@@ -108,9 +109,11 @@
                           th:field="*{description}"
                           required="required"
                           th:errorclass="invalid-field"></textarea>
-                <div class="error"
-                     th:if="${#fields.hasErrors('description')}"
-                     th:text="#{menu.form.description.required}"></div>
+
+                <div class="error" th:if="${#fields.hasErrors('description')}">
+                    <div class="error__icon"></div>
+                    <div class="error__title" th:text="#{menu.form.description.required}"></div>
+                </div>
             </div>
 
 
@@ -124,9 +127,11 @@
                        step="0.01" min="0"
                        required="required"
                        th:errorclass="invalid-field"/>
-                <div class="error"
-                     th:if="${#fields.hasErrors('price')}"
-                     th:text="#{menu.form.price.required}"></div>
+
+                <div class="error" th:if="${#fields.hasErrors('price')}">
+                    <div class="error__icon"></div>
+                    <div class="error__title" th:text="#{menu.form.price.required}"></div>
+                </div>
             </div>
 
             <!-- Date-->
@@ -141,9 +146,11 @@
                            th:field="*{serveDate}"
                            required="required"
                            th:errorclass="invalid-field"/>
-                    <div class="error"
-                         th:if="${#fields.hasErrors('serveDate')}"
-                         th:text="#{menu.form.date.required}"></div>
+
+                    <div class="error" th:if="${#fields.hasErrors('serveDate')}">
+                        <div class="error__icon"></div>
+                        <div class="error__title" th:text="#{menu.form.date.required}"></div>
+                    </div>
                 </div>
 
 
