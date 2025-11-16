@@ -14,11 +14,12 @@ __Schriftführer:__ Leonard Pertsch
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
+- Christoph Baitis (Kunde)
 - Simon (Scrum-Master)
 - Fahri
 - Maria
 - Gordian
-- Ian (Protokoll)
+- Iain (Protokoll)
 - Leonard (Protokoll)
 
 == Bemerkungen
@@ -27,12 +28,24 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 - Pflichtenheft bis UseCase Description +
 - Backlog entwerfen +
 - Kontextdiagramm, Top Level Architecture, Use Case Diagramm
+- Verschiebung des Treffens auf 2. Time Slot
 
+Zusammenfassung Kundengespräch
+
+- Erfassung Kundendaten: Name/ Vorname, Kontakt (Email), (Bestellungen), Semesterzuordnung + Fachrichtung, Mitabeiterstatus +
+- Verwaltungssrechte: Kunden bei Erstanmeldung selbst eingeben, von Admin reicht Lesen (Bearbeiten wäre schön, aber optional) +
+- Infos Speiseplan: Essen, Tag, Allergene abbilden (Checkbox), Vegan/Vegetarisch +
+- Abo-Bestellung: Irgendeins der Essen ausgewählt, erste Option (später vielleicht Auswahl nur vegetarisch, etc.), Kunde kann bis 14 Tage vorher abbestellen, nach 14 Tagen kann nurnoch Admin Bestellung anpassen
+- Statistik: Auswertung welches Essen wann bestellt, Anzahl Bestellungen in einer Woche, Einnahmen, Umsatz (schön wäre zeitliche Auflistung, z.B Montags bester Tag), Abholcharakteristik (wann holt welche Gruppe Essen ab), Übersicht Woche( welcher Kunde hat welches Essen bestellt)
+- Preis der Gerichte für alle gleich
+- Bild vom Essen wäre schön, aber nicht nötig; Textbezeichnung ist muss
+
+→ Hinweis bei Fragestellung: Kunden nehmen sehr schnell Vorschläge an
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
 
--
+Noch kein abgeschlossener Sprint.
 
 
 == Aktueller Stand
@@ -44,8 +57,4 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 *Issue referenziert die Issue ID von GitHub*
 
 // See http://asciidoctor.org/docs/user-manual/=tables
-[option="headers"]
-|===
-|Issue |Titel |Beschreibung |Verantwortlicher |Status
-|…     |…     |…            |…                |…
-|===
+Noch kein Sprint geplant.

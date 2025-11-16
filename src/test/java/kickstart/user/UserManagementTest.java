@@ -1,5 +1,7 @@
 package kickstart.user;
 
+import kickstart.admin.RegistrationLetter.RegistrationCode;
+import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
 import kickstart.customer.RegistrationForm;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -21,8 +23,11 @@ public class UserManagementTest {
 
 		// GIVEN
 		// User Repository returning users handed into save(...),
-		UserRepository repository = mock(UserRepository.class);
-		when(repository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+		UserRepository userRepository = mock(UserRepository.class);
+		when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+
+		RegistrationCodeRepository registrationCodeRepository = mock(RegistrationCodeRepository.class);
+		when(registrationCodeRepository.save(any(RegistrationCode.class))).thenAnswer(inv -> inv.getArgument(0));
 
 		// Account Manager
 		UserAccountManagement uam = mock(UserAccountManagement.class);
@@ -35,8 +40,8 @@ public class UserManagementTest {
 
 		// WHEN
 		// a registration Form is committed
-		UserManagement sut = new UserManagement(repository, uam);
-		RegistrationForm form = new RegistrationForm("TestName", "test@example.de", "TestPassword");
+		UserManagement sut = new UserManagement(userRepository, uam, registrationCodeRepository);
+		RegistrationForm form = new RegistrationForm("0123456789","TestName", "test@example.de", "TestPassword");
 		User created = sut.createUser(form);
 
 		// THEN
@@ -45,7 +50,7 @@ public class UserManagementTest {
 				eq(Password.UnencryptedPassword.of(form.getPassword())),
 				eq(UserManagement.USER_ROLE));
 
-		verify(repository, times(1)).save(any(User.class));
+		verify(userRepository, times(1)).save(any(User.class));
 
 		assertThat(created).isNotNull();
 	}

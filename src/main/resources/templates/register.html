@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>
+        Register
+    </title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<style>
+    .card {
+        border: 1px solid grey;
+        border-radius: 8px;
+        padding: 16px 24px;
+        margin: 40px auto;
+        max-width: 400px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 100%;
+        padding: 6px 8px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 6px 12px;
+        border: 1px solid grey;
+        border-radius: 6px;
+        background: white;
+    }
+
+
+    a.btn {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 3px 12px;
+        border: 1px solid grey;
+        border-radius: 6px;
+        background: white;
+        text-decoration: none;
+        color: black;
+        text-align: center;
+    }
+
+</style>
+<body>
+
+
+<div class="statusbar">
+
+    <!-- LINKS: Menu & Home -->
+    <a class="btn menu-left" href="/menu/meals">Menu</a>
+    <a class="btn menu-left" href="/">Home</a>
+
+
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}">Admin</a>
+        </div>
+
+
+        <a class="btn" th:href="@{/UserData}">Profile</a>
+
+        <a class="lBtn"href="/logout">
+
+            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+
+            <div class="text">Logout</div>
+        </a>
+    </div>
+
+    <!-- Ausgeloggt -->
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+        Not logged in
+        <a class="btn" th:href="@{/login}">Login</a>
+        <a class="btn disabled" th:href="@{/register}">Register</a>
+    </div>
+</div>
+
+<h1>Register</h1>
+<div class="card">
+<section layout:fragment="content">
+    <form method="post" role="form" class="ui form" id="form"
+          th:action="@{/register}" th:object="${registrationForm}">
+
+
+
+
+        <!-- Name -->
+        <div class="input-group">
+            <label class="label" for="name" th:text="#{register.name}">Name</label>
+            <input autocomplete="off" id="name" class="input" type="text"
+                   th:field="*{name}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- E-Mail -->
+        <div class="input-group">
+            <label class="label" for="email" th:text="#{register.email}">Email address</label>
+            <input autocomplete="on" id="email" class="input" type="email"
+                   th:field="*{email}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- Passwort -->
+        <div class="input-group">
+            <label class="label" for="password" th:text="#{register.password}">Password</label>
+            <input autocomplete="off" id="password" class="input" type="password"
+                   th:field="*{password}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- Passwort bestätigen -->
+        <div class="input-group">
+            <label class="label" for="passwordCheck" th:text="#{register.passwordCheck}">Password confirm</label>
+            <input autocomplete="off" id="passwordCheck" class="input" type="password"
+                   th:field="*{passwordCheck}" th:errorclass="fieldError" required="required">
+
+        </div>
+
+        <!-- CardID -->
+        <div class="input-group">
+            <label class="label" for="cardID" th:text="#{register.cardID}">Card ID</label>
+            <input autocomplete="off" id="cardID" class="input" type="text"
+                   th:field="*{cardID}" th:errorclass="fieldError"
+                   maxlength="10" pattern="\d{10}"
+                   title="Die Card-ID muss genau 10 Ziffern enthalten" required="required">
+
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error" th:if="${#fields.hasErrors('*')}" id="errorBanner">
+            <div class="error__icon">
+            </div>
+
+            <div class="error__title" style="flex:1;">
+                <div class="error__list" style="margin:0; padding-left:1rem;">
+                    <div th:each="err : ${#fields.errors('*')}" th:text="${err}"></div>
+                    <!-- globale Errors -->
+                    <div th:each="gerr : ${#fields.globalErrors()}" th:text="${gerr}"></div>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <button type="submit" class="ui user btn" th:text="#{register.submit}">Registrieren</button>
+
+
+    </form>
+
+</section>
+</div>
+</body>
+</html>
