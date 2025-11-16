@@ -857,7 +857,7 @@ The System should store certain information required for the statistics, includi
 |Functional Suitability   |   |   |   |   | X
 |Performance              |   | X |   |   |
 |Maintainability          |   |   | X |   |
-|Interaction Capability   |   |   |   | X |
+|Usability                |   |   |   | X |
 |Security                 |   |   |   | X |
 |===
 
@@ -867,11 +867,11 @@ The System should store certain information required for the statistics, includi
 
 * Performance: Capability of the application, to perform its functions ressource efficient and within a certain time.
 
-* Interaction Capability: Degree to which users can interact with the application to complete their desired needs and difficulty to navigate the application.
+* Maintainability: Modifyability of the application, Reusability of components and adaptiveness to changes.
+
+* Usability: Degree to which users can interact with the application to complete their desired needs and difficulty to navigate the application.
 
 * Security: Ability of the system to protect itself against malicious attacks and degree of protection of sensitive data against unauthorised access.
-
-* Maintainability: Modifyability of the application, Reusability of components and adaptiveness to changes.
 
 === Concrete NF Requirements
 
@@ -886,16 +886,52 @@ Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein m
 |Description
 
 |[[NF0010]]<<NF0010>>
+|v0.1 - final
+|Functional Suitability - Correctness of features
+a|
+When launching on the market, all functions must work correctly and without any noticeable errors. To ensure functional correctness, all functions must be thoroughly tested, and a one-week cross-testing phase must take place to ensure that the application runs smoothly on different devices.
+
+|[[NF0020]]<<NF0020>>
+|v0.1
+|Performance - Order request
+a|
+Order requests and order cancel requests should be processed in under 2 seconds.
+
+|[[NF0021]]<<NF0021>>
+|v0.1
+|Performance - Loading pages
+a|
+Loading pages should take no longer than 3 seconds.
+
+|[[NF0030]]<<NF0030>>
+|v0.1
+|Availabitity - uptime
+a|
+The system shall achieve at least 99,5% uptime.
+
+|[[NF0040]]<<NF0040>>
+|v0.1 - v0.2
+|Usability - Intuitiveness
+a|
+Frequently used functions such as ordering and viewing personal account details should be easily accessible and intuitive to use. Orders are placed and viewed via the menu tab and can be edited there quickly.
+
+|[[NF0041]]<<NF0041>>
+|v0.1 - v0.2
+|Usability - Inclusivity
+a|
+To make the usage easier for all users, the interface shall be tested for high contrast and content shall be ordered consistently. The most important buttons for users (e.g. ordering, login, canceling orders) shall be large and easy to find.
+
+|[[NF0050]]<<NF0050>>
 |v0.1
 |Security - Password storage
 a|
 Passwords of Users shall only be stored as hash-values to prevent unauthorized access.
 
-|[[NF0020]]<<NF0020>>
-|v0.1 - v0.2
-|Interaction Capability - Inclusivity
+|[[NF0051]]<<NF0051>>
+|v0.1
+|Security - Password visibility
 a|
-To make the usage easier for all users, the interface shall be tested for high contrast and content shall be ordered consistently.
+The password shall not be visible in the "View profile"-Tab, not even to the user themselves.
 
 |===
 
@@ -969,6 +1005,42 @@ Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequen
 D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (, welches ein
 Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
 Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
+
+:Pre: Precondition(s)
+:Event: Event
+:Result: Expected Result
+
+[[AT0020]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0020>>
+|Use Case      |<<UC0020>>
+|{Pre}        a|An unauthenticated user is using the system. There is no existing user with the entered credentials.
+|{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
+
+- _Name:_ TestName
+- _Email:_ test@example.de
+- _Password:_ TestPassword (correctly entered twice)
+- _Card ID:_ 0123456789
+
+Finally, he presses "Submit" to send the information.
+
+|{Result}     a|
+- A new Customer with the provided data is created
+- It is possible to authenticate with the credentials of the created customer
+|===
+
+[[AT0021]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0021>>
+|Use Case      |<<UC0020>>
+|{Pre}        a|An unauthenticated user is using the system
+|{Event}      a|The unauthenticated user presses "Registrieren" in the navigation bar, enters no data and presses "Submit" to send the empty form.
+|{Result}     a|
+- He cannot submit as the validation fails.
+- No user is created
+|===
 
 [[Glossary]]
 == Glossary
