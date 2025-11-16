@@ -32,6 +32,8 @@ public class MenuController {
 	 */
 	MenuController(MenuManagement menuManagement, UserManagement userManagement, OrderManagement orderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
+		if(userManagement == null) throw new NullPointerException("Failed to create MenuController. userManagement must not be null");
+		if(orderManagement == null) throw new NullPointerException("Failed to create MenuController. orderManagement must not be null");
 
 		this.menuManagement = menuManagement;
 		this.userManagement = userManagement;

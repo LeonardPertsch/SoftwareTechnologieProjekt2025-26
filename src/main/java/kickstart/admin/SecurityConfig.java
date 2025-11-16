@@ -11,28 +11,21 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
 		http
-
-
 			.authorizeHttpRequests(auth -> auth
 				// nur für ADMIN (wenn man was secure haben will immernoch @PreAuthorize("hasRole('ADMIN')") adden)
 				.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
 
-
-
 				// Öffentliche Seiten
-				.requestMatchers("/", "/login", "/register", "/css/**").permitAll()
+				.requestMatchers("/", "/login", "/register", "/css/**", "/menu/**").permitAll()
 
 				// Rest für eingeloggte Nutzer
 				.anyRequest().authenticated()
 			)
 
-
-
 			.formLogin(form -> form
 				.loginPage("/login")
 				.defaultSuccessUrl("/", true)
 				.permitAll()
-
 			)
 			.logout(logout -> logout
 				.logoutUrl("/logout")
