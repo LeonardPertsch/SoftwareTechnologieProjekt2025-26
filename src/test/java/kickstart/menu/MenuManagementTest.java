@@ -22,7 +22,7 @@ class MenuManagementTest {
 		Week week = new Week(LocalDate.now());
 		when(entry.getServeDay()).thenReturn(new Day(1, week));
 
-		management.addEntry(entry);
+		management.saveEntry(entry);
 
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.EDITING);
 		verify(entryRepo).save(entry);

@@ -14,6 +14,9 @@ import java.util.stream.Collectors;
 
 import static org.salespointframework.core.Currencies.*;
 
+/**
+ * Stores the data that is inputted in the menu creation/editing form by the user and is used to create {@link MenuEntry} and {@link Dish} objects
+ */
 public class MenuForm {
 	@NotEmpty
 	private String name, description;
@@ -29,6 +32,16 @@ public class MenuForm {
 	@NotNull
 	private Boolean vegetarian, vegan;
 
+	/**
+	 * Creates a menu form from the given parameters. The parameters can be null.
+	 *
+	 * @param name name of the dish.
+	 * @param description more detailed description of the dish.
+	 * @param price {@link BigDecimal} value representing the price of the dish.
+	 * @param serveDate {@link LocalDate} date on which the food is served.
+	 * @param vegetarian decides if the dish is vegetarian.
+	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
+	 */
 	public MenuForm(String name, String description, BigDecimal price, LocalDate serveDate, Boolean vegetarian, Boolean vegan) {
 		this.name = name;
 		this.description = description;
@@ -61,6 +74,11 @@ public class MenuForm {
 
 	public BigDecimal getPrice() { return price; }
 
+	/**
+	 * Converts the price stored as {@link BigDecimal} in the form into a {@link Money} object and returns it.
+	 *
+	 * @return {@link Money} object created from the {@link BigDecimal} price value using Euros as currency
+	 */
 	public Money getPriceAsMoney() { return Money.of(price, EURO); }
 
 	public LocalDate getServeDate(){
@@ -83,6 +101,12 @@ public class MenuForm {
 		return vegetarian;
 	}
 
+	/**
+	 * Creates a {@link Dish} from the parameters of the menu form.
+	 * The {@link Dish} constructor throws an exception if any of the required values stored in the {@link MenuForm} object are null or otherwise invalid.
+	 *
+	 * @return {@link Dish} created from the form's values
+	 */
 	public Dish toDish(){
 		ArrayList<Allergens> newAllergens = new ArrayList<>();
 
@@ -97,6 +121,11 @@ public class MenuForm {
 		return new Dish(name, description, getPriceAsMoney(), newAllergens, vegetarian, vegan);
 	}
 
+	/**
+	 * Sets the form's values to the values of a given {@link MenuEntry}
+	 *
+	 * @param entry {@link MenuEntry} which's values are used to set the menu form data
+	 */
 	public void fromEntry(MenuEntry entry) {
 		Dish dish = entry.getDish();
 		this.name = dish.getName();

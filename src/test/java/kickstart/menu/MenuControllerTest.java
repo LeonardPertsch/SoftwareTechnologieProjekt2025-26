@@ -113,7 +113,7 @@ class MenuControllerTest {
 
 		assertThat(result).isEqualTo("redirect:/menu");
 		verify(menuManagement).saveDish(any());
-		verify(menuManagement).addEntry(any());
+		verify(menuManagement).saveEntry(any());
 	}
 
 	@Test
