@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .card {
+            border: 1px solid grey;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 40px auto;
+            max-width: 400px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .k {
+            font-weight: bold;
+            margin-right: 8px;
+            display: inline-block;
+            width: 140px;
+        }
+
+        .badge {
+            border: 1px solid grey;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.9em;
+        }
+
+        .actions {
+            margin-top: 12px;
+        }
+
+        a.btn {
+            border: 1px solid grey;
+            border-radius: 5px;
+            padding: 4px 8px;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+<body>
+
+
+
+<div class="statusbar">
+
+    <!-- LINKS: Menu & Home -->
+    <a class="btn menu-left" href="/menu">Menu</a>
+    <a class="btn menu-left" href="/">Home</a>
+
+
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}">Admin</a>
+        </div>
+        <a class="btn disabled" th:href="@{/UserData}">Profile</a>
+        <a class="lBtn"href="/logout">
+
+            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+
+            <div class="text">Logout</div>
+        </a>
+    </div>
+    <!-- Ausgeloggt -->
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+        Not logged in
+        <a class="btn" th:href="@{/login}">Login</a>
+        <a class="btn" th:href="@{/register}">Register</a>
+    </div>
+</div>
+
+<h1>Profile</h1>
+
+<div class="card" th:with="ua=${user.userAccount}">
+
+    <!--NAME -->
+    <div class="row">
+        <div class="k">Name</div>
+        <div th:text="${user.name}">email@example.com</div>
+    </div>
+
+    <!--EMAIL -->
+    <div class="row">
+        <div class="k">E-Mail (Login)</div>
+        <div th:text="${ua.username}">email@example.com</div>
+    </div>
+
+    <!-- Placeholder für Passwort bzw Passwortändern, kein Zugriff auf decrypted Passwort–––-->
+    <div class="row">
+        <div class="k">Passwort</div>
+        <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
+    </div>
+
+
+    <!--ROLE -->
+    <div class="row">
+        <div class="k">Rollen</div>
+        <div>
+            <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+</body>
+</html>

@@ -22,6 +22,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * The main application class.
@@ -34,22 +36,58 @@ public class Application {
 	 * 
 	 * @param args application arguments
 	 */
+
+	private static final String LOGIN_ROUTE = "/login";
+
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
+	}
+
+	@Configuration
+	static class ApplicationWebConfiguration implements WebMvcConfigurer {
+
+		@Override
+		public void addViewControllers(ViewControllerRegistry registry) {
+			registry.addViewController(LOGIN_ROUTE).setViewName("login");
+		}
 	}
 
 	@Configuration
 	static class WebSecurityConfiguration {
 
 		@Bean
-		SecurityFilterChain videoShopSecurity(HttpSecurity http) throws Exception {
+		SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
 
 			return http
-					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
-					.csrf(csrf -> csrf.disable())
-					.formLogin(login -> login.loginProcessingUrl("/login"))
-					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
-					.build();
+				.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
+				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth
+					// only for admin (still use @PreAuthorize("hasRole('ADMIN')") for security)
+					.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+
+					// public pages
+					.requestMatchers(
+						"/",
+						"/login",
+						"/logout",
+						"/register",
+						"/css/**",
+						"/menu/**",
+						"/fonts/**",
+						"/webjars/**"
+					).permitAll()
+
+					// rest for authenticated users
+					.anyRequest().authenticated()
+				)
+				.formLogin(login -> login
+					.loginPage(LOGIN_ROUTE)
+					.loginProcessingUrl(LOGIN_ROUTE)
+					.usernameParameter("email")
+					.passwordParameter("password")
+				)
+				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
+				.build();
 		}
 	}
 }
