@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>500 – Server Error</title>
-    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 
     <style>
 
@@ -17,7 +17,7 @@
 
 <div class="statusbar">
     <!-- LINKS: Menu & Home -->
-    <a class="btn menu-left" th:href="@{/menu/meals}">Menu</a>
+    <a class="btn menu-left" th:href="@{/menu}">Menu</a>
     <a class="btn menu-left" th:href="@{/}">Home</a>
 
     <div th:if="${#authorization.expression('isAuthenticated()')}">

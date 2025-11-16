@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<link rel="stylesheet" th:href="@{/resources/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/style.css}">
 <title>Page not found</title>
 <style>
     .dim { color:grey; font-size:.9em; }
@@ -15,7 +15,7 @@
 <div class="statusbar">
 
     <!-- LINKS: Menu & Home -->
-    <a class="btn menu-left disabled" href="/menu/meals">Menu</a>
+    <a class="btn menu-left disabled" href="/menu">Menu</a>
     <a class="btn menu-left" href="/">Home</a>
     <div th:if="${#authorization.expression('isAuthenticated()')}">
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
