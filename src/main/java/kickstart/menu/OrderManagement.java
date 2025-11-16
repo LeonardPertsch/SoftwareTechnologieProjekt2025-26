@@ -18,10 +18,10 @@ public class OrderManagement {
 	public void addOrder(MenuOrder order) {
 		for (MenuOrder userOrders: orderRepository.findByUser(order.getUser())){
 			if(userOrders.getOrder().hasId(order.getOrder().getId())){
-				throw new RuntimeException("Order already exists");
+				throw new IllegalArgumentException("Order already exists");
 			}
 			if(userOrders.getDate().isEqual(order.getDate())){
-				throw new RuntimeException("There is already an order placed for this date.");
+				throw new IllegalArgumentException("There is already an order placed for this date.");
 			}
 		}
 		orderRepository.save(order);
@@ -30,13 +30,19 @@ public class OrderManagement {
 	public void removeOrder(MenuOrder order) {
 		for (MenuOrder orders : orderRepository.findByUser(order.getUser())) {
 			if (orders.getOrder().hasId(order.getOrder().getId())){
-				orderRepository.delete(order);
+				orderRepository.delete(orders);
 				break;
 			}
 		}
 	}
 
-	public List<MenuOrder> getUserOrders(User value) {
-		return orderRepository.findByUser(value).toList();
+	public List<MenuOrder> getUserOrders(User user) {
+		return orderRepository.findByUser(user).toList();
+	}
+
+	public boolean hasOrdered(User user, MenuEntry menuEntry) {
+		var orders = orderRepository.findByUser(user);
+
+		return orders.stream().anyMatch(order -> order.getOrder().equals(menuEntry));
 	}
 }

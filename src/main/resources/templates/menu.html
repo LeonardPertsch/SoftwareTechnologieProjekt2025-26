@@ -76,9 +76,11 @@
             </thead>
             <tbody>
                 <tr th:if="${rowCount > 0} and (${#authorization.expression('hasRole(''ADMIN'')')} or !${editing})" th:each="row : ${#numbers.sequence(0, rowCount - 1)}">
-                    <td th:each="column : ${#numbers.sequence(0, 4)}">
-                        <div class="menu-entry" th:if="${row < menu.get(column).getValue().size()}" th:with="entry=${menu.get(column).getValue().get(row)}">
-                           <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
+                    <td th:each="column : ${#numbers.sequence(0, 4)}"
+                        th:with="entry=${row < menu.get(column).getValue().size()} ? ${menu.get(column).getValue().get(row)} : null"
+                        th:class="${entry != null} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} ? 'entry-ordered' : ''">
+                        <div th:if="${entry != null}" class="menu-entry">
+                            <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-red dish-delete">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
@@ -88,9 +90,15 @@
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
                             </form>
-                            <form th:if="${!editing}" class="ui form" method="post" th:action="@{/menu/order/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/menu/order/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-order" >
                                     <div class="dish-order-text" th:text="#{menu.order}"></div>
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </button>
+                            </form>
+                            <form th:if="${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/menu/order_cancel/{entryId}(entryId=${entry.getId()})}">
+                                <button type="submit" class="ui button btn-red dish-order" >
+                                    <div class="dish-order-text" th:text="#{menu.order.cancel}"></div>
                                     <i class="fa-solid fa-cart-shopping"></i>
                                 </button>
                             </form>

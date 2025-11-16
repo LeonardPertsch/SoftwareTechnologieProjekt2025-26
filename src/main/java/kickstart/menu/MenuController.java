@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Controller
 public class MenuController {
@@ -38,7 +39,7 @@ public class MenuController {
 	}
 
 	@GetMapping("/menu/{weekString}")
-	String menu(@PathVariable String weekString, Model model) {
+	String menu(@PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
 
 		String[] subStrings = weekString.split("_");
 		if(subStrings.length < 2) {
@@ -71,22 +72,41 @@ public class MenuController {
 			return "redirect:/menu";
 		}
 
+		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
+
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
-		menu.add(new AbstractMap.SimpleEntry<>("monday", menuManagement.entryList(new Day(1, week))));
-		menu.add(new AbstractMap.SimpleEntry<>("tuesday", menuManagement.entryList(new Day(2, week))));
-		menu.add(new AbstractMap.SimpleEntry<>("wednesday", menuManagement.entryList(new Day(3, week))));
-		menu.add(new AbstractMap.SimpleEntry<>("thursday", menuManagement.entryList(new Day(4, week))));
-		menu.add(new AbstractMap.SimpleEntry<>("friday", menuManagement.entryList(new Day(5, week))));
+		for(int i = 0; i < days.length; i++) {
+			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, week))));
+		}
 
 		int rowCount = 0;
 		for(var day : menu){
 			rowCount = Math.max(rowCount, day.getValue().size());
 		}
 
+		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+
+		if(userAccount.isPresent()) {
+			Optional<User> user = userManagement.findUser(userAccount.get());
+
+			if(user.isPresent()) {
+				for(int i = 0; i < days.length; i++){
+					ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
+
+					for(MenuEntry entry : entries){
+						if(orderManagement.hasOrdered(user.get(), entry)){
+							orderedEntries.set(i, entry.getId());
+						}
+					}
+				}
+			}
+		}
+
 		model.addAttribute("week", week);
 		model.addAttribute("menu", menu);
 		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
 		model.addAttribute("rowCount", rowCount);
+		model.addAttribute("orderedEntries", orderedEntries);
 
 		return "menu";
 	}
@@ -198,7 +218,26 @@ public class MenuController {
 			Optional<User> user = userManagement.findUser(userAccount.get());
 			user.ifPresent(value -> {
 				MenuOrder menuOrder = new MenuOrder(entry, value);
-				orderManagement.addOrder(menuOrder);
+				try {
+					orderManagement.addOrder(menuOrder);
+				}catch(IllegalArgumentException ignored){}
+			});
+			return "redirect:/menu";
+		});
+		return "redirect:/menu";
+	}
+
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/menu/order_cancel/{entry}")
+	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+
+		userAccount.map(account -> {
+			Optional<User> user = userManagement.findUser(userAccount.get());
+			user.ifPresent(value -> {
+				MenuOrder menuOrder = new MenuOrder(entry, value);
+				try {
+					orderManagement.removeOrder(menuOrder);
+				}catch(IllegalArgumentException ignored){}
 			});
 			return "redirect:/menu";
 		});

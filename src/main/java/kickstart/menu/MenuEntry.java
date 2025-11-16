@@ -42,6 +42,20 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 
 	public LocalDate getDate() { return date; }
 
+	@Override
+	public boolean equals(Object obj) {
+
+		if (obj == this) {
+			return true;
+		}
+
+		if (!(obj instanceof MenuEntry that)) {
+			return false;
+		}
+
+		return this.id.equals(that.id);
+	}
+
 	@Embeddable
 	public static final class MenuEntryIdentifier implements Identifier, Serializable {
 		private final UUID identifier;
