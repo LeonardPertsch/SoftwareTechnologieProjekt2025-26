@@ -9,6 +9,7 @@ import org.springframework.data.util.Streamable;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
@@ -26,7 +27,7 @@ class OrderManagementTest {
 	}
 
 	private MenuOrder createOrder(User user, int dayIndex) {
-		Dish dish = new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), null, false, false);
+		Dish dish = new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
 		MenuEntry entry = new MenuEntry(dish, new Day(dayIndex, new Week(LocalDate.now())));
 		return new MenuOrder(entry, user);
 	}

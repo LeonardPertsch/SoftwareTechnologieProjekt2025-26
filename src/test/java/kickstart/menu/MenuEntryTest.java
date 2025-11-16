@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -16,7 +17,7 @@ class MenuEntryTest {
 			"a",
 			"b",
 			Money.of(BigDecimal.TEN, "EUR"),
-			null,
+			new ArrayList<>(),
 			false,
 			false
 		);
@@ -49,7 +50,7 @@ class MenuEntryTest {
 			"x",
 			"y",
 			Money.of(BigDecimal.ONE, "EUR"),
-			null,
+			new ArrayList<>(),
 			false,
 			false
 		);

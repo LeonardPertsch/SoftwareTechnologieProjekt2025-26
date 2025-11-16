@@ -6,6 +6,7 @@ import kickstart.user.User;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,7 +16,7 @@ class MenuOrderTest {
 	@Test
 	void constructorStoresUserAndEntry() {
 		User user = new User();
-		Dish dish = new Dish("a", "b", Money.of(BigDecimal.TEN, "EUR"), null, false, false);
+		Dish dish = new Dish("a", "b", Money.of(BigDecimal.TEN, "EUR"), new ArrayList<>(), false, false);
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
 		MenuOrder order = new MenuOrder(entry, user);
@@ -26,7 +27,7 @@ class MenuOrderTest {
 
 	@Test
 	void getDateDelegatesToEntryDate() {
-		Dish dish = new Dish("a", "b", Money.of(BigDecimal.ONE, "EUR"), null, false, false);
+		Dish dish = new Dish("a", "b", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
 		Day day = new Day(2, new Week(LocalDate.now()));
 		MenuEntry entry = new MenuEntry(dish, day);
 
