@@ -4,13 +4,10 @@ import kickstart.admin.RegistrationLetter.RegistrationCode;
 import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
 import kickstart.customer.RegistrationForm;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-
-import java.lang.reflect.Constructor;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -19,7 +16,7 @@ import static org.assertj.core.api.Assertions.*;
 public class UserManagementTest {
 
 	@Test
-	void createsUserAccountWhenCratingAUser() {
+	void createsUserAccountWhenCreatingAUser() {
 
 		// GIVEN
 		// User Repository returning users handed into save(...),

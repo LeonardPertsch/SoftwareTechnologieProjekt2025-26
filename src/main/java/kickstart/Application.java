@@ -59,16 +59,35 @@ public class Application {
 		SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
 
 			return http
-					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
-					.csrf(csrf -> csrf.disable())
-					.formLogin(login -> login
-						.loginPage(LOGIN_ROUTE)
-						.loginProcessingUrl(LOGIN_ROUTE)
-						.usernameParameter("email")
-						.passwordParameter("password")
-					)
-					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
-					.build();
+				.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
+				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth
+					// only for admin (still use @PreAuthorize("hasRole('ADMIN')") for security)
+					.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+
+					// public pages
+					.requestMatchers(
+						"/",
+						"/login",
+						"/logout",
+						"/register",
+						"/css/**",
+						"/menu/**",
+						"/fonts/**",
+						"/webjars/**"
+					).permitAll()
+
+					// rest for authenticated users
+					.anyRequest().authenticated()
+				)
+				.formLogin(login -> login
+					.loginPage(LOGIN_ROUTE)
+					.loginProcessingUrl(LOGIN_ROUTE)
+					.usernameParameter("email")
+					.passwordParameter("password")
+				)
+				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
+				.build();
 		}
 	}
 }

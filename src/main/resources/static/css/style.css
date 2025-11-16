@@ -190,6 +190,10 @@ table td {
     position: relative;
 }
 
+.entry-ordered{
+    background: #95b895;
+}
+
 .dish-name {
     font-size:1.2vw;
     line-height:1.4vw;

@@ -15,6 +15,9 @@ import org.springframework.util.Assert;
 
 import static org.salespointframework.core.Currencies.*;
 
+/**
+ * A class used to automatically initialize the menu with some sample entries.
+ */
 @Component
 @Order(10)
 public class MenuDataInitializer implements DataInitializer {
@@ -30,6 +33,10 @@ public class MenuDataInitializer implements DataInitializer {
 		this.menuManagement = menuManagement;
 	}
 
+	/**
+	 * Called on program start.
+	 * Initializes the menu with some sample entries.
+	 */
 	@Override
 	public void initialize() {
 
@@ -58,7 +65,7 @@ public class MenuDataInitializer implements DataInitializer {
 			new MenuEntry(dish4, new Day(2, week)),
 			new MenuEntry(dish3, new Day(3, week)),
 			new MenuEntry(spaghettiDish, new Day(3, week))
-		).forEach(menuManagement::addEntry);
+		).forEach(menuManagement::saveEntry);
 
 		menuManagement.postMenu(week);
 	}
