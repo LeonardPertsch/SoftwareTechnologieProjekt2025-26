@@ -20,7 +20,7 @@ public class OrderManagement {
 			if(userOrders.getOrder().hasId(order.getOrder().getId())){
 				throw new IllegalArgumentException("Order already exists");
 			}
-			if(userOrders.getDate().isEqual(order.getDate())){
+			else if(userOrders.getDate().isEqual(order.getDate())){
 				throw new IllegalArgumentException("There is already an order placed for this date.");
 			}
 		}

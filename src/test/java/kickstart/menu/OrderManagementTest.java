@@ -26,8 +26,12 @@ class OrderManagementTest {
 		orderManagement = new OrderManagement(repo);
 	}
 
+	private Dish createDish() {
+		return new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
+	}
+
 	private MenuOrder createOrder(User user, int dayIndex) {
-		Dish dish = new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
+		Dish dish = createDish();
 		MenuEntry entry = new MenuEntry(dish, new Day(dayIndex, new Week(LocalDate.now())));
 		return new MenuOrder(entry, user);
 	}
@@ -47,8 +51,11 @@ class OrderManagementTest {
 	@Test
 	void addOrderThrowsIfSameMenuEntryId() {
 		User user = new User();
-		MenuOrder newOrder = createOrder(user, 1);
-		MenuOrder existing = createOrder(user, 1);
+		Dish dish = createDish();
+		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
+
+		MenuOrder newOrder = new MenuOrder(entry, user);
+		MenuOrder existing = new MenuOrder(entry, user);
 
 		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
 
@@ -63,10 +70,10 @@ class OrderManagementTest {
 	void addOrderThrowsIfSameDate() {
 		User user = new User();
 		MenuOrder newOrder = createOrder(user, 1);
-		MenuOrder existing = createOrder(user, 2);
+		MenuOrder existing = createOrder(user, 1);
 
 		// make same date
-		when(existing.getDate()).thenReturn(newOrder.getDate());
+//		when(existing.getDate()).thenReturn(newOrder.getDate());
 		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
 
 		assertThatThrownBy(() -> orderManagement.addOrder(newOrder))
@@ -79,8 +86,14 @@ class OrderManagementTest {
 	@Test
 	void removeOrderDeletesMatchingEntry() {
 		User user = new User();
-		MenuOrder target = createOrder(user, 1);
-		MenuOrder existing = createOrder(user, 1);
+//		MenuOrder existing = createOrder(user, 1);
+//		MenuOrder target = createOrder(user, 1);
+
+		Dish dish = createDish();
+		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
+
+		MenuOrder existing = new MenuOrder(entry, user);
+		MenuOrder target = new MenuOrder(entry, user);
 
 		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
 
