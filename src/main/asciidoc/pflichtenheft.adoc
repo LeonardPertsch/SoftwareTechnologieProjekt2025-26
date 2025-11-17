@@ -999,12 +999,10 @@ PAID: The order is complete and the food has been paid for
 |===
 
 == Acceptance Testing
-Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch
-erfüllt.
-Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden.
-D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (, welches ein
-Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
-Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
+Acceptance tests are used to verify whether the software meets the functional expectations and requirements in use.
+These should and can be derived from the use case descriptions and the UML sequence diagrams.
+That is, for each (complex) use case, there is typically at least one sequence diagram (which describes a scenario). There should be one acceptance test case for each scenario. List all acceptance test cases in tabular form.
+Each test case should be assigned an ID to allow for later referencing between documents (e.g., in the test plan).
 
 :Pre: Precondition(s)
 :Event: Event
@@ -1200,7 +1198,7 @@ This glossary standardizes the vocabulary used in the OnlineKantine system.
 
 
 == Open Issues
-Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+Open issues get noted directly inside the requirement specification. When the requirements specification is submitted for final review, there should be no open issues remaining.
 
 [options="header", cols="2h, 1, 3, 12"]
 |===
