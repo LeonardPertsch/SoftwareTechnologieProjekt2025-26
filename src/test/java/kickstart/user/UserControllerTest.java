@@ -1,5 +1,6 @@
 package kickstart.user;
 
+import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
 import kickstart.customer.RegistrationForm;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ public class UserControllerTest {
 
 	@MockBean
 	UserManagement userManagement;
+
+	@MockBean
+	RegistrationCodeRepository registrationCodeRepository;
 
 	@Test
 	void getRegisterReturnsRegisterView () throws Exception {
