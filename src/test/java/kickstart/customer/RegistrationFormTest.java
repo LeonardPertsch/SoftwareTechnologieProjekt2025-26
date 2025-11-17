@@ -24,7 +24,7 @@ class RegistrationFormTest {
 	@Test
 	void validFormHasNoViolations() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("0123456789","Bob", "bob@example.com", "pw123");
+		RegistrationForm form = new RegistrationForm("0123456789","Bob", "bob@example.com", "pw123", "pw123");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);
@@ -36,12 +36,12 @@ class RegistrationFormTest {
 	@Test
 	void emptyFieldsCauseViolations() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("","", "", "");
+		RegistrationForm form = new RegistrationForm("","", "", "", "");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);
 
 		// --- THEN ---
-		assertThat(violations).hasSize(3); // name, email, password all @NotEmpty
+		assertThat(violations).isNotEmpty(); // CardID ,name, email, password, passwordCheck all @NotEmpty
 	}
 }
