@@ -32,34 +32,6 @@ public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifi
 	@JoinColumn
 	private User user;
 
-	public User getUser() {
-		return user;
-	}
-
-	public void setUser(User user) {
-		this.user = user;
-	}
-
-	public MenuEntry getOrder() {
-		return order;
-	}
-
-	/**
-	 * @return the serve date of the ordered dish as a {@link LocalDate}.
-	 */
-	public LocalDate getServeDate() {
-		return order.getDate();
-	}
-
-	/**
-	 * @return the date where the order has been created {@link LocalDate}.
-	 */
-	public LocalDate getDate() {return date;}
-
-	public void setOrder(MenuEntry order) {
-		this.order = order;
-	}
-
 	/**
 	 * Creates a menu MenuOrder from the given parameters.
 	 *
@@ -76,6 +48,34 @@ public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifi
 	}
 
 	public MenuOrder() {}
+
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public MenuEntry getOrder() {
+		return order;
+	}
+
+	public void setOrder(MenuEntry order) {
+		this.order = order;
+	}
+
+	/**
+	 * @return the serve date of the ordered dish as a {@link LocalDate}.
+	 */
+	public LocalDate getServeDate() {
+		return order.getDate();
+	}
+
+	/**
+	 * @return the date where the order has been created {@link LocalDate}.
+	 */
+	public LocalDate getDate() {return date;}
 
 	public MenuOrderIdentifier getId() {
 		return id;

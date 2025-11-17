@@ -1,7 +1,6 @@
 package kickstart.menu;
 
 import jakarta.transaction.Transactional;
-import org.javamoney.moneta.Money;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
