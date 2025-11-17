@@ -1045,14 +1045,14 @@ Each test case should be assigned an ID to allow for later referencing between d
 [cols="1h, 4"]
 |===
 |ID            |<<AT0019>>
-|Use Case      |<<UC0019>>
+|Use Case      |<<UC0021>>
 |{Pre}        a|An admin is using the system. An unauthenticated and unregistered user has requested to register.
 |{Event}      a|The admin presses "Admin" in the navigation bar and enters the registration letter view.
 He issues a new registration letter.
 
 |{Result}     a|
 - A new 10-digit code and new password are created 
-- A new account is created
+- A new initial account is created
 - The user can register now with the send login information
 |===
 
@@ -1080,7 +1080,7 @@ Finally, he presses "Submit" to send the information.
 [cols="1h, 4"]
 |===
 |ID            |<<AT0021>>
-|Use Case      |<<UC0021>>
+|Use Case      |<<UC0020>>
 |{Pre}        a|An unauthenticated user is using the system.
 |{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
 
@@ -1105,7 +1105,7 @@ Finally, he presses "Submit" to send the information.
 
 - _Password:_ TestPassword is changed to Password.
 
-He confirms the password and submits.
+He confirms the new password and submits.
 
 |{Result}     a|
 - The user's data is changed in the system
@@ -1188,7 +1188,7 @@ Authenticated user presses the subscription order button.
 |Use Case      |<<UC0110>>
 |{Pre}        a|Authenticated user has registered for subscription orders.
 |{Event}      a|
-A new menu is posted by the admin.
+A new menu is posted by the admin <<UC0210>>.
 
 |{Result}     a|
 - The first dish of each day is added to the orders of the user.
