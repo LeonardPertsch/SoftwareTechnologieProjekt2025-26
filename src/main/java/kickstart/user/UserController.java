@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Controls the program flow of user-focused (like registering) of the system.
+ * Controls the program flow of user-focused (like registering) part of the system.
  */
 @Controller
 public class UserController {
