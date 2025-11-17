@@ -51,7 +51,7 @@ public class Dish extends AbstractAggregateRoot<Dish.DishIdentifier> {
 		if(description.isEmpty()) throw new NullPointerException("Failed to create dish. description must not be empty.");
 		if(price == null) throw new NullPointerException("Failed to create dish. price must not be null.");
 		if(allergens == null) throw new NullPointerException("Failed to create dish. allergens must not be null.");
-		if(allergens.size() > Allergens.values().length) throw new NullPointerException("Failed to create dish. to many allergens given");
+		if(allergens.size() > Allergens.values().length) throw new IllegalArgumentException("Failed to create dish. to many allergens given");
 
 		this.name = name;
 		this.description = description;
