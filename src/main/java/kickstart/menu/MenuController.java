@@ -231,7 +231,7 @@ public class MenuController {
 	}
 
 	/**
-	 * Removes a {@link MenuEntry} from the {@link MenuEntryRepository}.
+	 * Removes a {@link MenuEntry} from the {@link MenuEntryRepository} and deletes all {@link MenuOrder} objects related to this entry from the {@link kickstart.orders.MenuOrderRepository}.
 	 * Can only be called for users with the role ADMIN.
 	 *
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that needs to be deleted
@@ -239,6 +239,8 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
+		orderManagement.findByOrder(entry).forEach(orderManagement::removeOrder);
+
 		menuManagement.removeEntry(entry);
 
 		return "redirect:/menu";

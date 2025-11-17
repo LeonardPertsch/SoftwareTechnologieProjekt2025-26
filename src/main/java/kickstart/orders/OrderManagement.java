@@ -76,6 +76,16 @@ public class OrderManagement {
 	}
 
 	/**
+	 * Returns a {@link Streamable} of {@link MenuOrder} containing all menu orders in the {@link MenuOrderRepository} with the given {@link MenuEntry} as the order.
+	 *
+	 * @param order {@link MenuEntry} menu entries for which all orders should be returned
+	 * @return {@link Streamable} of {@link MenuOrder} containing all matching menu orders
+	 */
+	public Streamable<MenuOrder> findByOrder(MenuEntry order){
+		return orderRepository.findByOrder(order);
+	}
+
+	/**
 	 * Returns true if the given {@link User} has ordered the given {@link MenuEntry}.
 	 *
 	 * @param user {@link User} for which is checked if he ordered the menu entry

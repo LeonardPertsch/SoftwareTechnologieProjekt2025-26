@@ -9,7 +9,7 @@ import java.time.LocalDate;
 /**
  * A repository interface to manage {@link MenuEntry} instances.
  */
-interface MenuEntryRepository extends CrudRepository<MenuEntry, MenuEntry.MenuEntryIdentifier> {
+public interface MenuEntryRepository extends CrudRepository<MenuEntry, MenuEntry.MenuEntryIdentifier> {
 
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
