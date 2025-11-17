@@ -1201,3 +1201,66 @@ This glossary standardizes the vocabulary used in the OnlineKantine system.
 
 == Open Issues
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Use-Case
+|Issue
+|Sub-Issues
+
+|#63
+|<<UC0210>>, <<UC0100>>
+|Set Order Deadline
+a| 
+- #64 Check Order Deadline
+- #65 Test Deadline passed
+
+|#74
+|<<UC0210>> 
+|Modify/Cancel Order
+a| 
+- #77 Manage button availability (no longer visible after deadline)
+- #78 Send order change request
+- Change/Cancel user order
+- #79 Tests
+
+|#80
+|<<UC0110>> 
+|Subscription Order 
+a| 
+- #81 Create Subscription
+- #82 Register for subscription
+- #83 Subscription chooses meal automatically
+- #84 Tests
+
+|#85
+|<<UC0120>> 
+|Counter System
+a| 
+- #86 View for counter employee
+- #87 Scan RFID 
+- #88 Get user's order
+- #90 Confirm issued order
+- #91 Send issued message to server
+- #94 Late order
+- #89, 92, 93, 95 Tests
+
+|#99
+|<<UC0030>>, <<UC0140>>, <<UC0141>>, <<UC0400>>
+|Site administration
+a| 
+- Statistics view for administration
+- View orders
+- Export orders
+- View customer data
+
+|#100
+|<<UC0300>>, <<UC0310>>
+|Chip card
+a| 
+- Request new chip card
+- Send chip card
+
+|===
+
