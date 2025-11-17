@@ -32,7 +32,7 @@ class RegistrationFormValidationTest {
 	@Test
 	void validFormHasNoViolations() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("0123456789","Bob", "bob@example.com", "pw123", "pw123");
+		RegistrationForm form = new RegistrationForm("1234567890","Bob", "bob@example.com", "pw123", "pw123");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);
@@ -56,7 +56,7 @@ class RegistrationFormValidationTest {
 	@Test
 	void mismatchedPasswordsCauseViolation() {
 		// --- GIVEN ---
-		RegistrationForm form = new RegistrationForm("0123456789","Bob", "bob@example.com", "pw123", "pw12");
+		RegistrationForm form = new RegistrationForm("1234567890","Bob", "bob@example.com", "pw123", "pw12");
 
 		// --- WHEN ---
 		Set<ConstraintViolation<RegistrationForm>> violations = validator.validate(form);
