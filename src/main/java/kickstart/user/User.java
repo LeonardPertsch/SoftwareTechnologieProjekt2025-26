@@ -12,35 +12,58 @@ import org.springframework.util.Assert;
 import java.io.Serializable;
 import java.util.UUID;
 
+/**
+ * Represents an authenticated user in the system.
+ * Each user gets stored persistently in a {@link UserRepository} with a unique {@link UserIdentifier} as the key.
+ */
 @Entity
 public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 	private @EmbeddedId UserIdentifier id = new UserIdentifier();
 
+	// TODO: add user group (student, employee, lecturer, external)
+	// TODO: use firstName and lastName of Salespoint UserAccount instead of name String
 	@OneToOne
 	private UserAccount userAccount;
 	private String name;
 	private String cardID;
 
-
-	public User(){
-
-	}
-
-	//Damit die Tests nicht failen
+	/**
+	 * Creates a user from the given parameters without a card id.
+	 *
+	 * @param userAccount {@link UserAccount} that stores some of the user's data like password email, etc. Must not be {@literal  null}
+	 * @param name {@link String} containing the name of the user. Must not be {@literal  null}
+	 */
 	public User(UserAccount userAccount, String name) {
 		Assert.notNull(userAccount, "UserAccount must not be null!");
+		Assert.notNull(name, "name must not be null!");
+
 		this.userAccount = userAccount;
 		this.name = name;
 	}
 
+	/**
+	 * Creates a user from the given parameters.
+	 *
+	 * @param userAccount {@link UserAccount} that stores some of the user's data like password email, etc. Must not be {@literal  null}
+	 * @param name {@link String} on which the dish is served. Must not be {@literal  null}
+	 * @param cardID {@link String} containing the 10-digit card id for the user. Must not be {@literal  null}
+	 */
 	public User(UserAccount userAccount, String name, String cardID) {
 		Assert.notNull(userAccount, "UserAccount must not be null!");
+		Assert.notNull(name, "name must not be null!");
+		Assert.notNull(cardID, "cardID must not be null!");
+
 		this.userAccount = userAccount;
 		this.name = name;
 		this.cardID = cardID;
 	}
 
+	/**
+	 * Creates an unnamed user from the given parameters.
+	 *
+	 * @param userAccount {@link UserAccount} that stores some of the user's data like password email, etc. Must not be {@literal  null}
+	 */
 	public User(UserAccount userAccount) {
 		Assert.notNull(userAccount, "UserAccount must not be null");
 
@@ -49,7 +72,17 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.id = new UserIdentifier(UUID.randomUUID());
 	}
 
+	public User(){
 
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
 
 	public UserIdentifier getId() {
 		return id;
@@ -59,24 +92,69 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		return userAccount;
 	}
 
+	public String getCardID() {return cardID;}
+
+	/**
+	 * A unique identifier used as key for {@link User} objects in a {@link UserRepository}
+	 */
 	@Embeddable
 	public static final class UserIdentifier implements Identifier, Serializable {
 		private final UUID identifier;
 
-		UserIdentifier() {
+		/**
+		 * Initializes the identifier with a randomly generated {@link UUID}
+		 */
+		public UserIdentifier() {
 			this.identifier = UUID.randomUUID();
 		}
 
-		UserIdentifier(UUID identifier) {
+		/**
+		 * Initializes the identifier with a given {@link UUID}
+		 */
+		public UserIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
-	}
 
-	public String getName() {
-		return name;
-	}
+		/*
+		 * (non-Javadoc)
+		 * @see java.lang.Object#toString(java.lang.Object)
+		 */
+		@Override
+		public String toString() {
+			return identifier.toString();
+		}
 
-	public void setName(String name) {
-		this.name = name;
+		/*
+		 * (non-Javadoc)
+		 * @see java.lang.Object#hashCode()
+		 */
+		@Override
+		public int hashCode() {
+
+			final int prime = 31;
+			int result = 1;
+
+			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
+
+			return result;
+		}
+
+		/*
+		 * (non-Javadoc)
+		 * @see java.lang.Object#equals(java.lang.Object)
+		 */
+		@Override
+		public boolean equals(Object obj) {
+
+			if (obj == this) {
+				return true;
+			}
+
+			if (!(obj instanceof UserIdentifier that)) {
+				return false;
+			}
+
+			return this.identifier.equals(that.identifier);
+		}
 	}
 }
