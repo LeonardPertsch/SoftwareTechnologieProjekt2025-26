@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * A class used to automatically initialize the {@link UserRepository} with sample users.
+ */
 @Component
 @Order(10)
 public class UserDataInitializer implements DataInitializer {
@@ -19,6 +22,10 @@ public class UserDataInitializer implements DataInitializer {
 		this.userManagement = userManagement;
 	}
 
+	/**
+	 * Called on program start.
+	 * Initializes the {@link UserRepository} with some sample users.
+	 */
 	@Override
 	public void initialize() {
 		logger.info("Creating dummy users...");

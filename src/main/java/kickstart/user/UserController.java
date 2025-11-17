@@ -12,20 +12,37 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * Controls the program flow of user-focused (like registering) of the system.
+ */
 @Controller
 public class UserController {
 
 	private final UserManagement userManagement;
 	private final RegistrationCodeRepository registrationCodeRepository;
 
-
+	/**
+	 * Creates a new UserController with a given {@link UserManagement} and {@link RegistrationCodeRepository}.
+	 *
+	 * @param userManagement {@link UserManagement} that provides functionality for managing {@link User} objects. Must not be {@literal  null}
+	 * @param registrationCodeRepository {@link RegistrationCodeRepository} that stores {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
+	 */
 	UserController(UserManagement userManagement, RegistrationCodeRepository registrationCodeRepository) {
 		Assert.notNull(userManagement,"UserManagement must not be null!");
+		Assert.notNull(registrationCodeRepository,"registrationCodeRepository must not be null!");
 
 		this.userManagement = userManagement;
 		this.registrationCodeRepository = registrationCodeRepository;
 	}
 
+	/**
+	 * Handles new registrations.
+	 *
+	 * @param form {@link RegistrationForm} containing the data to create a new {@link User}
+	 * @param result {@link Errors} contains potential errors e.g. when the registration form contains invalid data
+	 * @param request {@link HttpServletRequest}
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PostMapping("/register")
 	String registerNew(@ModelAttribute("registrationForm") @Valid RegistrationForm form, Errors result, HttpServletRequest request) {
 
@@ -34,11 +51,9 @@ public class UserController {
 			return "register";
 		}
 
-
-
 		userManagement.createUser(form);
 
-		//Automatisches Einloggen nach Registrierung
+		// automatic login after registration
 		try{
 			request.login(form.getEmail(), form.getPassword());
 			return "redirect:/";
@@ -47,13 +62,13 @@ public class UserController {
 			result.reject("login.failed", "Automatic login has failed: " + exception.getMessage());
 			return "register";
 		}
-
-
 	}
 
+	/**
+	 * Returns the register template when the /register page is reached.
+	 */
 	@GetMapping("/register")
 	String register(Model model, RegistrationForm registrationForm) {
 		return "register";
 	}
-
 }

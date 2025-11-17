@@ -4,7 +4,9 @@ import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-
+/**
+ * A class used to automatically initialize the {@link RegistrationCodeRepository} with sample codes.
+ */
 @Component
 @Order(5)
 public class RegistrationCodeDataInitializer implements DataInitializer {
@@ -14,6 +16,10 @@ public class RegistrationCodeDataInitializer implements DataInitializer {
 		this.registrationCodeRepository = registrationCodeRepository;
 	}
 
+	/**
+	 * Called on program start.
+	 * Initializes the {@link RegistrationCodeRepository} with some sample codes.
+	 */
 	@Override
 	public void initialize() {
 
