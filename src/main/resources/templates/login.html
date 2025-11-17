@@ -95,7 +95,7 @@
         <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
-<h1>Login</h1>
+<h1 th:text="#{login.title}">Login</h1>
 
 <div class="card">
 
@@ -113,7 +113,7 @@
 
 
         <div class="input-group">
-            <label class="label"th:text="#{login.password}" for="password" >Password</label>
+            <label class="label"th:text="#{login.password}" for="password"  >Password</label>
             <input autocomplete="off" name="password" id="password" class="input" type="password">
             </div>
 
@@ -125,7 +125,7 @@
             </div>
 
             <div class="error__title" style="flex:1;">
-                <div class="error__list" style="margin:0; padding-left:1rem;">
+                <div class="error__list" style="margin:0; padding-left:1rem;" th:text="#{login.title}">
                     <div> Please try again!</div>
 
                 </div>
