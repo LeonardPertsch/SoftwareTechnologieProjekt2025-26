@@ -1,0 +1,88 @@
+= Protokoll Gruppe 29
+
+Treffen am 4.11.2025
+
+Ort:      MER/0E23/U +
+Beginn:   13:36 Uhr +
+Ende:     14:29 Uhr
+
+__Schriftführer:__ Leonard
+
+*Nächstes Treffen:* +
+11.11.2025, 13:30 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+- Gruppentreffen-Ablauf wurde geändert (Beginn 13:45 und 45min)
+- *Entwicklerdokumentation*:
+* Kopieren aus Pflichtenheft
+* Lösungsstrategien: Architektur mit Datenbanken, etc. darstellen
+* Verknüpfung zu Qualitätszielen,
+* Entwurfsentscheidungen (Design Pattern),
+* Laufzeitansicht (sequenzdiagramme komplexer User-Interaktionen)
+* Benutzeroberfläche (Dialoglandkarte, Flowchart, Übersicht von User-Flow, Navigationspunkte und wohin sie führen) → aktuell halten!
+* Wenn Feature nicht reinpasst - hinterfragen, ist Menüaufteilung sinnvoll?
+- idealerweise bis zum nächsten Meilenstein GUI-Prototyp erstellen (theoretisch erst bis zum übernächsten Meilenstein Pflicht)
+
+**Bis nächstes Treffen:**
+
+- Simon / Fahri:  Dialoglandkarte und Pflichtenheft
+- Gordian / Maria: Speiseplan
+- Iain / Leonard: Registrierung und Login
+
+**Kundengespräch:**
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+Noch kein abgeschlossener Sprint.
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#43 |Standard User Login     |In Review      |Alle Gruppenmitglieder
+
+|===
+
+
+
+== Aktueller Stand
+- *Pflichtenheft*
+* TopLevelArchitecture visuell übersichtlicher machen -> Pfeile zusammenfassen
+* Unterschied Student/Staff/Customers -> zusammenfassen
+* UseCase Diagramm benutzt include -> nochmal überdenken
+* Abobestellung offensichtlicher darstellen
+
+=== Von unserer Seite
+
+- Test Crashing Bytebuddy -> CI build fail
+- Feature Implementierung -> Zuerst Strukturüberlegung dann Implementierung
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#42 |First-Time Login & Profile Setup     |    Ein neuer Nutzer will sich das erste mal mit dem Registrierungscode anmelden   |Iain & Leonard               |Ready
+|#66 | View Menu & Place Order | Ein Nutzer will das Menu der Woche sehen und Essen bestellen |  Gordian & Maria | Ready
+|===

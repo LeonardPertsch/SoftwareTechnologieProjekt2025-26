@@ -177,6 +177,13 @@ JPA (Java Persistence API)
 |springframework.web|Web|The module used for building web applications. It provides the Model-View-Controller (MVC) architecture. @Controller and @GetMapping are part of this.
 |===
 
+
+==== User Interface
+[[user-interface]]
+image::models/analysis/dialog_landkarte.png[context diagram c4, 100%, 100%, pdfwidth=100%, title= "Dialog Map of the Videoshop", align=center]
+
+
+
 == Bausteinsicht
 * Package-Diagramm
 * Entwurfsklassendiagramme der einzelnen Packages
@@ -197,6 +204,7 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 |===
 
 == Laufzeitsicht
-* Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
+=== User
+image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 
