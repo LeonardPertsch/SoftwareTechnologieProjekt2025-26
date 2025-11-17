@@ -316,6 +316,13 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Cancels an existing {@link MenuOrder} for the current user.
+	 * Can only be called for users that are logged in.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
