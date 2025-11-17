@@ -1,5 +1,9 @@
-package kickstart.menu;
+package kickstart.orders;
 
+import kickstart.menu.Day;
+import kickstart.menu.Dish;
+import kickstart.menu.MenuEntry;
+import kickstart.menu.Week;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 import kickstart.user.User;
@@ -26,14 +30,14 @@ class MenuOrderTest {
 	}
 
 	@Test
-	void getDateDelegatesToEntryDate() {
+	void getServeDateDelegatesToEntryServeDate() {
 		Dish dish = new Dish("a", "b", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
 		Day day = new Day(2, new Week(LocalDate.now()));
 		MenuEntry entry = new MenuEntry(dish, day);
 
 		MenuOrder order = new MenuOrder(entry, new User());
 
-		assertThat(order.getDate()).isEqualTo(day.getDate());
+		assertThat(order.getServeDate()).isEqualTo(day.getDate());
 	}
 
 	@Test
