@@ -1,4 +1,4 @@
-package kickstart.customer;
+package kickstart.user;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;

@@ -1,4 +1,4 @@
-package kickstart.admin.RegistrationLetter;
+package kickstart.user.admin.RegistrationLetter;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

@@ -1,7 +1,6 @@
 package kickstart.user;
 
-import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
-import kickstart.customer.RegistrationForm;
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import jakarta.transaction.Transactional;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;

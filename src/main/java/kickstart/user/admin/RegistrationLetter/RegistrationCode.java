@@ -1,4 +1,4 @@
-package kickstart.admin.RegistrationLetter;
+package kickstart.user.admin.RegistrationLetter;
 
 
 

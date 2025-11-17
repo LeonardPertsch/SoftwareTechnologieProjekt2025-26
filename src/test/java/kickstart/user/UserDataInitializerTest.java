@@ -1,7 +1,6 @@
 package kickstart.user;
 
 import org.junit.jupiter.api.Test;
-import kickstart.customer.RegistrationForm;
 import org.mockito.ArgumentCaptor;
 
 import static org.mockito.Mockito.*;

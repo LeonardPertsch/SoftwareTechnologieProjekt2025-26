@@ -1,4 +1,4 @@
-package kickstart.customer;
+package kickstart.user;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotEmpty;

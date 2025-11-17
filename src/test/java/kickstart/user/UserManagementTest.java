@@ -1,8 +1,7 @@
 package kickstart.user;
 
-import kickstart.admin.RegistrationLetter.RegistrationCode;
-import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
-import kickstart.customer.RegistrationForm;
+import kickstart.user.admin.RegistrationLetter.RegistrationCode;
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;

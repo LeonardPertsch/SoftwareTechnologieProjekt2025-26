@@ -2,11 +2,10 @@ package kickstart.user;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
-import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import org.springframework.util.Assert;
 import org.springframework.ui.Model;
 import jakarta.validation.Valid;
-import kickstart.customer.RegistrationForm;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;

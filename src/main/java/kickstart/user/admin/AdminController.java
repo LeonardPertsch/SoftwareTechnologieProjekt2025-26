@@ -1,7 +1,7 @@
-package kickstart.admin;
+package kickstart.user.admin;
 
-import kickstart.admin.RegistrationLetter.RegistrationCodeRepository;
-import kickstart.admin.RegistrationLetter.RegistrationCodeService;
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeService;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -15,7 +15,7 @@ import org.springframework.ui.Model;
 @RequestMapping("/admin")
 public class AdminController {
 
-	private RegistrationCodeService registrationCodeService;
+	private final RegistrationCodeService registrationCodeService;
 	private final RegistrationCodeRepository repository;
 
 	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository) {

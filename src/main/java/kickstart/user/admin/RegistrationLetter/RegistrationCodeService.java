@@ -1,4 +1,4 @@
-package kickstart.admin.RegistrationLetter;
+package kickstart.user.admin.RegistrationLetter;
 import org.springframework.stereotype.Service;
 
 import java.util.Random;
