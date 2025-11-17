@@ -177,51 +177,17 @@ JPA (Java Persistence API)
 |springframework.web|Web|The module used for building web applications. It provides the Model-View-Controller (MVC) architecture. @Controller and @GetMapping are part of this.
 |===
 
-== Building block view
-=== Package-Diagramm
-image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
-=== Design Class diagrams of the packages
-==== User
-image::models/design/class_diagram_user.svg[alt="Class diagram for user package in UML", width=900]
-[options="header"]
-|=== 
-|Class/Enumeration |Description
-|User | represents an authenticated user in the system
-|UserIdentifier | unique identifier for each user object for storing them in a repository
-|UserRepository | Repository for persistently storing and retrieving every User object
-|RegistrationForm | Stores user inputed data from the registration and is used to create new Users
-|UserManagement | Provides functionality for managing users, mainly for creating new ones
-|userDataInitializer | Creates sample users on program startup that can be used for testing purposes
-|UserController | Controls the program flow of user-focused (like registering) part of the system.
-|UserViewData | Controller responsible for when a user wants to see its data (like name, email, ...)
-|RegistrationCode | unique 10-digit code created by the admin and needed for a user to register. It is equivalent to the user's RFID card id
-|RegistrationCodeRepository | persistently stores all registration codes
-|RegistrationCodeService | manages the registration codes. Is mainly used for creating new codes
-|registrationCodeDataInitializer | Creates sample registration codes on program startup that can be used for testing purposes
-|AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
-|===
-==== Menu
-image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
-[options="header"]
-|=== 
-|Class/Enumeration |Description
-|Dish | A meal with information like name, description, price, allergens, ...
-|DishIdentifier | unique identifier for each DishIdentifier object for storing them in a repository
-|DishRepository | Repository for persistently storing and retrieving every Dish object
-|Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
-|MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
-|MenuEntryIdentifier | unique identifier for each MenuEntry object for storing them in a repository
-|MenuEntryRepository | Repository for persistently storing and retrieving every MenuEntry object
-|Week | Class representing a date with the accuracy of weeks. Contains the calendar week and the week based year
-|Day | Represents a date with the accuracy of days. Contains a Week object and a week day specifying which day of the given week is represented
-|MenuForm | Stores user inputed data for creating a MenuEntry
-|MenuController | Controls the program flow for menu related parts of the program like creating/removing menu entries, changing the week of which the menu is currently looked at, ...
-|MenuManagement | Manages MenuEntry and Dish objects allowing to create, remove and retrieve them as well as managing the MenuStatus of the menu in each week
-|MenuStatus | status of a menu in a certain week. either: EMPTY, EDITING or POSTED
-|MenuDataInitializer | Creates sample Dishes and MenuEntries on program startup that can be used for testing purposes
-|===
-==== Order
-image::models/design/class_diagram_orders.svg[alt="Class diagram for order package in UML", width=900]
+
+==== User Interface
+[[user-interface]]
+image::models/analysis/dialog_landkarte.png[context diagram c4, 100%, 100%, pdfwidth=100%, title= "Dialog Map of the Videoshop", align=center]
+
+
+
+== Bausteinsicht
+* Package-Diagramm
+* Entwurfsklassendiagramme der einzelnen Packages
+
 [options="header"]
 |=== 
 |Class/Enumeration |Description
@@ -279,7 +245,8 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Menu Form              | canteen.menu.MenuForm
 |===
 
-== Runtime view
-* Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
+== Laufzeitsicht
+=== User
+image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 
