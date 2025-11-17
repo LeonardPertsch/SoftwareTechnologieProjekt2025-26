@@ -1008,12 +1008,63 @@ Each test case should be assigned an ID to allow for later referencing between d
 :Event: Event
 :Result: Expected Result
 
+
+
+[[AT0010]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0010>>
+|Use Case      |<<UC0010>>
+|{Pre}        a|The system has existing users.
+|{Event}      a|An unauthenticated user accesses the login screen, enters the credentials of an existing user of the system and presses "Login"
+
+- _Email:_ test@example.de
+- _Password:_ TestPassword
+
+|{Result}     a|
+- The user is now authenticated
+- The user is redirected to the home screen
+- The user has now access to every functionality, which are accessible to users with the role "User"
+|===
+
+[[AT0011]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0011>>
+|Use Case      |<<UC0011>>
+|{Pre}        a|An authenticated user is using the system
+|{Event}      a|The authenticated user presses "Logout"
+
+- _Email:_ test@example.de
+- _Password:_ TestPassword
+
+|{Result}     a|
+- The user is now unauthenticated
+- The user is redirected to the home screen
+- He loses all access to functionality only open to authenticated users or certain roles
+|===
+
+[[AT0019]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0019>>
+|Use Case      |<<UC0019>>
+|{Pre}        a|An admin is using the system. An unauthenticated and unregistered user has requested to register.
+|{Event}      a|The admin presses "Admin" in the navigation bar and enters the registration letter view.
+He issues a new registration letter.
+
+|{Result}     a|
+- A new 10-digit code and new password are created 
+- A new account is created
+- The user can register now with the send login information
+|===
+
 [[AT0020]]
 [cols="1h, 4"]
 |===
 |ID            |<<AT0020>>
 |Use Case      |<<UC0020>>
-|{Pre}        a|An unauthenticated user is using the system. There is no existing user with the entered credentials.
+|{Pre}        a|An unauthenticated user is using the system. The user has received the initial registration letter (an initial account exists).
 |{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
 
 - _Name:_ TestName
@@ -1024,20 +1075,285 @@ Each test case should be assigned an ID to allow for later referencing between d
 Finally, he presses "Submit" to send the information.
 
 |{Result}     a|
-- A new Customer with the provided data is created
-- It is possible to authenticate with the credentials of the created customer
+- The initial account is updated
+- It is possible to authenticate with the new credentials the customer has entered
 |===
 
 [[AT0021]]
 [cols="1h, 4"]
 |===
 |ID            |<<AT0021>>
-|Use Case      |<<UC0020>>
-|{Pre}        a|An unauthenticated user is using the system
-|{Event}      a|The unauthenticated user presses "Registrieren" in the navigation bar, enters no data and presses "Submit" to send the empty form.
+|Use Case      |<<UC0021>>
+|{Pre}        a|An unauthenticated user is using the system.
+|{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
+
+- _Name:_ TestName
+- _Email:_ test@example.de
+- _Password:_ TestPassword
+- _Card ID:_ 0123456789
+
+Finally, he presses "Submit" to send the information.
+
 |{Result}     a|
-- He cannot submit as the validation fails.
-- No user is created
+- An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
+|===
+
+[[AT0032]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0032>>
+|Use Case      |<<UC0032>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The authenticated user presses "Profile" in the navigation bar and clicks "ändern" next to the data he wants to change:
+
+- _Password:_ TestPassword is changed to Password.
+
+He confirms the password and submits.
+
+|{Result}     a|
+- The user's data is changed in the system
+- The user must use the new password for authentication from now on.
+|===
+
+[[AT0100]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0100>>
+|Use Case      |<<UC0100>>
+|{Pre}        a|The user is authenticated and the order deadline hasn't passed yet.
+|{Event}      a|The user presses "Menu" in the navigation bar and clicks on the order button next to a dish that still hasn't reached the order deadline.
+
+|{Result}     a|
+- The dish is ordered for that day 
+- all the other dishes for that day become locked for ordering (order button disappears) 
+- A cancel order button appears next to the ordered dish
+|===
+
+[[AT0101]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0101>>
+|Use Case      |<<UC0101>>
+|{Pre}        a|The user is authenticated and has placed orders.
+|{Event}      a|The user presses "Menu" in the navigation bar and clicks on the cancel order button next to a ordered dish.
+
+|{Result}     a|
+- The dish is removed from the orders of that user
+- if the deadline for ordering hasn't passed yet, the other dishes are open for ordering again
+|===
+
+[[AT0102]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0102>>
+|Use Case      |<<UC0102>>
+|{Pre}        a|Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
+|{Event}      a|
+The admin sees the request in an order request tab and accepts the request
+
+|{Result}     a|
+- The System registers the new order for the user
+- If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
+|===
+
+[[AT0103]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0103>>
+|Use Case      |<<UC0103>>
+|{Pre}        a|Authenticated user presses the request cancel order button that replaces the cancel order button after the ordering deadline for the ordered dish.
+|{Event}      a|
+The admin sees the request in an order request tab and accepts the request
+
+|{Result}     a|
+- The System removes the order for the user
+|===
+
+[[AT0109]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0109>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Authenticated user has not registered for subscription orders.
+|{Event}      a|
+Authenticated user presses the subscription order button.
+
+|{Result}     a|
+- The System registers the new subscription
+- After registration the system orders the first dish for each available day within the ordering deadline if there isn’t already a manual order for the day.
+
+|===
+
+[[AT0110]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0110>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Authenticated user has registered for subscription orders.
+|{Event}      a|
+A new menu is posted by the admin.
+
+|{Result}     a|
+- The first dish of each day is added to the orders of the user.
+|===
+
+[[AT0111]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0111>>
+|Use Case      |<<UC0111>>
+|{Pre}        a|Authenticated user has registered for subscription orders.
+|{Event}      a|
+Authenticated user presses the cancel subscription button
+
+|{Result}     a|
+- The system cancels the subscription.
+|===
+
+[[AT0120]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0120>>
+|Use Case      |<<UC0120>>
+|{Pre}        a|Authenticated user has a placed order for the day.
+|{Event}      a|
+- Authenticated user scans his chip card at the terminal.
+- The System checks if the chip card is valid and if the corresponding user has an order for that day.
+
+|{Result}     a|
+- The user can receive the food he has ordered
+- The order is marked in th system as "COMPLETED"
+|===
+
+[[AT0130]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0130>>
+|Use Case      |<<UC0130>>
+|{Pre}        a|Authenticated user has no placed order for the day.
+|{Event}      a|
+- Authenticated user scans his chip card at the terminal.
+-The System checks if the chip card is valid and if the corresponding user has no order for that day.
+- If the user has no order he is able to select a dish for that day to order
+
+|{Result}     a|
+- the order gets registered by the system with thee status "OPEN"
+- The user can receive the food he has just ordered which completes the order
+|===
+
+[[AT0140]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0140>>
+|Use Case      |<<UC0140>>
+|{Pre}        a|There are users with placed orders.
+|{Event}      a|
+- A kitchen staff opens the orders view
+
+|{Result}     a|
+- The system shows all open orders
+- the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
+
+|===
+
+[[AT0141]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0141>>
+|Use Case      |<<UC0141>>
+|{Pre}        a|An admin is using the system.
+|{Event}      a|
+An admin opens the orders view and clicks "Export orders".
+The Admin can select the desired month with the last month being the default selection.
+The "export" button is pressed.
+
+|{Result}     a|
+- a file containing the order list for the selected month in machine readable format is created and downloaded
+
+|===
+
+[[AT0200]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0200>>
+|Use Case      |<<UC0200>>
+|{Pre}        a|-
+|{Event}      a|The user presses "Menu" in the navigation bar.
+
+|{Result}     a|
+- The user is shown the menu of the current week with all the dishes available (2-4 dishes for every day).
+|===
+
+[[AT0209]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0209>>
+|Use Case      |<<UC0210>>
+|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
+|{Event}      a|An admin creates a new menu with 2-4 dishes for each day of the week, at least one of them vegetarian/vegan each day. The menu is posted by clicking on the green check mark.
+
+|{Result}     a|
+- The new menu is posted for the entered week
+|===
+
+[[AT0210]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0210>>
+|Use Case      |<<UC0210>>
+|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
+|{Event}      a|An admin creates a new menu with less/more than 2-4 dishes for each day of the week, and no vegetarian/vegan for each day. The admin clicks on the green check mark.
+
+|{Result}     a|
+- The new menu is not posted for the entered week, as it is not valid
+- The admin is shown an error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
+|===
+
+[[AT0211]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0211>>
+|Use Case      |<<UC0211>>
+|{Pre}        a|A menu has been created already for the desired week. An admin enters the menu view and clicks on the edit menu button.
+|{Event}      a|An admin edits a menu. It is still valid after the changes.
+
+|{Result}     a|
+- The edited menu is posted for the entered week
+- Placed orders are not changed
+- The subscription orders are _not_ activated
+|===
+
+[[AT0212]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0212>>
+|Use Case      |<<UC0212>>
+|{Pre}        a|A menu has been created already for the desired week. An admin enters the menu view and clicks on the edit menu button.
+|{Event}      a|An admin edits a menu. It is not valid after the changes.
+
+|{Result}     a|
+- The edited menu is not posted for the entered week
+- The admin is shown a corresponding error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
+- The old menu stays visible for users for the time being
+|===
+
+[[AT0400]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0400>>
+|Use Case      |<<UC0400>>
+|{Pre}        a|An admin is using the system. Orders exist.
+|{Event}      a|
+
+Admin selects menu point "View statistics"
+
+|{Result}     a|
+Is presented with an overview of all statistics, including:
+- an overview of monthly revenues and sales (optional: show which days have the most revenue)
+an evaluation of what food was ordered, when and by whom
+- number of orders in a week
+- a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
+
 |===
 
 [[Glossary]]
