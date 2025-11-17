@@ -1024,7 +1024,7 @@ Each test case should be assigned an ID to allow for later referencing between d
 |{Result}     a|
 - The user is now authenticated
 - The user is redirected to the home screen
-- The user has now access to every functionality, which are accessible to users with the role "User"
+- The user has now access to every functionality accessible to users with the role "User"
 |===
 
 [[AT0011]]
@@ -1034,9 +1034,6 @@ Each test case should be assigned an ID to allow for later referencing between d
 |Use Case      |<<UC0011>>
 |{Pre}        a|An authenticated user is using the system
 |{Event}      a|The authenticated user presses "Logout"
-
-- _Email:_ test@example.de
-- _Password:_ TestPassword
 
 |{Result}     a|
 - The user is now unauthenticated
