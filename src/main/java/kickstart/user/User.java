@@ -10,6 +10,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.springframework.util.Assert;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -130,13 +131,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		 */
 		@Override
 		public int hashCode() {
-
-			final int prime = 31;
-			int result = 1;
-
-			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
-
-			return result;
+			return Objects.hash(identifier);
 		}
 
 		/*

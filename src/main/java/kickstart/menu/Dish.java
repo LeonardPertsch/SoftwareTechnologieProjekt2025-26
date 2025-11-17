@@ -12,10 +12,7 @@ import javax.money.format.MonetaryAmountFormat;
 import javax.money.format.MonetaryFormats;
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -165,13 +162,7 @@ public class Dish extends AbstractAggregateRoot<Dish.DishIdentifier> {
 		 */
 		@Override
 		public int hashCode() {
-
-			final int prime = 31;
-			int result = 1;
-
-			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
-
-			return result;
+			return Objects.hash(identifier);
 		}
 
 		/*

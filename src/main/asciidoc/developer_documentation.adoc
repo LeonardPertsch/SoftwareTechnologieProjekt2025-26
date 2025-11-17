@@ -190,17 +190,59 @@ image::models/analysis/dialog_landkarte.png[context diagram c4, 100%, 100%, pdfw
 
 [options="header"]
 |=== 
-|Klasse/Enumeration |Description
-|... |...
+|Class/Enumeration |Description
+|MenuOrder |Represents an order of a specific MenuEntry by a User, also containing the date on which the order was created
+|MenuOrderIdentifier | unique identifier for each MenuOrder object for storing them in a repository
+|MenuOrderRepository |Repository for persistently storing and retrieving every MenuOrder object
+|OrderManagement |Manages orders e.g. providing functionality to create and removeg them
 |===
 
-=== Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
-_Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
+=== Traceability between Analysis- and Design Model
+_The following table shows the Forward- and Backward Traceability from the Analysis Model to the Design Model and vice versa._
 
 [options="header"]
 |===
-|Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
-|... |...
+|Class/Enumeration (Analysis Model) |Class/Enumeration (Design Model)
+|Canteen                | canteen.Application (not present in diagrams yet, only in code)
+|User                   | no class needed for representing unauthenticated users
+|Registered User        a| 
+- canteen.user.User
+- org.salespointframework.useraccount.UserAccount
+|Role                   | org.salespointframework.useraccount.Role
+|Customer               a| 
+- canteen.user.User
+- org.salespointframework.useraccount.UserAccount
+- with org.salespointframework.useraccount.Role = USER
+|Admin                  a|
+- canteen.user.User
+- org.salespointframework.useraccount.UserAccount
+- with org.salespointframework.useraccount.Role = ADMIN
+|Kitchen Staff          a| 
+- canteen.user.User
+- org.salespointframework.useraccount.UserAccount
+- with org.salespointframework.useraccount.Role = KITCHEN_STAFF
+|Card id                a| 
+- canteen.user.admin.registrationletter.registrationCode
+- java.lang.String
+|Dish                   | canteen.menu.Dish (using canteen.menu.DishIdentifier)
+|Dish Repository        | canteen.menu.DishRepository
+|Allergen               | canteen.menu.Allergens
+|Menu Entry             | canteen.menu.MenuEntry (using canteen.menu.MenuEntryIdentifier)
+|Menu Entry Repository  | canteen.menu.MenuEntryRepository
+|Menu                   | entry pair of canteen.menu.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
+|Menu Status            | canteen.menu.MenuStatus
+|Date                  a| 
+- java.time.LocalDate
+- canteen.menu.Day 
+- canteen.menu.Week
+|Order                  | canteen.orders.MenuOrder
+|Order Status           | not implemented yet
+|Orders                a| 
+- canteen.orders.OrderManagement
+- canteen.orders.MenuOrderRepository
+|Statistics             | not implemented yet
+|Subscription           | not implemented yet
+|Menu Form              | canteen.menu.MenuForm
 |===
 
 == Laufzeitsicht
