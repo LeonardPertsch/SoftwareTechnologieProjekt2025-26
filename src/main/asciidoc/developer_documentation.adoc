@@ -155,6 +155,8 @@ image::models/analysis/top_level_architecture.png[alt="Context diagram of Online
 ==== Design Patterns
 * Verwendete Muster
 Spring MVC
+[options="header"]
+|===
 |Architectural a|
 *Model-View-Controller (MVC) **	Used throughout the web layer.Model: MenuForm, Dish, MenuEntry carry data. View: Thymeleaf templates (implied by return strings like "menu" or "register"). Controller: MenuController and UserController handle HTTP requests (@GetMapping, @PostMapping) and update the Model.
 
@@ -187,6 +189,7 @@ Proxy
 Spring Data JPA
 
 * Benutzeroberfläche
+|===
 === Use of external frameworks
 
 [options="header"]

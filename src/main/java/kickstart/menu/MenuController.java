@@ -259,6 +259,7 @@ public class MenuController {
 			entry.getDish().fromForm(menuForm);
 			menuManagement.saveDish(entry.getDish());
 		}else if(action.equals("to_new")) {
+			orderManagement.findByOrder(entry).forEach(orderManagement::removeOrder);
 			menuManagement.removeEntry(entry);
 
 			Dish dish = menuForm.toDish();
