@@ -21,6 +21,8 @@ public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifi
 
 	private @EmbeddedId MenuOrderIdentifier id = new MenuOrderIdentifier();
 
+	//TODO: add order state as shown in analysis class diagram
+
 	@ManyToOne
 	@JoinColumn
 	private MenuEntry order;
