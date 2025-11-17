@@ -162,7 +162,7 @@ Spring MVC
 
 *Layered Architecture **The code is strictly divided into: 1. Presentation Layer: (MenuController, UserController) 2. Service/Business Layer: (MenuManagement, OrderManagement, UserManagement) 3. Persistence Layer: (DishRepository, MenuOrderRepository).
 
-|Creational a| 
+|Creational a|
 * Dependency Injection (DI) / IoC ** Spring manages the lifecycle of beans. Dependencies are injected via Constructor Injection. Example: MenuController receives MenuManagement via its constructor.
 
 * Singleton ** Service and Repository classes are instantiated once by the Spring Container and shared across the application. Example: MenuManagement, OrderManagement.
@@ -171,7 +171,7 @@ Spring MVC
 
 * Builder ** Used to construct complex formatting logic. Example: AmountFormatQueryBuilder in Dish.getPriceString().
 
-|Structural a| 
+|Structural a|
 * Data Transfer Object (DTO) ** Plain Java objects used to transfer data between the View (HTML form) and the Controller, decoupling the database entities from the UI. Example: MenuForm and RegistrationForm.
 
 * Repository ** Abstraction of the data access layer, hiding the details of JPA/SQL. Example: DishRepository extends CrudRepository<Dish, DishIdentifier>.
@@ -240,7 +240,7 @@ image::models/design/class_diagram_user.svg[alt="Class diagram for user package 
 ==== Menu
 image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
 [options="header"]
-|=== 
+|===
 |Class/Enumeration |Description
 |Dish | A meal with information like name, description, price, allergens, ...
 |DishIdentifier | unique identifier for each DishIdentifier object for storing them in a repository
@@ -261,14 +261,14 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 image::models/design/class_diagram_orders.svg[alt="Class diagram for order package in UML", width=900]
 
 [options="header"]
-|=== 
+|===
 
 |Class/Enumeration |Description
 |MenuOrder |Represents an order of a specific MenuEntry by a User, also containing the date on which the order was created
 |MenuOrderIdentifier | unique identifier for each MenuOrder object for storing them in a repository
 |MenuOrderRepository |Repository for persistently storing and retrieving every MenuOrder object
 |OrderManagement |Manages orders e.g. providing functionality to create and removeg them
-|=== 
+|===
 
 === Traceability between Analysis- and Design Model
 _The following table shows the Forward- and Backward Traceability from the Analysis Model to the Design Model and vice versa._
@@ -279,11 +279,11 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Class/Enumeration (Analysis Model) |Class/Enumeration (Design Model)
 |Canteen                | canteen.Application (not present in diagrams yet, only in code)
 |User                   | no class needed for representing unauthenticated users
-|Registered User        a| 
+|Registered User        a|
 - canteen.user.User
 - org.salespointframework.useraccount.UserAccount
 |Role                   | org.salespointframework.useraccount.Role
-|Customer               a| 
+|Customer               a|
 - canteen.user.User
 - org.salespointframework.useraccount.UserAccount
 - with org.salespointframework.useraccount.Role = USER
@@ -291,11 +291,11 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.user.User
 - org.salespointframework.useraccount.UserAccount
 - with org.salespointframework.useraccount.Role = ADMIN
-|Kitchen Staff          a| 
+|Kitchen Staff          a|
 - canteen.user.User
 - org.salespointframework.useraccount.UserAccount
 - with org.salespointframework.useraccount.Role = KITCHEN_STAFF
-|Card id                a| 
+|Card id                a|
 - canteen.user.admin.registrationletter.registrationCode
 - java.lang.String
 |Dish                   | canteen.menu.Dish (using canteen.menu.DishIdentifier)
@@ -305,13 +305,13 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Menu Entry Repository  | canteen.menu.MenuEntryRepository
 |Menu                   | entry pair of canteen.menu.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
 |Menu Status            | canteen.menu.MenuStatus
-|Date                  a| 
+|Date                  a|
 - java.time.LocalDate
-- canteen.menu.Day 
+- canteen.menu.Day
 - canteen.menu.Week
 |Order                  | canteen.orders.MenuOrder
 |Order Status           | not implemented yet
-|Orders                a| 
+|Orders                a|
 - canteen.orders.OrderManagement
 - canteen.orders.MenuOrderRepository
 |Statistics             | not implemented yet
@@ -324,5 +324,6 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 === Order
-image::models/analysis/Sequence Diagram0_0.jpg[sequence diagram order, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
+image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
+
 
