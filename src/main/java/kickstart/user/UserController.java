@@ -51,6 +51,11 @@ public class UserController {
 			return "register";
 		}
 
+		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
+			result.rejectValue("cardID", "register.invalid.cardID");
+			return "register";
+		}
+
 		userManagement.createUser(form);
 
 		// automatic login after registration
