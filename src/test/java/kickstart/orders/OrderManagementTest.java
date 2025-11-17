@@ -1,16 +1,18 @@
-package kickstart.menu;
+package kickstart.orders;
 
+import kickstart.menu.Day;
+import kickstart.menu.Dish;
+import kickstart.menu.MenuEntry;
+import kickstart.menu.Week;
 import kickstart.user.User;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.data.util.Streamable;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -67,13 +69,11 @@ class OrderManagementTest {
 	}
 
 	@Test
-	void addOrderThrowsIfSameDate() {
+	void addOrderThrowsIfSameServeDate() {
 		User user = new User();
 		MenuOrder newOrder = createOrder(user, 1);
 		MenuOrder existing = createOrder(user, 1);
 
-		// make same date
-//		when(existing.getDate()).thenReturn(newOrder.getDate());
 		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
 
 		assertThatThrownBy(() -> orderManagement.addOrder(newOrder))
@@ -86,9 +86,6 @@ class OrderManagementTest {
 	@Test
 	void removeOrderDeletesMatchingEntry() {
 		User user = new User();
-//		MenuOrder existing = createOrder(user, 1);
-//		MenuOrder target = createOrder(user, 1);
-
 		Dish dish = createDish();
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
