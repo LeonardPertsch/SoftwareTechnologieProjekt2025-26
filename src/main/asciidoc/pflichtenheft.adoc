@@ -1048,8 +1048,7 @@ which require a shared understanding among all stakeholders.
 
 Please also consult:
 - the list of <<actors, actors>>,
-- the list of <<Stakeholders, stakeholders>>,
-- and the <<classes_enumerations, domain model>>.
+- and the list of <<Stakeholders, stakeholders>>
 
 NOTE: Even frequently used terms can cause misunderstandings if they originate from 
 different domains (canteen management, IT, customer service).  
