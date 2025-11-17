@@ -28,14 +28,13 @@ public class UserController {
 
 	@PostMapping("/register")
 	String registerNew(@ModelAttribute("registrationForm") @Valid RegistrationForm form, Errors result, HttpServletRequest request) {
+
+		Assert.notNull(form, "Registration form must not be null!");
 		if(result.hasErrors()) {
 			return "register";
 		}
 
-		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
-			result.rejectValue("cardID", "register.invalid.cardID");
-			return "register";
-		}
+
 
 		userManagement.createUser(form);
 

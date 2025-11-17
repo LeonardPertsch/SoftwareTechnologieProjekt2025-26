@@ -31,7 +31,10 @@ public class RegistrationForm {
 	//2 mal passwort eingeben und muss übereinstimmen
 	@AssertTrue(message = "Die Passwörter stimmen nicht überein.")
 	public boolean isPasswordMatching() {
-		return password != null && password.equals(passwordCheck);
+		if (password == null) return false;
+		if (passwordCheck == null) return true;
+
+		return password.equals(passwordCheck);
 	}
 
 	public String getPasswordCheck() {

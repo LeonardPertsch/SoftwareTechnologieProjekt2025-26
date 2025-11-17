@@ -54,7 +54,7 @@ class UserViewDataTest {
 		Model model = new ConcurrentModel();
 		var result = controller.ud(Optional.of(account), model);
 
-		assertThat(result).isEqualTo("ud");
+		assertThat(result).isEqualTo("userdata");
 		assertThat(model.getAttribute("user")).isEqualTo(user);
 	}
 }

@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Manages the {@link MenuOrder} objects providing functionality to add, and delete them as well as retrieve them from their repository.
  */
-@Service
+@Service("ordersOrderManagement")
 @Transactional
 public class OrderManagement {
 	private final MenuOrderRepository orderRepository;

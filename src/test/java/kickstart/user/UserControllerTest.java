@@ -1,5 +1,7 @@
 package kickstart.user;
 
+import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
+import kickstart.user.RegistrationForm;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -12,6 +14,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 
 @WebMvcTest(
 	controllers = UserController.class,
@@ -28,6 +31,9 @@ public class UserControllerTest {
 
 	@MockBean
 	UserManagement userManagement;
+
+	@MockBean
+	RegistrationCodeRepository registrationCodeRepository;
 
 	@Test
 	void getRegisterReturnsRegisterView () throws Exception {
@@ -47,6 +53,7 @@ public class UserControllerTest {
 		form.setName("TestName");
 		form.setEmail("Test@test.de");
 		form.setPassword("TestPassword");
+		form.setPasswordCheck("TestPassword");
 		when(userManagement.createUser(any(RegistrationForm.class))).thenReturn(null);
 
 		// WHEN + THEN
@@ -55,7 +62,8 @@ public class UserControllerTest {
 					.param("name", form.getName())
 					.param("email", form.getEmail())
 					.param("password", form.getPassword())
-					.param("cardID", "12345")
+					.param("passwordCheck", form.getPasswordCheck())
+					.param("cardID", "1234567890")
 			)
 			.andExpect(status().isOk())
 			.andExpect(view().name("register"));
