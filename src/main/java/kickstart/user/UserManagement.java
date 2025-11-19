@@ -10,17 +10,28 @@ import org.salespointframework.useraccount.UserAccountManagement;
 
 import java.util.Optional;
 
+/**
+ * Manages {@link User} objects, providing functionality to create new users with different roles
+ */
 @Service
 @Transactional
 public class UserManagement {
 
 	public static final Role USER_ROLE = Role.of("USER");
+	public static final Role KITCHEN_STAFF_ROLE = Role.of("KITCHEN_STAFF");
 	public static final Role ADMIN_ROLE = Role.of("ADMIN");
 
 	private final UserAccountManagement userAccountManagement;
 	private final UserRepository userRepository;
 	private final RegistrationCodeRepository registrationCodeRepository;
 
+	/**
+	 * Creates a UserManagement object.
+	 *
+	 * @param userRepository {@link UserRepository} storing the users
+	 * @param userAccountManagement {@link UserAccountManagement} providing management functions for {@link UserAccount} objects
+	 * @param registrationCodeRepository {@link RegistrationCodeRepository} storing registration codes(equivalent to card ids) for registering new users
+	 */
 	UserManagement(
 		UserRepository userRepository,
 		UserAccountManagement userAccountManagement,
@@ -31,11 +42,20 @@ public class UserManagement {
 		this.registrationCodeRepository = registrationCodeRepository;
 	}
 
-	//keine wirkliche Bedeutung gerade, brauchte es aber mal zur absicherung
+	/**
+	 * @param email {@link String} containing an email address for which the corresponding user should be found
+	 * @return true, if a user with that email address exists. false, if no user with that email exists
+	 */
 	public boolean existsByEmail(String email) {
 		return userAccountManagement.findByUsername(email).isPresent();
 	}
 
+	/**
+	 * Creates a new {@link User} with the USER role from a {@link RegistrationForm}.
+	 *
+	 * @param form {@link RegistrationForm} containing all relevant data for creating the user
+	 * @return the created {@link User} object
+	 */
 	public User createUser(RegistrationForm form) {
 
 		var password = Password.UnencryptedPassword.of(form.getPassword());
@@ -45,12 +65,36 @@ public class UserManagement {
 		return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
 	}
 
+	/**
+	 * Creates a new {@link User} with the ADMIN role from a {@link RegistrationForm}.
+	 *
+	 * @param form {@link RegistrationForm} containing all relevant data for creating the user
+	 * @return the created admin {@link User} object
+	 */
 	public User createAdmin(RegistrationForm form) {
 		var password = Password.UnencryptedPassword.of(form.getPassword());
 		var userAccount = userAccountManagement.create(form.getEmail(), password, ADMIN_ROLE);
 		return userRepository.save(new User(userAccount, form.getName()));
 	}
 
+	/**
+	 * Creates a new {@link User} with the KITCHEN_STAFF role from a {@link RegistrationForm}.
+	 *
+	 * @param form {@link RegistrationForm} containing all relevant data for creating the user
+	 * @return the created kitchen staff {@link User} object
+	 */
+	public User createKitchenStaff(RegistrationForm form) {
+		var password = Password.UnencryptedPassword.of(form.getPassword());
+		var userAccount = userAccountManagement.create(form.getEmail(), password, KITCHEN_STAFF_ROLE);
+		return userRepository.save(new User(userAccount, form.getName()));
+	}
+
+	/**
+	 * Returns the corresponding {@link User} to the given {@link UserAccount} if one exists.
+	 *
+	 * @param userAccount {@link UserAccount} for which the corresponding {@link User} should be found
+	 * @return {@link Optional} of type {@link User} containing the user if a user has been found for the userAccount
+	 */
 	public Optional<User> findUser(UserAccount userAccount) {
 		return userRepository.findByUserAccount(userAccount);
 	}

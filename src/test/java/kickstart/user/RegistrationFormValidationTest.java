@@ -66,7 +66,7 @@ class RegistrationFormValidationTest {
 		ConstraintViolation<RegistrationForm> violation = violations.iterator().next();
 
 		assertThat(violation.getPropertyPath().toString()).isEqualTo("passwordMatching");
-		assertThat(violation.getMessage()).isEqualTo("Die Passwörter stimmen nicht überein.");
+		assertThat(violation.getMessage()).isEqualTo("The passwords don't match.");
 
 	}
 }

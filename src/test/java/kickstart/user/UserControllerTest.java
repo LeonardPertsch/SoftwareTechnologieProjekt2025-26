@@ -48,6 +48,7 @@ public class UserControllerTest {
 
 	@Test
 	void postRegistrationCreatesUserAndRedirects ()  throws Exception {
+		when(registrationCodeRepository.existsByCode(anyString())).thenReturn(true);
 		// GIVEN
 		var form = new RegistrationForm();
 		form.setName("TestName");
