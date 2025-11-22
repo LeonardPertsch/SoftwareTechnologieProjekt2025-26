@@ -1,8 +1,10 @@
 package kickstart.user;
 
+import jakarta.validation.Valid;
 import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import jakarta.transaction.Transactional;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.stereotype.Service;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
@@ -97,6 +99,14 @@ public class UserManagement {
 	 */
 	public Optional<User> findUser(UserAccount userAccount) {
 		return userRepository.findByUserAccount(userAccount);
+	}
+
+	public void changeUserPassword(@Valid ChangePasswordForm form, @LoggedIn Optional<UserAccount> account) {
+		if(account.isPresent()) {
+			var newPassword = Password.UnencryptedPassword.of(form.getNewPassword());
+			userAccountManagement.changePassword(account.get(), newPassword);
+		}
+
 	}
 
 }
