@@ -2,8 +2,7 @@ package kickstart.menu;
 
 import jakarta.validation.Valid;
 import kickstart.orders.MenuOrder;
-import kickstart.orders.OrderManagement;
-import kickstart.user.User;
+import kickstart.orders.MenuOrderManagement;
 import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -24,14 +23,14 @@ public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final UserManagement userManagement;
-	private final OrderManagement orderManagement;
+	private final MenuOrderManagement orderManagement;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, UserManagement userManagement, OrderManagement orderManagement) {
+	MenuController(MenuManagement menuManagement, UserManagement userManagement, MenuOrderManagement orderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		if(userManagement == null) throw new NullPointerException("Failed to create MenuController. userManagement must not be null");
 		if(orderManagement == null) throw new NullPointerException("Failed to create MenuController. orderManagement must not be null");
@@ -119,16 +118,12 @@ public class MenuController {
 		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
 
 		if(userAccount.isPresent()) {
-			Optional<User> user = userManagement.findUser(userAccount.get());
+			for(int i = 0; i < days.length; i++){
+				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
 
-			if(user.isPresent()) {
-				for(int i = 0; i < days.length; i++){
-					ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
-
-					for(MenuEntry entry : entries){
-						if(orderManagement.hasOrdered(user.get(), entry)){
-							orderedEntries.set(i, entry.getId());
-						}
+				for(MenuEntry entry : entries){
+					if(orderManagement.hasOrdered(userAccount.get(), entry)){
+						orderedEntries.set(i, entry.getId());
 					}
 				}
 			}
@@ -239,7 +234,7 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
-		orderManagement.findByOrder(entry).forEach(orderManagement::removeOrder);
+		orderManagement.findBy(entry).forEach(order -> { orderManagement.cancelOrder(order, "entry removed"); });
 
 		menuManagement.removeEntry(entry);
 
@@ -303,14 +298,10 @@ public class MenuController {
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 
 		userAccount.map(account -> {
-
-			Optional<User> user = userManagement.findUser(userAccount.get());
-			user.ifPresent(value -> {
-				MenuOrder menuOrder = new MenuOrder(entry, value);
-				try {
-					orderManagement.addOrder(menuOrder);
-				}catch(IllegalArgumentException ignored){}
-			});
+			MenuOrder menuOrder = new MenuOrder(entry, account);
+			try {
+				orderManagement.save(menuOrder);
+			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
 		});
 		return "redirect:/menu";
@@ -328,13 +319,10 @@ public class MenuController {
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 
 		userAccount.map(account -> {
-			Optional<User> user = userManagement.findUser(userAccount.get());
-			user.ifPresent(value -> {
-				MenuOrder menuOrder = new MenuOrder(entry, value);
-				try {
-					orderManagement.removeOrder(menuOrder);
-				}catch(IllegalArgumentException ignored){}
-			});
+			MenuOrder menuOrder = new MenuOrder(entry, account);
+			try {
+				orderManagement.cancelOrder(menuOrder, "Cancelled by user");
+			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
 		});
 		return "redirect:/menu";

@@ -20,12 +20,12 @@ import static org.mockito.Mockito.*;
 class OrderManagementTest {
 
 	private MenuOrderRepository repo;
-	private OrderManagement orderManagement;
+	private MenuOrderManagement orderManagement;
 
 	@BeforeEach
 	void setup() {
 		repo = mock(MenuOrderRepository.class);
-		orderManagement = new OrderManagement(repo);
+		orderManagement = new MenuOrderManagement(repo);
 	}
 
 	private Dish createDish() {

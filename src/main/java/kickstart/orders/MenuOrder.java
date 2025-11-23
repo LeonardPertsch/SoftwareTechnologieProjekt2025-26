@@ -3,9 +3,9 @@ package kickstart.orders;
 import jakarta.persistence.*;
 import kickstart.menu.Dish;
 import kickstart.menu.MenuEntry;
-import kickstart.user.User;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -13,8 +13,8 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * Represents an order of a {@link MenuEntry} from a {@link  User}.
- * Stores the {@link MenuEntry}, {@link  User} and time at which the order was created.
+ * Represents an order of a {@link MenuEntry} from a {@link  UserAccount}.
+ * Stores the {@link MenuEntry}, {@link  UserAccount} and time at which the order was created.
  */
 @Entity
 public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifier> {
@@ -32,15 +32,15 @@ public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifi
 
 	@ManyToOne
 	@JoinColumn
-	private User user;
+	private UserAccount user;
 
 	/**
 	 * Creates a menu MenuOrder from the given parameters.
 	 *
 	 * @param order {@link MenuEntry} containing the {@link Dish} that is ordered. Must not be {@literal  null}
-	 * @param user {@link User} user that ordered the dish. Must not be {@literal  null}
+	 * @param user {@link UserAccount} user that ordered the dish. Must not be {@literal  null}
 	 */
-	public MenuOrder(MenuEntry order, User user) {
+	public MenuOrder(MenuEntry order, UserAccount user) {
 		if(order == null) throw new NullPointerException("Failed to create menu order. order must not be null.");
 		if(user == null) throw new NullPointerException("Failed to create menu order. user must not be null.");
 
@@ -51,11 +51,11 @@ public class MenuOrder extends AbstractAggregateRoot<MenuOrder.MenuOrderIdentifi
 
 	public MenuOrder() {}
 
-	public User getUser() {
+	public UserAccount getUser() {
 		return user;
 	}
 
-	public void setUser(User user) {
+	public void setUser(UserAccount user) {
 		this.user = user;
 	}
 

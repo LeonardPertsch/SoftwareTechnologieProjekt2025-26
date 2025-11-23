@@ -1,8 +1,8 @@
 package kickstart.orders;
 
 import kickstart.menu.MenuEntry;
-import kickstart.user.User;
 import org.jetbrains.annotations.NotNull;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 
@@ -19,13 +19,13 @@ public interface MenuOrderRepository extends CrudRepository<MenuOrder, MenuOrder
 	Streamable<MenuOrder> findAll();
 
 	/**
-	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} from a certain {@link User}.
+	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} from a certain {@link UserAccount}.
 	 *
-	 * @param user {@link User} from which all orders should be returned.
+	 * @param user {@link UserAccount} from which all orders should be returned.
 	 *
-	 * @return {@link Streamable} of all {@link MenuOrder} objects linked to the given {@link User}
+	 * @return {@link Streamable} of all {@link MenuOrder} objects linked to the given {@link UserAccount}
 	 */
-	Streamable<MenuOrder> findByUser(User user);
+	Streamable<MenuOrder> findByUser(UserAccount user);
 
 	/**
 	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} for a certain {@link MenuEntry}.

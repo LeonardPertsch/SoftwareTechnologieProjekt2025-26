@@ -1,6 +1,6 @@
 package kickstart.menu;
 
-import kickstart.orders.OrderManagement;
+import kickstart.orders.MenuOrderManagement;
 import kickstart.user.User;
 import kickstart.user.UserManagement;
 import org.junit.jupiter.api.Test;
@@ -20,7 +20,7 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	UserManagement userManagement = mock(UserManagement.class);
-	OrderManagement orderManagement = mock(OrderManagement.class);
+	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 
 	MenuController controller = new MenuController(menuManagement, userManagement, orderManagement);
 
