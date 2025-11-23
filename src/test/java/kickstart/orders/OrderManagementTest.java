@@ -8,6 +8,7 @@ import kickstart.user.User;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.salespointframework.order.OrderManagement;
 import org.springframework.data.util.Streamable;
 
 import java.math.BigDecimal;
@@ -24,8 +25,8 @@ class OrderManagementTest {
 
 	@BeforeEach
 	void setup() {
-		repo = mock(MenuOrderRepository.class);
-		orderManagement = new MenuOrderManagement(repo);
+		orderManagement = mock(MenuOrderManagement.class);
+		repo = orderManagement.getRepository();
 	}
 
 	private Dish createDish() {
@@ -35,7 +36,7 @@ class OrderManagementTest {
 	private MenuOrder createOrder(User user, int dayIndex) {
 		Dish dish = createDish();
 		MenuEntry entry = new MenuEntry(dish, new Day(dayIndex, new Week(LocalDate.now())));
-		return new MenuOrder(entry, user);
+		return new MenuOrder(user.getUserAccount(), entry);
 	}
 
 	@Test
@@ -43,9 +44,9 @@ class OrderManagementTest {
 		User user = new User();
 		MenuOrder order = createOrder(user, 1);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.empty());
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.empty());
 
-		orderManagement.addOrder(order);
+		orderManagement.save(order);
 
 		verify(repo).save(order);
 	}
@@ -56,12 +57,12 @@ class OrderManagementTest {
 		Dish dish = createDish();
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
-		MenuOrder newOrder = new MenuOrder(entry, user);
-		MenuOrder existing = new MenuOrder(entry, user);
+		MenuOrder newOrder = new MenuOrder(user.getUserAccount(), entry);
+		MenuOrder existing = new MenuOrder(user.getUserAccount(), entry);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(existing));
 
-		assertThatThrownBy(() -> orderManagement.addOrder(newOrder))
+		assertThatThrownBy(() -> orderManagement.save(newOrder))
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessageContaining("already exists");
 
@@ -74,9 +75,9 @@ class OrderManagementTest {
 		MenuOrder newOrder = createOrder(user, 1);
 		MenuOrder existing = createOrder(user, 1);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(existing));
 
-		assertThatThrownBy(() -> orderManagement.addOrder(newOrder))
+		assertThatThrownBy(() -> orderManagement.save(newOrder))
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessageContaining("date");
 
@@ -89,12 +90,12 @@ class OrderManagementTest {
 		Dish dish = createDish();
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
-		MenuOrder existing = new MenuOrder(entry, user);
-		MenuOrder target = new MenuOrder(entry, user);
+		MenuOrder existing = new MenuOrder(user.getUserAccount(), entry);
+		MenuOrder target = new MenuOrder(user.getUserAccount(), entry);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(existing));
 
-		orderManagement.removeOrder(target);
+		orderManagement.delete(target);
 
 		verify(repo).delete(existing);
 	}
@@ -105,9 +106,9 @@ class OrderManagementTest {
 		MenuOrder target = createOrder(user, 1);
 		MenuOrder other = createOrder(user, 2);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(other));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(other));
 
-		orderManagement.removeOrder(target);
+		orderManagement.delete(target);
 
 		verify(repo, never()).delete(any());
 	}
@@ -117,9 +118,9 @@ class OrderManagementTest {
 		User user = new User();
 		MenuOrder existing = createOrder(user, 1);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(existing));
 
-		boolean result = orderManagement.hasOrdered(user, existing.getOrder());
+		boolean result = orderManagement.hasOrdered(user.getUserAccount(), existing.getOrder());
 
 		assertThat(result).isTrue();
 	}
@@ -130,9 +131,9 @@ class OrderManagementTest {
 		MenuOrder existing = createOrder(user, 1);
 		MenuOrder lookup = createOrder(user, 2);
 
-		when(repo.findByUser(user)).thenReturn(Streamable.of(existing));
+		when(orderManagement.findBy(user.getUserAccount())).thenReturn(Streamable.of(existing));
 
-		boolean result = orderManagement.hasOrdered(user, lookup.getOrder());
+		boolean result = orderManagement.hasOrdered(user.getUserAccount(), lookup.getOrder());
 
 		assertThat(result).isFalse();
 	}

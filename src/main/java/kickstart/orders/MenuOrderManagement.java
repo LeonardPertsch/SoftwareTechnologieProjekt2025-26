@@ -21,7 +21,6 @@ import java.util.Optional;
  * Manages the {@link MenuOrder} objects providing functionality to add, and delete them as well as retrieve them from their repository.
  */
 @Service
-@Transactional
 public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 	private final MenuOrderRepository orderRepository;
 	private final OrderManagement<MenuOrder> orderManagement;
@@ -61,6 +60,10 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 
 	public MenuOrder getOpenOrder(UserAccount user, MenuEntry menuEntry){
 		return orderManagement.findBy(user).filter(order -> order.getOrder().equals(menuEntry) && order.isOpen()).stream().findFirst().orElse(null);
+	}
+
+	public MenuOrderRepository getRepository() {
+		return orderRepository;
 	}
 
 	@Override

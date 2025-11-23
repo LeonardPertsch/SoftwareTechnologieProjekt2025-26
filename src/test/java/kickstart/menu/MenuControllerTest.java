@@ -1,9 +1,11 @@
 package kickstart.menu;
 
+import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
 import kickstart.user.User;
 import kickstart.user.UserManagement;
 import org.junit.jupiter.api.Test;
+import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
@@ -22,7 +24,7 @@ class MenuControllerTest {
 	UserManagement userManagement = mock(UserManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 
-	MenuController controller = new MenuController(menuManagement, userManagement, orderManagement);
+	MenuController controller = new MenuController(menuManagement, orderManagement);
 
 	@Test
 	void getMenuRedirectsToCurrentWeek() {
@@ -143,7 +145,7 @@ class MenuControllerTest {
 		var result = controller.orderDish(entry, Optional.of(acc));
 
 		assertThat(result).isEqualTo("redirect:/menu");
-		verify(orderManagement).addOrder(any());
+		verify(orderManagement).save(any());
 	}
 
 	@Test
@@ -154,9 +156,10 @@ class MenuControllerTest {
 
 		when(userManagement.findUser(acc)).thenReturn(Optional.of(user));
 
+		controller.orderDish(entry, Optional.of(acc));
 		var result = controller.cancelOrder(entry, Optional.of(acc));
 
 		assertThat(result).isEqualTo("redirect:/menu");
-		verify(orderManagement).removeOrder(any());
+		verify(orderManagement).delete(any());
 	}
 }

@@ -31,13 +31,12 @@ public class MenuController {
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, OrderManagement<MenuOrder> orderManagement, MenuOrderRepository orderRepository) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
-		if(orderManagement == null) throw new NullPointerException("Failed to create MenuController. orderManagement must not be null");
-		if(orderRepository == null) throw new NullPointerException("Failed to create MenuController. orderRepository must not be null");
+		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
 
 		this.menuManagement = menuManagement;
-		this.menuOrderManagement = new MenuOrderManagement(orderRepository, orderManagement);
+		this.menuOrderManagement = menuOrderManagement;
 	}
 
 	/**
@@ -301,7 +300,6 @@ public class MenuController {
 			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
 				menuOrderManagement.save(menuOrder);
-				System.out.println(menuOrderManagement.findBy(account).stream().toList().size());
 			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
 		});
@@ -322,8 +320,7 @@ public class MenuController {
 			MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account, entry);
 			if(menuOrder != null) {
 				try {
-					menuOrderManagement.cancelOrder(menuOrder, "Cancelled by user");
-					System.out.println(menuOrderManagement.findBy(account).stream().toList().size());
+					menuOrderManagement.delete(menuOrder);
 				} catch (IllegalArgumentException ignored) {
 				}
 			}

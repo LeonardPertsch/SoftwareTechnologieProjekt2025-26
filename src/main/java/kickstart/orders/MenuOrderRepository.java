@@ -20,15 +20,6 @@ public interface MenuOrderRepository extends CrudRepository<MenuOrder, Order.Ord
 	@Override
 	Streamable<MenuOrder> findAll();
 
-//	/**
-//	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} from a certain {@link UserAccount}.
-//	 *
-//	 * @param user {@link UserAccount} from which all orders should be returned.
-//	 *
-//	 * @return {@link Streamable} of all {@link MenuOrder} objects linked to the given {@link UserAccount}
-//	 */
-//	Streamable<MenuOrder> findByUser(UserAccount user);
-
 	/**
 	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} for a certain {@link MenuEntry}.
 	 *
