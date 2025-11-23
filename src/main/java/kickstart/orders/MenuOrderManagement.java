@@ -3,76 +3,38 @@ package kickstart.orders;
 import jakarta.transaction.Transactional;
 import kickstart.menu.MenuEntry;
 import kickstart.user.User;
+import org.jetbrains.annotations.NotNull;
+import org.salespointframework.order.Order;
+import org.salespointframework.order.OrderCompletionFailure;
 import org.salespointframework.order.OrderManagement;
+import org.salespointframework.order.OrderStatus;
+import org.salespointframework.time.Interval;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 /**
  * Manages the {@link MenuOrder} objects providing functionality to add, and delete them as well as retrieve them from their repository.
  */
-@Service("ordersOrderManagement")
+@Service
 @Transactional
-public abstract class MenuOrderManagement implements OrderManagement<MenuOrder> {
+public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 	private final MenuOrderRepository orderRepository;
+	private final OrderManagement<MenuOrder> orderManagement;
 
 	/**
 	 * Creates a OrderManagement object with a {@link MenuOrderRepository} as parameter.
 	 *
 	 * @param orderRepository {@link MenuOrderRepository} persistently storing {@link MenuOrder} objects. Must not be {@literal  null}
 	 */
-	MenuOrderManagement(MenuOrderRepository orderRepository) {
+	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement) {
 		this.orderRepository = orderRepository;
+		this.orderManagement = orderManagement;
 	}
-
-//	/**
-//	 * Adds a new {@link MenuOrder} to the {@link MenuOrderRepository}.
-//	 *
-//	 * @param order {@link MenuOrder} that should be saved. Must not be {@literal  null}
-//	 *
-//	 * @throws IllegalArgumentException if there is already an order by the user for the same {@link MenuEntry} or if there already is an order by the user on the same day.
-//	 */
-//	public void addOrder(MenuOrder order) {
-//		Assert.notNull(orderRepository, "MenuEntryRepository must not be null!");
-//		Assert.notNull(order, "order must not be null!");
-//
-//		for (MenuOrder userOrders: orderRepository.findByUser(order.getUser())){
-//			if(userOrders.getOrder().hasId(order.getOrder().getId())){
-//				throw new IllegalArgumentException("Order already exists");
-//			}
-//			else if(userOrders.getServeDate().isEqual(order.getServeDate())){
-//				throw new IllegalArgumentException("There is already an order placed for this date.");
-//			}
-//		}
-//		orderRepository.save(order);
-//	}
-
-//	/**
-//	 * Removes a {@link MenuOrder} from the {@link MenuOrderRepository} if a menu entry with the same {@link MenuOrder.MenuOrderIdentifier} exists in there.
-//	 *
-//	 * @param order {@link MenuOrder} that should be removed. Can be {@literal  null} in which case nothing happens.
-//	 */
-//	public void removeOrder(MenuOrder order) {
-//		if(order == null) return;
-//
-//		for (MenuOrder orders : orderRepository.findByUser(order.getUser())) {
-//			if (orders.getOrder().hasId(order.getOrder().getId())){
-//				orderRepository.delete(orders);
-//				break;
-//			}
-//		}
-//	}
-
-//	/**
-//	 * Returns a {@link Streamable} of all {@link MenuOrder} objects in the {@link MenuOrderRepository} from a certain {@link UserAccount}.
-//	 *
-//	 * @param user {@link UserAccount} from which all orders should be returned.
-//	 *
-//	 * @return {@link Streamable} of all {@link MenuOrder} objects linked to the given {@link User}
-//	 */
-//	public List<MenuOrder> getUserOrders(UserAccount user) {
-//		return orderRepository.findByUser(user).toList();
-//	}
 
 	/**
 	 * Returns a {@link Streamable} of {@link MenuOrder} containing all menu orders in the {@link MenuOrderRepository} with the given {@link MenuEntry} as the order.
@@ -92,8 +54,72 @@ public abstract class MenuOrderManagement implements OrderManagement<MenuOrder> 
 	 * @return true, if the user has ordered the entry. false, if the user hasn't ordered the entry.
 	 */
 	public boolean hasOrdered(UserAccount user, MenuEntry menuEntry) {
-		var orders = orderRepository.findByUser(user);
+		var orders = orderManagement.findBy(user);
 
-		return orders.stream().anyMatch(order -> order.getOrder().equals(menuEntry));
+		return orders.stream().anyMatch(order -> order.getOrder().equals(menuEntry) && order.isOpen());
+	}
+
+	public MenuOrder getOpenOrder(UserAccount user, MenuEntry menuEntry){
+		return orderManagement.findBy(user).filter(order -> order.getOrder().equals(menuEntry) && order.isOpen()).stream().findFirst().orElse(null);
+	}
+
+	@Override
+	public MenuOrder save(MenuOrder order) {
+		return orderRepository.save(order);
+	}
+
+	@Override
+	public Optional<MenuOrder> get(Order.OrderIdentifier orderIdentifier) {
+		return orderManagement.get(orderIdentifier);
+	}
+
+	@Override
+	public boolean contains(Order.OrderIdentifier orderIdentifier) {
+		return orderManagement.contains(orderIdentifier);
+	}
+
+	@Override
+	public Streamable<MenuOrder> findBy(OrderStatus orderStatus) {
+		return orderManagement.findBy(orderStatus);
+	}
+
+	@Override
+	public Streamable<MenuOrder> findBy(Interval interval) {
+		return orderManagement.findBy(interval);
+	}
+
+	@Override
+	public Streamable<MenuOrder> findBy(UserAccount userAccount) {
+		return orderManagement.findBy(userAccount);
+	}
+
+	@Override
+	public Streamable<MenuOrder> findBy(UserAccount userAccount, Interval interval) {
+		return orderManagement.findBy(userAccount, interval);
+	}
+
+	@Override
+	public void completeOrder(MenuOrder order) throws OrderCompletionFailure {
+		orderManagement.completeOrder(order);
+	}
+
+	@Override
+	public boolean payOrder(MenuOrder order) {
+		return orderManagement.payOrder(order);
+	}
+
+	@Override
+	public boolean cancelOrder(MenuOrder order, String reason) {
+		return orderManagement.cancelOrder(order, reason);
+	}
+
+	@Override
+	public MenuOrder delete(MenuOrder order) {
+		return orderManagement.delete(order);
+	}
+
+	@Override
+	public Page<MenuOrder> findAll(Pageable pageable) {
+		return orderManagement.findAll(pageable);
 	}
 }

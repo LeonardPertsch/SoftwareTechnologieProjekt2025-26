@@ -3,7 +3,9 @@ package kickstart.menu;
 import jakarta.validation.Valid;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
+import kickstart.orders.MenuOrderRepository;
 import kickstart.user.UserManagement;
+import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -22,22 +24,20 @@ import java.util.*;
 public class MenuController {
 	private final MenuManagement menuManagement;
 
-	private final UserManagement userManagement;
-	private final MenuOrderManagement orderManagement;
+	private final MenuOrderManagement menuOrderManagement;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, UserManagement userManagement, MenuOrderManagement orderManagement) {
+	MenuController(MenuManagement menuManagement, OrderManagement<MenuOrder> orderManagement, MenuOrderRepository orderRepository) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
-		if(userManagement == null) throw new NullPointerException("Failed to create MenuController. userManagement must not be null");
 		if(orderManagement == null) throw new NullPointerException("Failed to create MenuController. orderManagement must not be null");
+		if(orderRepository == null) throw new NullPointerException("Failed to create MenuController. orderRepository must not be null");
 
 		this.menuManagement = menuManagement;
-		this.userManagement = userManagement;
-		this.orderManagement = orderManagement;
+		this.menuOrderManagement = new MenuOrderManagement(orderRepository, orderManagement);
 	}
 
 	/**
@@ -122,7 +122,7 @@ public class MenuController {
 				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
 
 				for(MenuEntry entry : entries){
-					if(orderManagement.hasOrdered(userAccount.get(), entry)){
+					if(menuOrderManagement.hasOrdered(userAccount.get(), entry)){
 						orderedEntries.set(i, entry.getId());
 					}
 				}
@@ -234,7 +234,7 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
-		orderManagement.findBy(entry).forEach(order -> { orderManagement.cancelOrder(order, "entry removed"); });
+		menuOrderManagement.findBy(entry).forEach(order -> { menuOrderManagement.cancelOrder(order, "entry removed"); });
 
 		menuManagement.removeEntry(entry);
 
@@ -298,9 +298,10 @@ public class MenuController {
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 
 		userAccount.map(account -> {
-			MenuOrder menuOrder = new MenuOrder(entry, account);
+			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
-				orderManagement.save(menuOrder);
+				menuOrderManagement.save(menuOrder);
+				System.out.println(menuOrderManagement.findBy(account).stream().toList().size());
 			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
 		});
@@ -317,12 +318,15 @@ public class MenuController {
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-
 		userAccount.map(account -> {
-			MenuOrder menuOrder = new MenuOrder(entry, account);
-			try {
-				orderManagement.cancelOrder(menuOrder, "Cancelled by user");
-			}catch(IllegalArgumentException ignored){}
+			MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account, entry);
+			if(menuOrder != null) {
+				try {
+					menuOrderManagement.cancelOrder(menuOrder, "Cancelled by user");
+					System.out.println(menuOrderManagement.findBy(account).stream().toList().size());
+				} catch (IllegalArgumentException ignored) {
+				}
+			}
 			return "redirect:/menu";
 		});
 		return "redirect:/menu";
