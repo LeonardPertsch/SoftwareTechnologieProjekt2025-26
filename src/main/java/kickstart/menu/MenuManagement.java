@@ -21,9 +21,6 @@ public class MenuManagement {
 	private final MenuEntryRepository entryRepository;
 	private final DishRepository dishRepository;
 
-	// TODO: store current week per User
-	private Week currentWeek = new Week(LocalDate.now());
-
 	private HashMap<Week, MenuStatus> menuStatuses = new HashMap<>();
 
 	/**
@@ -38,14 +35,6 @@ public class MenuManagement {
 
 		this.entryRepository = entryRepository;
 		this.dishRepository = dishRepository;
-	}
-
-	public Week getCurrentWeek() {
-		return currentWeek;
-	}
-
-	public void setCurrentWeek(Week currentWeek) {
-		this.currentWeek = currentWeek;
 	}
 
 	/**

@@ -29,10 +29,9 @@ class MenuControllerTest {
 	@Test
 	void getMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
-		when(menuManagement.getCurrentWeek()).thenReturn(week);
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu(model);
+		var result = controller.menu(week, model);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
@@ -40,10 +39,9 @@ class MenuControllerTest {
 	@Test
 	void postMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
-		when(menuManagement.getCurrentWeek()).thenReturn(week);
 
 		Model model = new ConcurrentModel();
-		var result = controller.enterMenu(model);
+		var result = controller.enterMenu(week, model);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
@@ -51,7 +49,7 @@ class MenuControllerTest {
 	@Test
 	void menuInvalidWeekStringRedirects() {
 		Model model = new ConcurrentModel();
-		var result = controller.menu("invalid", model, Optional.empty());
+		var result = controller.menu(new Week(LocalDate.now()), "invalid", model, Optional.empty());
 		assertThat(result).isEqualTo("redirect:/menu");
 	}
 
@@ -61,7 +59,7 @@ class MenuControllerTest {
 		when(menuManagement.entryList(any())).thenReturn(new ArrayList<>());
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu("2025_10", model, Optional.empty());
+		var result = controller.menu(new Week(10, 2025), "2025_10", model, Optional.empty());
 
 		assertThat(result).isEqualTo("menu");
 		assertThat(model.getAttribute("week")).isInstanceOf(Week.class);
@@ -71,10 +69,9 @@ class MenuControllerTest {
 	@Test
 	void menuNextRedirects() {
 		Week w = new Week((byte) 10, 2025);
-		when(menuManagement.getCurrentWeek()).thenReturn(w);
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu("2025_10_next", model, Optional.empty());
+		var result = controller.menu(w, "2025_10_next", model, Optional.empty());
 
 		assertThat(result).startsWith("redirect:/menu/");
 	}
@@ -82,10 +79,9 @@ class MenuControllerTest {
 	@Test
 	void menuPrevRedirects() {
 		Week w = new Week((byte) 10, 2025);
-		when(menuManagement.getCurrentWeek()).thenReturn(w);
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu("2025_10_prev", model, Optional.empty());
+		var result = controller.menu(w, "2025_10_prev", model, Optional.empty());
 
 		assertThat(result).startsWith("redirect:/menu/");
 	}
@@ -96,7 +92,7 @@ class MenuControllerTest {
 			LocalDate.now(), false, false);
 
 		Model model = new ConcurrentModel();
-		var result = controller.createDish(null, model, form);
+		var result = controller.createDish(new Week(LocalDate.now()), null, model, form);
 
 		assertThat(result).isEqualTo("menuForm");
 		assertThat(model.getAttribute("menuForm")).isEqualTo(form);
@@ -112,7 +108,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), form, binding, "create");
 
 		assertThat(result).isEqualTo("redirect:/menu");
 		verify(menuManagement).saveDish(any());
@@ -129,7 +125,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), form, binding, "create");
 
 		assertThat(result).isEqualTo("menuForm");
 	}

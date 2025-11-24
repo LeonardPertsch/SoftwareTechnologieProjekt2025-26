@@ -50,8 +50,16 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 		return dish;
 	}
 
+	public void setDish(Dish dish) {
+		this.dish = dish;
+	}
+
 	public Day getServeDay() {
 		return new Day(date);
+	}
+
+	public void setServeDay(Day day) {
+		this.date = day.getDate();
 	}
 
 	public LocalDate getDate() { return date; }
