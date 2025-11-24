@@ -69,6 +69,12 @@ public class UserChangePasswordController {
 			var user = userRepository.findByUserAccount(account.get())
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
+
+			// TODO: Doesnt work yet, password is encoded
+			if(form.isNewPasswordMatchingWith(String.valueOf(account.get().getPassword()))) {
+				result.reject("passwordchange.error.oldpassword");
+				return "passwordchange";
+			}
 		}
 
 		if(result.hasErrors()) {
@@ -76,7 +82,7 @@ public class UserChangePasswordController {
 		}
 
 		if(!form.isNewPasswordMatching()) {
-			result.reject("passwordchange.error");
+			result.reject("passwordchange.error.isnotmatching");
 			return "passwordchange";
 		}
 
