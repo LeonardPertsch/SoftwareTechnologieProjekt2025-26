@@ -1,7 +1,7 @@
-package kickstart.user.admin;
+package kickstart.user.admin.RegistrationLetter;
 
-import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
-import kickstart.user.admin.RegistrationLetter.RegistrationCodeService;
+import kickstart.user.User;
+import kickstart.user.UserRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
+
+import java.util.List;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -20,6 +22,7 @@ public class AdminController {
 
 	private final RegistrationCodeService registrationCodeService;
 	private final RegistrationCodeRepository repository;
+	private final UserRepository userRepository;
 
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
@@ -27,7 +30,8 @@ public class AdminController {
 	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 */
-	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository) {
+	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository, UserRepository userRepository) {
+		this.userRepository = userRepository;
 		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
 
@@ -45,6 +49,9 @@ public class AdminController {
 	public String adminPage(Model model) {
 		var codes = repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
 		model.addAttribute("codes", codes);
+
+		var customers = userRepository.findAll();
+		model.addAttribute("customers", customers);
 		return "admin";
 	}
 

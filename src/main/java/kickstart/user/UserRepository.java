@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * A repository interface to manage {@link User} instances.
  */
-interface UserRepository extends CrudRepository<User, User.UserIdentifier> {
+public interface UserRepository extends CrudRepository<User, User.UserIdentifier> {
 
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
