@@ -92,8 +92,12 @@
                 <td th:text="${c.userAccount.username}">loginname</td>
                 <td th:text="${c.cardID}">0123456789</td>
                 <td th:text="${roleName}"
-                    th:classappend="${roleName.toString() == 'ADMIN'} ? ' admin-role' : ''">
+                    th:classappend="
+                        ${roleName.toString() == 'ADMIN'} ? ' admin-role' :
+                        (${roleName.toString() == 'KITCHEN_STAFF'} ? ' kitchen-role' : '')
+                    ">
                 </td>
+
             </tr>
             </tbody>
 

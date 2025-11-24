@@ -67,6 +67,15 @@ public class UserManagement {
 		return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
 	}
 
+	public User createStaff(RegistrationForm form) {
+
+		var password = Password.UnencryptedPassword.of(form.getPassword());
+		var userAccount = userAccountManagement.create(form.getEmail(), password, KITCHEN_STAFF_ROLE);
+
+		registrationCodeRepository.deleteByCode(form.getCardID());
+		return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
+	}
+
 	/**
 	 * Creates a new {@link User} with the ADMIN role from a {@link RegistrationForm}.
 	 *

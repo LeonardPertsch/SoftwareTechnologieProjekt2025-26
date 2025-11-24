@@ -29,6 +29,7 @@ body {
     /*min-width:800px;*/
 	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
 	background: var(--white);
+
 }
 
 input.invalid-field {
@@ -150,6 +151,14 @@ table td {
     color: red;
     font-weight: bold;
 }
+.kitchen-role {
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+
+
+
 
 
 
@@ -366,6 +375,7 @@ table td {
     margin: 40px auto;
     max-width: 400px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #ffffff;
 }
 
 .statusbar {
