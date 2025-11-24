@@ -5,6 +5,7 @@ import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import jakarta.transaction.Transactional;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
@@ -27,6 +28,8 @@ public class UserManagement {
 	private final UserRepository userRepository;
 	private final RegistrationCodeRepository registrationCodeRepository;
 
+	private final PasswordEncoder passwordEncoder;
+
 	/**
 	 * Creates a UserManagement object.
 	 *
@@ -37,11 +40,14 @@ public class UserManagement {
 	UserManagement(
 		UserRepository userRepository,
 		UserAccountManagement userAccountManagement,
-		RegistrationCodeRepository registrationCodeRepository
+		RegistrationCodeRepository registrationCodeRepository,
+		PasswordEncoder passwordEncoder
 	) {
 		this.userAccountManagement = userAccountManagement;
 		this.userRepository = userRepository;
 		this.registrationCodeRepository = registrationCodeRepository;
+		this.passwordEncoder = passwordEncoder;
+
 	}
 
 	/**
@@ -50,6 +56,10 @@ public class UserManagement {
 	 */
 	public boolean existsByEmail(String email) {
 		return userAccountManagement.findByUsername(email).isPresent();
+	}
+
+	public boolean isPasswordCorrect(UserAccount userAccount, String rawPassword) {
+		return passwordEncoder.matches(rawPassword, String.valueOf(userAccount.getPassword()));
 	}
 
 	/**

@@ -70,8 +70,8 @@ public class UserChangePasswordController {
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
 
-			// TODO: Doesnt work yet, password is encoded
-			if(form.isNewPasswordMatchingWith(String.valueOf(account.get().getPassword()))) {
+
+			if(userManagement.isPasswordCorrect(account.get(), form.getNewPassword())) {
 				result.reject("passwordchange.error.oldpassword");
 				return "passwordchange";
 			}
