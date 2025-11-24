@@ -84,35 +84,77 @@
 
 <div class="card" th:with="ua=${user.userAccount}">
 
-    <!--NAME -->
-    <div class="row">
-        <div class="k">Name</div>
-        <div th:text="${user.name}">email@example.com</div>
-    </div>
+    <!-- EDITING MODE -->
+    <form th:if="${editing}" class="ui form" method="post" th:action="@{/UserData}" th:object="${editUserDataForm}">
 
-    <!--EMAIL -->
-    <div class="row">
-        <div class="k">E-Mail (Login)</div>
-        <div th:text="${ua.username}">email@example.com</div>
-    </div>
+        <button type="submit" class="ui button btn-green">
+            <i class="fa-solid fa-check"></i>
+        </button>
 
-    <!-- Placeholder für Passwort bzw Passwortändern, kein Zugriff auf decrypted Passwort–––-->
-    <div class="row">
-        <div class="k">Passwort</div>
-        <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
-    </div>
+        <!-- NAME -->
+        <div class="row">
+            <div class="k">Name</div>
+            <input autocomplete="off" id="name" class="input" type="text"
+                   th:field="*{username}" required="required">
+        </div>
 
+        <!-- EMAIL -->
+        <div class="row">
+            <div class="k">E-Mail (Login)</div>
+            <input autocomplete="off" id="mail" class="input" type="email"
+                   th:field="*{email}" required="required">
+        </div>
 
-    <!--ROLE -->
-    <div class="row">
-        <div class="k">Rollen</div>
-        <div>
-            <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+        <!-- PASSWORD (readonly in form) -->
+        <div class="row">
+            <div class="k">Passwort</div>
+            <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
+        </div>
+
+        <!-- ROLES (readonly) -->
+        <div class="row">
+            <div class="k">Rollen</div>
+            <div>
+                <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- VIEW MODE - Everything outside the form -->
+    <div th:if="${!editing}">
+        <form class="ui form" method="get" th:action="@{/UserData/edit}">
+            <button type="submit" class="ui button btn-yellow">
+                <i class="fa-solid fa-pencil"></i>
+            </button>
+        </form>
+
+        <!-- NAME -->
+        <div class="row">
+            <div class="k">Name</div>
+            <div th:text="${user.name}">email@example.com</div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="row">
+            <div class="k">E-Mail (Login)</div>
+            <div th:text="${ua.username}">email@example.com</div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="row">
+            <div class="k">Passwort</div>
+            <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
+        </div>
+
+        <!-- ROLES -->
+        <div class="row">
+            <div class="k">Rollen</div>
+            <div>
+                <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+            </div>
         </div>
     </div>
-
-
-
 
 </div>
 

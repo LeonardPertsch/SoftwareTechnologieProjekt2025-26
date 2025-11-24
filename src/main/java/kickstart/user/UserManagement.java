@@ -119,4 +119,8 @@ public class UserManagement {
 
 	}
 
+	public void saveUserAccount(UserAccount userAccount) {
+		userAccountManagement.save(userAccount);
+	}
+
 }
