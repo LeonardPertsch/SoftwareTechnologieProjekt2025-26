@@ -40,11 +40,11 @@ public class RegistrationForm {
 	/**
 	 * Creates a registration form from the given parameters. The parameters can be null.
 	 *
-	 * @param cardID 10-digit code that must correspond to an  existing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode}.
 	 * @param name name for the new {@link User}.
 	 * @param email email for the new {@link User}.
 	 * @param password password for the new {@link User}.
 	 * @param passwordCheck password entered a second time to detect mistakes when entering the password.
+	 * @param cardID 10-digit code that must correspond to an  existing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode}.
 	 */
 	public RegistrationForm(String cardID, String name, String email, String password, String passwordCheck) {
 		this.name = name;
