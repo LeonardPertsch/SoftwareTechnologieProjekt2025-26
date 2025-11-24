@@ -1,9 +1,8 @@
 package kickstart.orders;
 
-import jakarta.transaction.Transactional;
+import kickstart.menu.Dish;
 import kickstart.menu.MenuEntry;
 import kickstart.user.User;
-import org.jetbrains.annotations.NotNull;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderCompletionFailure;
 import org.salespointframework.order.OrderManagement;
@@ -15,6 +14,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -42,24 +43,42 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 	 * @return {@link Streamable} of {@link MenuOrder} containing all matching menu orders
 	 */
 	public Streamable<MenuOrder> findBy(MenuEntry order){
-		return orderRepository.findByOrder(order);
+		return orderRepository.findByServeDate(order.getDate()).filter(menuOrder -> menuOrder.getDish().equals(order.getDish()));
+	}
+
+	/**
+	 * Returns a {@link Streamable} of {@link MenuOrder} containing all menu orders in the {@link MenuOrderRepository} from the user with the given {@link UserAccount.UserAccountIdentifier}.
+	 *
+	 * @param accountIdentifier {@link UserAccount.UserAccountIdentifier} of the user for which all orders should be returned
+	 * @return {@link Streamable} of {@link MenuOrder} containing all matching menu orders
+	 */
+	public Streamable<MenuOrder> findBy(UserAccount.UserAccountIdentifier accountIdentifier) {
+		return orderRepository.findByUserAccountIdentifier(accountIdentifier);
 	}
 
 	/**
 	 * Returns true if the given {@link User} has ordered the given {@link MenuEntry}.
 	 *
-	 * @param user {@link User} for which is checked if he ordered the menu entry
+	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if he ordered the menu entry
 	 * @param menuEntry {@link MenuEntry} that is checked for
 	 * @return true, if the user has ordered the entry. false, if the user hasn't ordered the entry.
 	 */
-	public boolean hasOrdered(UserAccount user, MenuEntry menuEntry) {
-		var orders = orderManagement.findBy(user);
-
-		return orders.stream().anyMatch(order -> order.getOrder().equals(menuEntry) && order.isOpen());
+	public boolean hasOrdered(UserAccount.UserAccountIdentifier userIdentifier, MenuEntry menuEntry) {
+		return getOpenOrder(userIdentifier, menuEntry) != null;
 	}
 
-	public MenuOrder getOpenOrder(UserAccount user, MenuEntry menuEntry){
-		return orderManagement.findBy(user).filter(order -> order.getOrder().equals(menuEntry) && order.isOpen()).stream().findFirst().orElse(null);
+	public boolean hasOrdered(UserAccount.UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate) {
+		return getOpenOrder(userIdentifier, dish, serveDate) != null;
+	}
+
+	public MenuOrder getOpenOrder(UserAccount.UserAccountIdentifier userIdentifier, MenuEntry menuEntry){
+		return getOpenOrder(userIdentifier, menuEntry.getDish(), menuEntry.getDate());
+	}
+
+	public MenuOrder getOpenOrder(UserAccount.UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate){
+		return findBy(userIdentifier).filter(order -> {
+			return order.getDish().equals(dish) && order.getServeDate().equals(serveDate) && order.isOpen();
+		}).stream().findFirst().orElse(null);
 	}
 
 	public MenuOrderRepository getRepository() {
@@ -68,7 +87,21 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 
 	@Override
 	public MenuOrder save(MenuOrder order) {
-		return orderRepository.save(order);
+		MenuOrder existing = getOpenOrder(order.getUserAccountIdentifier(), order.getDish(), order.getServeDate());
+		if(existing != null && !existing.hasId(order.getId())){
+			throw new IllegalArgumentException("Different order with the same dish and date already exists");
+		}
+
+		var sameDate = findBy(order.getUserAccountIdentifier())
+			.filter(ord -> {return ord.getServeDate().equals(order.getServeDate());})
+			.stream().findFirst()
+			.orElse(null);
+		if(sameDate != null && !sameDate.hasId(order.getId())){
+			throw new IllegalArgumentException("Different order with the same date already exists");
+		}
+
+		orderRepository.save(order);
+		return orderManagement.save(order);
 	}
 
 	@Override
@@ -118,7 +151,12 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 
 	@Override
 	public MenuOrder delete(MenuOrder order) {
-		return orderManagement.delete(order);
+		if(orderRepository.findById(order.getId()).isPresent()) {
+			var ret = orderManagement.delete(order);
+			orderRepository.delete(order);
+			return ret;
+		}
+		return null;
 	}
 
 	@Override

@@ -96,7 +96,7 @@
                                     <i class="fa-solid fa-cart-shopping"></i>
                                 </button>
                             </form>
-                            <form th:if="${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/menu/order_cancel/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/menu/order_cancel/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-red dish-order" >
                                     <div class="dish-order-text" th:text="#{menu.order.cancel}"></div>
                                     <i class="fa-solid fa-cart-shopping"></i>

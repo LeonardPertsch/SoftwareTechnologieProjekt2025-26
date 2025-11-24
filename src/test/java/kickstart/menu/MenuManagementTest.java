@@ -12,7 +12,7 @@ import static org.mockito.Mockito.*;
 class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);
-	DishRepository dishRepo = mock(DishRepository.class);
+	DishCatalog dishRepo = mock(DishCatalog.class);
 
 	MenuManagement management = new MenuManagement(entryRepo, dishRepo);
 

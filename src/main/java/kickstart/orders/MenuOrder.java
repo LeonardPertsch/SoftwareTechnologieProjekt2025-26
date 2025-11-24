@@ -6,6 +6,8 @@ import kickstart.menu.MenuEntry;
 import kickstart.user.User;
 import org.salespointframework.order.Order;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 
 /**
@@ -16,11 +18,12 @@ import java.time.LocalDate;
 @org.springframework.core.annotation.Order
 public class MenuOrder extends Order {
 
-	//TODO: add order state as shown in analysis class diagram
-
 	@ManyToOne
 	@JoinColumn
-	private MenuEntry order;
+	private Dish dish;
+	@Temporal(TemporalType.DATE)
+	@DateTimeFormat(pattern="dd-MM-yyyy")
+	private LocalDate serveDate;
 
 	/**
 	 * The constructor without args is deprecated in salespoint.
@@ -40,23 +43,22 @@ public class MenuOrder extends Order {
 
 		if(order == null) throw new NullPointerException("Failed to create menu order. Order must not be null.");
 
-		this.order = order;
+		this.dish = order.getDish();
+		this.serveDate = order.getDate();
 	}
 
 	public void setOrder(MenuEntry order) {
-		this.order = order;
+		this.dish = order.getDish();
 	}
 
-	public MenuEntry getOrder() {
-		return order;
+	public Dish getDish() {
+		return dish;
 	}
 
 	/**
 	 * @return the serve date of the ordered dish as a {@link LocalDate}.
 	 */
 	public LocalDate getServeDate() {
-		return order.getDate();
+		return serveDate;
 	}
-
-
 }

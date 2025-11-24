@@ -2,6 +2,7 @@ package kickstart.menu;
 
 import kickstart.menu.Allergens;
 import kickstart.menu.Dish;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.core.Currencies;
 import kickstart.menu.MenuForm;
 import org.javamoney.moneta.Money;
@@ -89,15 +90,15 @@ public class DishTest{
 		assertThatThrownBy(() -> {
 			new Dish(null, "description", price, allergens, false, false);
 		})
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage("Failed to create dish. name must not be null.");
+			.isInstanceOf(IllegalArgumentException.class)
+			.hasMessage("Name must not be null or empty!");
 
 
 		assertThatThrownBy(() -> {
 			new Dish("", "description", price, allergens, false, false);
 		})
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage("Failed to create dish. name must not be empty.");
+			.isInstanceOf(IllegalArgumentException.class)
+			.hasMessage("Name must not be null or empty!");
 
 		assertThatThrownBy(() -> {
 			new Dish("name", null, price, allergens, false, false);
@@ -108,14 +109,14 @@ public class DishTest{
 		assertThatThrownBy(() -> {
 			new Dish("name", "", price, allergens, false, false);
 		})
-			.isInstanceOf(NullPointerException.class)
+			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Failed to create dish. description must not be empty.");
 
 		assertThatThrownBy(() -> {
 			new Dish("name", "description", null, allergens, false, false);
 		})
-			.isInstanceOf(NullPointerException.class)
-			.hasMessage("Failed to create dish. price must not be null.");
+			.isInstanceOf(IllegalArgumentException.class)
+			.hasMessage("Price must not be null!");
 
 		assertThatThrownBy(() -> {
 			new Dish("name", "description", price, null, false, false);
@@ -178,17 +179,5 @@ public class DishTest{
 		})
 		.isInstanceOf(NullPointerException.class)
 			.hasMessage("Failed to create dish from form. form must not be null.");
-	}
-
-	@Test
-	void DishIdentifierTest(){
-		UUID uuid1 = UUID.randomUUID();
-		Dish.DishIdentifier identifier1 = new Dish.DishIdentifier(uuid1);
-		Dish.DishIdentifier identifier2 = new Dish.DishIdentifier(uuid1);
-		Dish.DishIdentifier id3 = new Dish.DishIdentifier(UUID.randomUUID());
-		assertThat(identifier1.equals(identifier2)).isTrue();
-		assertThat(identifier1.equals(id3)).isFalse();
-		assertThat(identifier1.equals(null)).isFalse();
-		assertThat(identifier1.equals(identifier1)).isTrue();
 	}
 }

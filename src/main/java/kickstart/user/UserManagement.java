@@ -98,5 +98,4 @@ public class UserManagement {
 	public Optional<User> findUser(UserAccount userAccount) {
 		return userRepository.findByUserAccount(userAccount);
 	}
-
 }

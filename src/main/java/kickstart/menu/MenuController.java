@@ -3,6 +3,7 @@ package kickstart.menu;
 import jakarta.validation.Valid;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
+import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -123,7 +124,7 @@ public class MenuController {
 				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
 
 				for(MenuEntry entry : entries){
-					if(menuOrderManagement.hasOrdered(userAccount.get(), entry)){
+					if(menuOrderManagement.hasOrdered(userAccount.get().getId(), entry)){
 						orderedEntries.set(i, entry.getId());
 					}
 				}
@@ -218,6 +219,8 @@ public class MenuController {
 			entry.getDish().fromForm(menuForm);
 			menuManagement.saveDish(entry.getDish());
 		}else if(action.equals("to_new")) {
+			menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
+
 			Dish dish = menuForm.toDish();
 			menuManagement.saveDish(dish);
 
@@ -239,7 +242,7 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
-		menuOrderManagement.findBy(entry).forEach(order -> { menuOrderManagement.delete(order); });
+		menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
 
 		menuManagement.removeEntry(entry);
 
@@ -310,7 +313,6 @@ public class MenuController {
 				if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
 					menuOrderManagement.save(menuOrder);
 				}
-
 			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
 		});
@@ -328,11 +330,15 @@ public class MenuController {
 	@PostMapping("/menu/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.map(account -> {
-			MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account, entry);
-			if(menuOrder != null) {
-				try {
-					menuOrderManagement.delete(menuOrder);
-				} catch (IllegalArgumentException ignored) {
+			Week serveWeek = new Week(entry.getServeDay().getDate());
+
+			if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
+				MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account.getId(), entry);
+				if (menuOrder != null) {
+					try {
+						menuOrderManagement.delete(menuOrder);
+					} catch (IllegalArgumentException ignored) {
+					}
 				}
 			}
 			return "redirect:/menu";
