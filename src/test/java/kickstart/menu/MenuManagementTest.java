@@ -1,5 +1,8 @@
 package kickstart.menu;
 
+import kickstart.common.Day;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.util.Streamable;
 

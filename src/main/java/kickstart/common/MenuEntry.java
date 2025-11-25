@@ -1,6 +1,7 @@
-package kickstart.menu;
+package kickstart.common;
 
 import jakarta.persistence.*;
+import kickstart.menu.MenuEntryRepository;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.springframework.format.annotation.DateTimeFormat;

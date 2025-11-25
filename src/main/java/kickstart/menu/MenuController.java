@@ -1,9 +1,9 @@
 package kickstart.menu;
 
 import jakarta.validation.Valid;
+import kickstart.common.*;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
-import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -301,6 +301,8 @@ public class MenuController {
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
 	 * @return a {@link String} containing the redirect path
 	 */
+
+	/**
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
@@ -319,6 +321,8 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
+	 */
+
 	/**
 	 * Cancels an existing {@link MenuOrder} for the current user.
 	 * Can only be called for users that are logged in.
@@ -326,6 +330,8 @@ public class MenuController {
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
+
+/**
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
@@ -345,4 +351,6 @@ public class MenuController {
 		});
 		return "redirect:/menu";
 	}
+ */
+
 }

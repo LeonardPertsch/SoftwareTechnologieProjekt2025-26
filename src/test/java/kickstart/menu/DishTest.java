@@ -1,18 +1,15 @@
 package kickstart.menu;
 
-import kickstart.menu.Allergens;
-import kickstart.menu.Dish;
-import org.salespointframework.catalog.Product;
+import kickstart.common.Allergens;
+import kickstart.common.Dish;
+import kickstart.common.MenuForm;
 import org.salespointframework.core.Currencies;
-import kickstart.menu.MenuForm;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.*;
 

@@ -1,6 +1,10 @@
 package kickstart.menu;
 
 import jakarta.transaction.Transactional;
+import kickstart.common.Day;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;

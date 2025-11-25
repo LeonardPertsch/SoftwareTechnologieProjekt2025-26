@@ -1,8 +1,8 @@
 package kickstart.orders;
 
 import jakarta.persistence.*;
-import kickstart.menu.Dish;
-import kickstart.menu.MenuEntry;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
 import kickstart.user.User;
 import org.salespointframework.order.Order;
 import org.salespointframework.useraccount.UserAccount;

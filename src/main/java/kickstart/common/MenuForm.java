@@ -1,4 +1,4 @@
-package kickstart.menu;
+package kickstart.common;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotEmpty;

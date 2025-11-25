@@ -1,8 +1,6 @@
 package kickstart.orders;
 
-import kickstart.menu.Dish;
-import kickstart.menu.MenuEntry;
-import kickstart.user.User;
+import kickstart.common.Dish;
 import org.jetbrains.annotations.NotNull;
 import org.salespointframework.order.Order;
 import org.salespointframework.useraccount.UserAccount;

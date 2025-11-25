@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import kickstart.common.Dish;
 import org.salespointframework.catalog.Catalog;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;

@@ -1,7 +1,7 @@
 package kickstart.orders;
 
-import kickstart.menu.Dish;
-import kickstart.menu.MenuEntry;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
 import kickstart.user.User;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderCompletionFailure;
@@ -15,7 +15,6 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.Objects;
 import java.util.Optional;
 
 /**

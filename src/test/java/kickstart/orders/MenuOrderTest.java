@@ -1,9 +1,9 @@
 package kickstart.orders;
 
-import kickstart.menu.Day;
-import kickstart.menu.Dish;
-import kickstart.menu.MenuEntry;
-import kickstart.menu.Week;
+import kickstart.common.Day;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.*;
@@ -11,7 +11,6 @@ import org.salespointframework.useraccount.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;

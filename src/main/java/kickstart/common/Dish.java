@@ -1,4 +1,4 @@
-package kickstart.menu;
+package kickstart.common;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
