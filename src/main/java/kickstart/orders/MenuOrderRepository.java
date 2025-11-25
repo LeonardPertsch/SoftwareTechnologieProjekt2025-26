@@ -1,6 +1,7 @@
 package kickstart.orders;
 
 import kickstart.common.Dish;
+import kickstart.user.User;
 import org.jetbrains.annotations.NotNull;
 import org.salespointframework.order.Order;
 import org.salespointframework.useraccount.UserAccount;

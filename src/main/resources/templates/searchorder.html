@@ -72,25 +72,18 @@
             <tbody>
             <tr>
                 <td><strong>Name:</strong></td>
-                <td th:text="${specificOrder.user.name}">Username</td>
+                <td th:text="${orderUser != null ? orderUser.name : 'Unbekannt'}">Username</td>
             </tr>
 
             <tr>
                 <td><strong>Gericht:</strong></td>
-                <td th:text="${specificOrder.order.dish.name}">Gericht</td>
+                <td th:text="${specificOrder.dish.name}">Gericht</td>
             </tr>
             <tr>
                 <td><strong>Preis:</strong></td>
-                <td th:text="${specificOrder.order.dish.price}">Preis</td>
+                <td th:text="${specificOrder.dish.price}">Preis</td>
             </tr>
-            <tr>
-                <td><strong>Ausgabedatum:</strong></td>
-                <td th:text="${#temporals.format(specificOrder.getServeDate(), 'dd.MM.yyyy')}">Ausgabedatum</td>
-            </tr>
-            <tr>
-                <td><strong>Bestelldatum:</strong></td>
-                <td th:text="${#temporals.format(specificOrder.getDate(), 'dd.MM.yyyy')}">Bestelldatum</td>
-            </tr>
+
 
 
             </tbody>

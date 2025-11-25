@@ -38,28 +38,23 @@ public class OrderView {
 		/* Gruppiert nach Datum, dann Gericht Beispiel {Montag: {Pizza: 5, Pasta: 3}
 		 * bisschen sortierungslogik ist auch im html über iterator*/
 
-
 		List<OrderRow> orders = orderRepository.findAll().stream()
-			.filter(order -> order.getServeDate() != null)
-			.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
-			.collect(Collectors.groupingBy(
-				MenuOrder::getServeDate,
-				Collectors.groupingBy(MenuOrder::getOrder, Collectors.counting())
-
-			)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
-				.map(dishEntry -> new OrderRow(
-					dateEntry.getKey(),
-					dishEntry.getKey().getDish().getName(),
-					dishEntry.getValue()
-				))
-
-			)
-			.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
+				.filter(order -> order.getServeDate() != null)
+				.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
+				.collect(Collectors.groupingBy(
+						MenuOrder::getServeDate,
+						Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
+				)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
+						.map(dishEntry -> new OrderRow(
+								dateEntry.getKey(),
+								dishEntry.getKey().getName(),
+								dishEntry.getValue()
+						))
+				)
+				.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
 
 		model.addAttribute("orders", orders);
 		model.addAttribute("monday", monday);
-
-
 		model.addAttribute("friday", friday);
 
 		return "vieworders";
@@ -67,10 +62,9 @@ public class OrderView {
 
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
-		@RequestParam(required = false) String cardID,
-
-		@RequestParam(required = false) String date,
-		Model model) {
+			@RequestParam(required = false) String cardID,
+			@RequestParam(required = false) String date,
+			Model model) {
 
 		if (cardID != null && date != null) {
 			try {
@@ -78,10 +72,13 @@ public class OrderView {
 				Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
 
 				if (specificOrder.isPresent()) {
-
-
 					MenuOrder order = specificOrder.get();
 					model.addAttribute("specificOrder", order);
+
+
+					Optional<User> userOptional = userRepository.findByCardID(cardID.trim());
+					userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
+
 					model.addAttribute("searchSuccess", true);
 				} else {
 					model.addAttribute("searchError", "Keine Bestellung gefunden.");
@@ -105,7 +102,7 @@ public class OrderView {
 		}
 
 		User user = userOptional.get();
-		return orderRepository.findByUser(user).stream()
-			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
+		return orderRepository.findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
+				.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
 	}
 }
