@@ -65,6 +65,8 @@ public class UserChangePasswordController {
 
 		Assert.notNull(form, "ChangePassword form must not be null!");
 
+		model.addAttribute("changePasswordForm", form);
+
 		if(account.isPresent()) {
 			var user = userRepository.findByUserAccount(account.get())
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
@@ -87,7 +89,7 @@ public class UserChangePasswordController {
 		}
 
 		userManagement.changeUserPassword(form, account);
-		return "userdata";
+		return "redirect:/UserData";
 	}
 
 
