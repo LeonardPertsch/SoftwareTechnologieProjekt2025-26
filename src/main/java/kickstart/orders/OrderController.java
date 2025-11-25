@@ -25,7 +25,7 @@ public class OrderController {
 
 
 	@PreAuthorize("isAuthenticated()")
-	@PostMapping("/orders/{entry}")
+	@PostMapping("/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 
 		userAccount.map(account -> {
