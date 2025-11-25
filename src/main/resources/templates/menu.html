@@ -90,13 +90,13 @@
                                     <i class="fa-solid fa-pencil"></i>
                                 </button>
                             </form>
-                            <form th:if="${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/menu/order/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-yellow dish-order" >
                                     <div class="dish-order-text" th:text="#{menu.order}"></div>
                                     <i class="fa-solid fa-cart-shopping"></i>
                                 </button>
                             </form>
-                            <form th:if="${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/menu/order_cancel/{entryId}(entryId=${entry.getId()})}">
+                            <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order_cancel/{entryId}(entryId=${entry.getId()})}">
                                 <button type="submit" class="ui button btn-red dish-order" >
                                     <div class="dish-order-text" th:text="#{menu.order.cancel}"></div>
                                     <i class="fa-solid fa-cart-shopping"></i>
@@ -105,7 +105,7 @@
                             <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
                             <div class="dish-desc" th:text="${entry.getDish().getDescription()}"></div>
                             <div class="dish-price" th:text="${entry.getDish().getPriceString()}"></div>
-                            <div class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
+                            <div th:if="${!entry.getDish().getAllergens().isEmpty()}" class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
                             <div class="dish-foot">
                                 <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf"></i>
                                 <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf"></i>

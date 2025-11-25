@@ -1,5 +1,8 @@
 package kickstart.menu;
 
+import kickstart.common.Day;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.util.Streamable;
 
@@ -12,7 +15,7 @@ import static org.mockito.Mockito.*;
 class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);
-	DishRepository dishRepo = mock(DishRepository.class);
+	DishCatalog dishRepo = mock(DishCatalog.class);
 
 	MenuManagement management = new MenuManagement(entryRepo, dishRepo);
 
@@ -72,12 +75,5 @@ class MenuManagementTest {
 		ArrayList<MenuEntry> list = management.entryList(new Day(1, new Week(LocalDate.now())));
 
 		assertThat(list).containsExactly(e1, e2);
-	}
-
-	@Test
-	void setCurrentWeekUpdatesValue() {
-		Week w = new Week(LocalDate.of(2025, 1, 1));
-		management.setCurrentWeek(w);
-		assertThat(management.getCurrentWeek()).isEqualTo(w);
 	}
 }

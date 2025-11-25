@@ -1,10 +1,9 @@
 package kickstart.menu;
 
 import jakarta.validation.Valid;
+import kickstart.common.*;
 import kickstart.orders.MenuOrder;
-import kickstart.orders.OrderManagement;
-import kickstart.user.User;
-import kickstart.user.UserManagement;
+import kickstart.orders.MenuOrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,25 +19,28 @@ import java.util.*;
  * Controls the program flow of the menu system
  */
 @Controller
+@SessionAttributes("week")
 public class MenuController {
 	private final MenuManagement menuManagement;
 
-	private final UserManagement userManagement;
-	private final OrderManagement orderManagement;
+	private final MenuOrderManagement menuOrderManagement;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, UserManagement userManagement, OrderManagement orderManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
-		if(userManagement == null) throw new NullPointerException("Failed to create MenuController. userManagement must not be null");
-		if(orderManagement == null) throw new NullPointerException("Failed to create MenuController. orderManagement must not be null");
+		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
 
 		this.menuManagement = menuManagement;
-		this.userManagement = userManagement;
-		this.orderManagement = orderManagement;
+		this.menuOrderManagement = menuOrderManagement;
+	}
+
+	@ModelAttribute("week")
+	public Week createWeek() {
+		return new Week(LocalDate.now());
 	}
 
 	/**
@@ -48,8 +50,8 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu")
-	String menu(Model model){
-		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
+	String menu(@ModelAttribute("week") Week currentWeek, Model model){
+		return "redirect:/menu/" + currentWeek.toString();
 	}
 
 	/**
@@ -59,8 +61,8 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/menu")
-	String enterMenu(Model model){
-		return "redirect:/menu/" + menuManagement.getCurrentWeek().toString();
+	String enterMenu(@ModelAttribute("week") Week currentWeek, Model model){
+		return "redirect:/menu/" + currentWeek.toString();
 	}
 
 	/**
@@ -71,116 +73,72 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu/{weekString}")
-	String menu(@PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
+	String menu(@ModelAttribute("week") Week currentWeek, @PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
 
 		String[] subStrings = weekString.split("_");
-
-		// Early validation for basic structure
-		if (!isValidWeekStructure(subStrings)) {
+		if(subStrings.length < 2) {
 			return "redirect:/menu";
 		}
 
-		// Parse week data with validation
-		Week week = parseAndValidateWeek(subStrings);
-		if (week == null) {
+		int year;
+		byte calendarWeek;
+		try {
+			year = Integer.parseInt(subStrings[0]);
+			calendarWeek = Byte.parseByte(subStrings[1]);
+		} catch (NumberFormatException e) {
 			return "redirect:/menu";
 		}
 
-		menuManagement.setCurrentWeek(week);
+		Week week = new Week(calendarWeek, year);
 
-		// Handle navigation commands
-		String navigationResult = handleNavigation(subStrings, week);
-		if (navigationResult != null) {
-			return navigationResult;
+		if(subStrings.length == 3) {
+			if(subStrings[2].equals("next")) {
+				week.increment();
+			}else if(subStrings[2].equals("prev")) {
+				week.decrement();
+			}else{
+				return "redirect:/menu";
+			}
+
+			return "redirect:/menu/" + week.toString();
+		}else if(subStrings.length > 3){
+			return "redirect:/menu";
 		}
 
-		// Build menu data
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
-		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = buildMenuData(days, week);
-		int rowCount = calculateRowCount(menu);
 
-		// Process user orders if user is present
-		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = processUserOrders(userAccount, days, week, userManagement, orderManagement);
+		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
+		for(int i = 0; i < days.length; i++) {
+			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, week))));
+		}
+
+		int rowCount = 0;
+		for(var day : menu){
+			rowCount = Math.max(rowCount, day.getValue().size());
+		}
+
+		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+
+		if(userAccount.isPresent()) {
+			for(int i = 0; i < days.length; i++){
+				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
+
+				for(MenuEntry entry : entries){
+					if(menuOrderManagement.hasOrdered(userAccount.get().getId(), entry)){
+						orderedEntries.set(i, entry.getId());
+					}
+				}
+			}
+		}
 
 		model.addAttribute("week", week);
 		model.addAttribute("menu", menu);
 		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
+		model.addAttribute("canOrder", week.getDate().isAfter(LocalDate.now().plusWeeks(2)));
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
 
 		return "menu";
-	}
-
-	private boolean isValidWeekStructure(String[] subStrings) {
-		return subStrings.length >= 2 && subStrings.length <= 3;
-	}
-
-	private Week parseAndValidateWeek(String[] subStrings) {
-		try {
-			int year = Integer.parseInt(subStrings[0]);
-			byte calendarWeek = Byte.parseByte(subStrings[1]);
-			return new Week(calendarWeek, year);
-		} catch (NumberFormatException e) {
-			return null;
-		}
-	}
-
-	private String handleNavigation(String[] subStrings, Week week) {
-		if (subStrings.length == 3) {
-			if (subStrings[2].equals("next")) {
-				week.increment();
-			} else if (subStrings[2].equals("prev")) {
-				week.decrement();
-			} else {
-				return "redirect:/menu";
-			}
-			return "redirect:/menu/" + week.toString();
-		}
-		return null;
-	}
-
-	private List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> buildMenuData(String[] days, Week week) {
-		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
-		for (int i = 0; i < days.length; i++) {
-			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, week))));
-		}
-		return menu;
-	}
-
-	private int calculateRowCount(List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu) {
-		int rowCount = 0;
-		for (var day : menu) {
-			rowCount = Math.max(rowCount, day.getValue().size());
-		}
-		return rowCount;
-	}
-
-	private ArrayList<MenuEntry.MenuEntryIdentifier> processUserOrders(Optional<UserAccount> userAccount,
-																	   String[] days, Week week,
-																	   UserManagement userManagement,
-																	   OrderManagement orderManagement) {
-		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
-
-		if (userAccount.isPresent()) {
-			Optional<User> user = userManagement.findUser(userAccount.get());
-			if (user.isPresent()) {
-				for (int i = 0; i < days.length; i++) {
-					ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
-					orderedEntries.set(i, findOrderedEntry(user.get(), entries, orderManagement));
-				}
-			}
-		}
-		return orderedEntries;
-	}
-
-	private MenuEntry.MenuEntryIdentifier findOrderedEntry(User user, ArrayList<MenuEntry> entries,
-														   OrderManagement orderManagement) {
-		for (MenuEntry entry : entries) {
-			if (orderManagement.hasOrdered(user, entry)) {
-				return entry.getId();
-			}
-		}
-		return null;
 	}
 
 	/**
@@ -194,7 +152,7 @@ public class MenuController {
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping({"/menu/create", "/menu/create/{dayIndex}"})
-	public String createDish(@PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
+	public String createDish(@ModelAttribute("week") Week currentWeek, @PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
 		LocalDate date;
 		int day = 0;
 		if(dayIndex != null && !dayIndex.isEmpty()) {
@@ -204,7 +162,7 @@ public class MenuController {
 				return "redirect:/menu";
 			}
 
-			date = new Day(day, menuManagement.getCurrentWeek()).getDate();
+			date = new Day(day, currentWeek).getDate();
 		}else{
 			date = LocalDate.now();
 		}
@@ -235,13 +193,14 @@ public class MenuController {
 		@PathVariable(required = false) MenuEntry entry,
 		@PathVariable(required = false) String dayIndex,
 		Model model,
+		@ModelAttribute("week") Week currentWeek,
 		@Valid @ModelAttribute("menuForm") MenuForm menuForm,
 		BindingResult bindingResult,
 		@RequestParam(value="action", required=true) String action
 	){
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
-				return createDish(dayIndex, model, menuForm);
+				return createDish(currentWeek, dayIndex, model, menuForm);
 			}else{
 				return editDish(entry, model, menuForm);
 			}
@@ -253,19 +212,22 @@ public class MenuController {
 				Day day = new Day(menuForm.getServeDate());
 				menuManagement.saveDish(dish);
 				menuManagement.saveEntry(new MenuEntry(dish, day));
-				menuManagement.setCurrentWeek(day.getWeek());
+
+				model.addAttribute("week", day.getWeek());
 			}
 		}else if(action.equals("save")) {
 			entry.getDish().fromForm(menuForm);
 			menuManagement.saveDish(entry.getDish());
 		}else if(action.equals("to_new")) {
-			orderManagement.findByOrder(entry).forEach(orderManagement::removeOrder);
-			menuManagement.removeEntry(entry);
+			menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
 
 			Dish dish = menuForm.toDish();
-			Day day = new Day(menuForm.getServeDate());
 			menuManagement.saveDish(dish);
-			menuManagement.saveEntry(new MenuEntry(dish, day));
+
+			Day day = new Day(menuForm.getServeDate());
+			entry.setDish(dish);
+			entry.setServeDay(day);
+			menuManagement.saveEntry(entry);
 		}
 
 		return "redirect:/menu";
@@ -280,7 +242,7 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
-		orderManagement.findByOrder(entry).forEach(orderManagement::removeOrder);
+		menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
 
 		menuManagement.removeEntry(entry);
 
@@ -295,8 +257,8 @@ public class MenuController {
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/post")
-	public String postMenu(){
-		menuManagement.postMenu(menuManagement.getCurrentWeek());
+	public String postMenu(@ModelAttribute("week") Week currentWeek){
+		menuManagement.postMenu(currentWeek);
 		return "redirect:/menu";
 	}
 
@@ -308,8 +270,8 @@ public class MenuController {
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/edit")
-	public String editMenu(){
-		menuManagement.editMenu(menuManagement.getCurrentWeek());
+	public String editMenu(@ModelAttribute("week") Week currentWeek){
+		menuManagement.editMenu(currentWeek);
 		return "redirect:/menu";
 	}
 
@@ -339,27 +301,27 @@ public class MenuController {
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
 	 * @return a {@link String} containing the redirect path
 	 */
+
+	/**
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order/{entry}")
-	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount) {
-		if (userAccount.isEmpty()) {
+	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+
+		userAccount.map(account -> {
+			MenuOrder menuOrder = new MenuOrder(account, entry);
+			try {
+				Week serveWeek = new Week(entry.getServeDay().getDate());
+
+				if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
+					menuOrderManagement.save(menuOrder);
+				}
+			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
-		}
-
-		Optional<User> user = userManagement.findUser(userAccount.get());
-		if (user.isEmpty()) {
-			return "redirect:/menu";
-		}
-
-		try {
-			MenuOrder menuOrder = new MenuOrder(entry, user.get());
-			orderManagement.addOrder(menuOrder);
-		} catch (IllegalArgumentException e) {
-			// Ignore - order already exists or invalid state
-		}
-
+		});
 		return "redirect:/menu";
 	}
+
+	 */
 
 	/**
 	 * Cancels an existing {@link MenuOrder} for the current user.
@@ -368,20 +330,27 @@ public class MenuController {
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
+
+/**
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/menu/order_cancel/{entry}")
-	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount) {
-		if (userAccount.isPresent()) {
-			Optional<User> user = userManagement.findUser(userAccount.get());
-			if (user.isPresent()) {
-				try {
-					MenuOrder menuOrder = new MenuOrder(entry, user.get());
-					orderManagement.removeOrder(menuOrder);
-				} catch (IllegalArgumentException e) {
-					// Ignore: order doesn't exist / already cancelled
+	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.map(account -> {
+			Week serveWeek = new Week(entry.getServeDay().getDate());
+
+			if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
+				MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account.getId(), entry);
+				if (menuOrder != null) {
+					try {
+						menuOrderManagement.delete(menuOrder);
+					} catch (IllegalArgumentException ignored) {
+					}
 				}
 			}
-		}
+			return "redirect:/menu";
+		});
 		return "redirect:/menu";
 	}
+ */
+
 }
