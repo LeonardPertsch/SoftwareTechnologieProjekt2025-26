@@ -26,6 +26,10 @@ public class ChangePasswordForm {
 		return newPassword.equals(newPasswordCheck);
 	}
 
+	public boolean isNewPasswordMatchingWith(String password) {
+		return newPassword.equals(password);
+	}
+
 	public String getNewPassword() {
 		return newPassword;
 	}

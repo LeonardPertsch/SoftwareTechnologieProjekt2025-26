@@ -16,7 +16,8 @@ class UserViewDataTest {
 	@Test
 	void redirectsToLoginIfNoUserLoggedIn() {
 		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserViewData controller = new UserViewData(repo);
+		UserManagement management = Mockito.mock(UserManagement.class);
+		UserViewData controller = new UserViewData(repo, management);
 
 		Model model = new ConcurrentModel();
 		var result = controller.ud(Optional.empty(), model);
@@ -27,7 +28,8 @@ class UserViewDataTest {
 	@Test
 	void throwsExceptionIfUserNotFoundInRepository() {
 		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserViewData controller = new UserViewData(repo);
+		UserManagement management = Mockito.mock(UserManagement.class);
+		UserViewData controller = new UserViewData(repo, management);
 
 		UserAccount account = Mockito.mock(UserAccount.class);
 		when(repo.findByUserAccount(account)).thenReturn(Optional.empty());
@@ -44,7 +46,8 @@ class UserViewDataTest {
 	@Test
 	void returnsUdViewWhenLoggedInUserExists() {
 		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserViewData controller = new UserViewData(repo);
+		UserManagement management = Mockito.mock(UserManagement.class);
+		UserViewData controller = new UserViewData(repo, management);
 
 		UserAccount account = Mockito.mock(UserAccount.class);
 		User user = Mockito.mock(User.class);

@@ -65,10 +65,18 @@ public class UserChangePasswordController {
 
 		Assert.notNull(form, "ChangePassword form must not be null!");
 
+		model.addAttribute("changePasswordForm", form);
+
 		if(account.isPresent()) {
 			var user = userRepository.findByUserAccount(account.get())
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
+
+
+			if(userManagement.isPasswordCorrect(account.get(), form.getNewPassword())) {
+				result.reject("passwordchange.error.oldpassword");
+				return "passwordchange";
+			}
 		}
 
 		if(result.hasErrors()) {
@@ -76,12 +84,12 @@ public class UserChangePasswordController {
 		}
 
 		if(!form.isNewPasswordMatching()) {
-			result.reject("passwordchange.error");
+			result.reject("passwordchange.error.isnotmatching");
 			return "passwordchange";
 		}
 
 		userManagement.changeUserPassword(form, account);
-		return "userdata";
+		return "redirect:/UserData";
 	}
 
 
