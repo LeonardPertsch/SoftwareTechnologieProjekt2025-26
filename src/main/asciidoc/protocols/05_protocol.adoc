@@ -20,7 +20,7 @@ __Teilnehmer:__
 - Maria
 - Gordian
 - Iain (Protokoll)
-- Leonard (Protokoll)
+
 
 == Bemerkungen
 - 2. Meilenstein wurde bestanden
