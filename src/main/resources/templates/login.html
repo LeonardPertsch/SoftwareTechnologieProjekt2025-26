@@ -76,6 +76,9 @@
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{kitchenstaff/vieworders}">KitchenStaff</a>
+        </div>
 
 
         <a class="btn" th:href="@{/UserData}">Profile</a>
@@ -139,7 +142,8 @@
         <p style="margin-top:20px; color: grey;">
             <strong>Already existing users for testing:</strong><br>
             admin@gmail.com — 123<br>
-            iain.mueller@gmail.com — 123
+            iain.mueller@gmail.com — 123 <br>
+            kitchen.staff@gmail.com — 123
         </p>
 
 

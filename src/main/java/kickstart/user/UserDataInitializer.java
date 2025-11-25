@@ -40,5 +40,8 @@ public class UserDataInitializer implements DataInitializer {
 		userManagement.createAdmin(
 				new RegistrationForm("9876543210", "Admin User", "admin@gmail.com", password)
 		);
+		userManagement.createStaff(
+			new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@gmail.com", password)
+		);
 	}
 }

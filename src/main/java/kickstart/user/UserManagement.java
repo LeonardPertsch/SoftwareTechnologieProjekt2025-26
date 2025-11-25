@@ -1,8 +1,11 @@
 package kickstart.user;
 
+import jakarta.validation.Valid;
 import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import jakarta.transaction.Transactional;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
@@ -25,6 +28,8 @@ public class UserManagement {
 	private final UserRepository userRepository;
 	private final RegistrationCodeRepository registrationCodeRepository;
 
+	private final PasswordEncoder passwordEncoder;
+
 	/**
 	 * Creates a UserManagement object.
 	 *
@@ -35,11 +40,14 @@ public class UserManagement {
 	UserManagement(
 		UserRepository userRepository,
 		UserAccountManagement userAccountManagement,
-		RegistrationCodeRepository registrationCodeRepository
+		RegistrationCodeRepository registrationCodeRepository,
+		PasswordEncoder passwordEncoder
 	) {
 		this.userAccountManagement = userAccountManagement;
 		this.userRepository = userRepository;
 		this.registrationCodeRepository = registrationCodeRepository;
+		this.passwordEncoder = passwordEncoder;
+
 	}
 
 	/**
@@ -48,6 +56,10 @@ public class UserManagement {
 	 */
 	public boolean existsByEmail(String email) {
 		return userAccountManagement.findByUsername(email).isPresent();
+	}
+
+	public boolean isPasswordCorrect(UserAccount userAccount, String rawPassword) {
+		return passwordEncoder.matches(rawPassword, String.valueOf(userAccount.getPassword()));
 	}
 
 	/**
@@ -60,6 +72,15 @@ public class UserManagement {
 
 		var password = Password.UnencryptedPassword.of(form.getPassword());
 		var userAccount = userAccountManagement.create(form.getEmail(), password, USER_ROLE);
+
+		registrationCodeRepository.deleteByCode(form.getCardID());
+		return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
+	}
+
+	public User createStaff(RegistrationForm form) {
+
+		var password = Password.UnencryptedPassword.of(form.getPassword());
+		var userAccount = userAccountManagement.create(form.getEmail(), password, KITCHEN_STAFF_ROLE);
 
 		registrationCodeRepository.deleteByCode(form.getCardID());
 		return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
@@ -98,4 +119,17 @@ public class UserManagement {
 	public Optional<User> findUser(UserAccount userAccount) {
 		return userRepository.findByUserAccount(userAccount);
 	}
+
+	public void changeUserPassword(@Valid ChangePasswordForm form, @LoggedIn Optional<UserAccount> account) {
+		if(account.isPresent()) {
+			var newPassword = Password.UnencryptedPassword.of(form.getNewPassword());
+			userAccountManagement.changePassword(account.get(), newPassword);
+		}
+
+	}
+
+	public void saveUserAccount(UserAccount userAccount) {
+		userAccountManagement.save(userAccount);
+	}
+
 }

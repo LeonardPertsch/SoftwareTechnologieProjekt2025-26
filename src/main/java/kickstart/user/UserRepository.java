@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * A repository interface to manage {@link User} instances.
  */
-interface UserRepository extends CrudRepository<User, User.UserIdentifier> {
+public interface UserRepository extends CrudRepository<User, User.UserIdentifier> {
 
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
@@ -25,4 +25,7 @@ interface UserRepository extends CrudRepository<User, User.UserIdentifier> {
 	 * @return a {@link Optional} of type {@link User} containing the user if a user has been found for the userAccount
 	 */
 	Optional<User> findByUserAccount(UserAccount userAccount);
+
+
+	Optional<User> findByCardID(String cardID);
 }

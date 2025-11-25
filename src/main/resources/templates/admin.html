@@ -16,6 +16,9 @@
             margin: 20px auto;
             max-width: 400px;
         }
+        .card-wide {
+            max-width: 1100px;
+        }
 
         .row {
             display: flex;
@@ -33,6 +36,7 @@
             padding: 4px 8px;
             text-decoration: none;
         }
+
     </style>
 
 </head>
@@ -63,6 +67,45 @@
     </div>
 </div>
 <h1>Admin</h1>
+
+<div class="admin-flex">
+
+<div class="card card-wide" >
+    <div class="row">
+        <p>Existing Customers</p>
+    </div>
+
+    <div class="customer-table-wrapper">
+        <table class="customer-table">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>E-Mail</th>
+                <th>Card ID</th>
+                <th>Role</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customers}"
+                th:with="roleName=${c.userAccount.roles.iterator().next().name}">
+                <td th:text="${c.name}">Max Mustermann</td>
+                <td th:text="${c.userAccount.username}">loginname</td>
+                <td th:text="${c.cardID}">0123456789</td>
+                <td th:text="${roleName}"
+                    th:classappend="
+                        ${roleName.toString() == 'ADMIN'} ? ' admin-role' :
+                        (${roleName.toString() == 'KITCHEN_STAFF'} ? ' kitchen-role' : '')
+                    ">
+                </td>
+
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+    </div>
+
+
 <div class="card">
 
     <div class="row">
@@ -73,15 +116,9 @@
         <form th:action="@{/admin/registration-codes}" method="post" style="display:flex; justify-content:center;">
             <button class="ui user btn" type="submit">Create Code</button>
 
-
-
         </form>
 
-
-
     </div>
-
-
 
         <!-- List of the Registration Codes for easy copy paste :) -->
         <p th:text="${msg}" th:if="${msg}"></p>
@@ -90,7 +127,9 @@
             <li th:each="c : ${codes}" th:text="${c.code}">Code</li>
         </ol>
 
-</div>
 
+
+</div>
+</div>
 </body>
 </html>
