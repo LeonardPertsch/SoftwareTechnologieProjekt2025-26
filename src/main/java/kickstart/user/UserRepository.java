@@ -25,4 +25,7 @@ public interface UserRepository extends CrudRepository<User, User.UserIdentifier
 	 * @return a {@link Optional} of type {@link User} containing the user if a user has been found for the userAccount
 	 */
 	Optional<User> findByUserAccount(UserAccount userAccount);
+
+
+	Optional<User> findByCardID(String cardID);
 }
