@@ -83,6 +83,17 @@
                 <td><strong>Preis:</strong></td>
                 <td th:text="${specificOrder.dish.price}">Preis</td>
             </tr>
+            <tr>
+                <td><strong>Ausgabedatum</strong></td>
+                <td th:text="${#temporals.format(specificOrder.serveDate, 'dd.MM.yyyy')}"></td>
+            </tr>
+            <tr>
+                <td><strong>Bestelldatum</strong></td>
+                <td th:text="${#temporals.format(specificOrder.dateCreated, 'dd.MM.yyyy')}"></td>
+            </tr>
+
+
+
 
 
 
