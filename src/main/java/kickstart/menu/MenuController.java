@@ -4,15 +4,19 @@ import jakarta.validation.Valid;
 import kickstart.common.*;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.context.event.EventListener;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 /**
@@ -293,64 +297,4 @@ public class MenuController {
 		model.addAttribute("entryId", entry.getId());
 		return "menuForm";
 	}
-
-	/**
-	 * Orders a {@link Dish} for the current user.
-	 * Can only be called for users that are logged in.
-	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
-	 * @return a {@link String} containing the redirect path
-	 */
-
-	/**
-	@PreAuthorize("isAuthenticated()")
-	@PostMapping("/menu/order/{entry}")
-	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-
-		userAccount.map(account -> {
-			MenuOrder menuOrder = new MenuOrder(account, entry);
-			try {
-				Week serveWeek = new Week(entry.getServeDay().getDate());
-
-				if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
-					menuOrderManagement.save(menuOrder);
-				}
-			}catch(IllegalArgumentException ignored){}
-			return "redirect:/menu";
-		});
-		return "redirect:/menu";
-	}
-
-	 */
-
-	/**
-	 * Cancels an existing {@link MenuOrder} for the current user.
-	 * Can only be called for users that are logged in.
-	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
-	 * @return a {@link String} containing the redirect path
-	 */
-
-/**
-	@PreAuthorize("isAuthenticated()")
-	@PostMapping("/menu/order_cancel/{entry}")
-	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-		userAccount.map(account -> {
-			Week serveWeek = new Week(entry.getServeDay().getDate());
-
-			if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
-				MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account.getId(), entry);
-				if (menuOrder != null) {
-					try {
-						menuOrderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {
-					}
-				}
-			}
-			return "redirect:/menu";
-		});
-		return "redirect:/menu";
-	}
- */
-
 }
