@@ -1,0 +1,55 @@
+package kickstart.orders;
+
+import jakarta.persistence.*;
+import kickstart.common.Dish;
+import kickstart.user.User;
+import org.springframework.data.annotation.CreatedDate;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Entity
+public class OrderRequest {
+	@Id
+	@GeneratedValue
+	private long id;
+
+	@ManyToOne
+	private User user;
+
+	@ManyToOne
+	private Dish dish;
+	private LocalDate serveDate;
+
+	@Enumerated(EnumType.STRING)
+	private RequestStatus requestStatus;
+
+	@CreatedDate
+	private LocalDateTime createdDate;
+
+	public OrderRequest() {}
+
+	public OrderRequest(User user, Dish dish, LocalDate serveDate) {
+		this.user = user;
+		this.dish = dish;
+		this.serveDate = serveDate;
+		this.requestStatus = RequestStatus.PENDING;
+		this.createdDate = LocalDateTime.now();
+	}
+
+	public RequestStatus getRequestStatus() {
+		return requestStatus;
+	}
+
+	public void setStatus(RequestStatus requestStatus){this.requestStatus = requestStatus;}
+	public void setDish(Dish dish) {this.dish = dish;}
+
+	public User  getUser() {return user;}
+	public Dish getDish() {return dish;}
+	public LocalDate getServeDate() {return serveDate;}
+	public Long  getId() {return id;}
+	public LocalDateTime getCreatedDate() {return createdDate;}
+
+	//ENUM
+	public enum RequestStatus {PENDING, APPROVED, REJECTED}
+}

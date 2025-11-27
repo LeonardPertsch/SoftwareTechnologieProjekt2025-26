@@ -3,6 +3,7 @@ package kickstart.orders;
 import kickstart.common.MenuEntry;
 import kickstart.common.Day;
 import kickstart.common.TimeManagement;
+import kickstart.user.UserManagement;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -25,8 +26,9 @@ class OrderControllerTest {
 
 	TimeManagement timeManagement = new TimeManagement(businessTime);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
+	UserManagement userManagement = mock(UserManagement.class);
 
-	OrderController controller = new OrderController(orderManagement, timeManagement);
+	OrderController controller = new OrderController(orderManagement, timeManagement, userManagement);
 
 	@BeforeEach
 	void setup() {

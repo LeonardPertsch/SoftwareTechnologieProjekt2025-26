@@ -3,6 +3,7 @@ package kickstart.orders;
 import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
 import kickstart.user.User;
+import kickstart.orders.OrderRequest.RequestStatus;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderCompletionFailure;
 import org.salespointframework.order.OrderManagement;
@@ -24,15 +25,17 @@ import java.util.Optional;
 public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 	private final MenuOrderRepository orderRepository;
 	private final OrderManagement<MenuOrder> orderManagement;
+	private final OrderRequestRepository orderRequestRepository;
 
 	/**
 	 * Creates a OrderManagement object with a {@link MenuOrderRepository} as parameter.
 	 *
 	 * @param orderRepository {@link MenuOrderRepository} persistently storing {@link MenuOrder} objects. Must not be {@literal  null}
 	 */
-	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement) {
+	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement, OrderRequestRepository orderRequestRepository) {
 		this.orderRepository = orderRepository;
 		this.orderManagement = orderManagement;
+		this.orderRequestRepository = orderRequestRepository;
 	}
 
 	/**
@@ -82,6 +85,65 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 
 	public MenuOrderRepository getRepository() {
 		return orderRepository;
+	}
+
+	public void createRequest(User user, Dish dish, LocalDate serveDate){
+		//Check if already a Request exist
+		Optional<OrderRequest> existingRequest = orderRequestRepository.findByUserAndServeDate(user, serveDate);
+		if(existingRequest.isPresent()){
+			OrderRequest orderRequest = existingRequest.get();
+			orderRequest.setDish(dish);
+			orderRequest.setStatus(OrderRequest.RequestStatus.PENDING);
+			orderRequestRepository.save(orderRequest);
+		}
+		else {
+			OrderRequest request = new OrderRequest(user, dish, serveDate);
+			orderRequestRepository.save(request);
+		}
+	}
+
+	public void approveRequest(Long requestId){
+		// Find the request
+		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
+
+		// Already approved or rejected Request
+		if(request.getRequestStatus() != RequestStatus.PENDING){
+			return;
+		}
+
+		User user = request.getUser();
+		UserAccount userAccount = user.getUserAccount();
+
+		// Is there any Order from before
+		MenuOrder existingOrder = getOpenOrder(userAccount.getId(), request.getDish(), request.getServeDate());
+
+		var sameDateOrder = findBy(userAccount.getId()).filter(order -> order.getServeDate().equals(request.getServeDate()) && order.isOpen()).stream().findFirst().orElse(null);
+
+		if(sameDateOrder != null){
+			// original Order gets cancelled
+			delete(sameDateOrder);
+		}
+		// create new order and save (ADMIN)
+		kickstart.common.Day day = new kickstart.common.Day(request.getServeDate());
+		kickstart.common.MenuEntry tempEntry = new kickstart.common.MenuEntry(request.getDish(), day);
+
+		MenuOrder newOrder = new MenuOrder(userAccount, tempEntry);
+
+		save(newOrder);
+
+		//Approve
+		request.setStatus(RequestStatus.APPROVED);
+		orderRepository.save(newOrder);
+	}
+
+	public void rejectedRequest(Long requestId){
+		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow();
+		request.setStatus(RequestStatus.REJECTED);
+		orderRequestRepository.save(request);
+	}
+
+	public Streamable<OrderRequest> findPendingRequests(){
+		return orderRequestRepository.findAllByRequestStatus(RequestStatus.PENDING);
 	}
 
 	@Override

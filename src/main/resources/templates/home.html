@@ -37,6 +37,15 @@
 
         <a class="btn" th:href="@{/UserData}">Profile</a>
 
+        <div sec:authorize="hasRole('ADMIN')" style="margin-top: 30px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px;">
+            <h3>Admin Dashboard</h3>
+            <p>Manage pending meal requests from users:</p>
+
+            <a class="btn" th:href="@{/admin/requests}" style="background-color: #e67e22; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
+                <i class="fa-solid fa-envelope"></i> View Requests
+            </a>
+        </div>
+
 
 
         <a class="lBtn"href="/logout">
