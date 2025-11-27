@@ -4,6 +4,7 @@ import org.salespointframework.time.BusinessTime;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 
@@ -32,7 +33,7 @@ public class TimeManagement {
 	public static LocalDate weekStart(LocalDate date){
 		if(date == null) throw new NullPointerException("date must not be null.");
 
-		return date.minusDays(date.getDayOfWeek().getValue() - 1);
+		return date.with(DayOfWeek.MONDAY);
 	}
 
 	public BusinessTime getBusinessTime() {
