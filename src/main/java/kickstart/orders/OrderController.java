@@ -1,5 +1,6 @@
 package kickstart.orders;
 
+import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
 import kickstart.common.Week;
 import kickstart.user.UserManagement;
@@ -23,7 +24,13 @@ public class OrderController {
 		this.userManagement = userManagement;
 	}
 
-
+	/**
+	 * Orders a {@link Dish} for the current user.
+	 * Can only be called for users that are logged in.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
@@ -34,7 +41,7 @@ public class OrderController {
 				Week serveWeek = new Week(entry.getServeDay().getDate());
 
 				if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
-					orderManagement.save(menuOrder);
+					orderManagement.getOrderManagement().save(menuOrder);
 				}
 			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
@@ -42,6 +49,13 @@ public class OrderController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Cancels an existing {@link MenuOrder} for the current user.
+	 * Can only be called for users that are logged in.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
@@ -52,7 +66,7 @@ public class OrderController {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
-						orderManagement.delete(menuOrder);
+						orderManagement.getOrderManagement().delete(menuOrder);
 					} catch (IllegalArgumentException ignored) {
 					}
 				}

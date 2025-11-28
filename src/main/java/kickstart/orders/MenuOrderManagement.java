@@ -21,7 +21,7 @@ import java.util.Optional;
  * Manages the {@link MenuOrder} objects providing functionality to add, and delete them as well as retrieve them from their repository.
  */
 @Service
-public class MenuOrderManagement implements OrderManagement<MenuOrder> {
+public class MenuOrderManagement {
 	private final MenuOrderRepository orderRepository;
 	private final OrderManagement<MenuOrder> orderManagement;
 
@@ -84,82 +84,86 @@ public class MenuOrderManagement implements OrderManagement<MenuOrder> {
 		return orderRepository;
 	}
 
-	@Override
-	public MenuOrder save(MenuOrder order) {
-		MenuOrder existing = getOpenOrder(order.getUserAccountIdentifier(), order.getDish(), order.getServeDate());
-		if(existing != null && !existing.hasId(order.getId())){
-			throw new IllegalArgumentException("Different order with the same dish and date already exists");
-		}
-
-		var sameDate = findBy(order.getUserAccountIdentifier())
-			.filter(ord -> {return ord.getServeDate().equals(order.getServeDate());})
-			.stream().findFirst()
-			.orElse(null);
-		if(sameDate != null && !sameDate.hasId(order.getId())){
-			throw new IllegalArgumentException("Different order with the same date already exists");
-		}
-
-		orderRepository.save(order);
-		return orderManagement.save(order);
+	public OrderManagement<MenuOrder> getOrderManagement() {
+		return orderManagement;
 	}
 
-	@Override
-	public Optional<MenuOrder> get(Order.OrderIdentifier orderIdentifier) {
-		return orderManagement.get(orderIdentifier);
-	}
-
-	@Override
-	public boolean contains(Order.OrderIdentifier orderIdentifier) {
-		return orderManagement.contains(orderIdentifier);
-	}
-
-	@Override
-	public Streamable<MenuOrder> findBy(OrderStatus orderStatus) {
-		return orderManagement.findBy(orderStatus);
-	}
-
-	@Override
-	public Streamable<MenuOrder> findBy(Interval interval) {
-		return orderManagement.findBy(interval);
-	}
-
-	@Override
-	public Streamable<MenuOrder> findBy(UserAccount userAccount) {
-		return orderManagement.findBy(userAccount);
-	}
-
-	@Override
-	public Streamable<MenuOrder> findBy(UserAccount userAccount, Interval interval) {
-		return orderManagement.findBy(userAccount, interval);
-	}
-
-	@Override
-	public void completeOrder(MenuOrder order) throws OrderCompletionFailure {
-		orderManagement.completeOrder(order);
-	}
-
-	@Override
-	public boolean payOrder(MenuOrder order) {
-		return orderManagement.payOrder(order);
-	}
-
-	@Override
-	public boolean cancelOrder(MenuOrder order, String reason) {
-		return orderManagement.cancelOrder(order, reason);
-	}
-
-	@Override
-	public MenuOrder delete(MenuOrder order) {
-		if(orderRepository.findById(order.getId()).isPresent()) {
-			var ret = orderManagement.delete(order);
-			orderRepository.delete(order);
-			return ret;
-		}
-		return null;
-	}
-
-	@Override
-	public Page<MenuOrder> findAll(Pageable pageable) {
-		return orderManagement.findAll(pageable);
-	}
+//	@Override
+//	public MenuOrder save(MenuOrder order) {
+//		MenuOrder existing = getOpenOrder(order.getUserAccountIdentifier(), order.getDish(), order.getServeDate());
+//		if(existing != null && !existing.hasId(order.getId())){
+//			throw new IllegalArgumentException("Different order with the same dish and date already exists");
+//		}
+//
+//		var sameDate = findBy(order.getUserAccountIdentifier())
+//			.filter(ord -> {return ord.getServeDate().equals(order.getServeDate());})
+//			.stream().findFirst()
+//			.orElse(null);
+//		if(sameDate != null && !sameDate.hasId(order.getId())){
+//			throw new IllegalArgumentException("Different order with the same date already exists");
+//		}
+//
+//		orderRepository.save(order);
+//		return orderManagement.save(order);
+//	}
+//
+//	@Override
+//	public Optional<MenuOrder> get(Order.OrderIdentifier orderIdentifier) {
+//		return orderManagement.get(orderIdentifier);
+//	}
+//
+//	@Override
+//	public boolean contains(Order.OrderIdentifier orderIdentifier) {
+//		return orderManagement.contains(orderIdentifier);
+//	}
+//
+//	@Override
+//	public Streamable<MenuOrder> findBy(OrderStatus orderStatus) {
+//		return orderManagement.findBy(orderStatus);
+//	}
+//
+//	@Override
+//	public Streamable<MenuOrder> findBy(Interval interval) {
+//		return orderManagement.findBy(interval);
+//	}
+//
+//	@Override
+//	public Streamable<MenuOrder> findBy(UserAccount userAccount) {
+//		return orderManagement.findBy(userAccount);
+//	}
+//
+//	@Override
+//	public Streamable<MenuOrder> findBy(UserAccount userAccount, Interval interval) {
+//		return orderManagement.findBy(userAccount, interval);
+//	}
+//
+//	@Override
+//	public void completeOrder(MenuOrder order) throws OrderCompletionFailure {
+//		orderManagement.completeOrder(order);
+//	}
+//
+//	@Override
+//	public boolean payOrder(MenuOrder order) {
+//		return orderManagement.payOrder(order);
+//	}
+//
+//	@Override
+//	public boolean cancelOrder(MenuOrder order, String reason) {
+//		return orderManagement.cancelOrder(order, reason);
+//	}
+//
+//	@Override
+//	public MenuOrder delete(MenuOrder order) {
+//		if(orderRepository.findById(order.getId()).isPresent()) {
+//			var ret = orderManagement.delete(order);
+//			orderRepository.delete(order);
+//			return ret;
+//		}
+//		return null;
+//	}
+//
+//	@Override
+//	public Page<MenuOrder> findAll(Pageable pageable) {
+//		return orderManagement.findAll(pageable);
+//	}
 }
