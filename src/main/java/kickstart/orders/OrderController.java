@@ -39,7 +39,7 @@ public class OrderController {
 			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
 				if(timeManagement.inOrderDeadline(entry.getDate())) {
-					orderManagement.getOrderManagement().save(menuOrder);
+					orderManagement.save(menuOrder);
 				}
 			}catch(IllegalArgumentException ignored){}
 			return "redirect:/menu";
@@ -63,7 +63,7 @@ public class OrderController {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
-						orderManagement.getOrderManagement().delete(menuOrder);
+						orderManagement.delete(menuOrder);
 					} catch (IllegalArgumentException ignored) {
 					}
 				}

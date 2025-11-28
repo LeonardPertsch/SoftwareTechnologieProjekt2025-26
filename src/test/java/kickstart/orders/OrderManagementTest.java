@@ -52,7 +52,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.save(order);
 
-		verify(repo).save(order);
+		verify(orderManagement).save(order);
 	}
 
 	@Test

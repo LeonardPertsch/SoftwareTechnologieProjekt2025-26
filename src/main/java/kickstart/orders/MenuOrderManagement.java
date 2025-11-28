@@ -148,24 +148,46 @@ public class MenuOrderManagement {
 		return orderManagement;
 	}
 
-//	@Override
-//	public MenuOrder save(MenuOrder order) {
-//		MenuOrder existing = getOpenOrder(order.getUserAccountIdentifier(), order.getDish(), order.getServeDate());
-//		if(existing != null && !existing.hasId(order.getId())){
-//			throw new IllegalArgumentException("Different order with the same dish and date already exists");
-//		}
-//
-//		var sameDate = findBy(order.getUserAccountIdentifier())
-//			.filter(ord -> {return ord.getServeDate().equals(order.getServeDate());})
-//			.stream().findFirst()
-//			.orElse(null);
-//		if(sameDate != null && !sameDate.hasId(order.getId())){
-//			throw new IllegalArgumentException("Different order with the same date already exists");
-//		}
-//
-//		orderRepository.save(order);
-//		return orderManagement.save(order);
-//	}
+	/**
+	 * Saves a new {@link MenuOrder}
+	 * @throws IllegalArgumentException if there is already an order on the same date
+	 *
+	 * @param order {@link MenuOrder} to be saved
+	 */
+	public void save(MenuOrder order) {
+		// TODO: maybe remove because redundant
+		MenuOrder existing = getOpenOrder(order.getUserAccountIdentifier(), order.getDish(), order.getServeDate());
+		if(existing != null && !existing.hasId(order.getId())){
+			throw new IllegalArgumentException("Different order with the same dish and date already exists");
+		}
+
+		var sameDate = findBy(order.getUserAccountIdentifier())
+			.filter(ord -> {return ord.getServeDate().equals(order.getServeDate());})
+			.stream().findFirst()
+			.orElse(null);
+		if(sameDate != null && !sameDate.hasId(order.getId())){
+			throw new IllegalArgumentException("Different order with the same date already exists");
+		}
+
+		orderManagement.save(order);
+	}
+
+	/**
+	 * Deletes a given {@link MenuOrder} from the repository
+	 *
+	 * @param order {@link MenuOrder} to be deleted
+	 *
+	 * @return {@link MenuOrder} that has been deleted or {@literal null} if the given order couldn't be found
+	 */
+	public MenuOrder delete(MenuOrder order) {
+		if(orderRepository.findById(order.getId()).isPresent()) {
+			var ret = orderManagement.delete(order);
+			orderRepository.delete(order);
+			return ret;
+		}
+		return null;
+	}
+
 //
 //	@Override
 //	public Optional<MenuOrder> get(Order.OrderIdentifier orderIdentifier) {
