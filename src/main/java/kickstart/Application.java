@@ -64,7 +64,7 @@ public class Application {
 				.authorizeHttpRequests(auth -> auth
 					// only for admin (still use @PreAuthorize("hasRole('ADMIN')") for security)
 					.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-
+					.requestMatchers("/kitchenstaff/", "/kitchenstaff/**").hasRole("KITCHEN_STAFF")
 					// public pages
 					.requestMatchers(
 						"/",

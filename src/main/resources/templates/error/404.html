@@ -25,6 +25,9 @@
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{kitchenstaff/vieworders}">KitchenStaff</a>
+        </div>
         <a class="btn" th:href="@{/UserData}">Profile</a>
         <a class="lBtn"href="/logout">
 
