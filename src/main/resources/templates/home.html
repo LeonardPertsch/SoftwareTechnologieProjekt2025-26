@@ -14,6 +14,12 @@
             padding: 4px 8px;
             text-decoration: none;
         }
+         .error.warning {
+             background: #f45c66;
+             width: 400px;
+             max-width: 90%;
+             margin: 30px auto 20px;
+         }
     </style>
 </head>
 <body>
@@ -62,10 +68,22 @@
     </div>
 </div>
 
-<!--unser alter Willkommens-Inhalt -->
+
 <h1>Weissbach-Kitchen</h1>
 <p th:text="#{welcome.text}"></p>
 <p>Welcome to our web application.</p>
+
+<div class="error warning" th:if="${needsProfileCompletion}">
+    <div class="error__icon"></div>
+    <div class="error__title" style="flex:1;">
+        <strong>Profil vervollständigen</strong>
+        <div style="margin-top:8px;">
+            Bitte wählen Sie Ihre Rolle (Student, Employee oder External), um sich vollständig anzumelden.
+        </div>
+        <a class="error-btn" th:href="@{/UserData/edit}">Zum Profil</a></div>
+</div>
+
+
 
 </body>
 </html>

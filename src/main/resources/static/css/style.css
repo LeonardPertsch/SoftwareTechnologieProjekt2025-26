@@ -575,7 +575,7 @@ table td {
 }
 
 
-/* für 404 und 5xx text images*/
+/* für 40x und 5xx text images*/
 .ascii{
     white-space: pre;
     font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
@@ -696,6 +696,39 @@ table td {
     font-size: 14px;
     color: #fff;
 }
+
+/* Error-Button – gleiche Logik wie ui.user.btn, aber komplett eigene Farben  sorry ist bisschen messy :( */
+.error-btn {
+    margin-top: 15px;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    background: white;
+    font-family: inherit;
+    padding: 0.6em 1.3em;
+    font-weight: 900;
+    font-size: 14px;
+
+    box-shadow: 0.1em 0.1em #000000;
+    cursor: pointer;
+    color: #000000;
+    text-decoration: none;
+
+    transition: box-shadow 0.1s ease;
+    display: inline-block;
+}
+
+.error-btn:hover {
+    transform: translate(-0.05em, -0.05em);
+    background: white;
+    box-shadow: 0.15em 0.15em #0b0b0b;
+}
+
+.error-btn:active {
+    transform: translate(0.05em, 0.05em);
+    background: white   ;
+    box-shadow: 0.05em 0.05em #000000;
+}
+
 
 
 
