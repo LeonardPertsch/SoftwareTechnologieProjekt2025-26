@@ -11,22 +11,58 @@
         .card {
             border: 1px solid grey;
             border-radius: 8px;
-            padding: 16px;
+            padding: 16px 24px;
             margin: 40px auto;
             max-width: 400px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: #ffffff;
+            position: relative;
         }
 
-        .row {
-            display: flex;
-            align-items: center;
-            margin: 8px 0;
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: .3rem;
+            font-size: .9rem;
+            font-weight: bold;
+            color: #05060f99;
+            transition: color .3s cubic-bezier(.25,.01,.25,1) 0s;
+        }
+
+        .input {
+            max-width: 370px;
+            width: 100%;
+            height: 40px;
+            background-color: var(--input-gray);
+            border-radius: .5rem;
+            padding: 0 1rem;
+            border: 2px solid transparent;
+            font-size: 1rem;
+            transition: border-color .3s cubic-bezier(.25,.01,.25,1) 0s, color .3s
+            cubic-bezier(.25,.01,.25,1) 0s,background .2s cubic-bezier(.25,.01,.25,1) 0s;
+        }
+
+        .input:hover, .input:focus, .input-group:hover .input {
+            outline: none;
+            border-color: #05060f;
+        }
+
+        .input-group:hover .label, .input:focus {
+            color: #05060fc2;
+        }
+
+        .field {
+            margin-bottom: 12px;
         }
 
         .k {
             font-weight: bold;
-            margin-right: 8px;
-            display: inline-block;
-            width: 140px;
+            margin-bottom: 4px;
+            display: block;
+            font-size: 0.95em;
         }
 
         .badge {
@@ -34,17 +70,52 @@
             border-radius: 4px;
             padding: 2px 6px;
             font-size: 0.9em;
-        }
-
-        .actions {
-            margin-top: 12px;
+            margin-right: 4px;
         }
 
         a.btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 12px;
             border: 1px solid grey;
-            border-radius: 5px;
-            padding: 4px 8px;
+            border-radius: 6px;
+            background: white;
             text-decoration: none;
+            color: black;
+            text-align: center;
+        }
+
+        .card-action {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid grey;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: white;
+            border-color: var(--yellow);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+
+        .password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
     </style>
 
@@ -91,33 +162,46 @@
     <!-- EDITING MODE -->
     <form th:if="${editing}" class="ui form" method="post" th:action="@{/UserData}" th:object="${editUserDataForm}">
 
-        <button type="submit" class="ui button btn-green">
+        <!-- Button oben rechts -->
+        <button type="submit" class="card-action btn-green">
             <i class="fa-solid fa-check"></i>
         </button>
 
         <!-- NAME -->
-        <div class="row">
-            <div class="k">Name</div>
+        <div class="input-group">
+            <label class="label" for="name">Name</label>
             <input autocomplete="off" id="name" class="input" type="text"
                    th:field="*{username}" required="required">
         </div>
 
         <!-- EMAIL -->
-        <div class="row">
-            <div class="k">E-Mail (Login)</div>
+        <div class="input-group">
+            <label class="label" for="mail">E-Mail (Login)</label>
             <input autocomplete="off" id="mail" class="input" type="email"
                    th:field="*{email}" required="required">
         </div>
 
         <!-- PASSWORD (readonly in form) -->
-        <div class="row">
-            <div class="k">Passwort</div>
-            <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
+        <div class="input-group">
+            <label class="label">Passwort</label>
+            <div class="password-row">
+                <span>********</span>
+                <a class="btn" th:href="@{/passwordchange}">ändern</a>
+            </div>
         </div>
 
-        <!-- ROLES (readonly) -->
-        <div class="row">
-            <div class="k">Rollen</div>
+        <!-- ROLES -->
+        <div class="input-group" sec:authorize="hasRole('USER')">
+            <label class="label" for="role">Rolle</label>
+            <select id="role" class="input" th:field="*{role}">
+                <option value="USER">User</option>
+                <option value="STUDENT">Student</option>
+                <option value="EMPLOYEE">Employee</option>
+                <option value="EXTERNAL">External</option>
+            </select>
+        </div>
+        <div class="input-group" sec:authorize="!hasRole('USER')">
+            <label class="label">Rolle</label>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>
@@ -125,40 +209,46 @@
 
     </form>
 
-    <!-- VIEW MODE - Everything outside the form -->
+
+
+    <!-- VIEW MODE -->
     <div th:if="${!editing}">
-        <form class="ui form" method="get" th:action="@{/UserData/edit}">
-            <button type="submit" class="ui button btn-yellow">
+
+        <!-- Button oben rechts -->
+        <form method="get" th:action="@{/UserData/edit}">
+            <button type="submit" class="card-action btn-yellow">
                 <i class="fa-solid fa-pencil"></i>
             </button>
         </form>
 
         <!-- NAME -->
-        <div class="row">
+        <div class="field">
             <div class="k">Name</div>
             <div th:text="${user.name}">email@example.com</div>
         </div>
 
         <!-- EMAIL -->
-        <div class="row">
+        <div class="field">
             <div class="k">E-Mail (Login)</div>
             <div th:text="${ua.username}">email@example.com</div>
         </div>
 
         <!-- PASSWORD -->
-        <div class="row">
+        <div class="field">
             <div class="k">Passwort</div>
-            <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
+            <div>********</div>
         </div>
 
         <!-- ROLES -->
-        <div class="row">
-            <div class="k">Rollen</div>
+        <div class="field">
+            <div class="k">Rolle</div>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>
         </div>
     </div>
+
+
 
 </div>
 

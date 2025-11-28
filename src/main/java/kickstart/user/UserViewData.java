@@ -2,6 +2,7 @@ package kickstart.user;
 
 import jakarta.validation.Valid;
 import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -67,8 +68,15 @@ public class UserViewData {
 			.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 		model.addAttribute("user", user);
 
+
+		String currentRole = account.get().getRoles().stream()
+			.map(Role::toString)
+			.filter(input ->input.equals("USER")| input.equals("STUDENT") || input.equals("EMPLOYEE") || input.equals("EXTERNAL"))
+			.findFirst()
+			.orElse("USER");
+
 		// account.get().getUsername() retrieves the e-mail
-		var form = new EditUserDataForm(user.getName(), account.get().getUsername());
+		var form = new EditUserDataForm(user.getName(), account.get().getUsername(), currentRole);
 
 		model.addAttribute("editUserDataForm", form);
 		model.addAttribute("editing", true);
@@ -95,6 +103,20 @@ public class UserViewData {
 
 			user.setName(form.getUsername());
 			account.get().setUsername(form.getEmail());
+
+
+			if (form.getRole() != null && !form.getRole().isEmpty()) {
+				account.get().remove(Role.of("STUDENT"));
+				account.get().remove(Role.of("EMPLOYEE"));
+				account.get().remove(Role.of("EXTERNAL"));
+				account.get().remove(Role.of("USER"));
+
+				account.get().add(Role.of(form.getRole()));
+			}
+
+
+
+			userManagement.saveUserAccount(account.get());
 
 			user.setUserAccount(account.get());
 			userRepository.save(user);
