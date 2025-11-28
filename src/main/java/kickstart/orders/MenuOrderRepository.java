@@ -1,7 +1,7 @@
 package kickstart.orders;
 
+import jakarta.validation.constraints.NotNull;
 import kickstart.common.Dish;
-import org.jetbrains.annotations.NotNull;
 import org.salespointframework.order.Order;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.repository.CrudRepository;
@@ -17,7 +17,6 @@ public interface MenuOrderRepository extends CrudRepository<MenuOrder, Order.Ord
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
 	 */
-	@NotNull
 	@Override
 	Streamable<MenuOrder> findAll();
 

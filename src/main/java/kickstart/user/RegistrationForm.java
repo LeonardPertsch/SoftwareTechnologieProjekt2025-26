@@ -8,8 +8,6 @@ import jakarta.validation.constraints.NotEmpty;
  * Stores the data that is inputted in the registration form by the user and is used to create a new {@link User}.
  */
 public class RegistrationForm {
-	// TODO: separate name into first and last name
-
 	@NotEmpty
 	private String cardID, name;
 	@NotEmpty
