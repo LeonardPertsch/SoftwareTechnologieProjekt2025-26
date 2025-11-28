@@ -217,12 +217,13 @@
             <select id="role"
                     th:class="${showRoleInfoIcon} ? 'input role-warning' : 'input'"
                     th:field="*{role}">
-                <option value="USER">User</option>
+                <option value="USER" disabled selected>User</option>
                 <option value="STUDENT">Student</option>
                 <option value="EMPLOYEE">Employee</option>
                 <option value="EXTERNAL">External</option>
             </select>
         </div>
+
         <div class="input-group" sec:authorize="!hasRole('USER')">
             <label class="label">Status</label>
             <div>
