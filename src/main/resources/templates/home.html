@@ -78,9 +78,13 @@
     <div class="error__title" style="flex:1;">
         <strong>Profil vervollständigen</strong>
         <div style="margin-top:8px;">
-            Bitte wählen Sie Ihre Rolle (Student, Employee oder External), um sich vollständig anzumelden.
+            Bitte wählen Sie Ihren Status (Student, Mitarbeiter:in oder Extern), um sich vollständig anzumelden.
         </div>
-        <a class="error-btn" th:href="@{/UserData}">Zum Profil</a></div>
+        <a class="error-btn"
+           th:href="@{/UserData/edit(fromBanner=true)}">
+            Zum Profil
+        </a>
+    </div>
 </div>
 
 

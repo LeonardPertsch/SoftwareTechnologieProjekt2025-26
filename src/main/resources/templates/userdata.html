@@ -18,6 +18,24 @@
             background: #ffffff;
             position: relative;
         }
+        .role-info-icon {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            display: inline-block;
+            margin-left: 6px;
+            vertical-align: middle;
+            background-color: crimson;
+            -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='m13 13h-2v-6h2z m0 4h-2v-2h2z m-1-15 c-1.3132 0-2.61358.25866-3.82683.7612 -1.21326.50255-2.31565 1.23915-3.24424 2.16773 -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711 .92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683 -.5026-1.21326-1.2391-2.31565-2.1677-3.24424 -.9286-.92858-2.031-1.66518-3.2443-2.16773 -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/></svg>") no-repeat center;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='m13 13h-2v-6h2z m0 4h-2v-2h2z m-1-15 c-1.3132 0-2.61358.25866-3.82683.7612 -1.21326.50255-2.31565 1.23915-3.24424 2.16773 -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711 .92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683 -.5026-1.21326-1.2391-2.31565-2.1677-3.24424 -.9286-.92858-2.031-1.66518-3.2443-2.16773 -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/></svg>") no-repeat center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+        }
+
+        .input.role-warning {
+            border-color: var(--red) !important;
+            background: var(--light-red) !important;
+        }
 
         .input-group {
             margin-bottom: 12px;
@@ -192,8 +210,13 @@
 
         <!-- ROLES -->
         <div class="input-group" sec:authorize="hasRole('USER')">
-            <label class="label" for="role">Rolle</label>
-            <select id="role" class="input" th:field="*{role}">
+            <label class="label" for="role">
+                <span th:if="${showRoleInfoIcon}" class="role-info-icon"></span>
+                Status
+            </label>
+            <select id="role"
+                    th:class="${showRoleInfoIcon} ? 'input role-warning' : 'input'"
+                    th:field="*{role}">
                 <option value="USER">User</option>
                 <option value="STUDENT">Student</option>
                 <option value="EMPLOYEE">Employee</option>
@@ -201,7 +224,7 @@
             </select>
         </div>
         <div class="input-group" sec:authorize="!hasRole('USER')">
-            <label class="label">Rolle</label>
+            <label class="label">Status</label>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>
@@ -241,7 +264,7 @@
 
         <!-- ROLES -->
         <div class="field">
-            <div class="k">Rolle</div>
+            <div class="k">Status</div>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>

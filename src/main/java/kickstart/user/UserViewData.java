@@ -13,6 +13,7 @@ import org.springframework.util.Assert;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -54,12 +55,15 @@ public class UserViewData {
 		model.addAttribute("user", user);
 
 		model.addAttribute("editing", false);
+		model.addAttribute("showRoleInfoIcon", false);
 
 		return "userdata";
 	}
 
 	@GetMapping("/UserData/edit")
-	String udEdit(@LoggedIn Optional<UserAccount> account, Model model) {
+	String udEdit(@LoggedIn Optional<UserAccount> account,
+				  @RequestParam(required = false, defaultValue = "false") Boolean fromBanner,
+				  Model model) {
 		if (account.isEmpty()) {
 			return "redirect:/login";
 		}
@@ -80,6 +84,10 @@ public class UserViewData {
 
 		model.addAttribute("editUserDataForm", form);
 		model.addAttribute("editing", true);
+
+		// Icon anzeigen wenn vom Banner weitergeleitet
+		boolean showRoleInfoIcon = Boolean.TRUE.equals(fromBanner);
+		model.addAttribute("showRoleInfoIcon", showRoleInfoIcon);
 
 		return "userdata";
 	}
@@ -125,6 +133,7 @@ public class UserViewData {
 		}
 
 		model.addAttribute("editing", false);
+		model.addAttribute("showRoleInfoIcon", false);
 		return "userdata";
 
 	}
