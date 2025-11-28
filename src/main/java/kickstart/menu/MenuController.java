@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import kickstart.common.*;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
+import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -130,6 +131,20 @@ public class MenuController {
 				}
 			}
 		}
+
+
+		// Prüfung für Profilvervollständigung
+		if(userAccount.isPresent()) {
+			var account = userAccount.get();
+
+			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
+				!account.hasRole(UserManagement.STUDENT) &&
+				!account.hasRole(UserManagement.EMPLOYEE) &&
+				!account.hasRole(UserManagement.EXTERNAL);
+
+			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
+		}
+
 
 		model.addAttribute("week", week);
 		model.addAttribute("menu", menu);
