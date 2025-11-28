@@ -155,6 +155,10 @@ table td {
     color: var(--yellow);
     font-weight: bold;
 }
+.user-role {
+    color: var(--accent);
+    font-weight: bold;
+}
 
 
 
