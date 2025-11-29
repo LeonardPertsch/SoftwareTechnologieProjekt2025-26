@@ -1,4 +1,4 @@
-package kickstart.menu;
+package kickstart.common;
 
 /**
 * An enum holding all 14 allergens registered by the EU.

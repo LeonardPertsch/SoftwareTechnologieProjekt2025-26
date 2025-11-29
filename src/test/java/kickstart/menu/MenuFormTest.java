@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import kickstart.common.*;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 

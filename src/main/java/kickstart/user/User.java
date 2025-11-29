@@ -93,6 +93,10 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		return userAccount;
 	}
 
+	public void setUserAccount(UserAccount userAccount) {
+		this.userAccount = userAccount;
+	}
+
 	public String getCardID() {return cardID;}
 
 	/**

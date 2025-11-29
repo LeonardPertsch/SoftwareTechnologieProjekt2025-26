@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import kickstart.common.*;
 import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
@@ -56,17 +57,21 @@ public class MenuDataInitializer implements DataInitializer {
 
 		Week week = new Week(LocalDate.now());
 
-		List.of(
-			new MenuEntry(pizzaDish, new Day(1, week)),
-			new MenuEntry(spaghettiDish, new Day(1, week)),
-			new MenuEntry(dish3, new Day(1, week)),
-			new MenuEntry(pizzaDish, new Day(2, week)),
-			new MenuEntry(dish3, new Day(2, week)),
-			new MenuEntry(dish4, new Day(2, week)),
-			new MenuEntry(dish3, new Day(3, week)),
-			new MenuEntry(spaghettiDish, new Day(3, week))
-		).forEach(menuManagement::saveEntry);
+		for(int i = 0; i < 5; i++) {
+			List.of(
+				new MenuEntry(pizzaDish, new Day(1, week)),
+				new MenuEntry(spaghettiDish, new Day(1, week)),
+				new MenuEntry(dish3, new Day(1, week)),
+				new MenuEntry(pizzaDish, new Day(2, week)),
+				new MenuEntry(dish3, new Day(2, week)),
+				new MenuEntry(dish4, new Day(2, week)),
+				new MenuEntry(dish3, new Day(3, week)),
+				new MenuEntry(spaghettiDish, new Day(3, week))
+			).forEach(menuManagement::saveEntry);
 
-		menuManagement.postMenu(week);
+			menuManagement.postMenu(week);
+
+			week.increment();
+		}
 	}
 }

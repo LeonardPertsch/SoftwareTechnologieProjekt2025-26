@@ -1,6 +1,10 @@
 package kickstart.menu;
 
 import jakarta.transaction.Transactional;
+import kickstart.common.Day;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -19,33 +23,22 @@ import java.util.HashMap;
 public class MenuManagement {
 
 	private final MenuEntryRepository entryRepository;
-	private final DishRepository dishRepository;
-
-	// TODO: store current week per User
-	private Week currentWeek = new Week(LocalDate.now());
+	private final DishCatalog dishRepository;
 
 	private HashMap<Week, MenuStatus> menuStatuses = new HashMap<>();
 
 	/**
-	 * Creates a MenuManagement object with a {@link MenuEntryRepository} and {@link DishRepository} as parameters.
+	 * Creates a MenuManagement object with a {@link MenuEntryRepository} and {@link DishCatalog} as parameters.
 	 *
 	 * @param entryRepository {@link MenuEntryRepository} persistently storing {@link MenuEntry} objects. Must not be {@literal  null}
-	 * @param dishRepository {@link DishRepository} persistently storing {@link Dish} objects. Must not be {@literal  null}
+	 * @param dishRepository {@link DishCatalog} persistently storing {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuManagement(MenuEntryRepository entryRepository, DishRepository dishRepository) {
+	MenuManagement(MenuEntryRepository entryRepository, DishCatalog dishRepository) {
 		Assert.notNull(entryRepository, "MenuEntryRepository must not be null!");
 		Assert.notNull(dishRepository, "DishRepository must not be null!");
 
 		this.entryRepository = entryRepository;
 		this.dishRepository = dishRepository;
-	}
-
-	public Week getCurrentWeek() {
-		return currentWeek;
-	}
-
-	public void setCurrentWeek(Week currentWeek) {
-		this.currentWeek = currentWeek;
 	}
 
 	/**
@@ -124,7 +117,7 @@ public class MenuManagement {
 	}
 
 	/**
-	 * Adds a new {@link Dish} to the {@link DishRepository} or replaces an existing one with the same {@link Dish.DishIdentifier}.
+	 * Adds a new {@link Dish} to the {@link DishCatalog} or replaces an existing one with the same identifier.
 	 *
 	 * @param dish {@link Dish} that should be saved. Must not be {@literal  null}
 	 */
@@ -135,7 +128,7 @@ public class MenuManagement {
 	}
 
 	/**
-	 * Removes a {@link Dish} from the {@link DishRepository} if a dish with the same {@link Dish.DishIdentifier} exists in there.
+	 * Removes a {@link Dish} from the {@link DishCatalog} if a dish with the same identifier exists in there.
 	 *
 	 * @param dish {@link Dish} that should be removed. Can be {@literal  null} in which case nothing happens.
 	 */
@@ -167,7 +160,7 @@ public class MenuManagement {
 	}
 
 	/**
-	 * Returns a {@link Streamable} of all {@link Dish} objects in the {@link DishRepository}.
+	 * Returns a {@link Streamable} of all {@link Dish} objects in the {@link DishCatalog}.
 	 *
 	 * @return {@link Streamable} of all {@link Dish} objects
 	 */
@@ -176,14 +169,14 @@ public class MenuManagement {
 	}
 
 	/**
-	 * Returns a {@link Streamable} of all {@link Dish} objects with the specified name in the {@link DishRepository} with a sorting order specified by a {@link Sort} parameter.
+	 * Returns a {@link Streamable} of all {@link Dish} objects with the specified name in the {@link DishCatalog} with a sorting order specified by a {@link Sort} parameter.
 	 *
 	 * @param name {@link String} name for which all dishes should be found
 	 * @param sort {@link Sort} for specifying the sorting order of the returned elements
 	 * @return {@link Streamable} of all {@link Dish} objects with the given name
 	 */
 	public Streamable<Dish> findDishByName(String name, Sort sort){
-		return dishRepository.findByName(name, sort);
+		return dishRepository.findByName(name);
 	}
 
 	/**

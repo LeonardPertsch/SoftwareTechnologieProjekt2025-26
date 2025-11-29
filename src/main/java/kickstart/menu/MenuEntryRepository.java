@@ -1,5 +1,6 @@
 package kickstart.menu;
 
+import kickstart.common.MenuEntry;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;

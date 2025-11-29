@@ -19,6 +19,8 @@ import org.salespointframework.EnableSalespoint;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.web.SecurityFilterChain;
@@ -64,7 +66,7 @@ public class Application {
 				.authorizeHttpRequests(auth -> auth
 					// only for admin (still use @PreAuthorize("hasRole('ADMIN')") for security)
 					.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-
+					.requestMatchers("/kitchenstaff/", "/kitchenstaff/**").hasRole("KITCHEN_STAFF")
 					// public pages
 					.requestMatchers(
 						"/",
@@ -89,5 +91,18 @@ public class Application {
 				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 				.build();
 		}
+		@Bean
+		public RoleHierarchy roleHierarchy() {
+			RoleHierarchyImpl hierarchy = new RoleHierarchyImpl();
+			hierarchy.setHierarchy(
+			"""
+			ROLE_STUDENT > ROLE_USER
+			ROLE_EMPLOYEE > ROLE_USER
+			ROLE_EXTERNAL > ROLE_USER
+			"""
+			);
+			return hierarchy;
+		}
+
 	}
 }

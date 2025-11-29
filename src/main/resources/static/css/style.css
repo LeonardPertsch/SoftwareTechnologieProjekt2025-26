@@ -3,6 +3,7 @@
 :root{
     --white: #f0f0f0;
     --light-gray: #cfcfcf;
+    --light-light-gray: #e7e7e7;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
     --light-red: rgba(234, 87, 118, 0.47); /* Hab ich mal Transparent gemacht für die Errors*/
@@ -28,6 +29,7 @@ body {
     /*min-width:800px;*/
 	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
 	background: var(--white);
+
 }
 
 input.invalid-field {
@@ -77,6 +79,93 @@ table td {
     padding:0.5vmax;
     vertical-align:top;
 }
+
+
+
+.card-wide {
+    max-width: 1100px;
+}
+
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.customer-table thead tr {
+    background: var(--accent);
+    color: var(--white);
+}
+.customer-table th,
+.customer-table td {
+    text-align: center;
+}
+
+.customer-table tbody tr {
+    background: var(--light-light-gray);
+}
+
+.customer-table th,
+.customer-table td {
+    border-radius: 0;
+    background: transparent;
+    padding: 0.8vmax;
+}
+
+
+.customer-table thead th:first-child {
+    border-top-left-radius: 0.7vmax;
+}
+.customer-table thead th:last-child {
+    border-top-right-radius: 0.7vmax;
+}
+
+/* Und unten beim letzten Daten-Eintrag */
+.customer-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 0.7vmax;
+}
+.customer-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 0.7vmax;
+}
+
+
+.customer-table tbody tr + tr td {
+    border-top: 1px solid #ddd;
+}
+.admin-flex {
+    display: flex;
+    gap: 2vmax;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 2vmax;
+}
+
+
+.admin-flex .card {
+    flex: 0 0 auto;
+}
+
+.admin-role {
+    color: red;
+    font-weight: bold;
+}
+.kitchen-role {
+    color: var(--yellow);
+    font-weight: bold;
+}
+.user-role {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+
+
+
+
+
+
 
 .float-right {
     float:right !important;
@@ -290,6 +379,7 @@ table td {
     margin: 40px auto;
     max-width: 400px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #ffffff;
 }
 
 .statusbar {
@@ -428,7 +518,7 @@ table td {
     transition: opacity .3s, width .3s, padding-right .3s;
 }
 
-/* Hover-Effekte */
+
 .statusbar .lBtn:hover {
     width: 110px;
     border-radius: 6px;
@@ -446,7 +536,7 @@ table td {
     padding-left: 10px;
 }
 
-/* Click */
+
 .statusbar .lBtn:active {
     transform: translate(0.05em, 0.05em);
     box-shadow: 0.05em 0.05em var(--dark-red);
@@ -489,7 +579,7 @@ table td {
 }
 
 
-/* für 404 und 5xx text images*/
+/* für 40x und 5xx text images*/
 .ascii{
     white-space: pre;
     font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
@@ -610,6 +700,39 @@ table td {
     font-size: 14px;
     color: #fff;
 }
+
+/* Error-Button – gleiche Logik wie ui.user.btn, aber komplett eigene Farben  sorry ist bisschen messy :( */
+.error-btn {
+    margin-top: 15px;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    background: white;
+    font-family: inherit;
+    padding: 0.6em 1.3em;
+    font-weight: 900;
+    font-size: 14px;
+
+    box-shadow: 0.1em 0.1em #000000;
+    cursor: pointer;
+    color: #000000;
+    text-decoration: none;
+
+    transition: box-shadow 0.1s ease;
+    display: inline-block;
+}
+
+.error-btn:hover {
+    transform: translate(-0.05em, -0.05em);
+    background: white;
+    box-shadow: 0.15em 0.15em #0b0b0b;
+}
+
+.error-btn:active {
+    transform: translate(0.05em, 0.05em);
+    background: white   ;
+    box-shadow: 0.05em 0.05em #000000;
+}
+
 
 
 

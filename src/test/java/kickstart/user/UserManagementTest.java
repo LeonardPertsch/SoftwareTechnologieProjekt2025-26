@@ -7,6 +7,7 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -28,6 +29,7 @@ public class UserManagementTest {
 		// Account Manager
 		UserAccountManagement uam = mock(UserAccountManagement.class);
 
+		PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
 
 		UserAccount ua = mock(UserAccount.class); // cannot Mock UserAccount,
 
@@ -36,7 +38,7 @@ public class UserManagementTest {
 
 		// WHEN
 		// a registration Form is committed
-		UserManagement sut = new UserManagement(userRepository, uam, registrationCodeRepository);
+		UserManagement sut = new UserManagement(userRepository, uam, registrationCodeRepository, passwordEncoder);
 		RegistrationForm form = new RegistrationForm("0123456789","TestName", "test@example.de", "TestPassword");
 		User created = sut.createUser(form);
 

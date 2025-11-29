@@ -1,5 +1,9 @@
 package kickstart.menu;
 
+import kickstart.common.Day;
+import kickstart.common.Dish;
+import kickstart.common.MenuEntry;
+import kickstart.common.Week;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 

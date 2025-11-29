@@ -36,13 +36,13 @@ class ModularityTests {
 	ApplicationModules modules = ApplicationModules.of(Application.class);
 
 	@Test
-	@Disabled
+	//@Disabled
 	void verifyModularity() {
 		modules.verify();
 	}
 
 	@Test
-	@Disabled
+	//@Disabled
 	void generateDocs() throws IOException {
 
 		new Documenter(modules)

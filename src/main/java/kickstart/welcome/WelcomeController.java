@@ -15,14 +15,30 @@
  */
 package kickstart.welcome;
 
+import kickstart.user.UserManagement;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.Optional;
 
 @Controller
 public class WelcomeController {
 
 	@GetMapping("/")
-	public String index() {
+	String home(Model model, @LoggedIn Optional<UserAccount> userAccount) {
+		if (userAccount.isPresent()) {
+			var account = userAccount.get();
+
+			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
+				!account.hasRole(UserManagement.STUDENT) &&
+				!account.hasRole(UserManagement.EMPLOYEE) &&
+				!account.hasRole(UserManagement.EXTERNAL);
+
+			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
+		}
 		return "home";
 	}
 }

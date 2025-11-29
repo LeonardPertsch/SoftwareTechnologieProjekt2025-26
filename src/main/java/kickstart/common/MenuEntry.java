@@ -1,12 +1,14 @@
-package kickstart.menu;
+package kickstart.common;
 
 import jakarta.persistence.*;
+import kickstart.menu.MenuEntryRepository;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.Objects;
 
@@ -51,8 +53,16 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 		return dish;
 	}
 
+	public void setDish(Dish dish) {
+		this.dish = dish;
+	}
+
 	public Day getServeDay() {
 		return new Day(date);
+	}
+
+	public void setServeDay(Day day) {
+		this.date = day.getDate();
 	}
 
 	public LocalDate getDate() { return date; }

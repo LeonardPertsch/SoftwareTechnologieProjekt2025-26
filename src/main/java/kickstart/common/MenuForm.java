@@ -1,4 +1,4 @@
-package kickstart.menu;
+package kickstart.common;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotEmpty;
@@ -130,7 +130,7 @@ public class MenuForm {
 		Dish dish = entry.getDish();
 		this.name = dish.getName();
 		this.description = dish.getDescription();
-		this.price = dish.getPrice().getNumberStripped();
+		this.price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
 		this.serveDate = entry.getDate();
 		this.allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
 		this.vegetarian = dish.isVegetarian();
