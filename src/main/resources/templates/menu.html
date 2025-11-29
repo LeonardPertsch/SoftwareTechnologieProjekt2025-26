@@ -119,14 +119,21 @@
                 </form>
                 <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" >
-                        <div class="dish-order-text" th:text="#{menu.order}"></div>
+                        <div class="dish-order-text" th:text="#{menu.order}">Order</div>
                         <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </form>
                 <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order_cancel/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" >
-                        <div class="dish-order-text" th:text="#{menu.order.cancel}"></div>
+                        <div class="dish-order-text" th:text="#{menu.order.cancel}">Cancel</div>
                         <i class="fa-solid fa-cart-shopping"></i>
+                    </button>
+                </form>
+                <form th:if="${!canOrder} and ${!editing}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
+                      <!--onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').innerHTML = 'Sending...';"-->
+                    <button type="submit" class="ui button btn-yellow dish-order" style="background-color: #e67e22 !important; color: white;">
+                        <div class="dish-order-text" th:text="#{menu.order.request}">Request</div>
+                        <i class="fa-solid fa-envelope"></i>
                     </button>
                 </form>
                 <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
