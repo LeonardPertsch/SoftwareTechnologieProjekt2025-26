@@ -4,14 +4,8 @@ import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
 import kickstart.user.User;
 import kickstart.orders.OrderRequest.RequestStatus;
-import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderCompletionFailure;
 import org.salespointframework.order.OrderManagement;
-import org.salespointframework.order.OrderStatus;
-import org.salespointframework.time.Interval;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
@@ -61,7 +55,7 @@ public class MenuOrderManagement {
 	/**
 	 * Returns true if the given {@link User} has ordered the given {@link MenuEntry}.
 	 *
-	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if he ordered the menu entry
+	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if they ordered the menu entry
 	 * @param menuEntry {@link MenuEntry} that is checked for
 	 * @return true, if the user has ordered the entry. false, if the user hasn't ordered the entry.
 	 */
@@ -69,35 +63,73 @@ public class MenuOrderManagement {
 		return getOpenOrder(userIdentifier, menuEntry) != null;
 	}
 
+	/**
+	 * Returns true if the given {@link User} has an order for a specific {@link Dish} that is served on a certain date.
+	 *
+	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if they ordered the dish
+	 * @param dish {@link Dish} that is checked for
+	 * @param serveDate {@link LocalDate} on which the ordered dish should be served
+	 * @return true, if the user has ordered the dish on the specified date. false, if the user hasn't.
+	 */
 	public boolean hasOrdered(UserAccount.UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate) {
 		return getOpenOrder(userIdentifier, dish, serveDate) != null;
 	}
 
+	/**
+	 * Returns the {@link MenuOrder} if the given {@link User} has an order for a specific {@link MenuEntry} or {@literal null} if there is no such order.
+	 *
+	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if they ordered the dish
+	 * @param menuEntry {@link MenuEntry} that is checked for
+	 * @return the {@link MenuOrder} if it exists or {@literal null if it doesn't}.
+	 */
 	public MenuOrder getOpenOrder(UserAccount.UserAccountIdentifier userIdentifier, MenuEntry menuEntry){
 		return getOpenOrder(userIdentifier, menuEntry.getDish(), menuEntry.getDate());
 	}
 
+	/**
+	 * Returns the {@link MenuOrder} if the given {@link User} has an order for a specific {@link Dish} that is served on a certain date or {@literal null} if there is no such order.
+	 *
+	 * @param userIdentifier {@link UserAccount.UserAccountIdentifier} of user for which is checked if they ordered the dish
+	 * @param dish {@link Dish} that is checked for
+	 * @param serveDate {@link LocalDate} on which the ordered dish should be served
+	 * @return the {@link MenuOrder} if it exists or {@literal null if it doesn't}.
+	 */
 	public MenuOrder getOpenOrder(UserAccount.UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate){
 		return findBy(userIdentifier).filter(order -> {
 			return order.getDish().equals(dish) && order.getServeDate().equals(serveDate) && order.isOpen();
 		}).stream().findFirst().orElse(null);
 	}
 
-	public void createRequest(User user, Dish dish, LocalDate serveDate){
+	/**
+	 * Creates an {@link OrderRequest} from a {@link User} for a certain {@link MenuEntry} and store it in the {@link OrderRequestRepository}.
+	 * The {@link OrderRequest} allows users to order a dish after the deadline passed when an admin approves the request.
+	 * If a request for the serve date already exists, the request's {@link Dish} gets updated to the new one and the request gets opened again if it had
+	 *
+	 * @param user {@link User} that created the request
+	 * @param entry {@link MenuEntry} for which the request is created
+	 */
+	public void createRequest(User user, MenuEntry entry){
 		//Check if already a Request exist
-		Optional<OrderRequest> existingRequest = orderRequestRepository.findByUserAndServeDate(user, serveDate);
+		Optional<OrderRequest> existingRequest = orderRequestRepository.findByUserAndServeDate(user, entry.getDate());
 		if(existingRequest.isPresent()){
 			OrderRequest orderRequest = existingRequest.get();
-			orderRequest.setDish(dish);
+			orderRequest.setDish(entry.getDish());
 			orderRequest.setStatus(OrderRequest.RequestStatus.PENDING);
 			orderRequestRepository.save(orderRequest);
 		}
 		else {
-			OrderRequest request = new OrderRequest(user, dish, serveDate);
+			OrderRequest request = new OrderRequest(user, entry.getDish(), entry.getDate());
 			orderRequestRepository.save(request);
 		}
 	}
 
+	/**
+	 * Approves a pending {@link OrderRequest}
+	 *
+	 * @throws IllegalArgumentException if there is no request found with the given id
+	 *
+	 * @param requestId id of the request that should be approved
+	 */
 	public void approveRequest(Long requestId){
 		// Find the request
 		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
@@ -117,7 +149,7 @@ public class MenuOrderManagement {
 
 		if(sameDateOrder != null){
 			// original Order gets cancelled
-			orderManagement.delete(sameDateOrder);
+			delete(sameDateOrder);
 		}
 		// create new order and save (ADMIN)
 		kickstart.common.Day day = new kickstart.common.Day(request.getServeDate());
@@ -127,15 +159,27 @@ public class MenuOrderManagement {
 
 		//Approve
 		request.setStatus(RequestStatus.APPROVED);
-		orderManagement.save(newOrder);
+		save(newOrder);
 	}
 
+	/**
+	 * Rejects a pending {@link OrderRequest}
+	 *
+	 * @throws IllegalArgumentException if there is no request found with the given id
+	 *
+	 * @param requestId id of the request that should be rejected
+	 */
 	public void rejectedRequest(Long requestId){
-		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow();
+		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
 		request.setStatus(RequestStatus.REJECTED);
 		orderRequestRepository.save(request);
 	}
 
+	/**
+	 * finds all {@link OrderRequest} objects with the pending status
+	 *
+	 * @return {@link Streamable} of all {@link OrderRequest} objects with pending status
+	 */
 	public Streamable<OrderRequest> findPendingRequests(){
 		return orderRequestRepository.findAllByRequestStatus(RequestStatus.PENDING);
 	}

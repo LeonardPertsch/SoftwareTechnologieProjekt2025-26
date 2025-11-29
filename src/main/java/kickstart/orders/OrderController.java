@@ -9,6 +9,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -73,6 +74,13 @@ public class OrderController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Handles creating a new {@link OrderRequest}
+	 *
+	 * @param entry {@link MenuEntry} for which the request should be created
+	 * @param userAccount {@link Optional} of currently logged in {@link UserAccount} that created the request
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order/request/{entry}")
 	public String requestOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
@@ -81,7 +89,7 @@ public class OrderController {
 
 			// Deadline Check
 			if(!timeManagement.inOrderDeadline(entry.getDate())) {
-				orderManagement.createRequest(user, entry.getDish(), entry.getDate());
+				orderManagement.createRequest(user, entry);
 			}
 		});
 		return "redirect:/menu";
