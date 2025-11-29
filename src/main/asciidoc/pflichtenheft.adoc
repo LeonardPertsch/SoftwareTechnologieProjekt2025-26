@@ -333,7 +333,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    | <<F0010>>, <<F0100>>, <<F0200>>
+|Functional Requirements    | <<F0100>>, <<F0200>>
 |===
 
 [cols="1h, 3"]
@@ -697,7 +697,7 @@ The system shall provide an authenticated user the functionality to edit their i
 |v0.1
 |Order food
 a|
-The system shall provide an authenticated user the functionality to order food until 14 days before the week the meal is served. The order receives the status "OPEN". 14 days before the week the meal is served, the status changes to "LOCKED".
+The system shall provide an authenticated user the functionality to order food until 14 days before the week the meal is served. The order receives the status "OPEN". 14 days before the Monday of the serving week, the status changes to "LOCKED".
 
 |[[F0101]]<<F0101>>
 |v0.1
@@ -865,7 +865,7 @@ The System should store certain information required for the statistics, includi
 
 * Functional Suitability: Degree to which the application meets stated needs and requirements when used, completeness and correctness of functions. 
 
-* Performance: Capability of the application, to perform its functions ressource efficient and within a certain time.
+* Performance: Capability of the application, to perform its functions ressource efficient and within 4 mouse clicks or 5 seconds, whichever occurs firs.
 
 * Maintainability: Modifyability of the application, Reusability of components and adaptiveness to changes.
 
