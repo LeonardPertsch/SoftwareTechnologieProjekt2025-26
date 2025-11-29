@@ -130,11 +130,7 @@ public class MenuController {
 					}
 				}
 			}
-		}
 
-
-		// Prüfung für Profilvervollständigung
-		if(userAccount.isPresent()) {
 			var account = userAccount.get();
 
 			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
@@ -144,7 +140,6 @@ public class MenuController {
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
 		}
-
 
 		model.addAttribute("week", week);
 		model.addAttribute("menu", menu);
@@ -308,64 +303,4 @@ public class MenuController {
 		model.addAttribute("entryId", entry.getId());
 		return "menuForm";
 	}
-
-	/**
-	 * Orders a {@link Dish} for the current user.
-	 * Can only be called for users that are logged in.
-	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
-	 * @return a {@link String} containing the redirect path
-	 */
-
-	/**
-	@PreAuthorize("isAuthenticated()")
-	@PostMapping("/menu/order/{entry}")
-	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-
-		userAccount.map(account -> {
-			MenuOrder menuOrder = new MenuOrder(account, entry);
-			try {
-				Week serveWeek = new Week(entry.getServeDay().getDate());
-
-				if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
-					menuOrderManagement.save(menuOrder);
-				}
-			}catch(IllegalArgumentException ignored){}
-			return "redirect:/menu";
-		});
-		return "redirect:/menu";
-	}
-
-	 */
-
-	/**
-	 * Cancels an existing {@link MenuOrder} for the current user.
-	 * Can only be called for users that are logged in.
-	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
-	 * @return a {@link String} containing the redirect path
-	 */
-
-/**
-	@PreAuthorize("isAuthenticated()")
-	@PostMapping("/menu/order_cancel/{entry}")
-	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-		userAccount.map(account -> {
-			Week serveWeek = new Week(entry.getServeDay().getDate());
-
-			if(serveWeek.getDate().isAfter(LocalDate.now().plusWeeks(2))) {
-				MenuOrder menuOrder = menuOrderManagement.getOpenOrder(account.getId(), entry);
-				if (menuOrder != null) {
-					try {
-						menuOrderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {
-					}
-				}
-			}
-			return "redirect:/menu";
-		});
-		return "redirect:/menu";
-	}
- */
-
 }

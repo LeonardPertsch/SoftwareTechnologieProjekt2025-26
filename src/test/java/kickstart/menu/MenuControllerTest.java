@@ -19,7 +19,6 @@ import static org.mockito.Mockito.*;
 class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
-	UserManagement userManagement = mock(UserManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 
 	MenuController controller = new MenuController(menuManagement, orderManagement);

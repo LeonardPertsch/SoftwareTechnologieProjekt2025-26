@@ -32,16 +32,6 @@ class OrderManagementTest {
 	@InjectMocks
 	private MenuOrderManagement menuOrderManagement;
 
-//	@BeforeEach
-//	void setup() {
-//
-//		menuOrderManagement = mock(MenuOrderManagement.class);
-////		repo = orderManagement.getRepository();
-//
-//		repo = mock(MenuOrderRepository.class);
-//		when(menuOrderManagement.getRepository()).thenReturn(repo);
-//	}
-
 	private Dish createDish() {
 		return new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
 	}
@@ -62,7 +52,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.save(order);
 
-		verify(repo).save(order);
+		verify(orderManagement).save(order);
 	}
 
 	@Test
