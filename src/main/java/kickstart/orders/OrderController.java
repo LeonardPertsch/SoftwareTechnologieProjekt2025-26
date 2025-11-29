@@ -95,13 +95,27 @@ public class OrderController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Shows all pending order requests (admin only).
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/admin/requests")
-	public String viewRequests(org.springframework.ui.Model model){
-		model.addAttribute("requests", orderManagement.findPendingRequests());
-		return "adminRequest";
+	public String viewRequests(Model model){
+		model.addAttribute("view", "requests");
+		var requests = orderManagement.findPendingRequests();
+		model.addAttribute("requests", requests);
+		return "admin";
 	}
 
+	/**
+	 * Approves an order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link OrderRequest} to approve
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/admin/requests/approve/{id}")
 	public String approveRequest(@PathVariable Long id){
@@ -109,6 +123,12 @@ public class OrderController {
 		return  "redirect:/admin/requests";
 	}
 
+	/**
+	 * Rejects an order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link OrderRequest} to reject
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/admin/requests/reject/{id}")
 	public String rejectRequest(@PathVariable Long id){
@@ -116,4 +136,3 @@ public class OrderController {
 		return "redirect:/admin/requests";
 	}
 }
-
