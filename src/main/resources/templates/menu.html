@@ -17,10 +17,8 @@
     </style>
 </head>
 <body>
-<!-- Ergänzung von Statusbar :) -->
 <div class="statusbar">
 
-    <!-- LINKS: Menu & Home -->
     <a class="btn menu-left disabled" href="/menu">Menu</a>
     <a class="btn menu-left" href="/">Home</a>
     <div th:if="${#authorization.expression('isAuthenticated()')}">
@@ -39,7 +37,6 @@
             <div class="text">Logout</div>
         </a>
     </div>
-    <!-- Ausgeloggt -->
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
         Not logged in
         <a class="btn" th:href="@{/login}">Login</a>
@@ -49,7 +46,6 @@
 
 <h1 th:text="#{menu.title}">Menu</h1>
 
-<!-- Warning Banner für fehlende Rollenauswahl -->
 <div class="error warning" th:if="${needsProfileCompletion}">
     <div class="error__icon"></div>
     <div class="error__title" style="flex:1;">
@@ -117,25 +113,35 @@
                         <i class="fa-solid fa-pencil"></i>
                     </button>
                 </form>
+
                 <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" >
                         <div class="dish-order-text" th:text="#{menu.order}">Order</div>
                         <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </form>
+
                 <form th:if="${canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order_cancel/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" >
                         <div class="dish-order-text" th:text="#{menu.order.cancel}">Cancel</div>
                         <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </form>
-                <form th:if="${!canOrder} and ${!editing}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
-                      <!--onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').innerHTML = 'Sending...';"-->
+
+                <form th:if="${!canOrder} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" style="background-color: #e67e22 !important; color: white;">
                         <div class="dish-order-text" th:text="#{menu.order.request}">Request</div>
                         <i class="fa-solid fa-envelope"></i>
                     </button>
                 </form>
+
+                <form th:if="${!canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order/cancel/request/{entryId}(entryId=${entry.getId()})}">
+                    <button type="submit" class="ui button btn-red dish-order" style="background-color: #c0392b !important; color: white;">
+                        <div class="dish-order-text">Cancel Request</div>
+                        <i class="fa-solid fa-envelope"></i>
+                    </button>
+                </form>
+
                 <div class="dish-name" th:text="${entry.getDish().getName()}"></div>
                 <div class="dish-desc" th:text="${entry.getDish().getDescription()}"></div>
                 <div class="dish-price" th:text="${entry.getDish().getPriceString()}"></div>
