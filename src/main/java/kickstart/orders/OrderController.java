@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import kickstart.common.TimeManagement;
 import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
+import kickstart.user.KitchenStaffController;
 import kickstart.user.User;
 import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
@@ -146,6 +147,8 @@ public class OrderController {
 
 	// TODO: move kitchen staff functions somewhere else. At the moment they would create a cyclic dependency in KitchenStaffController
 
+	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
+
 	/**
 	 * Shows all orders for the current week grouped by date and dish.
 	 *
@@ -161,20 +164,20 @@ public class OrderController {
 		LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
 		// group orders by date first, then sorted by dish
-		List<KitchenStaffController.OrderRow> orders = orderManagement.getRepository().findAll().stream()
+		List<OrderRow> orders = orderManagement.getRepository().findAll().stream()
 			.filter(order -> order.getServeDate() != null)
 			.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
 			.collect(Collectors.groupingBy(
 				MenuOrder::getServeDate,
 				Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
 			)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
-				.map(dishEntry -> new KitchenStaffController.OrderRow(
+				.map(dishEntry -> new OrderRow(
 					dateEntry.getKey(),
 					dishEntry.getKey().getName(),
 					dishEntry.getValue()
 				))
 			)
-			.sorted(Comparator.comparing(KitchenStaffController.OrderRow::serveDate).thenComparing(KitchenStaffController.OrderRow::dishName)).toList();
+			.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
 
 		model.addAttribute("orders", orders);
 		model.addAttribute("monday", monday);
