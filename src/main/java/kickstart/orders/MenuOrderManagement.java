@@ -20,16 +20,20 @@ public class MenuOrderManagement {
 	private final MenuOrderRepository orderRepository;
 	private final OrderManagement<MenuOrder> orderManagement;
 	private final OrderRequestRepository orderRequestRepository;
+	private final CancelOrderRequestRepository cancelOrderRequestRepository;
 
 	/**
 	 * Creates a OrderManagement object with a {@link MenuOrderRepository} as parameter.
 	 *
 	 * @param orderRepository {@link MenuOrderRepository} persistently storing {@link MenuOrder} objects. Must not be {@literal  null}
 	 */
-	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement, OrderRequestRepository orderRequestRepository) {
+	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement,
+							   OrderRequestRepository orderRequestRepository,
+							   CancelOrderRequestRepository cancelOrderRequestRepository) {
 		this.orderRepository = orderRepository;
 		this.orderManagement = orderManagement;
 		this.orderRequestRepository = orderRequestRepository;
+		this.cancelOrderRequestRepository = cancelOrderRequestRepository;
 	}
 
 	/**
@@ -124,6 +128,28 @@ public class MenuOrderManagement {
 	}
 
 	/**
+	 * NEU: Creates a {@link CancelOrderRequest} from a {@link User} for a certain {@link MenuOrder} and stores it in the {@link CancelOrderRequestRepository}.
+	 *
+	 * @param user {@link User} that created the request
+	 * @param orderToCancel {@link MenuOrder} that the user wants to cancel
+	 */
+	public void createCancelRequest(User user, MenuOrder orderToCancel){
+		// Check if a request for this specific order already exists
+		Optional<CancelOrderRequest> existingRequest = cancelOrderRequestRepository.findByUserAndOrderToCancel(user, orderToCancel);
+
+		if(existingRequest.isPresent()){
+			CancelOrderRequest cancelRequest = existingRequest.get();
+			// If a request exists, just reopen it if it was rejected/approved before
+			cancelRequest.setStatus(RequestStatus.PENDING);
+			cancelOrderRequestRepository.save(cancelRequest);
+		}
+		else {
+			CancelOrderRequest request = new CancelOrderRequest(user, orderToCancel);
+			cancelOrderRequestRepository.save(request);
+		}
+	}
+
+	/**
 	 * Approves a pending {@link OrderRequest}
 	 *
 	 * @throws IllegalArgumentException if there is no request found with the given id
@@ -163,6 +189,35 @@ public class MenuOrderManagement {
 	}
 
 	/**
+	 * NEU: Approves a pending {@link CancelOrderRequest}.
+	 * The associated {@link MenuOrder} is permanently deleted.
+	 *
+	 * @throws IllegalArgumentException if there is no request found with the given id
+	 * @param requestId id of the request that should be approved
+	 */
+	public void approveCancelRequest(Long requestId){
+		// 1. Find the request
+		CancelOrderRequest request = cancelOrderRequestRepository.findById(requestId)
+			.orElseThrow(() -> new IllegalArgumentException("No cancel request found with id: " + requestId));
+
+		// Only process pending requests
+		if(request.getRequestStatus() != RequestStatus.PENDING){
+			return;
+		}
+
+		MenuOrder orderToDelete = request.getOrderToCancel();
+
+		// 2. KORREKTUR: ZUERST DIE ANFRAGE LÖSCHEN, UM DEN FREMDSCHLÜSSEL ZU ENTFERNEN (Referentielle Integrität)
+		request.setStatus(RequestStatus.APPROVED);
+		cancelOrderRequestRepository.save(request);
+		cancelOrderRequestRepository.delete(request);
+
+
+		// 3. Führe die Löschung der Bestellung aus (die jetzt möglich ist)
+		delete(orderToDelete);
+	}
+
+	/**
 	 * Rejects a pending {@link OrderRequest}
 	 *
 	 * @throws IllegalArgumentException if there is no request found with the given id
@@ -176,6 +231,20 @@ public class MenuOrderManagement {
 	}
 
 	/**
+	 * NEU: Rejects a pending {@link CancelOrderRequest}.
+	 *
+	 * @throws IllegalArgumentException if there is no request found with the given id
+	 * @param requestId id of the request that should be rejected
+	 */
+	public void rejectCancelRequest(Long requestId){
+		CancelOrderRequest request = cancelOrderRequestRepository.findById(requestId)
+			.orElseThrow(() -> new IllegalArgumentException("No cancel request found with id: " + requestId));
+
+		request.setStatus(RequestStatus.REJECTED);
+		cancelOrderRequestRepository.save(request);
+	}
+
+	/**
 	 * finds all {@link OrderRequest} objects with the pending status
 	 *
 	 * @return {@link Streamable} of all {@link OrderRequest} objects with pending status
@@ -183,6 +252,16 @@ public class MenuOrderManagement {
 	public Streamable<OrderRequest> findPendingRequests(){
 		return orderRequestRepository.findAllByRequestStatus(RequestStatus.PENDING);
 	}
+
+	/**
+	 * NEU: finds all {@link CancelOrderRequest} objects with the pending status
+	 *
+	 * @return {@link Streamable} of all {@link CancelOrderRequest} objects with pending status
+	 */
+	public Streamable<CancelOrderRequest> findPendingCancelRequests(){
+		return cancelOrderRequestRepository.findAllByRequestStatus(RequestStatus.PENDING);
+	}
+
 
 	public MenuOrderRepository getRepository() {
 		return orderRepository;
@@ -217,79 +296,19 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Deletes a given {@link MenuOrder} from the repository
+	 * Deletes a given {@link MenuOrder} from the repository.
+	 * KORRIGIERT: Die redundante findById-Prüfung, die den Salespoint-ID-Konvertierungsfehler verursachte, wurde entfernt.
 	 *
 	 * @param order {@link MenuOrder} to be deleted
 	 *
 	 * @return {@link MenuOrder} that has been deleted or {@literal null} if the given order couldn't be found
 	 */
 	public MenuOrder delete(MenuOrder order) {
-		if(orderRepository.findById(order.getId()).isPresent()) {
-			var ret = orderManagement.delete(order);
-			orderRepository.delete(order);
-			return ret;
-		}
-		return null;
-	}
 
-//
-//	@Override
-//	public Optional<MenuOrder> get(Order.OrderIdentifier orderIdentifier) {
-//		return orderManagement.get(orderIdentifier);
-//	}
-//
-//	@Override
-//	public boolean contains(Order.OrderIdentifier orderIdentifier) {
-//		return orderManagement.contains(orderIdentifier);
-//	}
-//
-//	@Override
-//	public Streamable<MenuOrder> findBy(OrderStatus orderStatus) {
-//		return orderManagement.findBy(orderStatus);
-//	}
-//
-//	@Override
-//	public Streamable<MenuOrder> findBy(Interval interval) {
-//		return orderManagement.findBy(interval);
-//	}
-//
-//	@Override
-//	public Streamable<MenuOrder> findBy(UserAccount userAccount) {
-//		return orderManagement.findBy(userAccount);
-//	}
-//
-//	@Override
-//	public Streamable<MenuOrder> findBy(UserAccount userAccount, Interval interval) {
-//		return orderManagement.findBy(userAccount, interval);
-//	}
-//
-//	@Override
-//	public void completeOrder(MenuOrder order) throws OrderCompletionFailure {
-//		orderManagement.completeOrder(order);
-//	}
-//
-//	@Override
-//	public boolean payOrder(MenuOrder order) {
-//		return orderManagement.payOrder(order);
-//	}
-//
-//	@Override
-//	public boolean cancelOrder(MenuOrder order, String reason) {
-//		return orderManagement.cancelOrder(order, reason);
-//	}
-//
-//	@Override
-//	public MenuOrder delete(MenuOrder order) {
-//		if(orderRepository.findById(order.getId()).isPresent()) {
-//			var ret = orderManagement.delete(order);
-//			orderRepository.delete(order);
-//			return ret;
-//		}
-//		return null;
-//	}
-//
-//	@Override
-//	public Page<MenuOrder> findAll(Pageable pageable) {
-//		return orderManagement.findAll(pageable);
-//	}
+
+		orderManagement.delete(order);
+		orderRepository.delete(order);
+
+		return order;
+	}
 }
