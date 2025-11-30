@@ -30,7 +30,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.UUID;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -47,51 +46,77 @@ public class AdminController {
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
 	 *
-	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
-	 * @param repository {@link RegistrationCodeRepository} that stores {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
+	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param userRepository {@link UserRepository} that stores user objects. Must not be {@literal  null}
 	 */
 	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository, UserRepository userRepository) {
-		this.userRepository = userRepository;
 		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
+		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
 
 		this.registrationCodeService = service;
 		this.repository = repository;
+		this.userRepository = userRepository;
 	}
 
 	/**
-	 * Adds all existing registration codes to the model when an admin accesses the admin page.
+	 * Shows the admin dashboard with navigation cards.
 	 *
 	 * @param model {@link Model} storing the current view's data
-	 * @return a {@link String} containing the redirect path
+	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping
-	public String adminPage(Model model) {
+	public String adminDashboard(Model model) {
+		model.addAttribute("view", "dashboard");
+		return "admin";
+	}
+
+	/**
+	 * Shows the user management page with all users and registration codes.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/users")
+	public String showUsers(Model model) {
+		model.addAttribute("view", "users");
+
 		var codes = repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
 		model.addAttribute("codes", codes);
 
 		var customers = userRepository.findAll();
 		model.addAttribute("customers", customers);
+
 		return "admin";
 	}
 
-//	/**
-//	 * Adds new registration code to the {@link RegistrationCodeRepository} when the admin creates a new one.
-//	 *
-//	 * @return a {@link String} containing the redirect path
-//	 */
-//	@PostMapping("/registration-codes")
-//	public String createCodeAndRedirect() {
-//		registrationCodeService.generateRegistrationCode();
-//		return "redirect:/admin";
-//	}
-
+	/**
+	 * Shows the registration letter form with a pre-generated registration code.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping("/registration-letter")
 	public String letterForm(Model model){
-		model.addAttribute("letterForm", new LetterForm());
+		// Generate a new registration code
+		RegistrationCode generatedCode = registrationCodeService.generateRegistrationCode();
+
+		// Create form with pre-filled code
+		LetterForm letterForm = new LetterForm();
+		letterForm.setCardID(generatedCode.getCode());
+
+		model.addAttribute("letterForm", letterForm);
 		return "registration-letter";
 	}
 
+	/**
+	 * Generates and downloads a registration letter PDF with the provided form data.
+	 *
+	 * @param form {@link LetterForm} containing the registration letter data
+	 * @return {@link ResponseEntity} containing the PDF as a downloadable resource
+	 * @throws IOException if PDF generation fails
+	 */
 	@PostMapping("/registration-letter-download")
 	public ResponseEntity<Resource> downloadLetter(@ModelAttribute("letterForm") @Valid LetterForm form) throws IOException {
 		Assert.notNull(form, "Registration letter form must not be null!");
@@ -121,15 +146,12 @@ public class AdminController {
 		doc.save(tempPath.toFile());
 		doc.close();
 
-
-
 		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
 
 		return ResponseEntity.ok()
-			.header(HttpHeaders.CONTENT_DISPOSITION,
-				"attachment; filename=Registration_Letter.pdf")
-			.contentType(MediaType.APPLICATION_PDF)
-			.body(pdf);
+				.header(HttpHeaders.CONTENT_DISPOSITION,
+						"attachment; filename=Registration_Letter.pdf")
+				.contentType(MediaType.APPLICATION_PDF)
+				.body(pdf);
 	}
-
 }
