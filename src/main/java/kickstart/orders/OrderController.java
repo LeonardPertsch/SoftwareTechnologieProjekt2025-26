@@ -83,7 +83,7 @@ public class OrderController {
 	}
 
 	/**
-	 * Handles creating a new {@link OrderRequest}
+	 * Handles creating a new {@link OrderRequest} (UC0102)
 	 *
 	 * @param entry {@link MenuEntry} for which the request should be created
 	 * @param userAccount {@link Optional} of currently logged in {@link UserAccount} that created the request
@@ -104,6 +104,33 @@ public class OrderController {
 	}
 
 	/**
+	 * NEU: Handles creating a new {@link CancelOrderRequest} (UC0103)
+	 *
+	 * @param entry {@link MenuEntry} for which the corresponding {@link MenuOrder} should be cancelled
+	 * @param userAccount {@link Optional} of currently logged in {@link UserAccount} that created the request
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/order/cancel/request/{entry}")
+	public String requestCancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(account -> {
+			// Deadline Check (User kann nur außerhalb der Frist anfragen)
+			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+
+				var user = userManagement.findUser(account).orElseThrow();
+
+				// Finde die Bestellung, die der Benutzer stornieren möchte
+				MenuOrder orderToCancel = orderManagement.getOpenOrder(account.getId(), entry);
+
+				if(orderToCancel != null) {
+					orderManagement.createCancelRequest(user, orderToCancel);
+				}
+			}
+		});
+		return "redirect:/menu";
+	}
+
+	/**
 	 * Shows all pending order requests (admin only).
 	 *
 	 * @param model {@link Model} storing the current view's data
@@ -113,13 +140,20 @@ public class OrderController {
 	@GetMapping("/admin/requests")
 	public String viewRequests(Model model){
 		model.addAttribute("view", "requests");
-		var requests = orderManagement.findPendingRequests();
-		model.addAttribute("requests", requests);
+
+		// Anzeige für UC0102: Bestell-Anfragen
+		var orderRequests = orderManagement.findPendingRequests();
+		model.addAttribute("orderRequests", orderRequests); // Attributname für Klarheit geändert
+
+		// NEU: Anzeige für UC0103: Stornierungs-Anfragen
+		var cancelRequests = orderManagement.findPendingCancelRequests();
+		model.addAttribute("cancelRequests", cancelRequests);
+
 		return "admin";
 	}
 
 	/**
-	 * Approves an order request and redirects back to the order requests page.
+	 * Approves an order request (UC0102) and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link OrderRequest} to approve
 	 * @return a {@link String} containing the redirect path
@@ -132,7 +166,21 @@ public class OrderController {
 	}
 
 	/**
-	 * Rejects an order request and redirects back to the order requests page.
+	 * NEU: Approves a cancel order request (UC0103) and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link CancelOrderRequest} to approve
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping("/admin/requests/cancel/approve/{id}")
+	public String approveCancelRequest(@PathVariable Long id){
+		orderManagement.approveCancelRequest(id);
+		return "redirect:/admin/requests";
+	}
+
+
+	/**
+	 * Rejects an order request (UC0102) and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link OrderRequest} to reject
 	 * @return a {@link String} containing the redirect path
@@ -239,5 +287,18 @@ public class OrderController {
 		User user = userOptional.get();
 		return orderManagement.getRepository().findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
 			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
+	}
+
+	/**
+	 * NEU: Rejects a cancel order request (UC0103) and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link CancelOrderRequest} to reject
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/admin/requests/cancel/reject/{id}")
+	public String rejectCancelRequest(@PathVariable Long id){
+		orderManagement.rejectCancelRequest(id);
+		return "redirect:/admin/requests";
 	}
 }
