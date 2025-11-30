@@ -99,26 +99,26 @@
 </div>
 
 <div class="kitchen-dashboard-container">
-    <h1>Kitchen Staff</h1>
+    <h1 th:text="#{kitchenstaff.dash.headline}">Kitchen Staff</h1>
 
     <!-- Navigation Cards -->
     <div class="kitchen-card-grid" th:if="${view == null or view == 'dashboard'}">
         <a href="/kitchenstaff/vieworders" class="kitchen-nav-card">
             <div class="nav-icon">📋</div>
-            <h2>Orders this week</h2>
-            <p>Overview over all Orders.</p>
+            <h2 th:text="#{kitchenstaff.card.order}">Orders this week</h2>
+            <p th:text="#{kitchenstaff.card.orderdiscription}">Overview over all Orders.</p>
         </a>
 
         <a href="/kitchenstaff/searchorder" class="kitchen-nav-card">
             <div class="nav-icon">🔍</div>
-            <h2>Terminal</h2>
-            <p>Search for specific order with the cardID.</p>
+            <h2 th:text="#{kitchenstaff.card.terminal}">Terminal</h2>
+            <p th:text="#{kitchenstaff.card.terminaldescription}">Search for specific order with the cardID.</p>
         </a>
     </div>
 
     <!-- View Orders -->
     <div th:if="${view == 'vieworders'}">
-        <h2>
+        <h2 th:text="#{kitchenstaff.vieworder.headline}">
             Orders this week <br>
             (<span th:text="${#temporals.format(monday, 'dd.MM.yyyy')}"></span>
             –
@@ -129,9 +129,9 @@
             <table class="customer-table">
                 <thead>
                 <tr>
-                    <th>Datum</th>
-                    <th>Gericht</th>
-                    <th>Anzahl Bestellungen</th>
+                    <th th:text="#{kitchenstaff.vieworder.table.date}">Datum</th>
+                    <th th:text="#{kitchenstaff.vieworder.table.dish}">Gericht</th>
+                    <th th:text="#{kitchenstaff.vieworder.table.count}">Anzahl Bestellungen</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -148,7 +148,7 @@
                     </tr>
                 </th:block>
                 <tr th:if="${#lists.isEmpty(orders)}">
-                    <td colspan="3">Für diese Woche liegen keine Bestellungen vor.</td>
+                    <td colspan="3" th:text="#{kitchenstaff.vieworder.noorder}">Für diese Woche liegen keine Bestellungen vor.</td>
                 </tr>
                 </tbody>
             </table>
