@@ -1,6 +1,5 @@
 package kickstart.orders;
 
-import kickstart.common.Dish;
 import kickstart.user.User;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;

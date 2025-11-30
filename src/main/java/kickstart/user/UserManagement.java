@@ -138,4 +138,7 @@
 			userAccountManagement.save(userAccount);
 		}
 
+		public UserRepository getUserRepository() {
+			return userRepository;
+		}
 	}

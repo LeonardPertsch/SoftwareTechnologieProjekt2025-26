@@ -25,7 +25,7 @@ public class MenuManagement {
 	private final MenuEntryRepository entryRepository;
 	private final DishCatalog dishRepository;
 
-	private HashMap<Week, MenuStatus> menuStatuses = new HashMap<>();
+	private final HashMap<Week, MenuStatus> menuStatuses = new HashMap<>();
 
 	/**
 	 * Creates a MenuManagement object with a {@link MenuEntryRepository} and {@link DishCatalog} as parameters.

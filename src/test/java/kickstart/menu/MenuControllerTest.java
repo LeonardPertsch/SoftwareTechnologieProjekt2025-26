@@ -4,7 +4,6 @@ import kickstart.common.MenuForm;
 import kickstart.common.Week;
 import kickstart.orders.MenuOrderManagement;
 import kickstart.orders.OrderRequestRepository;
-import kickstart.user.UserManagement;
 import org.junit.jupiter.api.Test;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
