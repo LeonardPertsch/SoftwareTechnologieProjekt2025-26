@@ -1,5 +1,6 @@
 package kickstart.user.admin.RegistrationLetter;
 
+import jakarta.validation.Valid;
 import kickstart.user.User;
 import kickstart.user.UserRepository;
 import org.apache.pdfbox.Loader;
@@ -48,17 +49,13 @@ public class AdminController {
 	 *
 	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
-	 * @param userRepository {@link UserRepository} that stores user objects. Must not be {@literal  null}
-	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
-	 * @param repository {@link RegistrationCodeRepository} that stores {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
-		RegistrationCodeService service,
-	   	RegistrationCodeRepository repository,
-	   	UserRepository userRepository
+			RegistrationCodeService service,
+			RegistrationCodeRepository repository,
+			UserRepository userRepository
 	) {
-	public AdminController(RegistrationCodeService service, RegistrationCodeRepository repository, UserRepository userRepository) {
 		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
 		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
@@ -100,6 +97,17 @@ public class AdminController {
 	}
 
 	/**
+	 * Redirects to the registration letter form and generates a new code.
+	 * This replaces the old "Create Code" button functionality.
+	 *
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PostMapping("/registration-codes")
+	public String createCodeAndRedirect() {
+		return "redirect:/admin/registration-letter";
+	}
+
+	/**
 	 * Shows the registration letter form with a pre-generated registration code.
 	 *
 	 * @param model {@link Model} storing the current view's data
@@ -116,10 +124,6 @@ public class AdminController {
 
 		model.addAttribute("letterForm", letterForm);
 		return "registration-letter";
-	@PostMapping("/registration-codes")
-	public String createCodeAndRedirect() {
-		registrationCodeService.generateRegistrationCode();
-		return "redirect:/admin/users";
 	}
 
 	/**
@@ -166,5 +170,4 @@ public class AdminController {
 				.contentType(MediaType.APPLICATION_PDF)
 				.body(pdf);
 	}
-}
 }
