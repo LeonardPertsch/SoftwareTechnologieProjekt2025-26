@@ -124,7 +124,7 @@
         }
 
         .request-section {
-            margin-top: 30px; /* Abstand zwischen den Request-Listen */
+            margin-top: 30px;
             border-top: 1px solid #ddd;
             padding-top: 20px;
         }
@@ -242,86 +242,94 @@
             <h2 style="margin-bottom: 20px;" th:text="#{admin.request.headline}">Pending Order Requests (Bestellen)</h2>
             <p th:text="#{admin.request.description}">Review user requests for meals where the ordering deadline has passed.</p>
 
-            <div th:if="${orderRequests == null or #lists.isEmpty(orderRequests)}" class="no-requests-msg">
-                <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
-            </div>
+            <th:block th:if="${orderRequests == null || orderRequests.isEmpty()}">
+                <div class="no-requests-msg">
+                    <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
+                </div>
+            </th:block>
 
-            <div class="customer-table-wrapper" th:unless="${orderRequests == null or #lists.isEmpty(orderRequests)}">
-                <table class="customer-table">
-                    <thead>
-                    <tr>
-                        <th th:text="#{admin.request.table.user}">User</th>
-                        <th th:text="#{admin.request.table.dishname}">Dish Name</th>
-                        <th th:text="#{admin.request.table.servedate}">Serve Date</th>
-                        <th th:text="#{admin.request.table.requesttime}">Request Time</th>
-                        <th th:text="#{admin.request.table.actions}">Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="req : ${orderRequests}">
-                        <td>
-                            <span th:text="${req.user.name}">User Name</span>
-                            <br/>
-                            <small th:text="${req.user.userAccount.username}" style="color:gray;"></small>
-                        </td>
-                        <td th:text="${req.dish.name}">Dish Name</td>
-                        <td th:text="${#temporals.format(req.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
-                        <td th:text="${#temporals.format(req.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
-                        <td>
-                            <div class="action-buttons">
-                                <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
-                                    <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
-                                </form>
-                                <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+            <th:block th:if="${orderRequests != null && !orderRequests.isEmpty()}">
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.request.table.user}">User</th>
+                            <th th:text="#{admin.request.table.dishname}">Dish Name</th>
+                            <th th:text="#{admin.request.table.servedate}">Serve Date</th>
+                            <th th:text="#{admin.request.table.requesttime}">Request Time</th>
+                            <th th:text="#{admin.request.table.actions}">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="req : ${orderRequests}">
+                            <td>
+                                <span th:text="${req.user.name}">User Name</span>
+                                <br/>
+                                <small th:text="${req.user.userAccount.username}" style="color:gray;"></small>
+                            </td>
+                            <td th:text="${req.dish.name}">Dish Name</td>
+                            <td th:text="${#temporals.format(req.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
+                            <td th:text="${#temporals.format(req.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
+                                        <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
+                                    </form>
+                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
         </div>
 
         <div class="card card-wide request-section">
             <h2 style="margin-bottom: 20px;" th:text="#{admin.request.cancel.headline}">Pending Cancel Requests (Stornieren)</h2>
             <p th:text="#{admin.request.cancel.description}">Review user requests to cancel meals where the cancellation deadline has passed.</p>
 
-            <div th:if="${cancelRequests == null or #lists.isEmpty(cancelRequests)}" class="no-requests-msg">
-                <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
-            </div>
+            <th:block th:if="${cancelRequests == null || cancelRequests.isEmpty()}">
+                <div class="no-requests-msg">
+                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
+                </div>
+            </th:block>
 
-            <div class="customer-table-wrapper" th:unless="${cancelRequests == null or #lists.isEmpty(cancelRequests)}">
-                <table class="customer-table">
-                    <thead>
-                    <tr>
-                        <th>User</th>
-                        <th>Order to Cancel</th>
-                        <th>Serve Date</th>
-                        <th>Request Time</th>
-                        <th>Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="creq : ${cancelRequests}">
-                        <td>
-                            <span th:text="${creq.user.name}">User Name</span>
-                            <br/>
-                            <small th:text="${creq.user.userAccount.username}" style="color:gray;"></small>
-                        </td>
-                        <td th:text="${creq.orderToCancel.dish.name}">Dish Name</td>
-                        <td th:text="${#temporals.format(creq.orderToCancel.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
-                        <td th:text="${#temporals.format(creq.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
-                        <td>
-                            <div class="action-buttons">
-                                <form method="post" th:action="@{/admin/requests/cancel/approve/{id}(id=${creq.id})}">
-                                    <button type="submit" class="button btn-green"><i class="fa-solid fa-check"></i> Approve</button>
-                                </form>
-                                <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red"><i class="fa-solid fa-times"></i> Reject</a>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+            <th:block th:if="${cancelRequests != null && !cancelRequests.isEmpty()}">
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Order to Cancel</th>
+                            <th>Serve Date</th>
+                            <th>Request Time</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="creq : ${cancelRequests}">
+                            <td>
+                                <span th:text="${creq.user.name}">User Name</span>
+                                <br/>
+                                <small th:text="${creq.user.userAccount.username}" style="color:gray;"></small>
+                            </td>
+                            <td th:text="${creq.orderToCancel.dish.name}">Dish Name</td>
+                            <td th:text="${#temporals.format(creq.orderToCancel.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
+                            <td th:text="${#temporals.format(creq.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form method="post" th:action="@{/admin/requests/cancel/approve/{id}(id=${creq.id})}">
+                                        <button type="submit" class="button btn-green"><i class="fa-solid fa-check"></i> Approve</button>
+                                    </form>
+                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red"><i class="fa-solid fa-times"></i> Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
         </div>
     </div>
 </div>
