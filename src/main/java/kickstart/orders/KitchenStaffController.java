@@ -20,12 +20,12 @@ import org.springframework.web.bind.annotation.RequestParam;
  */
 @Controller
 @RequestMapping("kitchenstaff")
-public class OrderView {
+public class KitchenStaffController {
 
 	private final MenuOrderRepository orderRepository;
 	private final UserRepository userRepository;
 
-	public OrderView(MenuOrderRepository orderRepository, UserRepository userRepository) {
+	public KitchenStaffController(MenuOrderRepository orderRepository, UserRepository userRepository) {
 		this.orderRepository = orderRepository;
 		this.userRepository = userRepository;
 	}
@@ -33,46 +33,68 @@ public class OrderView {
 	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
 
 	/**
-	 * Handles showing the open orders for the current week
+	 * Shows the kitchen staff dashboard with navigation cards.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping
+	public String kitchenStaffDashboard(Model model) {
+		model.addAttribute("view", "dashboard");
+		return "kitchenstaff";
+	}
+
+	/**
+	 * Shows all orders for the current week grouped by date and dish.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping("/vieworders")
 	public String showOrdersForCurrentWeek(Model model) {
+		model.addAttribute("view", "vieworders");
+
 		LocalDate today = LocalDate.now();
 		LocalDate monday = today.with(DayOfWeek.MONDAY);
 		LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
 		// group orders by date first, then sorted by dish
 		List<OrderRow> orders = orderRepository.findAll().stream()
-				.filter(order -> order.getServeDate() != null)
-				.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
-				.collect(Collectors.groupingBy(
-						MenuOrder::getServeDate,
-						Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
-				)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
-						.map(dishEntry -> new OrderRow(
-								dateEntry.getKey(),
-								dishEntry.getKey().getName(),
-								dishEntry.getValue()
-						))
-				)
-				.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
+			.filter(order -> order.getServeDate() != null)
+			.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
+			.collect(Collectors.groupingBy(
+				MenuOrder::getServeDate,
+				Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
+			)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
+				.map(dishEntry -> new OrderRow(
+					dateEntry.getKey(),
+					dishEntry.getKey().getName(),
+					dishEntry.getValue()
+				))
+			)
+			.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
 
 		model.addAttribute("orders", orders);
 		model.addAttribute("monday", monday);
 		model.addAttribute("friday", friday);
 
-		return "vieworders";
+		return "kitchenstaff";
 	}
 
 	/**
-	 * Handles showing the open orders for a certain {@link User} through their card id
+	 * Searches for a specific order by card ID and date.
+	 *
+	 * @param cardID the card ID to search for
+	 * @param date the date to search for
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
-			@RequestParam(required = false) String cardID,
-			@RequestParam(required = false) String date,
-			Model model
-	) {
+		@RequestParam(required = false) String cardID,
+		@RequestParam(required = false) String date,
+		Model model) {
+
 		if (cardID != null && date != null) {
 			try {
 				LocalDate searchDate = LocalDate.parse(date);
@@ -82,16 +104,13 @@ public class OrderView {
 					MenuOrder order = specificOrder.get();
 					model.addAttribute("specificOrder", order);
 
-
 					Optional<User> userOptional = userRepository.findByCardID(cardID.trim());
 					userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
-
-					model.addAttribute("searchSuccess", true);
 				} else {
 					model.addAttribute("searchError", "Keine Bestellung gefunden.");
 				}
 			} catch (Exception e) {
-				model.addAttribute("searchError", "anderer Fehler");
+				model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
 			}
 		}
 
@@ -102,11 +121,11 @@ public class OrderView {
 	}
 
 	/**
-	 * Returns an {@link Optional} of {@link MenuOrder} for getting what a user, given by their card id, has ordered on a specific date if there is an order
+	 * Helper method to find an order by card ID and date.
 	 *
-	 * @param cardID 10-digit card id for identifying the {@link User}
-	 * @param date date for which the orders are checked
-	 * @return {@link Optional} of {@link MenuOrder} containing the order if the user has one on that date
+	 * @param cardID the card ID to search for
+	 * @param date the date to search for
+	 * @return an {@link Optional} containing the {@link MenuOrder} if found
 	 */
 	private Optional<MenuOrder> findOrderByCardIDAndDate(String cardID, LocalDate date) {
 		Optional<User> userOptional = userRepository.findByCardID(cardID);
@@ -117,6 +136,6 @@ public class OrderView {
 
 		User user = userOptional.get();
 		return orderRepository.findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
-				.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
+			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
 	}
 }
