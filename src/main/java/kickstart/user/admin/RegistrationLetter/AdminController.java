@@ -1,16 +1,23 @@
 package kickstart.user.admin.RegistrationLetter;
 
-import kickstart.user.User;
+import jakarta.validation.Valid;
 import kickstart.user.UserRepository;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.util.Assert;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
 
-import java.util.List;
+import java.io.IOException;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -64,6 +71,27 @@ public class AdminController {
 	public String createCodeAndRedirect() {
 		registrationCodeService.generateRegistrationCode();
 		return "redirect:/admin";
+	}
+
+	@GetMapping("/registration-letter")
+	public String letterForm(Model model, LetterForm letterForm){
+		return "registration-letter";
+	}
+
+	@PostMapping("/registration-letter")
+	public String newLetter(@ModelAttribute("letterForm") @Valid LetterForm form, Errors result){
+		Assert.notNull(form, "Registration letter form must not be null!");
+		result.hasErrors();
+		return "registration-letter";
+	}
+
+	@GetMapping("registration-letter-download")
+	public ResponseEntity<Resource> downloadLetter() throws IOException {
+		ClassPathResource pdf = new ClassPathResource("Registration_Letter_template.pdf");
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=Registration_Letter_template.pdf")
+			.body(pdf);
 	}
 
 }
