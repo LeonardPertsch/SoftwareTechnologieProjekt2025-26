@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * Controls the program flow of the order system
+ */
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
@@ -36,14 +39,13 @@ public class OrderController {
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-		userAccount.map(account -> {
+		userAccount.ifPresent(account -> {
 			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
 				if(timeManagement.inOrderDeadline(entry.getDate())) {
 					orderManagement.save(menuOrder);
 				}
 			}catch(IllegalArgumentException ignored){}
-			return "redirect:/menu";
 		});
 		return "redirect:/menu";
 	}
@@ -58,18 +60,15 @@ public class OrderController {
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
-		userAccount.map(account -> {
-
+		userAccount.ifPresent(account -> {
 			if(timeManagement.inOrderDeadline(entry.getDate())) {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {
-					}
+					} catch (IllegalArgumentException ignored) {}
 				}
 			}
-			return "redirect:/menu";
 		});
 		return "redirect:/menu";
 	}
@@ -95,13 +94,19 @@ public class OrderController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Handles the request view showing all pending {@link OrderRequest} objects
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/admin/requests")
-	public String viewRequests(org.springframework.ui.Model model){
+	public String viewRequests(Model model){
 		model.addAttribute("requests", orderManagement.findPendingRequests());
 		return "adminRequest";
 	}
 
+	/**
+	 * Handles approving a pending {@link OrderRequest}
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/admin/requests/approve/{id}")
 	public String approveRequest(@PathVariable Long id){
@@ -109,6 +114,9 @@ public class OrderController {
 		return  "redirect:/admin/requests";
 	}
 
+	/**
+	 * Handles rejecting a pending {@link OrderRequest}
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/admin/requests/reject/{id}")
 	public String rejectRequest(@PathVariable Long id){

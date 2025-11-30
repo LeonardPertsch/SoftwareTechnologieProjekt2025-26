@@ -15,6 +15,9 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.web.bind.annotation.RequestParam;
 
+/**
+ * handles the order view for the kitchen staff
+ */
 @Controller
 @RequestMapping("kitchenstaff")
 public class OrderView {
@@ -29,15 +32,16 @@ public class OrderView {
 
 	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
 
+	/**
+	 * Handles showing the open orders for the current week
+	 */
 	@GetMapping("/vieworders")
 	public String showOrdersForCurrentWeek(Model model) {
 		LocalDate today = LocalDate.now();
 		LocalDate monday = today.with(DayOfWeek.MONDAY);
 		LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
-		/* Gruppiert nach Datum, dann Gericht Beispiel {Montag: {Pizza: 5, Pasta: 3}
-		 * bisschen sortierungslogik ist auch im html über iterator*/
-
+		// group orders by date first, then sorted by dish
 		List<OrderRow> orders = orderRepository.findAll().stream()
 				.filter(order -> order.getServeDate() != null)
 				.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
@@ -60,12 +64,15 @@ public class OrderView {
 		return "vieworders";
 	}
 
+	/**
+	 * Handles showing the open orders for a certain {@link User} through their card id
+	 */
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
 			@RequestParam(required = false) String cardID,
 			@RequestParam(required = false) String date,
-			Model model) {
-
+			Model model
+	) {
 		if (cardID != null && date != null) {
 			try {
 				LocalDate searchDate = LocalDate.parse(date);
@@ -94,6 +101,13 @@ public class OrderView {
 		return "searchorder";
 	}
 
+	/**
+	 * Returns an {@link Optional} of {@link MenuOrder} for getting what a user, given by their card id, has ordered on a specific date if there is an order
+	 *
+	 * @param cardID 10-digit card id for identifying the {@link User}
+	 * @param date date for which the orders are checked
+	 * @return {@link Optional} of {@link MenuOrder} containing the order if the user has one on that date
+	 */
 	private Optional<MenuOrder> findOrderByCardIDAndDate(String cardID, LocalDate date) {
 		Optional<User> userOptional = userRepository.findByCardID(cardID);
 

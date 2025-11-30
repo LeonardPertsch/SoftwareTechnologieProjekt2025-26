@@ -1,8 +1,10 @@
 package kickstart.user;
 
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotEmpty;
 
+/**
+ * Stores the new password that is inputted when a {@link User} changes their password.
+ */
 public class ChangePasswordForm {
 
 	@NotEmpty

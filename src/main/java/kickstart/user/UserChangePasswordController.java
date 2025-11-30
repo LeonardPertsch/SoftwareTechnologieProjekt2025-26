@@ -35,7 +35,7 @@ public class UserChangePasswordController {
 	}
 
 	/**
-	 * Adds the data of the currently logged-in user to the model when accessing the user data page so it can be displayed.
+	 * Initiating password change
 	 *
 	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
 	 * @param model {@link Model} storing the current view's data
@@ -48,7 +48,7 @@ public class UserChangePasswordController {
 		}
 
 		var user = userRepository.findByUserAccount(account.get())
-			.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
+			.orElseThrow(() -> new IllegalStateException("No user found for logged in account"));
 		model.addAttribute("user", user);
 
 		model.addAttribute("changePasswordForm", new ChangePasswordForm());
@@ -56,11 +56,21 @@ public class UserChangePasswordController {
 		return "passwordchange";
 	}
 
+	/**
+	 * Apply changed password
+	 *
+	 * @param form {@link ChangePasswordForm} containing the new password
+	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
+	 * @param result errors e.g. from invalid inputs in the password fields
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PostMapping("/passwordchange")
-	String applyPassword(@ModelAttribute("changePasswordForm") @Valid ChangePasswordForm form,
-					   @LoggedIn Optional<UserAccount> account,
-					   Errors result,
-					   Model model
+	String applyPassword(
+		@ModelAttribute("changePasswordForm") @Valid ChangePasswordForm form,
+		@LoggedIn Optional<UserAccount> account,
+	    Errors result,
+	    Model model
 	) {
 
 		Assert.notNull(form, "ChangePassword form must not be null!");
@@ -91,6 +101,4 @@ public class UserChangePasswordController {
 		userManagement.changeUserPassword(form, account);
 		return "redirect:/UserData";
 	}
-
-
 }
