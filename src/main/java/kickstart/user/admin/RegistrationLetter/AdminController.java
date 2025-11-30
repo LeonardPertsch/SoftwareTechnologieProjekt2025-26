@@ -2,10 +2,17 @@ package kickstart.user.admin.RegistrationLetter;
 
 import jakarta.validation.Valid;
 import kickstart.user.UserRepository;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.io.RandomAccessReadBufferedFile;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDDocumentCatalog;
+import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -17,7 +24,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -79,18 +93,45 @@ public class AdminController {
 	}
 
 	@PostMapping("/registration-letter")
-	public String newLetter(@ModelAttribute("letterForm") @Valid LetterForm form, Errors result){
+	public String newLetter(@ModelAttribute("letterForm") @Valid LetterForm form, Errors result) {
 		Assert.notNull(form, "Registration letter form must not be null!");
 		result.hasErrors();
-		return "registration-letter";
+		if (form.cardIdExists(repository)){
+			return "registration-letter";
+		}
+
+		return "redirect:/admin/registration-letter";
 	}
 
 	@GetMapping("registration-letter-download")
-	public ResponseEntity<Resource> downloadLetter() throws IOException {
-		ClassPathResource pdf = new ClassPathResource("Registration_Letter_template.pdf");
+	public ResponseEntity<Resource> downloadLetter(@ModelAttribute("letterForm") LetterForm form) throws IOException {
+		ClassPathResource resource = new ClassPathResource("Registration_Letter_template.pdf");
+
+		File temp = File.createTempFile("template", ".pdf");
+		try (InputStream is = resource.getInputStream()) {
+			Files.copy(is, temp.toPath(), StandardCopyOption.REPLACE_EXISTING);
+		}
+
+		PDDocument doc = Loader.loadPDF(temp);
+
+		PDDocumentCatalog catalog = doc.getDocumentCatalog();
+		PDAcroForm acroForm = catalog.getAcroForm();
+		acroForm.getField("Name").setValue(form.getName());
+		acroForm.getField("Vorname").setValue(form.getFirstName());
+		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+		acroForm.getField("Karten-Nr").setValue(form.getCardID());
+		acroForm.getField("Passwort").setValue(form.getPassword());
+
+		Path tempPath = Files.createTempFile("letter_filled_", ".pdf");
+		doc.save(tempPath.toFile());
+		doc.close();
+
+		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
 
 		return ResponseEntity.ok()
-			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=Registration_Letter_template.pdf")
+			.header(HttpHeaders.CONTENT_DISPOSITION,
+				"attachment; filename=Registration_Letter.pdf")
+			.contentType(MediaType.APPLICATION_PDF)
 			.body(pdf);
 	}
 

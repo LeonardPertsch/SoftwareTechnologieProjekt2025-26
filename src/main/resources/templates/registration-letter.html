@@ -9,15 +9,15 @@
     <form method="post" role="form" class="ui form" id="form"
           th:action="@{/registration-letter}" th:object="${letterForm}">
         <div class="input-group">
-            <label class="label" for="name" th:text="#{letter.name}">Name</label>
-            <input autocomplete="off" id="name" class="input" type="text"
-                   th:field="*{name}" th:errorclass="fieldError" required="required">
+            <label class="label" for="firstname" th:text="#{letter.firstname}">First Name</label>
+            <input autocomplete="off" id="firstname" class="input" type="text"
+                   th:field="*{firstName}" th:errorclass="fieldError" required="required">
         </div>
 
         <div class="input-group">
-            <label class="label" for="firstname" th:text="#{letter.name}">First Name</label>
-            <input autocomplete="off" id="firstname" class="input" type="text"
-                   th:field="*{firstName}" th:errorclass="fieldError" required="required">
+            <label class="label" for="name" th:text="#{letter.name}">Name</label>
+            <input autocomplete="off" id="name" class="input" type="text"
+                   th:field="*{name}" th:errorclass="fieldError" required="required">
         </div>
 
         <!-- Passwort -->
