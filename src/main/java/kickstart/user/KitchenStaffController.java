@@ -1,4 +1,4 @@
-package kickstart.orders;
+package kickstart.user;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,8 +15,6 @@ import java.time.LocalDate;
 public class KitchenStaffController {
 
 	public KitchenStaffController() {}
-
-	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
 
 	/**
 	 * Shows the kitchen staff dashboard with navigation cards.
