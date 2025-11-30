@@ -221,6 +221,7 @@ image::models/design/class_diagram_common.svg[alt="Class diagram for common pack
 
 [options="header"]
 |===
+|Class/Enumeration |Description
 |Dish | Represents a meal with information like name, description, price, allergens, ...
 |Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
 |MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
