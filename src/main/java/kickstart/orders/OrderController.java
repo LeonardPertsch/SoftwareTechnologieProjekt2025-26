@@ -288,6 +288,7 @@ public class OrderController {
 		}
 
 		User user = userOptional.get();
+
 		return orderManagement.getRepository().findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
 			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
 	}
