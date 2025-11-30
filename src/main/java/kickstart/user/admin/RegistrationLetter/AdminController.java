@@ -16,7 +16,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.Assert;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +30,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.UUID;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -75,35 +75,27 @@ public class AdminController {
 		return "admin";
 	}
 
-	/**
-	 * Adds new registration code to the {@link RegistrationCodeRepository} when the admin creates a new one.
-	 *
-	 * @return a {@link String} containing the redirect path
-	 */
-	@PostMapping("/registration-codes")
-	public String createCodeAndRedirect() {
-		registrationCodeService.generateRegistrationCode();
-		return "redirect:/admin";
-	}
+//	/**
+//	 * Adds new registration code to the {@link RegistrationCodeRepository} when the admin creates a new one.
+//	 *
+//	 * @return a {@link String} containing the redirect path
+//	 */
+//	@PostMapping("/registration-codes")
+//	public String createCodeAndRedirect() {
+//		registrationCodeService.generateRegistrationCode();
+//		return "redirect:/admin";
+//	}
 
 	@GetMapping("/registration-letter")
-	public String letterForm(Model model, LetterForm letterForm){
+	public String letterForm(Model model){
+		model.addAttribute("letterForm", new LetterForm());
 		return "registration-letter";
 	}
 
-	@PostMapping("/registration-letter")
-	public String newLetter(@ModelAttribute("letterForm") @Valid LetterForm form, Errors result) {
+	@PostMapping("/registration-letter-download")
+	public ResponseEntity<Resource> downloadLetter(@ModelAttribute("letterForm") @Valid LetterForm form) throws IOException {
 		Assert.notNull(form, "Registration letter form must not be null!");
-		result.hasErrors();
-		if (form.cardIdExists(repository)){
-			return "registration-letter";
-		}
 
-		return "redirect:/admin/registration-letter";
-	}
-
-	@GetMapping("registration-letter-download")
-	public ResponseEntity<Resource> downloadLetter(@ModelAttribute("letterForm") LetterForm form) throws IOException {
 		ClassPathResource resource = new ClassPathResource("Registration_Letter_template.pdf");
 
 		File temp = File.createTempFile("template", ".pdf");
@@ -115,15 +107,21 @@ public class AdminController {
 
 		PDDocumentCatalog catalog = doc.getDocumentCatalog();
 		PDAcroForm acroForm = catalog.getAcroForm();
-		acroForm.getField("Name").setValue(form.getName());
+		acroForm.getField("Nachname").setValue(form.getName());
 		acroForm.getField("Vorname").setValue(form.getFirstName());
+		acroForm.getField("Name").setValue(form.getFirstName() + " " + form.getName() + ",");
 		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
 		acroForm.getField("Karten-Nr").setValue(form.getCardID());
 		acroForm.getField("Passwort").setValue(form.getPassword());
 
 		Path tempPath = Files.createTempFile("letter_filled_", ".pdf");
+
+		acroForm.getFields().forEach(field -> {field.setReadOnly(true);});
+
 		doc.save(tempPath.toFile());
 		doc.close();
+
+
 
 		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
 
