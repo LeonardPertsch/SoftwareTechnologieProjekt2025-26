@@ -263,7 +263,7 @@
                         <td>
                             <div class="action-buttons">
                                 <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
-                                    <button type="submit" class="button btn-green"><i class="fa-solid fa-check" th:text="#{admin.request.approve}"></i> Approve</button>
+                                    <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
                                 </form>
                                 <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
                             </div>
