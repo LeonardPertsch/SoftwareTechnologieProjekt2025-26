@@ -19,7 +19,7 @@
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
         <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
-            <a class="btn" th:href="@{/kitchenstaff/vieworders}">KitchenStaff</a>
+            <a class="btn" th:href="@{/kitchenstaff}">KitchenStaff</a>
         </div>
 
         <a class="btn" th:href="@{/UserData}">Profile</a>
@@ -38,8 +38,8 @@
 </div>
 
 
-
-<h1>Bestellung suchen</h1>
+<h1>Kitchen Staff</h1>
+<h2>Bestellung suchen</h2>
 
 <div class="card">
     <form th:action="@{/kitchenstaff/searchorder}" method="get">

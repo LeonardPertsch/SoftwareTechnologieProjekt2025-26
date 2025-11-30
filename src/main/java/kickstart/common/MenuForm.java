@@ -8,6 +8,7 @@ import org.javamoney.moneta.Money;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
@@ -45,6 +46,7 @@ public class MenuForm {
 	public MenuForm(String name, String description, BigDecimal price, LocalDate serveDate, Boolean vegetarian, Boolean vegan) {
 		this.name = name;
 		this.description = description;
+		if(price != null) price = price.setScale(2, RoundingMode.HALF_EVEN);
 		this.price = price;
 		this.serveDate = serveDate;
 		this.allergens = new ArrayList<>();
@@ -122,18 +124,18 @@ public class MenuForm {
 	}
 
 	/**
-	 * Sets the form's values to the values of a given {@link MenuEntry}
+	 * Sets the form's values of empty fields to the values of a given {@link MenuEntry}
 	 *
 	 * @param entry {@link MenuEntry} which's values are used to set the menu form data
 	 */
 	public void fromEntry(MenuEntry entry) {
 		Dish dish = entry.getDish();
-		this.name = dish.getName();
-		this.description = dish.getDescription();
-		this.price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
-		this.serveDate = entry.getDate();
-		this.allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
-		this.vegetarian = dish.isVegetarian();
-		this.vegan = dish.isVegan();
+		if(name == null || name.isEmpty()) name = dish.getName();
+		if(description == null || description.isEmpty()) description = dish.getDescription();
+		if(price == null) price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
+		if(serveDate == null) serveDate = entry.getDate();
+		if(allergens == null || allergens.isEmpty()) allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
+		if(vegetarian == null) vegetarian = dish.isVegetarian();
+		if(vegan == null) vegan = dish.isVegan();
 	}
 }

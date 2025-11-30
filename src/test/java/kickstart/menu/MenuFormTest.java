@@ -42,7 +42,7 @@ class MenuFormTest {
 
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
-		MenuForm form = new MenuForm("", "", BigDecimal.ONE, LocalDate.now(), false, false);
+		MenuForm form = new MenuForm("", "", null, null, null, null);
 		form.fromEntry(entry);
 
 		assertThat(form.getName()).isEqualTo("TestDish");
