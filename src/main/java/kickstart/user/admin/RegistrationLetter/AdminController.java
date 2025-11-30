@@ -1,19 +1,14 @@
 package kickstart.user.admin.RegistrationLetter;
 
-import kickstart.orders.OrderRequest;
-import kickstart.orders.OrderRequestRepository;
 import kickstart.user.User;
 import kickstart.user.UserRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
-
-import java.util.List;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -26,7 +21,6 @@ public class AdminController {
 	private final RegistrationCodeService registrationCodeService;
 	private final RegistrationCodeRepository repository;
 	private final UserRepository userRepository;
-	private final OrderRequestRepository orderRequestRepository;
 
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
@@ -34,21 +28,19 @@ public class AdminController {
 	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link kickstart.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
-	 * @param orderRequestRepository {@link OrderRequestRepository} that stores {@link OrderRequest} objects. Must not be {@literal  null}
 	 */
-	public AdminController(RegistrationCodeService service,
-						   RegistrationCodeRepository repository,
-						   UserRepository userRepository,
-						   OrderRequestRepository orderRequestRepository) {
+	public AdminController(
+		RegistrationCodeService service,
+	   	RegistrationCodeRepository repository,
+	   	UserRepository userRepository
+	) {
 		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
 		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
-		if(orderRequestRepository == null) throw new NullPointerException("Failed to create AdminController. orderRequestRepository must not be null");
 
 		this.registrationCodeService = service;
 		this.repository = repository;
 		this.userRepository = userRepository;
-		this.orderRequestRepository = orderRequestRepository;
 	}
 
 	/**
@@ -92,5 +84,4 @@ public class AdminController {
 		registrationCodeService.generateRegistrationCode();
 		return "redirect:/admin/users";
 	}
-
 }

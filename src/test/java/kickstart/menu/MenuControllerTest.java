@@ -3,6 +3,7 @@ package kickstart.menu;
 import kickstart.common.MenuForm;
 import kickstart.common.Week;
 import kickstart.orders.MenuOrderManagement;
+import kickstart.orders.OrderRequestRepository;
 import kickstart.user.UserManagement;
 import org.junit.jupiter.api.Test;
 import org.springframework.ui.ConcurrentModel;
@@ -20,8 +21,9 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
+	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
 
-	MenuController controller = new MenuController(menuManagement, orderManagement);
+	MenuController controller = new MenuController(menuManagement, orderManagement, orderRequestRepository);
 
 	@Test
 	void getMenuRedirectsToCurrentWeek() {

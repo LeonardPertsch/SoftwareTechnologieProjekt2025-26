@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import kickstart.common.*;
 import kickstart.orders.MenuOrder;
 import kickstart.orders.MenuOrderManagement;
+import kickstart.orders.OrderRequestRepository;
 import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -25,18 +26,21 @@ public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final MenuOrderManagement menuOrderManagement;
+	private final OrderRequestRepository orderRequestRepository;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, OrderRequestRepository orderRequestRepository) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
+		if(orderRequestRepository == null) throw new NullPointerException("Failed to create MenuController. orderRequestRepository must not be null");
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
+		this.orderRequestRepository = orderRequestRepository;
 	}
 
 	@ModelAttribute("week")
@@ -208,6 +212,8 @@ public class MenuController {
 		BindingResult bindingResult,
 		@RequestParam(value="action", required=true) String action
 	){
+		System.out.println(menuForm.getPrice());
+		System.out.println(menuForm.getPriceAsMoney());
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dayIndex, model, menuForm);
@@ -252,7 +258,14 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
+		// delete orders for this entry
 		menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
+		// delete order requests for this entry
+		orderRequestRepository.findAll().forEach(orderRequest -> {
+			if(orderRequest.getDish().equals(entry.getDish()) && orderRequest.getServeDate().equals(entry.getDate())){
+				orderRequestRepository.delete(orderRequest);
+			}
+		});
 
 		menuManagement.removeEntry(entry);
 
