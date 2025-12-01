@@ -67,7 +67,9 @@
     </div>
 </div>
 
+<h1 th:text="#{letter.headline}">Registration Letter</h1>
 <div class="card">
+
     <form class="ui form" method="post" role="form"  id="form"
           th:action="@{/admin/registration-letter-download}" th:object="${letterForm}">
         <div class="input-group">
