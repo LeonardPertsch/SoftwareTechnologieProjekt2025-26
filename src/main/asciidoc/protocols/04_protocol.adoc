@@ -1,0 +1,71 @@
+= Protokoll Gruppe 29
+
+Treffen am 11.11.2025
+
+Ort:      MER/0E23/U +
+Beginn:   13:52 Uhr +
+Ende:     14:38 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+18.11.2025, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+- Prüfungseinschreibung bis Mitte November
+- Git-Einstellungen
+** Main ist protected, kein Push ohne Pull Requests
+- CI-Build und SonarCube müssen passing / checked sein, um den Meilenstein zu bestehen
+- Meilenstein-Deadline nun Montag 23:59
+- JavaDoc für alle public Methoden
+- BitBuddy Problem lösbar durch JDK 21
+
+=== Bis nächstes Treffen
+
+- Iain / Leonard: CI-Build + Tests + UML von User
+- Simon / Fahri: Testing von Menu
+- Maria / Gordian: Order Food
+- Gedanken zur Einbindung von Statistik (Wie kommen wir an die Daten) -> Design Pattern, wie wird das integriert?
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/verteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/#tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#44 Create & Publish Menu Plan     |Der Administrator ist in der Lage einen Speiseplan hochzuladen-       |Done      |-
+|#42 First-Time Login & Profile Setup|Ein neuer Nutzer will sich das erste mal mit dem Registrierungscode anmelden|Done|-
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+- Pflichtenheft-Nachforderungen
+** TopLevelArchitecture noch überarbeiten
+** UseCase "extend" und "include" verrutscht
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/#tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#66 | View Menu & Place Order | Ein Nutzer will das Menu der Woche sehen und Essen bestellen |  Gordian & Maria | Ready
+|===

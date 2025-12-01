@@ -75,7 +75,7 @@ The final objective is to deliver a stable, functional prototype that satisfies 
 
 == Constraints
 === Hardware Specifications
-NOTE: A list of necessary devices / hardware to run and use the application.
+A list of necessary devices / hardware to run and use the application.
 
 * Server with Linux (Company)
 * Computer with internet connection (End-User)
@@ -83,7 +83,7 @@ NOTE: A list of necessary devices / hardware to run and use the application.
 * Mouse (End-User)
 
 === Software Specifications
-NOTE: A list of necessary software to run and use the application.
+A list of necessary software to run and use the application.
 
 The following (or newer) Java version is necessary to run the application:
 
@@ -112,16 +112,13 @@ Administrators can view customer data, manage meal information such as dish name
 == Context and Scope
 === Context Diagram
 
-NOTE: All diagrams in this document are modeled using the UML notation as taught in Softwaretechnologie 1.
-We decided to use UML consistently for all diagrams to ensure a uniform representation and to stay compatible with the modeling tools used in the course.
-
 .Context diagram in UML notation
 image::models/analysis/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
 == Solution Strategy
 === Quality Demand Fulfillment
-NOTE: The following table shows the previous defined quality demands and solution approaches to fulfill them.
+The following table shows the previous defined quality demands and solution approaches to fulfill them.
 
 [options="header"]
 |===
@@ -218,12 +215,31 @@ Spring Data JPA
 === Package-Diagramm
 image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
 === Design Class diagrams of the packages
+
+==== Common
+image::models/design/class_diagram_common.svg[alt="Class diagram for common package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|Dish | Represents a meal with information like name, description, price, allergens, ...
+|Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
+|MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
+|MenuEntryIdentifier | unique identifier for each MenuEntry object for storing them in a repository
+|MenuForm | Stores user inputed data for creating a MenuEntry
+|Week | Class representing a date with the accuracy of weeks. Contains the calendar week and the week based year
+|Day | Represents a date with the accuracy of days. Contains a Week object and a week day specifying which day of the given week is represented
+|TimeManagement | Class providing time related functionality e.g. checking if a date is inside the order deadline, using Salespoint BusinessTime 
+|===
+
 ==== User
 image::models/design/class_diagram_user.svg[alt="Class diagram for user package in UML", width=900]
+
 [options="header"]
 |=== 
 |Class/Enumeration |Description
 |User | represents an authenticated user in the system
+|UserGoup | Enum representing the group a user is part of (student, employee or external)
 |UserIdentifier | unique identifier for each user object for storing them in a repository
 |UserRepository | Repository for persistently storing and retrieving every User object
 |RegistrationForm | Stores user inputed data from the registration and is used to create new Users
@@ -231,43 +247,45 @@ image::models/design/class_diagram_user.svg[alt="Class diagram for user package 
 |userDataInitializer | Creates sample users on program startup that can be used for testing purposes
 |UserController | Controls the program flow of user-focused (like registering) part of the system.
 |UserViewData | Controller responsible for when a user wants to see its data (like name, email, ...)
+|EditUserDataForm | contains the inputted edited user data
+|UserChangePasswordController | Controls the password change interaction
+|ChangePasswordForm |Contains the new inputted password date
 |RegistrationCode | unique 10-digit code created by the admin and needed for a user to register. It is equivalent to the user's RFID card id
 |RegistrationCodeRepository | persistently stores all registration codes
 |RegistrationCodeService | manages the registration codes. Is mainly used for creating new codes
 |registrationCodeDataInitializer | Creates sample registration codes on program startup that can be used for testing purposes
+|LetterForm | contains the data contained in the registration letter
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
+|KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
 |===
 ==== Menu
 image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
+
 [options="header"]
 |===
 |Class/Enumeration |Description
-|Dish | A meal with information like name, description, price, allergens, ...
-|DishIdentifier | unique identifier for each DishIdentifier object for storing them in a repository
-|DishRepository | Repository for persistently storing and retrieving every Dish object
-|Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
-|MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
-|MenuEntryIdentifier | unique identifier for each MenuEntry object for storing them in a repository
+|DishCatalog | Catalog for persistently storing and retrieving every Dish object
 |MenuEntryRepository | Repository for persistently storing and retrieving every MenuEntry object
-|Week | Class representing a date with the accuracy of weeks. Contains the calendar week and the week based year
-|Day | Represents a date with the accuracy of days. Contains a Week object and a week day specifying which day of the given week is represented
-|MenuForm | Stores user inputed data for creating a MenuEntry
 |MenuController | Controls the program flow for menu related parts of the program like creating/removing menu entries, changing the week of which the menu is currently looked at, ...
 |MenuManagement | Manages MenuEntry and Dish objects allowing to create, remove and retrieve them as well as managing the MenuStatus of the menu in each week
 |MenuStatus | status of a menu in a certain week. either: EMPTY, EDITING or POSTED
 |MenuDataInitializer | Creates sample Dishes and MenuEntries on program startup that can be used for testing purposes
 |===
-==== Order
+==== Orders
 image::models/design/class_diagram_orders.svg[alt="Class diagram for order package in UML", width=900]
 
 [options="header"]
 |===
-
 |Class/Enumeration |Description
 |MenuOrder |Represents an order of a specific MenuEntry by a User, also containing the date on which the order was created
-|MenuOrderIdentifier | unique identifier for each MenuOrder object for storing them in a repository
 |MenuOrderRepository |Repository for persistently storing and retrieving every MenuOrder object
-|OrderManagement |Manages orders e.g. providing functionality to create and removeg them
+|MenuOrderManagement |Manages orders and order requests e.g. providing functionality to create and remove them
+|OrderController |Controls the program flow for order related parts of the program like creating/removing orders and order requests
+|OrderRequest |Represents a request from a customer to an admin to create an order outside the ordering deadline
+|OrderCancelRequest |Represents a request from a customer to an admin to cancel an order outside the ordering deadline
+|RequestStatus |Represents the status of an OrderRequest
+|OrderRequestRepository |persistently stores and allows retrieving OrderRequest objects
+|OrderCancelRequestRepository |persistently stores and allows retrieving OrderCancelRequest objects
 |===
 
 === Traceability between Analysis- and Design Model
@@ -277,7 +295,6 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |===
 
 |Class/Enumeration (Analysis Model) |Class/Enumeration (Design Model)
-|Canteen                | canteen.Application (not present in diagrams yet, only in code)
 |User                   | no class needed for representing unauthenticated users
 |Registered User        a|
 - canteen.user.User
@@ -295,28 +312,37 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.user.User
 - org.salespointframework.useraccount.UserAccount
 - with org.salespointframework.useraccount.Role = KITCHEN_STAFF
-|Card id                a|
+|RFID Card             a|
 - canteen.user.admin.registrationletter.registrationCode
-- java.lang.String
+- canteen.user.admin.registrationletter.registrationCodeRepository
+- card id stored in User as java.lang.String
+|User Management       a|
+- canteen.user.UserManagement
+- canteen.user.UserRepository
+- canteen.user.UserDataINitializer
 |Dish                   | canteen.menu.Dish (using canteen.menu.DishIdentifier)
-|Dish Repository        | canteen.menu.DishRepository
 |Allergen               | canteen.menu.Allergens
 |Menu Entry             | canteen.menu.MenuEntry (using canteen.menu.MenuEntryIdentifier)
-|Menu Entry Repository  | canteen.menu.MenuEntryRepository
 |Menu                   | entry pair of canteen.menu.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
 |Menu Status            | canteen.menu.MenuStatus
+|Menu Management       a| 
+- canteen.menu.MenuManagement
+- canteen.menu.MenuController
+- canteen.menu.MenuEntryRepository
+- canteen.menu.DishCatalog
+- canteen.menu.MenuDataInitializer
 |Date                  a|
 - java.time.LocalDate
 - canteen.menu.Day
 - canteen.menu.Week
 |Order                  | canteen.orders.MenuOrder
-|Order Status           | not implemented yet
-|Orders                a|
+|Order Status           | stored in Salespoint Order which canteen.orders.MenuOrder extends
+|Order Management      a|
 - canteen.orders.OrderManagement
+- canteen.orders.OrderController
 - canteen.orders.MenuOrderRepository
 |Statistics             | not implemented yet
 |Subscription           | not implemented yet
-|Menu Form              | canteen.menu.MenuForm
 |===
 
 == Runtime view
@@ -324,6 +350,9 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 === Order
-image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
+image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
+
+=== Menu
+image::models/analysis/seq_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Menu", align=center]
 
 
