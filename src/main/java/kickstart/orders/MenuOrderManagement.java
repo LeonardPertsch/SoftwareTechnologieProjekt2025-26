@@ -58,7 +58,6 @@ public class MenuOrderManagement {
 			throw new IllegalArgumentException("Different order with the same date already exists");
 		}
 
-		// Da 'getMenuEntry()' nicht existiert, prüfen wir auf Basis von Dish und Date
 		boolean alreadyExists = findBy(userId).stream()
 			.anyMatch(existing -> existing.getDish().equals(order.getDish()) && existing.getServeDate().equals(order.getServeDate()) && !existing.hasId(order.getId()));
 
@@ -79,7 +78,6 @@ public class MenuOrderManagement {
 		return order;
 	}
 
-	// --- Find Methods ---
 
 	public Streamable<MenuOrder> findBy(MenuEntry entry){
 		Assert.notNull(entry, "MenuEntry must not be null!");
@@ -100,7 +98,6 @@ public class MenuOrderManagement {
 	}
 
 	public MenuOrder getOpenOrder(UserAccountIdentifier userIdentifier, MenuEntry menuEntry){
-		// Korrektur: Nutzt Dish und Date, da getMenuEntry() nicht existiert
 		return getOpenOrder(userIdentifier, menuEntry.getDish(), menuEntry.getDate());
 	}
 
@@ -114,7 +111,6 @@ public class MenuOrderManagement {
 		}).stream().findFirst().orElse(null);
 	}
 
-	// --- OrderRequest Methods (Bestell-Antrag) ---
 
 	public void createRequest(User user, MenuEntry entry){
 		Assert.notNull(user, "User must not be null!");
@@ -173,8 +169,6 @@ public class MenuOrderManagement {
 		return orderRequestRepository.findAllByRequestStatus(PENDING);
 	}
 
-	// --- CancelOrderRequest Methods (Stornierungs-Antrag) ---
-
 	public void createCancelRequest(User user, MenuOrder orderToCancel){
 		Assert.notNull(user, "User must not be null!");
 		Assert.notNull(orderToCancel, "Order must not be null!");
@@ -204,8 +198,6 @@ public class MenuOrderManagement {
 
 		request.setStatus(APPROVED);
 		cancelOrderRequestRepository.save(request);
-
-		// Foreign Key Fix: Zuerst den Request endgültig löschen (entfernt FK-Constraint)
 		cancelOrderRequestRepository.delete(request);
 
 		MenuOrder orderToDelete = request.getOrderToCancel();
@@ -225,8 +217,6 @@ public class MenuOrderManagement {
 	public Streamable<CancelOrderRequest> findPendingCancelRequests(){
 		return cancelOrderRequestRepository.findAllByRequestStatus(PENDING);
 	}
-
-	// --- Getter (Repository Access) ---
 
 	public MenuOrderRepository getRepository() {
 		return orderRepository;
