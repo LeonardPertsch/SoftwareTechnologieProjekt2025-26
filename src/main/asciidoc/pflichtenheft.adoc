@@ -942,21 +942,15 @@ Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wi
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
 === Overview: Dialog Map
-Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
-//Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
+image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
 
 === Dialog Description
 Für jeden Dialog:
 
-1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
-2. Maskenentwürfe (Screenshot, Mockup)
-3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
-4. Evtl. Maskendetails, spezielle Widgets
-
 
 **Homepage**
 [[homepage_image]]
-image::./images/Wireframe_home.png[Homepage, 50%, 50%, pdfwidth=50%, title= "Wireframe of the Homepage", align=center] 
+image::./images/Wireframe_home.png[Homepage, 50%, 50%, pdfwidth=50%, title= "Wireframe of the Homepage", align=center]
 image::./images/Homepage_prototype.png[Homepage, 50%, 50%, pdfwidth=50%, title= "Homepage of {project_name}", align=center]
 
 
@@ -964,9 +958,9 @@ The homepage provides users with information about the company. Using the naviga
 
 **Menu**
 [[menu_image]]
-image::./images/Menu_unauth_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
-image::./images/Menu_auth_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
-image::./images/Menu_admin_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
+image::./images/Menu_unauth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
+image::./images/Menu_auth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
+image::./images/Menu_admin_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
 
 The menu allows the admin to publish new meals for a week and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
 
@@ -988,21 +982,21 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 
 **Admin Page**
 [[admin_image]]
-image::./images/Wireframe_admin.png[Admin, 25%, 25%, pdfwidth=25%, title= "Wireframe of admin panel view", align=center]
-image::./images/ViewUsers_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
+image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of admin panel view", align=center]
+image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
 
 * List of (cancel) order requests users have send
 * Buttons to Accept/Reject a request
 
-image::./images/ViewUsers_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "View users", align=center]
+image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "View users", align=center]
 
 * View users: List of existing users, button to enter "Issue-Registration-Letter"-Form
 
-image::./images/RegLetter_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
+image::./images/RegLetter_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
 
 * Issue-Registration-Letter: Has button to download a pdf with the filled in user data 
 
-image::./images/RegLetterFilled_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
+image::./images/RegLetterFilled_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
 
 * A pdf with specific user data that is locked for editing after download
 

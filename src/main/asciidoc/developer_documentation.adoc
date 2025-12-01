@@ -344,6 +344,9 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 === Order
-image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
+image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
+
+=== Menu
+image::models/analysis/seq_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Menu", align=center]
 
 
