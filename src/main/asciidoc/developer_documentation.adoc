@@ -247,10 +247,14 @@ image::models/design/class_diagram_user.svg[alt="Class diagram for user package 
 |userDataInitializer | Creates sample users on program startup that can be used for testing purposes
 |UserController | Controls the program flow of user-focused (like registering) part of the system.
 |UserViewData | Controller responsible for when a user wants to see its data (like name, email, ...)
+|EditUserDataForm | contains the inputted edited user data
+|UserChangePasswordController | Controls the password change interaction
+|ChangePasswordForm |Contains the new inputted password date
 |RegistrationCode | unique 10-digit code created by the admin and needed for a user to register. It is equivalent to the user's RFID card id
 |RegistrationCodeRepository | persistently stores all registration codes
 |RegistrationCodeService | manages the registration codes. Is mainly used for creating new codes
 |registrationCodeDataInitializer | Creates sample registration codes on program startup that can be used for testing purposes
+|LetterForm | contains the data contained in the registration letter
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
 |KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
 |===
@@ -277,9 +281,11 @@ image::models/design/class_diagram_orders.svg[alt="Class diagram for order packa
 |MenuOrderRepository |Repository for persistently storing and retrieving every MenuOrder object
 |MenuOrderManagement |Manages orders and order requests e.g. providing functionality to create and remove them
 |OrderController |Controls the program flow for order related parts of the program like creating/removing orders and order requests
-|OrderRequest |Represents a request from a customer to an admin to create or cancel an order outside the ordering deadline
+|OrderRequest |Represents a request from a customer to an admin to create an order outside the ordering deadline
+|OrderCancelRequest |Represents a request from a customer to an admin to cancel an order outside the ordering deadline
 |RequestStatus |Represents the status of an OrderRequest
 |OrderRequestRepository |persistently stores and allows retrieving OrderRequest objects
+|OrderCancelRequestRepository |persistently stores and allows retrieving OrderCancelRequest objects
 |===
 
 === Traceability between Analysis- and Design Model
