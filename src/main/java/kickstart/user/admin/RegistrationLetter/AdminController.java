@@ -1,0 +1,173 @@
+package kickstart.user.admin.RegistrationLetter;
+
+import jakarta.validation.Valid;
+import kickstart.user.User;
+import kickstart.user.UserRepository;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDDocumentCatalog;
+import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Controller;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * Controls the program flow of admin-exclusive parts of the system.
+ */
+@Controller
+@PreAuthorize("hasRole('ADMIN')")
+@RequestMapping("/admin")
+public class AdminController {
+
+	private final RegistrationCodeService registrationCodeService;
+	private final RegistrationCodeRepository repository;
+	private final UserRepository userRepository;
+
+	/**
+	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
+	 *
+	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
+	 */
+	public AdminController(
+			RegistrationCodeService service,
+			RegistrationCodeRepository repository,
+			UserRepository userRepository
+	) {
+		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
+		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
+		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+
+		this.registrationCodeService = service;
+		this.repository = repository;
+		this.userRepository = userRepository;
+	}
+
+	/**
+	 * Shows the admin dashboard with navigation cards.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping
+	public String adminDashboard(Model model) {
+		model.addAttribute("view", "dashboard");
+		return "admin";
+	}
+
+	/**
+	 * Shows the user management page with all users and registration codes.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/users")
+	public String showUsers(Model model) {
+		model.addAttribute("view", "users");
+
+		var codes = repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+		model.addAttribute("codes", codes);
+
+		var customers = userRepository.findAll();
+		model.addAttribute("customers", customers);
+
+		return "admin";
+	}
+
+	/**
+	 * Redirects to the registration letter form and generates a new code.
+	 * This replaces the old "Create Code" button functionality.
+	 *
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PostMapping("/registration-codes")
+	public String createCodeAndRedirect() {
+		return "redirect:/admin/registration-letter";
+	}
+
+	/**
+	 * Shows the registration letter form with a pre-generated registration code.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/registration-letter")
+	public String letterForm(Model model){
+		// Generate a new registration code
+		RegistrationCode generatedCode = registrationCodeService.generateRegistrationCode();
+
+		// Create form with pre-filled code
+		LetterForm letterForm = new LetterForm();
+		letterForm.setCardID(generatedCode.getCode());
+
+		model.addAttribute("letterForm", letterForm);
+		return "registration-letter";
+	}
+
+	/**
+	 * Generates and downloads a registration letter PDF with the provided form data.
+	 *
+	 * @param form {@link LetterForm} containing the registration letter data
+	 * @return {@link ResponseEntity} containing the PDF as a downloadable resource
+	 * @throws IOException if PDF generation fails
+	 */
+	@PostMapping("/registration-letter-download")
+	public ResponseEntity<Resource> downloadLetter(@ModelAttribute("letterForm") @Valid LetterForm form) throws IOException {
+		Assert.notNull(form, "Registration letter form must not be null!");
+
+		ClassPathResource resource = new ClassPathResource("Registration_Letter_template.pdf");
+
+		File temp = File.createTempFile("template", ".pdf");
+		try (InputStream is = resource.getInputStream()) {
+			Files.copy(is, temp.toPath(), StandardCopyOption.REPLACE_EXISTING);
+		}
+
+		PDDocument doc = Loader.loadPDF(temp);
+
+		PDDocumentCatalog catalog = doc.getDocumentCatalog();
+		PDAcroForm acroForm = catalog.getAcroForm();
+		acroForm.getField("Nachname").setValue(form.getName());
+		acroForm.getField("Vorname").setValue(form.getFirstName());
+		acroForm.getField("Name").setValue(form.getFirstName() + " " + form.getName() + ",");
+		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+		acroForm.getField("Karten-Nr").setValue(form.getCardID());
+		acroForm.getField("Passwort").setValue(form.getPassword());
+
+		Path tempPath = Files.createTempFile("letter_filled_", ".pdf");
+
+		acroForm.getFields().forEach(field -> {field.setReadOnly(true);});
+
+		doc.save(tempPath.toFile());
+		doc.close();
+
+		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
+
+		return ResponseEntity.ok()
+				.header(HttpHeaders.CONTENT_DISPOSITION,
+						"attachment; filename=Registration_Letter.pdf")
+				.contentType(MediaType.APPLICATION_PDF)
+				.body(pdf);
+	}
+}

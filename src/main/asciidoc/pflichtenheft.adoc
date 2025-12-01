@@ -129,13 +129,6 @@ a|
 - Analyze orders, revenues, and pickup patterns
 - Adjust orders when the customer deadline has passed
 
-|University students and Staff
-|4
-|Individuals connected to the university context in which the project is developed or used.
-a|
-- Ensure the system fulfills the needs of both university members and general customers
-- Support organized meal management processes
-
 |Developers
 |3
 |People who are either implementing the application or are responsible for maintenance later on.
@@ -237,7 +230,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
-|Functional Requirements    | <<F0020>>, <<F0021>
+|Functional Requirements    | <<F0020>>, <<F0021>>
 |===
 
 [cols="1h, 3"]
@@ -340,7 +333,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System registers the new order
 3. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    | <<F0100>>, <<F0200>>
 |===
 
 [cols="1h, 3"]
@@ -357,7 +350,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1. Authenticated user presses the cancel order button for the ordered dish.
 2. The System removes the order
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0100>>, <<F0101>>, <<F0140>> 
 |===
 
 [cols="1h, 3"]
@@ -376,7 +369,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. The System registers the new order for the user
 5. If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0102>>
 |===
 
 [cols="1h, 3"]
@@ -396,7 +389,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3. The admin accepts the request
 4. The System removes the order for the user
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0103>>, <<F0142>>
 |===
 
 [cols="1h, 3"]
@@ -414,7 +407,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
 4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0110>>, <<F0112>>, <<F0210>>
 |===
 
 [cols="1h, 3"]
@@ -430,7 +423,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1. Authenticated user presses the cancel subscription button.
 2. The System removes the subscription from the user
 |Extensions                 |
-|Functional Requirements    |-
+|Functional Requirements    |<<F0111>>
 |===
 
 [cols="1h, 3"]
@@ -448,7 +441,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
 3. The user can receive the food he has ordered
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0120>>, <<F0121>>
 |===
 
 [cols="1h, 3"]
@@ -468,7 +461,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. the order gets registered by the system
 5. The user can receive the food he has ordered
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0121>>, <<F0130>>
 |===
 
 [cols="1h, 3"]
@@ -485,7 +478,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 2. The system shows all orders
 3. the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0142>>
 |===
 
 [cols="1h, 3"]
@@ -504,7 +497,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 4. the "export" button is pressed
 5. a file containing the order list for the selected month in machine readable format gets downloaded
 |Extensions                 |-
-|Functional Requirements    |-
+|Functional Requirements    |<<F0141>>
 |===
 
 [cols="1h, 3"]
@@ -519,7 +512,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Essential Steps           a|
 User clicks on "Menu" in the navigation bar.
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0200>>
 |===
 
 [cols="1h, 3"]
@@ -540,8 +533,9 @@ User clicks on "Menu" in the navigation bar.
     - Allergic components
     - Is the dish vegetarian or vegan?
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
+5. When the menu is posted, the system automatically orders the first dish for each day of the new menu for every user that has an active subscription order
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0210>>
 |===
 
 [cols="1h, 3"]
@@ -563,9 +557,10 @@ User clicks on "Menu" in the navigation bar.
 - Is the dish vegetarian or vegan?
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
+6. If a dish got removed, every order for that dish gets cancelled and if a subscription is active the first dish of that day gets automatically ordered instead 
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0210>>, <<F0220>>
 |===
 
 [cols="1h, 3"]
@@ -581,7 +576,7 @@ User clicks on "Menu" in the navigation bar.
 1. User clicks on "Profile" in the navigation bar.
 2. User clicks on "Request new card" with a notice that says that his old card will get disabled.
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0300>>
 |===
 
 [cols="1h, 3"]
@@ -600,7 +595,7 @@ User clicks on "Menu" in the navigation bar.
 4. The user is assigned a new chip card id by the system
 5. The new chip card is scheduled to be ordered.
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0310>>
 |===
 
 [cols="1h, 3"]
@@ -622,11 +617,14 @@ User clicks on "Menu" in the navigation bar.
 - a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
 
 |Extensions                 |-
-|Functional Requirements    |
+|Functional Requirements    |<<F0400>>, <<F0410>>
 |===
 
 
 == Functional Requirements
+=== Mandatory Requirements
+Was das zu erstellende Programm auf alle Fälle leisten muss.
+
 [options="header", cols="2h, 1, 3, 12"]
 |===
 |ID
@@ -683,12 +681,6 @@ The entered login data must match the login details included in the initial regi
 a|
 The system must be able to generate unique login details consisting of a unique 10-digit code and a password, which are sent by post to the unregistered user.
 
-|[[F0030]]<<F0030>>
-|v0.1
-|View customer data
-a|
-The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
-
 |[[F0031]]<<F0031>>
 |v0.1
 |View own user data
@@ -701,28 +693,247 @@ The system shall provide an authenticated user the functionality to view their i
 a|
 The system shall provide an authenticated user the functionality to edit their individual data registered in the system. The changeable information includes first and last name, group classification, email address as well as the password.
 
+|[[F0100]]<<F0100>>
+|v0.1
+|Order food
+a|
+The system shall provide an authenticated user the functionality to order food until 14 days before the week the meal is served. The order receives the status "OPEN". 14 days before the Monday of the serving week, the status changes to "LOCKED".
+
+|[[F0101]]<<F0101>>
+|v0.1
+|Cancel order
+a|
+The system shall provide an authenticated user the functionality to cancel an open order until 14 days before the week the meal is served. The order is removed from the users open orders.
+
+|[[F0120]]<<F0120>>
+|v0.2
+|Receive food
+a|
+The system shall provide an authenticated user the functionality to scan their chip card at the terminal and receive the dish he or she ordered for that day.
+
+|[[F0121]]<<F0121>>
+|v0.2
+|Check order
+a|
+The system shall be able to check if an order was made for the present day and what the received dish shall be, after the chip card is scanned at the terminal.
+
+|[[F0140]]<<F0140>>
+|v0.1
+|View orders
+a|
+The system shall provide an authenticated user the functionality view their open orders.
+
+|[[F0142]]<<F0142>>
+|v0.2
+|View orders of users
+a|
+The system shall provide users with the role "STAFF" and users with the role "ADMIN" the functionality to view the orders of individual users.
+
+|[[F0200]]<<F0200>>
+|v0.1
+|View menu
+a|
+Any user shall be able to view the menu for the next three weeks.
+
+|[[F0210]]<<F0210>>
+|v0.1
+|Post menu
+a|
+Users with the role "ADMIN" shall be able to post a new menu, after entering the following information:
+
+ * Description
+ * Image (optional)
+ * Allergic components
+ * Is the dish vegetarian or vegan?
+
+|[[F0220]]<<F0220>>
+|v0.1
+|Edit menu
+a|
+Users with the role "ADMIN" shall be able to edit the information of an already posted menu.
+
+|[[F0300]]<<F0300>>
+|v0.2
+|Request new chip card
+a|
+The system shall provide an authenticated user the functionality to request a new chip card in case the former one cannot be used anymore.
+
+|[[F0310]]<<F0310>>
+|v0.2
+|Send new chip card
+a|
+An admin can send a user the requested chip card. A new 10-digit numerical code is generated for the card.
+
+
+
 |===
-
-
-
-
-
-=== Mandatory Requirements
-Was das zu erstellende Programm auf alle Fälle leisten muss.
 
 === Optional Requirements
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Description
+
+|[[F0030]]<<F0030>>
+|v0.1
+|View customer data
+a|
+The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
+
+|[[F0102]]<<F0102>>
+|v0.2
+|Order food for another user
+a|
+The system shall provide an admin the functionality to order food for another authenticated user.
+
+|[[F0103]]<<F0103>>
+|v0.2
+|Cancel another user's order
+a|
+The system shall provide an admin the functionality to cancel an open order of another user, after a request is sent.
+
+|[[F0110]]<<F0110>>
+|v0.2
+|Subscription order
+a|
+The system shall provide an authenticated user the functionality to sign up for subscription orders.
+
+|[[F0111]]<<F0111>>
+|v0.2
+|Cancel subscription
+a|
+The system shall provide an authenticated user the functionality to to unsubscribe from  subscription orders.
+
+|[[F0112]]<<F0112>>
+|v0.2
+|Add order to subscription
+a|
+The system shall be able to add a newly posted dish to the orders of a user signed up for subscription orders.
+
+|[[F0130]]<<F0130>>
+|v0.2
+|Late order
+a|
+The system shall provide an authenticated user the option to order a dish at the terminal the day it is served if the user has no open order for that day.
+
+|[[F0141]]<<F0141>>
+|v0.2
+|Export orders
+a|
+The system shall provide an admin the functionality to export a machine readable list of all orders for a certain month containing the users’s name, group, for which day the order is and what dish has been ordered
+
+|[[F0400]]<<F0400>>
+|v0.2
+|View statistics
+a|
+The system shall provide an admin the functionality to view the statistics of the application.
+
+|[[F0410]]<<F0410>>
+|v0.2
+|Collect statistics
+a|
+The System should store certain information required for the statistics, including:
+
+ * an overview of monthly revenues and sales (optional: show which days have the most revenue)
+ * an evaluation of what food was ordered, when and by whom
+ * number of orders in a week
+ * a weekly overview of what different user groups (external, employee, student) have ordered    in the past week and when those groups commonly get their food.
+
+|===
 
 == Non-Functional Requirements
 
 === Quality Demands
 
-Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
+1 = Not Important ..
+5 = Very Important
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Quality Demand           | 1 | 2 | 3 | 4 | 5
+|Functional Suitability   |   |   |   |   | X
+|Performance              |   | X |   |   |
+|Maintainability          |   |   | X |   |
+|Usability                |   |   |   | X |
+|Security                 |   |   |   | X |
+|===
+
+==== Description
+
+* Functional Suitability: Degree to which the application meets stated needs and requirements when used, completeness and correctness of functions. 
+
+* Performance: Capability of the application, to perform its functions ressource efficient and within 4 mouse clicks or 5 seconds, whichever occurs firs.
+
+* Maintainability: Modifyability of the application, Reusability of components and adaptiveness to changes.
+
+* Usability: Degree to which users can interact with the application to complete their desired needs and difficulty to navigate the application.
+
+* Security: Ability of the system to protect itself against malicious attacks and degree of protection of sensitive data against unauthorised access.
 
 === Concrete NF Requirements
 
 Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
 Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Description
+
+|[[NF0010]]<<NF0010>>
+|v0.1 - final
+|Functional Suitability - Correctness of features
+a|
+When launching on the market, all functions must work correctly and without any noticeable errors. To ensure functional correctness, all functions must be thoroughly tested, and a one-week cross-testing phase must take place to ensure that the application runs smoothly on different devices.
+
+|[[NF0020]]<<NF0020>>
+|v0.1
+|Performance - Order request
+a|
+Order requests and order cancel requests should be processed in under 2 seconds.
+
+|[[NF0021]]<<NF0021>>
+|v0.1
+|Performance - Loading pages
+a|
+Loading pages should take no longer than 3 seconds.
+
+|[[NF0030]]<<NF0030>>
+|v0.1
+|Availabitity - uptime
+a|
+The system shall achieve at least 99,5% uptime.
+
+|[[NF0040]]<<NF0040>>
+|v0.1 - v0.2
+|Usability - Intuitiveness
+a|
+Frequently used functions such as ordering and viewing personal account details should be easily accessible and intuitive to use. Orders are placed and viewed via the menu tab and can be edited there quickly.
+
+|[[NF0041]]<<NF0041>>
+|v0.1 - v0.2
+|Usability - Inclusivity
+a|
+To make the usage easier for all users, the interface shall be tested for high contrast and content shall be ordered consistently. The most important buttons for users (e.g. ordering, login, canceling orders) shall be large and easy to find.
+
+|[[NF0050]]<<NF0050>>
+|v0.1
+|Security - Password storage
+a|
+Passwords of Users shall only be stored as hash-values to prevent unauthorized access.
+
+|[[NF0051]]<<NF0051>>
+|v0.1
+|Security - Password visibility
+a|
+The password shall not be visible in the "View profile"-Tab, not even to the user themselves.
+
+|===
 
 == GUI Prototype
 
@@ -745,31 +956,621 @@ Für jeden Dialog:
 == Data Model
 
 === Overview: Class Diagram
-UML-Analyseklassendiagramm
+The (analysis) class diagram is supposed to give an overview of the domain in the context of the system, which shall be developed in the scope of this project.
+
+image::models/analysis/domain_model.png[alt="analysis class diagram of Online-Canteen", width=900]
 
 === Classes and Enumerations
-Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
+The following table gives an overview of the classes/enumerations used in the domain model. Therefore, this section is a subset of the <<Glossary, glossary>> and shall be used to provide every stakeholder a common understanding of central terms and concepts of the domain of the system.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Klasse/Enumeration |Beschreibung |
-|…                  |…            |
+|Class/Enumeration |Description
+|Canteen |Central class of the system representing the online canteen.
+|User    |General representation of a person interacting with the system.
+|Registered User   |Representation of a User that is registered in the system and is authenticated.
+|Role | The role of a registered user inside the institution that uses the canteen system (e.g. school or company). This role is separate from the separation into customer, admin and kitchen staff.
+|Customer | A user that is registered as a customer of the canteen.
+|Admin | A user that is registered as an administrator of the canteen system.
+|Kitchen Staff | A user that is registered as a kitchen staff of the canteen.
+|Card id | Represents a unique identifier linked to a customers RFID card. Is required for registering. Can be created by an admin to allow new users to register into the system.
+|Dish |Represents and holds information to a single dish (name, description, price, ...).
+|Dish Repository | Persistently stores all dishes in the system.
+|Allergen |Represents a type of allergen. It is used for labeling what allergens are inside a dish. (not all allergens are present in the diagram for brevity)
+|Menu Entry |Representing a food offering of a certain dish on a certain day that can be ordered by customers. Multiple entries can reference the same dish to allow the same dish to be offered on multiple days without needing to create it multiple times.
+|Menu Entry Repository | Persistently stores all menu entries in the system.
+|Menu | Represents all menu entries in a specific week
+|Menu Status | Status of a menu. +
+EMPTY: There are no menu entries in the week of the menu. +
+EDITING: The menu is currently being edited by an admin. Normal customers can't see and interact with the menu in this state. +
+POSTED: The menu has been posted. In this state the customers can see it and interact with it (e.g. order). The menu cannot be edited in this state.
+|Date | Represents a certain date/time frame
+|Order | Represents an order in the system, containing which menu entry has been ordered, when and for who. Orders can be created by the customer themselves for themselves, by a Subscription and by an admin for another customer.
+|Order Status | current status of an order. +
+OPEN: The order has been created but the customer hasn't received his food yet. +
+COMPLETE: The order has been created and the customer has received his food or the serve date of the ordered menu entry has passed. +
+CANCELLED: The previously create order has been cancelled. +
+PAID: The order is complete and the food has been paid for
+|Orders | Stores and manages all orders in the system. Provides information on how many orders have been placed for a menu entry and how many dishes have been made for that entry so kitchen staff know how much food they have to make and the system can check if a late order is possible when there is food left. The orders can be exported by an admin in a machine readable format.
+|Statistics | Keeps track of certain statistics useful for the company, e.g. the earnings, which dish gets ordered how often, the ordering habits of the different user roles, etc.
+|Subscription | Represents a subscription that can be created and cancelled by a customer which, when active, automatically orders the first dish of each day when a new menu is posted.
+|Menu Form | Represents a form where an admin can input and change information for creating or editing dishes and menu entries.
 |===
 
 == Acceptance Testing
-Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch
-erfüllt.
-Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden.
-D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (, welches ein
-Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
-Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
+Acceptance tests are used to verify whether the software meets the functional expectations and requirements in use.
+These should and can be derived from the use case descriptions and the UML sequence diagrams.
+That is, for each (complex) use case, there is typically at least one sequence diagram (which describes a scenario). There should be one acceptance test case for each scenario. List all acceptance test cases in tabular form.
+Each test case should be assigned an ID to allow for later referencing between documents (e.g., in the test plan).
 
+:Pre: Precondition(s)
+:Event: Event
+:Result: Expected Result
+
+
+
+[[AT0010]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0010>>
+|Use Case      |<<UC0010>>
+|{Pre}        a|The system has existing users.
+|{Event}      a|An unauthenticated user accesses the login screen, enters the credentials of an existing user of the system and presses "Login"
+
+- _Email:_ test@example.de
+- _Password:_ TestPassword
+
+|{Result}     a|
+- The user is now authenticated
+- The user is redirected to the home screen
+- The user has now access to every functionality accessible to users with the role "User"
+|===
+
+[[AT0011]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0011>>
+|Use Case      |<<UC0011>>
+|{Pre}        a|An authenticated user is using the system
+|{Event}      a|The authenticated user presses "Logout"
+
+|{Result}     a|
+- The user is now unauthenticated
+- The user is redirected to the home screen
+- He loses all access to functionality only open to authenticated users or certain roles
+|===
+
+[[AT0019]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0019>>
+|Use Case      |<<UC0021>>
+|{Pre}        a|An admin is using the system. An unauthenticated and unregistered user has requested to register.
+|{Event}      a|The admin presses "Admin" in the navigation bar and enters the registration letter view.
+He issues a new registration letter.
+
+|{Result}     a|
+- A new 10-digit code and new password are created 
+- A new initial account is created
+- The user can register now with the send login information
+|===
+
+[[AT0020]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0020>>
+|Use Case      |<<UC0020>>
+|{Pre}        a|An unauthenticated user is using the system. The user has received the initial registration letter (an initial account exists).
+|{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
+
+- _Name:_ TestName
+- _Email:_ test@example.de
+- _Password:_ TestPassword (correctly entered twice)
+- _Card ID:_ 0123456789
+
+Finally, he presses "Submit" to send the information.
+
+|{Result}     a|
+- The initial account is updated
+- It is possible to authenticate with the new credentials the customer has entered
+|===
+
+[[AT0021]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0021>>
+|Use Case      |<<UC0020>>
+|{Pre}        a|An unauthenticated user is using the system.
+|{Event}      a|The unauthenticated user presses "Register" in the navigation bar and enters the following information in the registration form:
+
+- _Name:_ TestName
+- _Email:_ test@example.de
+- _Password:_ TestPassword
+- _Card ID:_ 0123456789
+
+Finally, he presses "Submit" to send the information.
+
+|{Result}     a|
+- An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
+|===
+
+[[AT0032]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0032>>
+|Use Case      |<<UC0032>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The authenticated user presses "Profile" in the navigation bar and clicks "ändern" next to the data he wants to change:
+
+- _Password:_ TestPassword is changed to Password.
+
+He confirms the new password and submits.
+
+|{Result}     a|
+- The user's data is changed in the system
+- The user must use the new password for authentication from now on.
+|===
+
+[[AT0100]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0100>>
+|Use Case      |<<UC0100>>
+|{Pre}        a|The user is authenticated and the order deadline hasn't passed yet.
+|{Event}      a|The user presses "Menu" in the navigation bar and clicks on the order button next to a dish that still hasn't reached the order deadline.
+
+|{Result}     a|
+- The dish is ordered for that day 
+- all the other dishes for that day become locked for ordering (order button disappears) 
+- A cancel order button appears next to the ordered dish
+|===
+
+[[AT0101]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0101>>
+|Use Case      |<<UC0101>>
+|{Pre}        a|The user is authenticated and has placed orders.
+|{Event}      a|The user presses "Menu" in the navigation bar and clicks on the cancel order button next to a ordered dish.
+
+|{Result}     a|
+- The dish is removed from the orders of that user
+- if the deadline for ordering hasn't passed yet, the other dishes are open for ordering again
+|===
+
+[[AT0102]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0102>>
+|Use Case      |<<UC0102>>
+|{Pre}        a|Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
+|{Event}      a|
+The admin sees the request in an order request tab and accepts the request
+
+|{Result}     a|
+- The System registers the new order for the user
+- If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
+|===
+
+[[AT0103]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0103>>
+|Use Case      |<<UC0103>>
+|{Pre}        a|Authenticated user presses the request cancel order button that replaces the cancel order button after the ordering deadline for the ordered dish.
+|{Event}      a|
+The admin sees the request in an order request tab and accepts the request
+
+|{Result}     a|
+- The System removes the order for the user
+|===
+
+[[AT0109]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0109>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Authenticated user has not registered for subscription orders.
+|{Event}      a|
+Authenticated user presses the subscription order button.
+
+|{Result}     a|
+- The System registers the new subscription
+- After registration the system orders the first dish for each available day within the ordering deadline if there isn’t already a manual order for the day.
+
+|===
+
+[[AT0110]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0110>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Authenticated user has registered for subscription orders.
+|{Event}      a|
+A new menu is posted by the admin <<UC0210>>.
+
+|{Result}     a|
+- The first dish of each day is added to the orders of the user.
+|===
+
+[[AT0111]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0111>>
+|Use Case      |<<UC0111>>
+|{Pre}        a|Authenticated user has registered for subscription orders.
+|{Event}      a|
+Authenticated user presses the cancel subscription button
+
+|{Result}     a|
+- The system cancels the subscription.
+|===
+
+[[AT0120]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0120>>
+|Use Case      |<<UC0120>>
+|{Pre}        a|Authenticated user has a placed order for the day.
+|{Event}      a|
+- Authenticated user scans his chip card at the terminal.
+- The System checks if the chip card is valid and if the corresponding user has an order for that day.
+
+|{Result}     a|
+- The user can receive the food he has ordered
+- The order is marked in th system as "COMPLETED"
+|===
+
+[[AT0130]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0130>>
+|Use Case      |<<UC0130>>
+|{Pre}        a|Authenticated user has no placed order for the day.
+|{Event}      a|
+- Authenticated user scans his chip card at the terminal.
+-The System checks if the chip card is valid and if the corresponding user has no order for that day.
+- If the user has no order he is able to select a dish for that day to order
+
+|{Result}     a|
+- the order gets registered by the system with thee status "OPEN"
+- The user can receive the food he has just ordered which completes the order
+|===
+
+[[AT0140]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0140>>
+|Use Case      |<<UC0140>>
+|{Pre}        a|There are users with placed orders.
+|{Event}      a|
+- A kitchen staff opens the orders view
+
+|{Result}     a|
+- The system shows all open orders
+- the staff member navigates to the desired week at which he wants to view all orders where they can see which dish has been ordered how often for each day
+
+|===
+
+[[AT0141]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0141>>
+|Use Case      |<<UC0141>>
+|{Pre}        a|An admin is using the system.
+|{Event}      a|
+An admin opens the orders view and clicks "Export orders".
+The Admin can select the desired month with the last month being the default selection.
+The "export" button is pressed.
+
+|{Result}     a|
+- a file containing the order list for the selected month in machine readable format is created and downloaded
+
+|===
+
+[[AT0200]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0200>>
+|Use Case      |<<UC0200>>
+|{Pre}        a|-
+|{Event}      a|The user presses "Menu" in the navigation bar.
+
+|{Result}     a|
+- The user is shown the menu of the current week with all the dishes available (2-4 dishes for every day).
+|===
+
+[[AT0209]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0209>>
+|Use Case      |<<UC0210>>
+|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
+|{Event}      a|An admin creates a new menu with 2-4 dishes for each day of the week, at least one of them vegetarian/vegan each day. The menu is posted by clicking on the green check mark.
+
+|{Result}     a|
+- The new menu is posted for the entered week
+|===
+
+[[AT0210]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0210>>
+|Use Case      |<<UC0210>>
+|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
+|{Event}      a|An admin creates a new menu with less/more than 2-4 dishes for each day of the week, and no vegetarian/vegan for each day. The admin clicks on the green check mark.
+
+|{Result}     a|
+- The new menu is not posted for the entered week, as it is not valid
+- The admin is shown an error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
+|===
+
+[[AT0211]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0211>>
+|Use Case      |<<UC0211>>
+|{Pre}        a|A menu has been created already for the desired week. An admin enters the menu view and clicks on the edit menu button.
+|{Event}      a|An admin edits a menu. It is still valid after the changes.
+
+|{Result}     a|
+- The edited menu is posted for the entered week
+- Placed orders are not changed
+- The subscription orders are _not_ activated
+|===
+
+[[AT0212]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0212>>
+|Use Case      |<<UC0212>>
+|{Pre}        a|A menu has been created already for the desired week. An admin enters the menu view and clicks on the edit menu button.
+|{Event}      a|An admin edits a menu. It is not valid after the changes.
+
+|{Result}     a|
+- The edited menu is not posted for the entered week
+- The admin is shown a corresponding error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
+- The old menu stays visible for users for the time being
+|===
+
+[[AT0400]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0400>>
+|Use Case      |<<UC0400>>
+|{Pre}        a|An admin is using the system. Orders exist.
+|{Event}      a|
+
+Admin selects menu point "View statistics"
+
+|{Result}     a|
+Is presented with an overview of all statistics, including:
+- an overview of monthly revenues and sales (optional: show which days have the most revenue)
+an evaluation of what food was ordered, when and by whom
+- number of orders in a week
+- a weekly overview of what different user groups (external, employee, student) have ordered in the past week and when those groups commonly get their food.
+
+|===
+
+[[Glossary]]
 == Glossary
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
-Stakeholder essenziell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
+
+The glossary contains all important terms used in the *OnlineKantine* project,
+which require a shared understanding among all stakeholders.
+
+Please also consult:
+- the list of <<actors, actors>>,
+- and the list of <<Stakeholders, stakeholders>>
+
+NOTE: Even frequently used terms can cause misunderstandings if they originate from 
+different domains (canteen management, IT, customer service).  
+This glossary standardizes the vocabulary used in the OnlineKantine system.
+
+:Customer_Description: A registered user of the OnlineKantine who can place and manage food orders.
+:System_Description: The web-based OnlineKantine software providing menu planning, ordering and administrative functionality.
+
+[options="header", cols="1h,4"]
+[[glossar]]
+|===
+|Term |Description
+
+|System | General term for the *OnlineKantine* software ({System_Description}).
+
+|Unregistered User  
+| A visitor who is not logged in. Can view the menu, start registration or log in.
+
+|User  
+| A general user of the system (registered or not). In most cases identical with *Customer*.
+
+|Authenticated User  
+| A successfully logged-in user. Can access all customer features (e.g. ordering).
+
+|Customer  
+| {Customer_Description}
+
+|Admin  
+| User with administrative rights. Manages customers, menu and statistics.
+
+|Kitchen Staff  
+| Staff that handles food dispensing, RFID interactions and late orders.
+
+|Login  
+| Authentication by entering valid credentials. Grants access to customer functions.
+
+|Logout  
+| Ending the authenticated session.
+
+|Register / Registration  
+| Process of creating a new user account (customer).  
+
+|View own user data  
+| Customer function to view personal stored data.
+
+|Edit user data  
+| Customer function to change own profile information.
+
+|Customer Management  
+| Admin functionality to view, edit or manage customer accounts.
+
+|Chipcard  
+| A physical RFID card used for food dispensing and identification.
+
+|Request new chipcard  
+| User function to request a replacement card.
+
+|Send chipcard  
+| Admin or system action confirming chipcard approval/shipment.
+
+|RFID read  
+| Function for Kitchen Staff. Reads RFID and processes dispensing/late orders.
+
+|RFID lost  
+| User reports lost chipcard; triggers new card request.
+
+|Order  
+| A request for a specific dish on a specific day.
+
+|MenuOrder  
+| Domain object holding User + MenuEntry + Date.
+
+|Order food  
+| Core use case: Customer orders a dish for a day.
+
+|Cancel order  
+| Customer cancels one of his own orders.
+
+|Cancel another user's order  
+| Admin function to correct or remove orders of other customers.
+
+|Order for another user  
+| Customer orders a meal for another user (e.g. child, colleague).
+
+|Late order  
+| Ordering after normal ordering deadline (rules defined by the system).
+
+|Subscription order  
+| Automatically repeating weekly order for the same dishes.
+
+|Cancel subscription  
+| Stops an existing subscription order.
+
+|Receive food  
+| Kitchen Staff confirms that a user receives the ordered dish (via RFID).
+
+|Export orders  
+| Admin function to export order lists.
+
+|View orders  
+| Customer: sees own orders. Admin: sees all orders.
+
+|Menu  
+| The plan of dishes available per day of one week.
+
+|MenuEntry  
+| A dish assigned to a concrete day.
+
+|Dish  
+| A single meal with name, description, allergens, price and dietary attributes.
+
+|Allergens  
+| Standardized list of allergens defined by the canteen (from the Dish entity).
+
+|Menu Management  
+| Admin functionality to edit, publish and update weekly menus.
+
+|View menu  
+| Customer function to browse the weekly menu.
+
+|Change menu  
+| Admin function to edit dishes of a specific week/day.
+
+|Post menu  
+| Admin function to publish a weekly menu (sets it to POSTED state).
+
+|MenuStatus  
+| Status of a weekly menu: EMPTY, EDITING, POSTED.
+
+|Week  
+| Calendar week used for menu planning.
+
+|Day  
+| Representation of a weekday (Monday–Friday) together with the corresponding date.
+
+|ServeDate  
+| LocalDate on which a dish is offered.
+
+|Price / Money  
+| Monetary representation of a dish’s price (using JSR 354 Money API).
+
+|Statistics  
+| Admin functionality to view aggregated usage, order numbers, trends etc.
+
+|===
+
 
 == Open Issues
-Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+Open issues get noted directly inside the requirement specification. When the requirements specification is submitted for final review, there should be no open issues remaining.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Use-Case
+|Issue
+|Sub-Issues
+
+|#63
+|<<UC0210>>, <<UC0100>>
+|Set Order Deadline
+a| 
+- #64 Check Order Deadline
+- #65 Test Deadline passed
+
+|#74
+|<<UC0210>> 
+|Modify/Cancel Order
+a| 
+- #77 Manage button availability (no longer visible after deadline)
+- #78 Send order change request
+- Change/Cancel user order
+- #79 Tests
+
+|#80
+|<<UC0110>> 
+|Subscription Order 
+a| 
+- #81 Create Subscription
+- #82 Register for subscription
+- #83 Subscription chooses meal automatically
+- #84 Tests
+
+|#85
+|<<UC0120>> 
+|Counter System
+a| 
+- #86 View for counter employee
+- #87 Scan RFID 
+- #88 Get user's order
+- #90 Confirm issued order
+- #91 Send issued message to server
+- #94 Late order
+- #89, 92, 93, 95 Tests
+
+|#99
+|<<UC0030>>, <<UC0140>>, <<UC0141>>, <<UC0400>>
+|Site administration
+a| 
+- Statistics view for administration
+- View orders
+- Export orders
+- View customer data
+
+|#100
+|<<UC0300>>, <<UC0310>>
+|Chip card
+a| 
+- Request new chip card
+- Send chip card
+
+|===
+

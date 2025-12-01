@@ -1,0 +1,5 @@
+In IntelliJ IDEA:
+Go to Run → Edit Configurations…
+Select your test configuration
+In the field VM options, add: -Dnet.bytebuddy.experimental=true
+Run Tests again
