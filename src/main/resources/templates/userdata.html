@@ -173,7 +173,7 @@
     </div>
 </div>
 
-<h1>Profile</h1>
+<h1 th:text="#{profile.headline}">Profile</h1>
 
 <div class="card" th:with="ua=${user.userAccount}">
 
@@ -194,38 +194,38 @@
 
         <!-- EMAIL -->
         <div class="input-group">
-            <label class="label" for="mail">E-Mail (Login)</label>
+            <label class="label" for="mail" th:text="#{profile.email}">E-Mail (Login)</label>
             <input autocomplete="off" id="mail" class="input" type="email"
                    th:field="*{email}" required="required">
         </div>
 
         <!-- PASSWORD (readonly in form) -->
         <div class="input-group">
-            <label class="label">Passwort</label>
+            <label class="label" th:text="#{profile.password}">Passwort</label>
             <div class="password-row">
                 <span>********</span>
-                <a class="btn" th:href="@{/passwordchange}">ändern</a>
+                <a class="btn" th:href="@{/passwordchange}" th:text="#{profile.password.change}">ändern</a>
             </div>
         </div>
 
         <!-- ROLES -->
         <div class="input-group" sec:authorize="hasRole('USER')">
-            <label class="label" for="role">
+            <label class="label" for="role" th:text="#{profile.role}">
                 <span th:if="${showRoleInfoIcon}" class="role-info-icon"></span>
                 Status
             </label>
             <select id="role"
                     th:class="${showRoleInfoIcon} ? 'input role-warning' : 'input'"
                     th:field="*{role}">
-                <option value="USER" disabled selected>User</option>
-                <option value="STUDENT">Student</option>
-                <option value="EMPLOYEE">Employee</option>
-                <option value="EXTERNAL">External</option>
+                <option value="USER" disabled selected th:text="#{profile.role.user}">User</option>
+                <option value="STUDENT" th:text="#{profile.role.student}">Student</option>
+                <option value="EMPLOYEE" th:text="#{profile.role.employee}">Employee</option>
+                <option value="EXTERNAL" th:text="#{profile.role.external}">External</option>
             </select>
         </div>
 
         <div class="input-group" sec:authorize="!hasRole('USER')">
-            <label class="label">Status</label>
+            <label class="label" th:text="#{profile.role}">Status</label>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>
@@ -253,19 +253,19 @@
 
         <!-- EMAIL -->
         <div class="field">
-            <div class="k">E-Mail (Login)</div>
+            <div class="k" th:text="#{profile.email}">E-Mail (Login)</div>
             <div th:text="${ua.username}">email@example.com</div>
         </div>
 
         <!-- PASSWORD -->
         <div class="field">
-            <div class="k">Passwort</div>
+            <div class="k" th:text="#{profile.password}">Passwort</div>
             <div>********</div>
         </div>
 
         <!-- ROLES -->
         <div class="field">
-            <div class="k">Status</div>
+            <div class="k" th:text="#{profile.role}">Status</div>
             <div>
                 <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
             </div>
