@@ -953,6 +953,76 @@ Für jeden Dialog:
 3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
 4. Evtl. Maskendetails, spezielle Widgets
 
+
+**Homepage**
+[[homepage_image]]
+image::./images/Wireframe_home.png[Homepage, 50%, 50%, pdfwidth=50%, title= "Wireframe of the Homepage", align=center] 
+image::./images/Homepage_prototype.png[Homepage, 50%, 50%, pdfwidth=50%, title= "Homepage of {project_name}", align=center]
+
+
+The homepage provides users with information about the company. Using the navigation bar, they can navigate to the menu, their profile (if they are authenticated), or, if they are not authenticated, to the login and registration page.
+
+**Menu**
+[[menu_image]]
+image::./images/Menu_unauth_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
+image::./images/Menu_auth_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
+image::./images/Menu_admin_prototype.png[Menu, 25%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
+
+The menu allows the admin to publish new meals for a week and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
+
+[options="header"]
+[cols="1, 3, 3"]
+|===
+|User | Authenticated user   | Admin
+|* Switch week button: changes the week overview|* Order button: orders a dish
+
+* Cancel button: cancels an existing order
+
+* Request button: Request admin to order/change order
+| * Edit button: enters menu editing view
+
+* Publish button: publishes a created/edited menu
+
+* Create button: creates a new menu entry
+|===
+
+**Admin Page**
+[[admin_image]]
+image::./images/Wireframe_admin.png[Admin, 25%, 25%, pdfwidth=25%, title= "Wireframe of admin panel view", align=center]
+image::./images/ViewUsers_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
+
+* List of (cancel) order requests users have send
+* Buttons to Accept/Reject a request
+
+image::./images/ViewUsers_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "View users", align=center]
+
+* View users: List of existing users, button to enter "Issue-Registration-Letter"-Form
+
+image::./images/RegLetter_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
+
+* Issue-Registration-Letter: Has button to download a pdf with the filled in user data 
+
+image::./images/RegLetterFilled_prototype.png[Admin, 25%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
+
+* A pdf with specific user data that is locked for editing after download
+
+The admin can access this part of the site from the navigation bar to view users and issue registration letters, manage order requests, send chip cards or view business statistics.
+
+**Staff Page**
+[[staff_image]]
+image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
+image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal", align=center]
+
+* Form to enter card ID - shows the placed order for the day, if ordered
+
+image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "View orders", align=center]
+
+* List of dishes for the week and how many orders were placed for them
+
+The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
+
+
+
 == Data Model
 
 === Overview: Class Diagram
@@ -1521,16 +1591,12 @@ Open issues get noted directly inside the requirement specification. When the re
 |<<UC0210>>, <<UC0100>>
 |Set Order Deadline
 a| 
-- #64 Check Order Deadline
 - #65 Test Deadline passed
 
 |#74
 |<<UC0210>> 
 |Modify/Cancel Order
 a| 
-- #77 Manage button availability (no longer visible after deadline)
-- #78 Send order change request
-- Change/Cancel user order
 - #79 Tests
 
 |#80
@@ -1546,9 +1612,6 @@ a|
 |<<UC0120>> 
 |Counter System
 a| 
-- #86 View for counter employee
-- #87 Scan RFID 
-- #88 Get user's order
 - #90 Confirm issued order
 - #91 Send issued message to server
 - #94 Late order
@@ -1559,9 +1622,7 @@ a|
 |Site administration
 a| 
 - Statistics view for administration
-- View orders
 - Export orders
-- View customer data
 
 |#100
 |<<UC0300>>, <<UC0310>>
