@@ -283,7 +283,7 @@ public class OrderController {
 		contentStream.beginText();
 		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 14);
 		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Weissbach-Kueche");
+		contentStream.showText("Weissbach-Küche");
 		contentStream.endText();
 		yPosition -= 30;
 
@@ -291,7 +291,7 @@ public class OrderController {
 		contentStream.beginText();
 		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 12);
 		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Bestelluebersicht");
+		contentStream.showText("Bestellübersicht");
 		contentStream.endText();
 		yPosition -= 30;
 
@@ -372,7 +372,7 @@ public class OrderController {
 
 		ByteArrayResource pdf = new ByteArrayResource(baos.toByteArray());
 
-		String filename = "Bestelluebersicht_KW_" + monday.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ".pdf";
+		String filename = "Bestellübersicht_KW_" + monday.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ".pdf";
 
 		return ResponseEntity.ok()
 			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
