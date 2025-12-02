@@ -268,7 +268,8 @@ public class OrderController {
 		}
 
 		model.addAttribute("searchCardID", cardID);
-		model.addAttribute("searchDate", date);
+		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
+
 
 		return "searchorder";
 	}
