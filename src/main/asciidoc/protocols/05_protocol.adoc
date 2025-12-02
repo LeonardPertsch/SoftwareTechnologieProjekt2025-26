@@ -70,6 +70,5 @@ Analyseklassendiagramm soll implementationsfern sein.
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|#76     |Edit / Cancel Order     |Ein Benutzer kann eine Bestellung über den Menu - Tab abbrechen.            |Gordian & Maria                |Ready
-|#42     |First-Time Login & Profile Setup     |Ein Benutzer kann nach seinem Ersten Login sein Profil ergänzen und anpassen.            |Leonard & Iain                |Offen
+|…     |…     |…            |…                |…
 |===
