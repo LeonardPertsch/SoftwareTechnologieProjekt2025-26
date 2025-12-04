@@ -148,14 +148,11 @@ public class AdminController {
 
 		PDDocumentCatalog catalog = doc.getDocumentCatalog();
 		PDAcroForm acroForm = catalog.getAcroForm();
-		acroForm.getField("Nachname").setValue(form.getName());
-		acroForm.getField("Vorname").setValue(form.getFirstName());
-		acroForm.getField("Name").setValue(form.getFirstName() + " " + form.getName() + ",");
 		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
 		acroForm.getField("Karten-Nr").setValue(form.getCardID());
 		acroForm.getField("Passwort").setValue(form.getPassword());
 
-		Path tempPath = Files.createTempFile("letter_filled_", ".pdf");
+		Path tempPath = Files.createTempFile("letter_filled", ".pdf");
 
 		acroForm.getFields().forEach(field -> {field.setReadOnly(true);});
 

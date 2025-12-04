@@ -72,26 +72,7 @@
 
     <form class="ui form" method="post" role="form"  id="form"
           th:action="@{/admin/registration-letter-download}" th:object="${letterForm}">
-        <div class="input-group">
-            <label class="label" for="firstname" th:text="#{letter.firstname}">First name</label>
-            <input autocomplete="off" id="firstname" class="input" type="text"
-                   th:field="*{firstName}" th:errorclass="fieldError" required="required">
-        </div>
-
-        <div class="input-group">
-            <label class="label" for="name" th:text="#{letter.name}">Name</label>
-            <input autocomplete="off" id="name" class="input" type="text"
-                   th:field="*{name}" th:errorclass="fieldError" required="required">
-        </div>
-
-        <!-- Passwort -->
-        <div class="input-group">
-            <label class="label" for="password" th:text="#{letter.password}">Password</label>
-            <input autocomplete="off" id="password" class="input" type="password"
-                   th:field="*{password}" th:errorclass="fieldError" required="required">
-        </div>
-
-        <!-- CardID - Read-only with pre-generated code -->
+                <!-- CardID - Read-only with pre-generated code -->
         <div class="input-group">
             <label class="label" for="cardID" th:text="#{letter.cardID}">Card ID</label>
             <input autocomplete="off" id="cardID" class="input" type="text"
@@ -99,6 +80,13 @@
                    maxlength="10" pattern="\d{10}"
                    title="The Card-ID must include exactly 10 Numbers."
                    required="required" readonly="readonly">
+        </div>
+
+        <!-- Passwort -->
+        <div class="input-group">
+            <label class="label" for="password" th:text="#{letter.password}">Password</label>
+            <input autocomplete="off" id="password" class="input" type="password"
+                   th:field="*{password}" th:errorclass="fieldError" required="required">
         </div>
 
         <button class="ui user btn" type="submit" th:text="#{letter.submit}">Generate letter</button>

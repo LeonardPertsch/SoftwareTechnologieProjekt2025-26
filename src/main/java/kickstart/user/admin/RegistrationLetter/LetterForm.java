@@ -5,25 +5,13 @@ import jakarta.validation.constraints.NotEmpty;
 public class LetterForm {
 
 	@NotEmpty
-	private String cardID, firstName, name;
-	@NotEmpty
-	private String password;
+	private String cardID, password;
 
 	public LetterForm(){}
 
-	public LetterForm(String cardID, String firstName, String name, String password) {
+	public LetterForm(String cardID, String password) {
 		this.cardID = cardID;
-		this.firstName = firstName;
-		this.name = name;
 		this.password = password;
-	}
-
-	public String getFirstName() {
-		return firstName;
-	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
 	}
 
 	public String getCardID() {
@@ -32,14 +20,6 @@ public class LetterForm {
 
 	public void setCardID(String cardID) {
 		this.cardID = cardID;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
 	}
 
 	public String getPassword() {
