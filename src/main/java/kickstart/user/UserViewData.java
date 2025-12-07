@@ -1,12 +1,9 @@
 package kickstart.user;
 
 import jakarta.validation.Valid;
-import kickstart.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;

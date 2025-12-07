@@ -52,9 +52,12 @@ public class Dish extends Product {
 		}
 	}
 
-	public Dish() {
-
-	}
+	/*
+	* Product() is deprecated in SalesPoint and shouldn't be used. Use constructor with
+	* arguments instead.
+	*/
+	@Deprecated
+	public Dish() {}
 
 	public String getDescription() {
 		return description;
@@ -101,7 +104,7 @@ public class Dish extends Product {
 		setName(form.getName());
 		description = form.getDescription();
 		setPrice(form.getPriceAsMoney());
-		allergens = form.getAllergens().stream().map(Allergens::valueOf).collect(Collectors.toCollection(ArrayList::new));;
+		allergens = form.getAllergens().stream().map(Allergens::valueOf).collect(Collectors.toCollection(ArrayList::new));
 		vegetarian = form.getVegetarian();
 		vegan = form.getVegan();
 	}

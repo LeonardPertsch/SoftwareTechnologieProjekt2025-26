@@ -10,7 +10,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.Objects;
 
 /**
  * Represents a menu offering on a certain day.

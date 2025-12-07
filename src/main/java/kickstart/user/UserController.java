@@ -62,8 +62,7 @@ public class UserController {
 		try{
 			request.login(form.getEmail(), form.getPassword());
 			return "redirect:/";
-		}
-		catch (ServletException exception) {
+		} catch (ServletException exception) {
 			result.reject("login.failed", "Automatic login has failed: " + exception.getMessage());
 			return "register";
 		}

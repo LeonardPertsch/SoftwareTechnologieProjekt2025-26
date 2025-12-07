@@ -3,7 +3,6 @@ package kickstart.orders;
 import kickstart.common.Day;
 import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
-import kickstart.orders.OrderRequest.RequestStatus;
 import kickstart.user.User;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
@@ -81,7 +80,8 @@ public class MenuOrderManagement {
 
 	public Streamable<MenuOrder> findBy(MenuEntry entry){
 		Assert.notNull(entry, "MenuEntry must not be null!");
-		return orderRepository.findByServeDate(entry.getDate()).filter(menuOrder -> menuOrder.getDish().equals(entry.getDish()));
+		return orderRepository.findByServeDate(entry.getDate())
+			.filter(menuOrder -> menuOrder.getDish().equals(entry.getDish()));
 	}
 
 	public Streamable<MenuOrder> findBy(UserAccountIdentifier accountIdentifier) {
@@ -122,8 +122,7 @@ public class MenuOrderManagement {
 			orderRequest.setDish(entry.getDish());
 			orderRequest.setStatus(PENDING);
 			orderRequestRepository.save(orderRequest);
-		}
-		else {
+		} else {
 			OrderRequest request = new OrderRequest(user, entry.getDish(), entry.getDate());
 			orderRequestRepository.save(request);
 		}
@@ -179,8 +178,7 @@ public class MenuOrderManagement {
 			CancelOrderRequest cancelRequest = existingRequest.get();
 			cancelRequest.setStatus(PENDING);
 			cancelOrderRequestRepository.save(cancelRequest);
-		}
-		else {
+		} else {
 			CancelOrderRequest request = new CancelOrderRequest(user, orderToCancel);
 			cancelOrderRequestRepository.save(request);
 		}

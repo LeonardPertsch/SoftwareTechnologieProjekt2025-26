@@ -2,7 +2,6 @@ package kickstart.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 
 /**
  * Stores the data that is inputted when a {@link User} changes their user data or the old data for unchanged fields.

@@ -10,7 +10,6 @@ import java.util.stream.Collectors;
 import kickstart.common.TimeManagement;
 import kickstart.common.Dish;
 import kickstart.common.MenuEntry;
-import kickstart.user.KitchenStaffController;
 import kickstart.user.User;
 import kickstart.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
