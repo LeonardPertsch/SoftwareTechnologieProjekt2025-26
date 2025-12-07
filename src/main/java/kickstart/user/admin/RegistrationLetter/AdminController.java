@@ -7,7 +7,6 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDDocumentCatalog;
 import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
-import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
@@ -157,9 +156,7 @@ public class AdminController {
 
 		Path tempPath = Files.createTempFile("letter_filled", ".pdf");
 
-		for (PDField field : acroForm.getFields()) {
-			field.setReadOnly(true);
-		}
+		acroForm.getFields().forEach(field -> field.setReadOnly(true));
 
 		doc.save(tempPath.toFile());
 		doc.close();
