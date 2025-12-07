@@ -216,17 +216,12 @@ Spring Data JPA
 image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
 === Design Class diagrams of the packages
 
-==== Common
-image::models/design/class_diagram_common.svg[alt="Class diagram for common package in UML", width=900]
+==== Time
+image::models/design/class_diagram_time.svg[alt="Class diagram for time package in UML", width=900]
 
 [options="header"]
 |===
 |Class/Enumeration |Description
-|Dish | Represents a meal with information like name, description, price, allergens, ...
-|Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
-|MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
-|MenuEntryIdentifier | unique identifier for each MenuEntry object for storing them in a repository
-|MenuForm | Stores user inputed data for creating a MenuEntry
 |Week | Class representing a date with the accuracy of weeks. Contains the calendar week and the week based year
 |Day | Represents a date with the accuracy of days. Contains a Week object and a week day specifying which day of the given week is represented
 |TimeManagement | Class providing time related functionality e.g. checking if a date is inside the order deadline, using Salespoint BusinessTime 
@@ -239,7 +234,6 @@ image::models/design/class_diagram_user.svg[alt="Class diagram for user package 
 |=== 
 |Class/Enumeration |Description
 |User | represents an authenticated user in the system
-|UserGoup | Enum representing the group a user is part of (student, employee or external)
 |UserIdentifier | unique identifier for each user object for storing them in a repository
 |UserRepository | Repository for persistently storing and retrieving every User object
 |RegistrationForm | Stores user inputed data from the registration and is used to create new Users
@@ -264,8 +258,13 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 [options="header"]
 |===
 |Class/Enumeration |Description
+|Dish | Represents a meal with information like name, description, price, allergens, ...
+|Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
 |DishCatalog | Catalog for persistently storing and retrieving every Dish object
+|MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
+|MenuEntryIdentifier | unique identifier for each MenuEntry object for storing them in a repository
 |MenuEntryRepository | Repository for persistently storing and retrieving every MenuEntry object
+|MenuForm | Stores user inputed data for creating a MenuEntry
 |MenuController | Controls the program flow for menu related parts of the program like creating/removing menu entries, changing the week of which the menu is currently looked at, ...
 |MenuManagement | Manages MenuEntry and Dish objects allowing to create, remove and retrieve them as well as managing the MenuStatus of the menu in each week
 |MenuStatus | status of a menu in a certain week. either: EMPTY, EDITING or POSTED
@@ -323,7 +322,7 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Dish                   | canteen.menu.Dish (using canteen.menu.DishIdentifier)
 |Allergen               | canteen.menu.Allergens
 |Menu Entry             | canteen.menu.MenuEntry (using canteen.menu.MenuEntryIdentifier)
-|Menu                   | entry pair of canteen.menu.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
+|Menu                   | entry pair of canteen.time.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
 |Menu Status            | canteen.menu.MenuStatus
 |Menu Management       a| 
 - canteen.menu.MenuManagement
@@ -333,8 +332,8 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.menu.MenuDataInitializer
 |Date                  a|
 - java.time.LocalDate
-- canteen.menu.Day
-- canteen.menu.Week
+- canteen.time.Day
+- canteen.time.Week
 |Order                  | canteen.orders.MenuOrder
 |Order Status           | stored in Salespoint Order which canteen.orders.MenuOrder extends
 |Order Management      a|

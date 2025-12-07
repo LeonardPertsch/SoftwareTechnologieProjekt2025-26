@@ -1,0 +1,104 @@
+package canteen.orders;
+
+import canteen.menu.Dish;
+import canteen.user.User;
+import org.javamoney.moneta.Money;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Answers;
+import org.salespointframework.useraccount.Password;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.AutoConfigureTestEntityManager;
+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.salespointframework.core.Currencies.EURO;
+
+@SpringBootTest
+@Transactional
+@AutoConfigureTestEntityManager
+class OrderRequestRepositoryTest {
+
+	@MockBean(answer = Answers.RETURNS_DEEP_STUBS)
+	HttpSecurity httpSecurity;
+
+	@Autowired
+	OrderRequestRepository orderRequestRepository;
+
+	@Autowired
+	TestEntityManager entityManager;
+
+	@Autowired
+	UserAccountManagement userAccountManagement;
+
+	User testUser;
+	Dish testDish;
+	LocalDate testDate;
+
+	@BeforeEach
+	void setUp() {
+		UserAccount userAccount = userAccountManagement.create(
+			"testuser",
+			Password.UnencryptedPassword.of("123"),
+			org.salespointframework.useraccount.Role.of("USER")
+		);
+
+		testUser = new User(userAccount, "Test User", "12345");
+		entityManager.persist(testUser);
+
+		testDish = new Dish("Test Dish", "Description", Money.of(10, EURO), new ArrayList<>(), false, false);
+		entityManager.persist(testDish);
+
+		testDate = LocalDate.now().plusDays(5);
+		entityManager.flush();
+	}
+
+	@Test
+	void shouldFindRequestByUserAndServeDate() {
+		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
+		orderRequestRepository.save(request);
+
+		Optional<OrderRequest> result = orderRequestRepository.findByUserAndServeDate(testUser, testDate);
+
+		assertThat(result).isPresent();
+		assertThat(result.get().getUser()).isEqualTo(testUser);
+	}
+
+	@Test
+	void shouldNotFindRequestIfDateIsDifferent() {
+		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
+		orderRequestRepository.save(request);
+
+		Optional<OrderRequest> result = orderRequestRepository.findByUserAndServeDate(testUser, testDate.plusDays(1));
+
+		assertThat(result).isEmpty();
+	}
+
+	@Test
+	void shouldFindOnlyPendingRequests() {
+		OrderRequest req1 = new OrderRequest(testUser, testDish, testDate);
+		req1.setStatus(OrderRequest.RequestStatus.PENDING);
+
+		OrderRequest req2 = new OrderRequest(testUser, testDish, testDate.plusDays(1));
+		req2.setStatus(OrderRequest.RequestStatus.APPROVED);
+
+		orderRequestRepository.save(req1);
+		orderRequestRepository.save(req2);
+
+		Iterable<OrderRequest> pendingRequests = orderRequestRepository.findAllByRequestStatus(OrderRequest.RequestStatus.PENDING);
+
+		assertThat(pendingRequests).hasSize(1);
+		assertThat(pendingRequests).contains(req1);
+		assertThat(pendingRequests).doesNotContain(req2);
+	}
+}
