@@ -116,7 +116,8 @@ public class MenuForm {
 			for(String element : allergens){
 				try {
 					newAllergens.add(Allergens.valueOf(element));
-				}catch(IllegalArgumentException ignored){}
+				}catch(IllegalArgumentException ignored){
+					System.err.println("Unrecognized allergen value found: " + element);				}
 			}
 		}
 

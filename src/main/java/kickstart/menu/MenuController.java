@@ -85,16 +85,11 @@ public class MenuController {
 			return "redirect:/menu";
 		}
 
-		int year;
-		byte calendarWeek;
-		try {
-			year = Integer.parseInt(subStrings[0]);
-			calendarWeek = Byte.parseByte(subStrings[1]);
-		} catch (NumberFormatException e) {
+		Week week = parseWeek(subStrings[0], subStrings[1]);
+
+		if (week == null) {
 			return "redirect:/menu";
 		}
-
-		Week week = new Week(calendarWeek, year);
 
 		if(subStrings.length == 3) {
 			if(subStrings[2].equals("next")) {
@@ -152,7 +147,47 @@ public class MenuController {
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
 
+		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+
+		if(userAccount.isPresent()) {
+			for(int i = 0; i < days.length; i++){
+				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
+
+				for(MenuEntry entry : entries){
+					if(menuOrderManagement.hasRequested(userAccount.get().getId(), entry)){
+						requestedEntries.set(i, entry.getId());
+					}
+				}
+			}
+
+			var account = userAccount.get();
+
+			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
+				!account.hasRole(UserManagement.STUDENT) &&
+				!account.hasRole(UserManagement.EMPLOYEE) &&
+				!account.hasRole(UserManagement.EXTERNAL);
+
+			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
+		}
+
+		model.addAttribute("week", week);
+		model.addAttribute("menu", menu);
+		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
+		model.addAttribute("canOrder", week.getDate().isAfter(LocalDate.now().plusWeeks(2)));
+		model.addAttribute("rowCount", rowCount);
+		model.addAttribute("requestedEntries", requestedEntries);
+
 		return "menu";
+	}
+
+	private Week parseWeek(String yearStr, String weekStr) {
+		try {
+			int year = Integer.parseInt(yearStr);
+			byte calendarWeek = Byte.parseByte(weekStr);
+			return new Week(calendarWeek, year);
+		} catch (NumberFormatException e) {
+			return null;
+		}
 	}
 
 	/**
