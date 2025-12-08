@@ -1,0 +1,200 @@
+package canteen.orders;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import canteen.time.TimeManagement;
+import canteen.menu.Dish;
+import canteen.menu.MenuEntry;
+import canteen.user.User;
+import canteen.user.UserManagement;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+/**
+ * Controls the program flow of the order system
+ */
+@Controller
+public class OrderController {
+	private final MenuOrderManagement orderManagement;
+	private final TimeManagement timeManagement;
+	private final UserManagement userManagement;
+
+	OrderController(MenuOrderManagement orderManagement, TimeManagement timeManagement, UserManagement userManagement) {
+		this.orderManagement = orderManagement;
+		this.timeManagement = timeManagement;
+		this.userManagement = userManagement;
+	}
+
+	/**
+	 * Orders a {@link Dish} for the current user.
+	 * Can only be called for users that are logged in.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be ordered
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/order/{entry}")
+	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(account -> {
+			MenuOrder menuOrder = new MenuOrder(account, entry);
+			try {
+				if(timeManagement.inOrderDeadline(entry.getDate())) {
+					orderManagement.save(menuOrder);
+				}
+			}catch(IllegalArgumentException ignored){}
+		});
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Cancels an existing {@link MenuOrder} for the current user.
+	 * Can only be called for users that are logged in.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/order_cancel/{entry}")
+	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(account -> {
+			if(timeManagement.inOrderDeadline(entry.getDate())) {
+				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
+				if (menuOrder != null) {
+					try {
+						orderManagement.delete(menuOrder);
+					} catch (IllegalArgumentException ignored) {
+					}
+				}
+			}
+		});
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Handles creating a new {@link OrderRequest} (UC0102)
+	 *
+	 * @param entry {@link MenuEntry} for which the request should be created
+	 * @param userAccount {@link Optional} of currently logged in {@link UserAccount} that created the request
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/order/request/{entry}")
+	public String requestOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(account -> {
+			var user = userManagement.findUser(account).orElseThrow();
+
+			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+				orderManagement.createRequest(user, entry);
+			}
+		});
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Handles creating a new {@link CancelOrderRequest} (UC0103)
+	 *
+	 * @param entry {@link MenuEntry} for which the corresponding {@link MenuOrder} should be cancelled
+	 * @param userAccount {@link Optional} of currently logged in {@link UserAccount} that created the request
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/order/cancel/request/{entry}")
+	public String requestCancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(account -> {
+			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+
+				var user = userManagement.findUser(account).orElseThrow();
+
+				MenuOrder orderToCancel = orderManagement.getOpenOrder(account.getId(), entry);
+
+				if(orderToCancel != null) {
+					orderManagement.createCancelRequest(user, orderToCancel);
+				}
+			}
+		});
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Shows all pending order requests (admin only).
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/admin/requests")
+	public String viewRequests(Model model){
+		model.addAttribute("view", "requests");
+
+		var orderRequests = orderManagement.findPendingRequests();
+		model.addAttribute("orderRequests", orderRequests); // Attributname für Klarheit geändert
+
+		var cancelRequests = orderManagement.findPendingCancelRequests();
+		model.addAttribute("cancelRequests", cancelRequests);
+
+		return "admin";
+	}
+
+	/**
+	 * Approves an order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link OrderRequest} to approve
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping("/admin/requests/approve/{id}")
+	public String approveRequest(@PathVariable Long id){
+		orderManagement.approveRequest(id);
+		return  "redirect:/admin/requests";
+	}
+
+	/**
+	 * NEU: Approves a cancel order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link CancelOrderRequest} to approve
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping("/admin/requests/cancel/approve/{id}")
+	public String approveCancelRequest(@PathVariable Long id){
+		orderManagement.approveCancelRequest(id);
+		return "redirect:/admin/requests";
+	}
+
+	/**
+	 * Rejects an order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link OrderRequest} to reject
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/admin/requests/reject/{id}")
+	public String rejectRequest(@PathVariable Long id){
+		orderManagement.rejectedRequest(id);
+		return "redirect:/admin/requests";
+	}
+	/**
+	 * Rejects a cancel order request and redirects back to the order requests page.
+	 *
+	 * @param id the ID of the {@link CancelOrderRequest} to reject
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/admin/requests/cancel/reject/{id}")
+	public String rejectCancelRequest(@PathVariable Long id){
+		orderManagement.rejectCancelRequest(id);
+		return "redirect:/admin/requests";
+	}
+}

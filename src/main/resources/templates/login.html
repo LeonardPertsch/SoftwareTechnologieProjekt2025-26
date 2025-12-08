@@ -51,6 +51,7 @@
             text-decoration: none;
             color: black;
             text-align: center;
+
         }
 
     </style>
@@ -76,6 +77,9 @@
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{kitchenstaff/vieworders}">KitchenStaff</a>
+        </div>
 
 
         <a class="btn" th:href="@{/UserData}">Profile</a>
@@ -95,7 +99,7 @@
         <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
-<h1>Login</h1>
+<h1 th:text="#{login.title}">Login</h1>
 
 <div class="card">
 
@@ -113,7 +117,7 @@
 
 
         <div class="input-group">
-            <label class="label"th:text="#{login.password}" for="password" >Password</label>
+            <label class="label"th:text="#{login.password}" for="password"  >Password</label>
             <input autocomplete="off" name="password" id="password" class="input" type="password">
             </div>
 
@@ -125,7 +129,7 @@
             </div>
 
             <div class="error__title" style="flex:1;">
-                <div class="error__list" style="margin:0; padding-left:1rem;">
+                <div class="error__list" style="margin:0; padding-left:1rem;" th:text="#{login.title}">
                     <div> Please try again!</div>
 
                 </div>
@@ -139,7 +143,8 @@
         <p style="margin-top:20px; color: grey;">
             <strong>Already existing users for testing:</strong><br>
             admin@gmail.com — 123<br>
-            iain.mueller@gmail.com — 123
+            iain.mueller@gmail.com — 123 <br>
+            kitchen.staff@gmail.com — 123
         </p>
 
 

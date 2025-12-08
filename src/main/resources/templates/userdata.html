@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,22 +11,76 @@
         .card {
             border: 1px solid grey;
             border-radius: 8px;
-            padding: 16px;
+            padding: 16px 24px;
             margin: 40px auto;
             max-width: 400px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: #ffffff;
+            position: relative;
+        }
+        .role-info-icon {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            display: inline-block;
+            margin-left: 6px;
+            vertical-align: middle;
+            background-color: crimson;
+            -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='m13 13h-2v-6h2z m0 4h-2v-2h2z m-1-15 c-1.3132 0-2.61358.25866-3.82683.7612 -1.21326.50255-2.31565 1.23915-3.24424 2.16773 -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711 .92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683 -.5026-1.21326-1.2391-2.31565-2.1677-3.24424 -.9286-.92858-2.031-1.66518-3.2443-2.16773 -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/></svg>") no-repeat center;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='m13 13h-2v-6h2z m0 4h-2v-2h2z m-1-15 c-1.3132 0-2.61358.25866-3.82683.7612 -1.21326.50255-2.31565 1.23915-3.24424 2.16773 -1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711 .92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683 -.5026-1.21326-1.2391-2.31565-2.1677-3.24424 -.9286-.92858-2.031-1.66518-3.2443-2.16773 -1.2132-.50254-2.5136-.7612-3.8268-.7612z'/></svg>") no-repeat center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
         }
 
-        .row {
-            display: flex;
-            align-items: center;
-            margin: 8px 0;
+        .input.role-warning {
+            border-color: var(--red) !important;
+            background: var(--light-red) !important;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: .3rem;
+            font-size: .9rem;
+            font-weight: bold;
+            color: #05060f99;
+            transition: color .3s cubic-bezier(.25,.01,.25,1) 0s;
+        }
+
+        .input {
+            max-width: 370px;
+            width: 100%;
+            height: 40px;
+            background-color: var(--input-gray);
+            border-radius: .5rem;
+            padding: 0 1rem;
+            border: 2px solid transparent;
+            font-size: 1rem;
+            transition: border-color .3s cubic-bezier(.25,.01,.25,1) 0s, color .3s
+            cubic-bezier(.25,.01,.25,1) 0s,background .2s cubic-bezier(.25,.01,.25,1) 0s;
+        }
+
+        .input:hover, .input:focus, .input-group:hover .input {
+            outline: none;
+            border-color: #05060f;
+        }
+
+        .input-group:hover .label, .input:focus {
+            color: #05060fc2;
+        }
+
+        .field {
+            margin-bottom: 12px;
         }
 
         .k {
             font-weight: bold;
-            margin-right: 8px;
-            display: inline-block;
-            width: 140px;
+            margin-bottom: 4px;
+            display: block;
+            font-size: 0.95em;
         }
 
         .badge {
@@ -33,17 +88,52 @@
             border-radius: 4px;
             padding: 2px 6px;
             font-size: 0.9em;
-        }
-
-        .actions {
-            margin-top: 12px;
+            margin-right: 4px;
         }
 
         a.btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 12px;
             border: 1px solid grey;
-            border-radius: 5px;
-            padding: 4px 8px;
+            border-radius: 6px;
+            background: white;
             text-decoration: none;
+            color: black;
+            text-align: center;
+        }
+
+        .card-action {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid grey;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: white;
+            border-color: var(--yellow);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+
+        .password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
     </style>
 
@@ -64,6 +154,9 @@
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}">Admin</a>
         </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{/kitchenstaff}">KitchenStaff</a>
+        </div>
         <a class="btn disabled" th:href="@{/UserData}">Profile</a>
         <a class="lBtn"href="/logout">
 
@@ -80,37 +173,104 @@
     </div>
 </div>
 
-<h1>Profile</h1>
+<h1 th:text="#{profile.headline}">Profile</h1>
 
 <div class="card" th:with="ua=${user.userAccount}">
 
-    <!--NAME -->
-    <div class="row">
-        <div class="k">Name</div>
-        <div th:text="${user.name}">email@example.com</div>
-    </div>
+    <!-- EDITING MODE -->
+    <form th:if="${editing}" class="ui form" method="post" th:action="@{/UserData}" th:object="${editUserDataForm}">
 
-    <!--EMAIL -->
-    <div class="row">
-        <div class="k">E-Mail (Login)</div>
-        <div th:text="${ua.username}">email@example.com</div>
-    </div>
+        <!-- Button oben rechts -->
+        <button type="submit" class="card-action btn-green">
+            <i class="fa-solid fa-check"></i>
+        </button>
 
-    <!-- Placeholder für Passwort bzw Passwortändern, kein Zugriff auf decrypted Passwort–––-->
-    <div class="row">
-        <div class="k">Passwort</div>
-        <div>******** <a class="btn" th:href="@{/passwordchange}">ändern</a></div>
-    </div>
+        <!-- NAME -->
+        <div class="input-group">
+            <label class="label" for="name">Name</label>
+            <input autocomplete="off" id="name" class="input" type="text"
+                   th:field="*{username}" required="required">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-group">
+            <label class="label" for="mail" th:text="#{profile.email}">E-Mail (Login)</label>
+            <input autocomplete="off" id="mail" class="input" type="email"
+                   th:field="*{email}" required="required">
+        </div>
+
+        <!-- PASSWORD (readonly in form) -->
+        <div class="input-group">
+            <label class="label" th:text="#{profile.password}">Passwort</label>
+            <div class="password-row">
+                <span>********</span>
+                <a class="btn" th:href="@{/passwordchange}" th:text="#{profile.password.change}">ändern</a>
+            </div>
+        </div>
+
+        <!-- ROLES -->
+        <div class="input-group" sec:authorize="hasRole('USER')">
+            <label class="label" for="role" th:text="#{profile.role}">
+                <span th:if="${showRoleInfoIcon}" class="role-info-icon"></span>
+                Status
+            </label>
+            <select id="role"
+                    th:class="${showRoleInfoIcon} ? 'input role-warning' : 'input'"
+                    th:field="*{role}">
+                <option value="USER" disabled selected th:text="#{profile.role.user}">User</option>
+                <option value="STUDENT" th:text="#{profile.role.student}">Student</option>
+                <option value="EMPLOYEE" th:text="#{profile.role.employee}">Employee</option>
+                <option value="EXTERNAL" th:text="#{profile.role.external}">External</option>
+            </select>
+        </div>
+
+        <div class="input-group" sec:authorize="!hasRole('USER')">
+            <label class="label" th:text="#{profile.role}">Status</label>
+            <div>
+                <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+            </div>
+        </div>
+
+    </form>
 
 
-    <!--ROLE -->
-    <div class="row">
-        <div class="k">Rollen</div>
-        <div>
-            <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+
+    <!-- VIEW MODE -->
+    <div th:if="${!editing}">
+
+        <!-- Button oben rechts -->
+        <form method="get" th:action="@{/UserData/edit}">
+            <button type="submit" class="card-action btn-yellow">
+                <i class="fa-solid fa-pencil"></i>
+            </button>
+        </form>
+
+        <!-- NAME -->
+        <div class="field">
+            <div class="k">Name</div>
+            <div th:text="${user.name}">email@example.com</div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field">
+            <div class="k" th:text="#{profile.email}">E-Mail (Login)</div>
+            <div th:text="${ua.username}">email@example.com</div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field">
+            <div class="k" th:text="#{profile.password}">Passwort</div>
+            <div>********</div>
+        </div>
+
+        <!-- ROLES -->
+        <div class="field">
+            <div class="k" th:text="#{profile.role}">Status</div>
+            <div>
+                <span class="badge" th:each="r : ${ua.roles}" th:text="${r}">ROLE</span>
+            </div>
         </div>
     </div>
-
 
 
 

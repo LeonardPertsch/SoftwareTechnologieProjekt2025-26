@@ -1,95 +1,332 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="utf-8">
-    <title>Admin</title>
+    <title>Admin Dashboard</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-
-
-        .card {
-            border: 1px solid grey;
-            border-radius: 8px;
-            padding: 16px;
-            margin: 20px auto;
-            max-width: 400px;
-        }
-
         .row {
             display: flex;
-            align-items: center;
-            margin: 8px 0;
+            flex-direction: row;
+            align-items: flex-start;
+            text-align: left;
+            gap: 15px;
         }
-        .row p {
-            margin-right: 20px;
+        .card-wide{
+            max-width: 1200px;
+        }
+        .admin-dashboard-container {
+            max-width: 1200px;
+            margin: 3vmax auto;
+            padding: 0 2vmax;
         }
 
+        .admin-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2vmax;
+            margin-bottom: 3vmax;
+        }
 
-        a.btn {
-            border: 1px solid grey;
-            border-radius: 5px;
-            padding: 4px 8px;
+        .admin-nav-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2vmax;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
             text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .admin-nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .admin-nav-card .nav-icon {
+            width: 5vmax;
+            height: 5vmax;
+            background: linear-gradient(135deg, var(--accent), var(--dark-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5vmax;
+            font-size: 2.5vmax;
+        }
+
+        .admin-nav-card h2 {
+            color: var(--accent);
+            margin-bottom: 1vmax;
+            font-size: 2vmax;
+            text-align: left;
+        }
+
+        .admin-nav-card p {
+            color: grey;
+            line-height: 1.8vmax;
+            font-size: 1.1vmax;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2vmax;
+            background: var(--light-light-gray);
+            color: var(--dark-accent);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--light-gray);
+        }
+
+        .registration-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5vmax;
+            flex-wrap: wrap;
+        }
+
+        .code-list {
+            background: #f9f9f9;
+            padding: 1vmax;
+            border-radius: 8px;
+            list-style-position: inside;
+        }
+
+        .code-list li {
+            padding: 5px 0;
+            font-family: monospace;
+        }
+
+        .no-requests-msg {
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            text-align: center;
+            color: grey;
+            margin-top: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .request-section {
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
         }
     </style>
-
 </head>
 <body>
 
-
 <div class="statusbar">
-
-    <!-- LINKS: Menu & Home -->
     <a class="btn menu-left" href="/menu">Menu</a>
     <a class="btn menu-left" href="/">Home</a>
+
     <div th:if="${#authorization.expression('isAuthenticated()')}">
-        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
-        <a class="btn disabled" th:href="@{/admin}">Admin</a>
+        <span class="user-info">Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}">Admin</a>
+        </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{kitchenstaff/vieworders}">KitchenStaff</a>
+        </div>
+
         <a class="btn" th:href="@{/UserData}">Profile</a>
+
         <a class="lBtn"href="/logout">
-
             <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-
             <div class="text">Logout</div>
         </a>
     </div>
-    <!-- Ausgeloggt -->
+
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
         Not logged in
         <a class="btn" th:href="@{/login}">Login</a>
         <a class="btn" th:href="@{/register}">Register</a>
     </div>
 </div>
-<h1>Admin</h1>
-<div class="card">
 
-    <div class="row">
+<div class="admin-dashboard-container">
+    <h1>Admin</h1>
 
-        <p>
-            Issue Registration Letter
-        </p>
-        <form th:action="@{/admin/registration-codes}" method="post" style="display:flex; justify-content:center;">
-            <button class="ui user btn" type="submit">Create Code</button>
+    <!-- Navigation Cards -->
+    <div class="admin-card-grid" th:if="${view == null or view == 'dashboard'}">
+        <a href="/admin/users" class="admin-nav-card">
+            <div class="nav-icon">👩‍💻</div>
+            <h2 th:text="#{admin.card.manage}">Manage Users</h2>
+            <p th:text="#{admin.card.managetext}">View all registered users and manage new registration codes.</p>
+        </a>
 
-
-
-        </form>
-
-
-
+        <a href="/admin/requests" class="admin-nav-card">
+            <div class="nav-icon">🗒</div>
+            <h2 th:text="#{admin.card.request}">Order Requests</h2>
+            <p th:text="#{admin.card.requesttext}">Review and approve or reject user meal order requests.</p>
+        </a>
     </div>
 
+    <!-- Users View -->
+    <div class="row" th:if="${view == 'users'}">
+
+        <div class="card card-wide">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.userview.headline}">Registered Users</h2>
+            <div class="customer-table-wrapper">
+                <table class="customer-table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{admin.userview.table.name}">Name</th>
+                        <th th:text="#{admin.userview.table.email}">E-Mail</th>
+                        <th th:text="#{admin.userview.table.cardID}">Card ID</th>
+                        <th th:text="#{admin.userview.table.role}">Role</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${customers}"
+                        th:with="roleName=${c.userAccount.roles.iterator().next().name}">
+                        <td th:text="${c.name}">Max Mustermann</td>
+                        <td th:text="${c.userAccount.username}">loginname</td>
+                        <td th:text="${c.cardID}">0123456789</td>
+                        <td th:text="${roleName}"
+                            th:classappend="${{
+                                'ADMIN': 'admin-role',
+                                'KITCHEN_STAFF': 'kitchen-role',
+                                'USER': 'user-role',
+                                'STUDENT': 'user-role',
+                                'EMPLOYEE': 'user-role',
+                                'EXTERNAL': 'user-role'
+                            }[roleName.toString()]}">
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 th:text="#{admin.userview.registration.headline}">Registration Codes</h2>
+            <div class="registration-section">
+                <form th:action="@{/admin/registration-codes}" method="post">
+                    <button th:text="#{admin.userview.registration.button}" class="ui user btn" type="submit">Generate Registration Letter</button>
+                </form>
+            </div>
+
+            <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
 
 
-        <!-- List of the Registration Codes for easy copy paste :) -->
-        <p th:text="${msg}" th:if="${msg}"></p>
+        </div>
+    </div>
 
-        <ol reversed style="list-style-position: inside; text-align: center;">
-            <li th:each="c : ${codes}" th:text="${c.code}">Code</li>
-        </ol>
+    <!-- Requests View -->
+    <div th:if="${view == 'requests'}">
 
+        <div class="card card-wide">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.request.headline}">Pending Order Requests (Bestellen)</h2>
+            <p th:text="#{admin.request.description}">Review user requests for meals where the ordering deadline has passed.</p>
+
+            <th:block th:if="${orderRequests == null || orderRequests.isEmpty()}">
+                <div class="no-requests-msg">
+                    <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
+                </div>
+            </th:block>
+
+            <th:block th:if="${orderRequests != null && !orderRequests.isEmpty()}">
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.request.table.user}">User</th>
+                            <th th:text="#{admin.request.table.dishname}">Dish Name</th>
+                            <th th:text="#{admin.request.table.servedate}">Serve Date</th>
+                            <th th:text="#{admin.request.table.requesttime}">Request Time</th>
+                            <th th:text="#{admin.request.table.actions}">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="req : ${orderRequests}">
+                            <td>
+                                <span th:text="${req.user.name}">User Name</span>
+                                <br/>
+                                <small th:text="${req.user.userAccount.username}" style="color:gray;"></small>
+                            </td>
+                            <td th:text="${req.dish.name}">Dish Name</td>
+                            <td th:text="${#temporals.format(req.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
+                            <td th:text="${#temporals.format(req.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
+                                        <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
+                                    </form>
+                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
+        </div>
+
+        <div class="card card-wide request-section">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.request.cancel.headline}">Pending Cancel Requests (Stornieren)</h2>
+            <p th:text="#{admin.request.cancel.description}">Review user requests to cancel meals where the cancellation deadline has passed.</p>
+
+            <th:block th:if="${cancelRequests == null || cancelRequests.isEmpty()}">
+                <div class="no-requests-msg">
+                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
+                </div>
+            </th:block>
+
+            <th:block th:if="${cancelRequests != null && !cancelRequests.isEmpty()}">
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Order to Cancel</th>
+                            <th>Serve Date</th>
+                            <th>Request Time</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="creq : ${cancelRequests}">
+                            <td>
+                                <span th:text="${creq.user.name}">User Name</span>
+                                <br/>
+                                <small th:text="${creq.user.userAccount.username}" style="color:gray;"></small>
+                            </td>
+                            <td th:text="${creq.orderToCancel.dish.name}">Dish Name</td>
+                            <td th:text="${#temporals.format(creq.orderToCancel.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
+                            <td th:text="${#temporals.format(creq.createdDate, 'dd-MM-yyyy HH:mm')}">Time</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form method="post" th:action="@{/admin/requests/cancel/approve/{id}(id=${creq.id})}">
+                                        <button type="submit" class="button btn-green"><i class="fa-solid fa-check"></i> Approve</button>
+                                    </form>
+                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red"><i class="fa-solid fa-times"></i> Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
+        </div>
+    </div>
 </div>
 
 </body>
