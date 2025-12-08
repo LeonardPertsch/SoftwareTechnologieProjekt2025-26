@@ -318,7 +318,7 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |User Management       a|
 - canteen.user.UserManagement
 - canteen.user.UserRepository
-- canteen.user.UserDataINitializer
+- canteen.user.UserDataInitializer
 |Dish                   | canteen.menu.Dish (using canteen.menu.DishIdentifier)
 |Allergen               | canteen.menu.Allergens
 |Menu Entry             | canteen.menu.MenuEntry (using canteen.menu.MenuEntryIdentifier)
@@ -330,10 +330,6 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.menu.MenuEntryRepository
 - canteen.menu.DishCatalog
 - canteen.menu.MenuDataInitializer
-|Date                  a|
-- java.time.LocalDate
-- canteen.time.Day
-- canteen.time.Week
 |Order                  | canteen.orders.MenuOrder
 |Order Status           | stored in Salespoint Order which canteen.orders.MenuOrder extends
 |Order Management      a|
@@ -341,6 +337,8 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.orders.OrderController
 - canteen.orders.MenuOrderRepository
 |Statistics             | not implemented yet
+|Day Statistic          | not implemented yet
+|Group Statistics       | not implemented yet
 |Subscription           | not implemented yet
 |===
 
