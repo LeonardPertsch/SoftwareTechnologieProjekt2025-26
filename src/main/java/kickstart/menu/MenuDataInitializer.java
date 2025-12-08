@@ -46,14 +46,14 @@ public class MenuDataInitializer implements DataInitializer {
 		List.of(
 			new Dish("Pizza", "Pizza", Money.of(4.20, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), false, false),
 			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", Money.of(1.23, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
-			new Dish("Dish3", "sdfsdfsdc", Money.of(13.37, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
-			new Dish("Dish4", "sdfsdfsdc", Money.of(2, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
+			new Dish("Lasagne", "Lasagne", Money.of(13.37, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
+			new Dish("Ramen", "Ramen", Money.of(2, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
 		).forEach(menuManagement::saveDish);
 
 		Dish pizzaDish = menuManagement.findDishByName("Pizza", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 		Dish spaghettiDish = menuManagement.findDishByName("Spaghetti", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
-		Dish dish3 = menuManagement.findDishByName("Dish3", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
-		Dish dish4 = menuManagement.findDishByName("Dish4", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
+		Dish dish3 = menuManagement.findDishByName("Lasagne", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
+		Dish dish4 = menuManagement.findDishByName("Ramen", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
 
 		Week week = new Week(LocalDate.now());
 

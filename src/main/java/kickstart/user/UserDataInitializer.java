@@ -34,14 +34,14 @@ public class UserDataInitializer implements DataInitializer {
 
 
 		List.of(
-				new RegistrationForm("0123456789","Iain Müller", "iain.mueller@gmail.com", password)
+				new RegistrationForm("0123456789","Alice", "alice@gmail.com", password)
 		).forEach(userManagement::createUser);
 
 		userManagement.createAdmin(
-				new RegistrationForm("9876543210", "Admin User", "admin@gmail.com", password)
+				new RegistrationForm("9876543210", "Admin User", "admin@weissbachkueche.de", password)
 		);
 		userManagement.createStaff(
-			new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@gmail.com", password)
+			new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@weissbachkueche.de", password)
 		);
 	}
 }
