@@ -84,5 +84,6 @@ Noch kein abgeschlossener Sprint.
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
 |#42 |First-Time Login & Profile Setup     |    Ein neuer Nutzer will sich das erste mal mit dem Registrierungscode anmelden   |Iain & Leonard               |Ready
-|#66 | View Menu & Place Order | Ein Nutzer will das Menu der Woche sehen und Essen bestellen |  Gordian & Maria | Ready
+|#44 |Create & Publish Menu Plan     |Der Administrator ist in der Lage einen Speiseplan zu erstellen, welcher für alle einsichtbar ist      |Gordian & Maria |Ready
+
 |===

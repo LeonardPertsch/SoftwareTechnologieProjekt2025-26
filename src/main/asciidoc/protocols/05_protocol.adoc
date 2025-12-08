@@ -1,0 +1,74 @@
+= Protokoll Gruppe 29
+
+Treffen am 18.11.2025
+
+Ort:      MER/0E23/U +
+Beginn:   13:45 Uhr +
+Ende:     14:20 Uhr
+
+__Schriftführer:__ Iain
+
+*Nächstes Treffen:* +
+25.11.2025, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+
+
+== Bemerkungen
+- 2. Meilenstein wurde bestanden
+- Nachforderungen per Mail bis zum nächsten Meilenstein
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+*Pflichtenheft:*
+
+* Use-Cases: UC0100-FR0010 rausnehmen
+* FR: FR0100/101- 14 days before the monday the week is served
+* Quality Demands: verknüpfbar mit Metric → Functional Suitability entweder rausnehmen oder in Entwickler-Dokumentation hinzufügen
+
+* Demand Beschreibungen sind etwas zu ungenau (hier nicht wichtig, im realen Leben zu allgemein; z.B in 4 Clicks, in 30sec, …)
+
+Analyseklassendiagramm soll implementationsfern sein.
+
+* Dish Repository/Menu-Form/Menu Entry Repository kommen aus Implementierungssicht - weglassen!
+* CardID der Karte fehlt
+
+*Development Dokumentation:*
+
+* Implementierung der Packages sind zu inkonsistent
+* Nur relevante Spring-Klassen angeben
+* kurze Beschreibung des Ablaufs bei den Sequenzdiagrammen angeben
+
+*Quellcode:*
+
+* SalesPoint nutzen → bietet Ordermanagement, SalesPoint bietet keine Vorbestellungen → SalesPoint damit erweitern
+* SalesPoint-BusinessTime Wrapper um Java-Time → einfache Manipulation der Zeit (Deadline Tests)
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
