@@ -12,7 +12,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-
+import kickstart.orders.OrderRequest.RequestStatus;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -95,6 +95,18 @@ public class MenuOrderManagement {
 
 	public boolean hasOrdered(UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate) {
 		return getOpenOrder(userIdentifier, dish, serveDate) != null;
+	}
+
+	public boolean hasRequested(UserAccountIdentifier userIdentifier, MenuEntry menuEntry) {
+		Assert.notNull(userIdentifier, "UserAccountIdentifier must not be null!");
+		Assert.notNull(menuEntry, "MenuEntry must not be null!");
+
+		return Streamable.of(orderRequestRepository.findAll()).stream()
+			.anyMatch(request ->
+				request.getUser().getUserAccount().getId().equals(userIdentifier) &&
+					request.getDish().equals(menuEntry.getDish())&&
+					request.getServeDate().equals(menuEntry.getDate())&&
+					request.getRequestStatus()== RequestStatus.PENDING);
 	}
 
 	public MenuOrder getOpenOrder(UserAccountIdentifier userIdentifier, MenuEntry menuEntry){

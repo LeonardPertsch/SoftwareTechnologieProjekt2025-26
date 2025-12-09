@@ -128,12 +128,19 @@
                     </button>
                 </form>
 
-                <form th:if="${!canOrder} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
+                <form th:if="${!canOrder} and ${!editing} and ${orderedEntries.get(column) == null} and ${requestedEntries.get(column) != entry.getId()}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" style="background-color: #e67e22 !important; color: white;">
                         <div class="dish-order-text" th:text="#{menu.order.request}">Request</div>
                         <i class="fa-solid fa-envelope"></i>
                     </button>
                 </form>
+
+                <button th:if="${!canOrder} and ${!editing} and ${requestedEntries.get(column) == entry.getId()}"
+                        class="ui button dish-order disabled"
+                        style="background-color: #95a5a6 !important; color: white !important; opacity: 1; cursor: default;">
+                    <div class="dish-order-text">Ausstehend</div>
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    </button>
 
                 <form th:if="${!canOrder} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order/cancel/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" style="background-color: #c0392b !important; color: white;">
