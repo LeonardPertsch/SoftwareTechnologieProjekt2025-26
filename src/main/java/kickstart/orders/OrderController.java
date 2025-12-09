@@ -37,6 +37,8 @@ import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import java.time.format.DateTimeFormatter;
 
+import static org.salespointframework.useraccount.QUserAccount.userAccount;
+
 /**
  * Controls the program flow of the order system
  */
@@ -166,6 +168,23 @@ public class OrderController {
 		model.addAttribute("cancelRequests", cancelRequests);
 
 		return "admin";
+	}
+
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/my-requests")
+	public String showUserRequests(Model model, @LoggedIn Optional<UserAccount> userAccount){
+
+		if(userAccount.isEmpty()){
+			return "redirect:/login";
+		}
+
+		User user = userManagement.findUser(userAccount.get())
+			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+
+		var myRequests = orderManagement.findRequestsByUser(user);
+		model.addAttribute("requests", myRequests);
+
+		return "my-requests";
 	}
 
 	/**

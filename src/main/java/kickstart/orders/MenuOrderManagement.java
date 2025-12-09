@@ -109,6 +109,12 @@ public class MenuOrderManagement {
 					request.getRequestStatus()== RequestStatus.PENDING);
 	}
 
+	public Streamable<OrderRequest> findRequestsByUser(User user){
+		Assert.notNull(user, "User must not be null!");
+
+		return Streamable.of(orderRequestRepository.findAll()).filter(request -> request.getUser().equals(user));
+	}
+
 	public MenuOrder getOpenOrder(UserAccountIdentifier userIdentifier, MenuEntry menuEntry){
 		return getOpenOrder(userIdentifier, menuEntry.getDish(), menuEntry.getDate());
 	}
