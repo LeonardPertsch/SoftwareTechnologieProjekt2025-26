@@ -101,6 +101,26 @@ public class AdminController {
 	}
 
 	/**
+	 * Shows the user management page with all users and registration codes.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/statistics")
+	public String showStatistics(Model model) {
+		model.addAttribute("view", "statistics");
+
+		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+		model.addAttribute("codes", codes);
+
+		var customers = userRepository.findAll();
+		model.addAttribute("customers", customers);
+
+		return "admin";
+	}
+
+
+	/**
 	 * Redirects to the registration letter form and generates a new code.
 	 * This replaces the old "Create Code" button functionality.
 	 *

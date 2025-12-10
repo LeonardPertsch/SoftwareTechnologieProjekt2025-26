@@ -333,6 +333,57 @@
             </th:block>
         </div>
     </div>
+
+    <!-- Users View -->
+    <div class="row" th:if="${view == 'statistics'}">
+
+        <div class="card card-wide">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.userview.headline}">Registered Users</h2>
+            <div class="customer-table-wrapper">
+                <table class="customer-table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{admin.userview.table.name}">Name</th>
+                        <th th:text="#{admin.userview.table.email}">E-Mail</th>
+                        <th th:text="#{admin.userview.table.cardID}">Card ID</th>
+                        <th th:text="#{admin.userview.table.role}">Role</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${customers}"
+                        th:with="roleName=${c.userAccount.roles.iterator().next().name}">
+                        <td th:text="${c.name}">Max Mustermann</td>
+                        <td th:text="${c.userAccount.username}">loginname</td>
+                        <td th:text="${c.cardID}">0123456789</td>
+                        <td th:text="${roleName}"
+                            th:classappend="${{
+                                'ADMIN': 'admin-role',
+                                'KITCHEN_STAFF': 'kitchen-role',
+                                'USER': 'user-role',
+                                'STUDENT': 'user-role',
+                                'EMPLOYEE': 'user-role',
+                                'EXTERNAL': 'user-role'
+                            }[roleName.toString()]}">
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 th:text="#{admin.userview.registration.headline}">Registration Codes</h2>
+            <div class="registration-section">
+                <form th:action="@{/admin/registration-codes}" method="post">
+                    <button th:text="#{admin.userview.registration.button}" class="ui user btn" type="submit">Generate Registration Letter</button>
+                </form>
+            </div>
+
+            <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
+
+
+        </div>
+    </div>
 </div>
 
 </body>
