@@ -2,6 +2,7 @@ package canteen.menu;
 
 import canteen.time.Day;
 import canteen.time.Week;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -166,8 +168,20 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
-	@GetMapping({"/menu/create", "/menu/create/{dayIndex}"})
-	public String createDish(@ModelAttribute("week") Week currentWeek, @PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
+	@GetMapping({ "/menu/create", "/menu/create/{dayIndex}"})
+	public String createDish(
+		@ModelAttribute("week") Week currentWeek,
+		@PathVariable(required = false) String dayIndex,
+		Model model,
+		MenuForm menuForm,
+		HttpServletRequest request
+	){
+		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
+
+		if(prefilledForm != null){
+			menuForm = prefilledForm;
+		}
+
 		LocalDate date;
 		int day = 0;
 		if(dayIndex != null && !dayIndex.isEmpty()) {
@@ -183,9 +197,46 @@ public class MenuController {
 		}
 
 		menuForm.setServeDate(date);
+
+		model.addAttribute("request", request);
 		model.addAttribute("menuForm", menuForm);
 		model.addAttribute("editing", false);
 		model.addAttribute("dayIndex", day <= 0 ? "" : "/" + day);
+		model.addAttribute("dishes", menuManagement.findAllDishes());
+
+		return "menuForm";
+	}
+
+	/**
+	 * Initialize a {@link MenuForm} for editing an existing {@link MenuEntry} and the corresponding {@link Dish}.
+	 * Can only be called for users with the role ADMIN.
+	 *
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be edited
+	 * @param model {@link Model} storing the current view's data
+	 * @param menuForm {@link MenuForm} that gets initialized
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/menu/edit/{entry}")
+	public String editDish(
+		@PathVariable MenuEntry entry,
+		Model model,
+		MenuForm menuForm,
+		HttpServletRequest request)
+	{
+		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
+
+		if(prefilledForm != null){
+			menuForm = prefilledForm;
+		}
+
+		menuForm.fromEntry(entry);
+
+		model.addAttribute("request", request);
+		model.addAttribute("menuForm", menuForm);
+		model.addAttribute("editing", true);
+		model.addAttribute("entryId", entry.getId());
+		model.addAttribute("dishes", menuManagement.findAllDishes());
 
 		return "menuForm";
 	}
@@ -211,15 +262,14 @@ public class MenuController {
 		@ModelAttribute("week") Week currentWeek,
 		@Valid @ModelAttribute("menuForm") MenuForm menuForm,
 		BindingResult bindingResult,
-		@RequestParam(value="action", required=true) String action
+		@RequestParam(value="action", required=true) String action,
+		HttpServletRequest request
 	){
-		System.out.println(menuForm.getPrice());
-		System.out.println(menuForm.getPriceAsMoney());
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
-				return createDish(currentWeek, dayIndex, model, menuForm);
+				return createDish(currentWeek, dayIndex, model, menuForm, request);
 			}else{
-				return editDish(entry, model, menuForm);
+				return editDish(entry, model, menuForm, request);
 			}
 		}
 
@@ -248,6 +298,41 @@ public class MenuController {
 		}
 
 		return "redirect:/menu";
+	}
+
+	//TODO: JavaDoc
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping({"/menu/create/set_dish/{dish}", "/menu/create/{dayIndex}/set_dish/{dish}", "/menu/edit/{entry}/set_dish/{dish}"})
+	public String setDish(
+		@ModelAttribute("week") Week currentWeek,
+		@PathVariable(required = false) MenuEntry entry,
+		@PathVariable(required = false) String dayIndex,
+		@PathVariable Dish dish,
+		MenuForm menuForm,
+		HttpServletRequest request,
+		RedirectAttributes redirectAttributes
+	){
+		LocalDate serveDate = LocalDate.now();
+
+		if(entry != null) {
+			serveDate = entry.getDate();
+		} else if (dayIndex != null && !dayIndex.isEmpty()) {
+			int day = 0;
+
+			try {
+				day = Integer.parseInt(dayIndex);
+			} catch (NumberFormatException e) {
+				return "redirect:/menu";
+			}
+
+			serveDate = currentWeek.getDate().plusDays(day - 1);
+		}
+
+		menuForm.fromDish(dish, serveDate);
+
+		redirectAttributes.addFlashAttribute("menuForm", menuForm);
+
+		return "redirect:" + request.getRequestURI().substring(0, request.getRequestURI().lastIndexOf("/set_dish"));
 	}
 
 	/**
@@ -297,24 +382,5 @@ public class MenuController {
 	public String editMenu(@ModelAttribute("week") Week currentWeek){
 		menuManagement.editMenu(currentWeek);
 		return "redirect:/menu";
-	}
-
-	/**
-	 * Initialize a {@link MenuForm} for editing an existing {@link MenuEntry} and the corresponding {@link Dish}.
-	 * Can only be called for users with the role ADMIN.
-	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be edited
-	 * @param model {@link Model} storing the current view's data
-	 * @param menuForm {@link MenuForm} that gets initialized
-	 * @return a {@link String} containing the redirect path
-	 */
-	@PreAuthorize("hasRole('ADMIN')")
-	@GetMapping("/menu/edit/{entry}")
-	public String editDish(@PathVariable MenuEntry entry, Model model, MenuForm menuForm){
-		menuForm.fromEntry(entry);
-		model.addAttribute("menuForm", menuForm);
-		model.addAttribute("editing", true);
-		model.addAttribute("entryId", entry.getId());
-		return "menuForm";
 	}
 }

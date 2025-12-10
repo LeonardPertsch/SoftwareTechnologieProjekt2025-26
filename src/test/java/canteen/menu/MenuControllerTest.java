@@ -3,6 +3,8 @@ package canteen.menu;
 import canteen.orders.MenuOrderManagement;
 import canteen.orders.OrderRequestRepository;
 import canteen.time.Week;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.Test;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
@@ -20,6 +22,7 @@ class MenuControllerTest {
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
+	HttpServletRequest request = mock(HttpServletRequest.class);
 
 	MenuController controller = new MenuController(menuManagement, orderManagement, orderRequestRepository);
 
@@ -89,7 +92,7 @@ class MenuControllerTest {
 			LocalDate.now(), false, false);
 
 		Model model = new ConcurrentModel();
-		var result = controller.createDish(new Week(LocalDate.now()), null, model, form);
+		var result = controller.createDish(new Week(LocalDate.now()), null, model, form, request);
 
 		assertThat(result).isEqualTo("menuForm");
 		assertThat(model.getAttribute("menuForm")).isEqualTo(form);
@@ -105,7 +108,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("redirect:/menu");
 		verify(menuManagement).saveDish(any());
@@ -122,7 +125,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("menuForm");
 	}

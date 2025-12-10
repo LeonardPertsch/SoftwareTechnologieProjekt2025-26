@@ -129,11 +129,20 @@ public class MenuForm {
 	 * @param entry {@link MenuEntry} which's values are used to set the menu form data
 	 */
 	public void fromEntry(MenuEntry entry) {
-		Dish dish = entry.getDish();
+		fromDish(entry.getDish(), entry.getDate());
+	}
+
+	/**
+	 * Sets the form's values of empty fields to the values of a given {@link Dish} and serve date
+	 *
+	 * @param dish {@link Dish} which's values are used to set the menu form data
+	 * @param serveDate {@link LocalDate} on which the dish should be served
+	 */
+	public void fromDish(Dish dish, LocalDate serveDate) {
 		if(name == null || name.isEmpty()) name = dish.getName();
 		if(description == null || description.isEmpty()) description = dish.getDescription();
 		if(price == null) price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
-		if(serveDate == null) serveDate = entry.getDate();
+		if(this.serveDate == null) this.serveDate = serveDate;
 		if(allergens == null || allergens.isEmpty()) allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
 		if(vegetarian == null) vegetarian = dish.isVegetarian();
 		if(vegan == null) vegan = dish.isVegan();
