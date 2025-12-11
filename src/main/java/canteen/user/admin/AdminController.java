@@ -153,6 +153,15 @@ public class AdminController {
 		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
 		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
 
+		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "STUDENT");
+		model.addAttribute("studentdishcountsperweek", studentDishCountsPerWeek);
+
+		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EMPLOYEE");
+		model.addAttribute("employeedishcountsperweek", employeeDishCountsPerWeek);
+
+		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EXTERNAL");
+		model.addAttribute("externaldishcountsperweek", externalDishCountsPerWeek);
+
 		// User Statistics
 		Map<LocalDate, Long> userRegistrationsPerDay = statisticsService.getUserRegistrationsPerDay(start, end);
 		model.addAttribute("userRegistrationsPerDay", userRegistrationsPerDay);
@@ -274,4 +283,5 @@ public class AdminController {
 				"attachment; filename=Registration_Letter.pdf")
 			.contentType(MediaType.APPLICATION_PDF)
 			.body(pdf);
-	}}
+	}
+}

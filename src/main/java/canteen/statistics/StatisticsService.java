@@ -58,6 +58,31 @@ public class StatisticsService {
 			));
 	}
 
+	public Map<Dish, Long> getDishCountsPerWeekByRole(LocalDate dayInWeek, String roleName) {
+
+		LocalDate startOfWeek = dayInWeek.with(DayOfWeek.MONDAY);
+		LocalDate endOfWeek = dayInWeek.with(DayOfWeek.SUNDAY);
+
+		return menuOrderRepository.findByServeDateBetween(startOfWeek, endOfWeek)
+			.stream()
+			.filter(order -> {
+				var userId = order.getUserAccountIdentifier();
+				var user = userRepository.findByUserAccountId(userId);
+
+				if (user == null) {
+					return false;
+				}
+
+				return user.getUserAccount().getRoles()
+					.stream()
+					.anyMatch(role -> role.getName().equals(roleName));
+			})
+			.collect(Collectors.groupingBy(
+				MenuOrder::getDish,
+				Collectors.counting()
+			));
+	}
+
 	/**
 	 * Gets the number of new user registrations per day within the given date range.
 	 *

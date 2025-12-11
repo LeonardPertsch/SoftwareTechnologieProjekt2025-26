@@ -585,12 +585,14 @@
         <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
 
 
-        <div class="card card-wide">
+        <div id="groupstats-card" class="card card-wide">
             <div class="groups-section">
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
                 <div class="numordersweek-nav-group">
-                    <button class="ui user btn" type="submit"> < </button>
-                    <button class="ui user btn" type="submit"> > </button>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
                 </div>
             </div>
             <div class="card card-wide">
@@ -599,28 +601,14 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th th:text="#{admin.userview.table.name}">Name</th>
-                            <th th:text="#{admin.userview.table.email}">E-Mail</th>
-                            <th th:text="#{admin.userview.table.cardID}">Card ID</th>
-                            <th th:text="#{admin.userview.table.role}">Role</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr th:each="c : ${customers}"
-                            th:with="roleName=${c.userAccount.roles.iterator().next().name}">
-                            <td th:text="${c.name}">Max Mustermann</td>
-                            <td th:text="${c.userAccount.username}">loginname</td>
-                            <td th:text="${c.cardID}">0123456789</td>
-                            <td th:text="${roleName}"
-                                th:classappend="${{
-                                'ADMIN': 'admin-role',
-                                'KITCHEN_STAFF': 'kitchen-role',
-                                'USER': 'user-role',
-                                'STUDENT': 'user-role',
-                                'EMPLOYEE': 'user-role',
-                                'EXTERNAL': 'user-role'
-                            }[roleName.toString()]}">
-                            </td>
+                        <tr th:each="entry : ${studentdishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
                         </tr>
                         </tbody>
                     </table>
@@ -632,28 +620,14 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th th:text="#{admin.userview.table.name}">Name</th>
-                            <th th:text="#{admin.userview.table.email}">E-Mail</th>
-                            <th th:text="#{admin.userview.table.cardID}">Card ID</th>
-                            <th th:text="#{admin.userview.table.role}">Role</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr th:each="c : ${customers}"
-                            th:with="roleName=${c.userAccount.roles.iterator().next().name}">
-                            <td th:text="${c.name}">Max Mustermann</td>
-                            <td th:text="${c.userAccount.username}">loginname</td>
-                            <td th:text="${c.cardID}">0123456789</td>
-                            <td th:text="${roleName}"
-                                th:classappend="${{
-                                'ADMIN': 'admin-role',
-                                'KITCHEN_STAFF': 'kitchen-role',
-                                'USER': 'user-role',
-                                'STUDENT': 'user-role',
-                                'EMPLOYEE': 'user-role',
-                                'EXTERNAL': 'user-role'
-                            }[roleName.toString()]}">
-                            </td>
+                        <tr th:each="entry : ${employeedishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
                         </tr>
                         </tbody>
                     </table>
@@ -665,28 +639,14 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th th:text="#{admin.userview.table.name}">Name</th>
-                            <th th:text="#{admin.userview.table.email}">E-Mail</th>
-                            <th th:text="#{admin.userview.table.cardID}">Card ID</th>
-                            <th th:text="#{admin.userview.table.role}">Role</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr th:each="c : ${customers}"
-                            th:with="roleName=${c.userAccount.roles.iterator().next().name}">
-                            <td th:text="${c.name}">Max Mustermann</td>
-                            <td th:text="${c.userAccount.username}">loginname</td>
-                            <td th:text="${c.cardID}">0123456789</td>
-                            <td th:text="${roleName}"
-                                th:classappend="${{
-                                'ADMIN': 'admin-role',
-                                'KITCHEN_STAFF': 'kitchen-role',
-                                'USER': 'user-role',
-                                'STUDENT': 'user-role',
-                                'EMPLOYEE': 'user-role',
-                                'EXTERNAL': 'user-role'
-                            }[roleName.toString()]}">
-                            </td>
+                        <tr th:each="entry : ${externaldishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
                         </tr>
                         </tbody>
                     </table>

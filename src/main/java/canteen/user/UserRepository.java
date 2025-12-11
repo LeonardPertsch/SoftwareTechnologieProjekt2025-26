@@ -28,4 +28,6 @@ public interface UserRepository extends CrudRepository<User, User.UserIdentifier
 
 
 	Optional<User> findByCardID(String cardID);
+
+	User findByUserAccountId(UserAccount.UserAccountIdentifier id);
 }
