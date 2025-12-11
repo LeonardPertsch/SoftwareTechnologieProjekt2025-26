@@ -363,8 +363,9 @@
     <div class="column" th:if="${view == 'statistics'}">
 
         <div class="card card-wide">
-            <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.revenue.title}">Revenue</h2>
+
             <div class="revenue-section">
+                <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.revenue.title}">Revenue</h2>
                 <div class="revenue-nav-group">
                     <a class="ui user btn"
                        th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
@@ -382,16 +383,23 @@
                        th:text="#{admin.statisticsview.revenue.week}"
                        class="ui user btn">Week</a>
                 </div>
-                <div class="revenue-export-group">
-                    <button
-                            th:text="#{admin.statisticsview.export}"
-                            id="button-download-revenue-chart"
-                            class="ui user btn">Export</button>
+                <div class="revenue-nav-group">
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
+
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
                 </div>
 
             </div>
 
             <canvas id="revenueChart"></canvas>
+            <div class="revenue-export-group" style="margin-top: 20px;">
+                <button
+                        th:text="#{admin.statisticsview.export}"
+                        id="button-download-revenue-chart"
+                        class="ui user btn">Export</button>
+            </div>
 
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script th:inline="javascript">
