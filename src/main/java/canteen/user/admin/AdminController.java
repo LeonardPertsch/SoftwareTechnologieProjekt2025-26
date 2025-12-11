@@ -54,14 +54,15 @@ public class AdminController {
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
 	 *
 	 * @param registrationCodeService {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param statisticsService {@link StatisticsService} that provides statistics functionality. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
-			RegistrationCodeService registrationCodeService,
-			StatisticsService statisticsService,
-			RegistrationCodeRepository repository,
-			UserRepository userRepository
+		RegistrationCodeService registrationCodeService,
+		StatisticsService statisticsService,
+		RegistrationCodeRepository repository,
+		UserRepository userRepository
 	) {
 		if(registrationCodeService == null) throw new NullPointerException("Failed to create AdminController. registrationCodeService must not be null");
 		if(statisticsService == null) throw new NullPointerException("Failed to create AdminController. statisticsService must not be null");
@@ -106,8 +107,10 @@ public class AdminController {
 	}
 
 	/**
-	 * Shows the user management page with all users and registration codes.
+	 * Shows the statistics page with revenue, dish counts, and user growth.
 	 *
+	 * @param date selected date for the statistics view
+	 * @param mode view mode (week or month)
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the view name
 	 */
@@ -131,11 +134,7 @@ public class AdminController {
 		var customers = userRepository.findAll();
 		model.addAttribute("customers", customers);
 
-
-		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
-		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
-
-		// Revenue per day
+		// Calculate date range based on mode
 		LocalDate start, end;
 		if ("month".equals(mode)) {
 			start = date.withDayOfMonth(1);
@@ -146,8 +145,20 @@ public class AdminController {
 			end = date.with(java.time.DayOfWeek.SUNDAY);
 		}
 
+		// Revenue per day
 		Map<LocalDate, Double> revenuePerDay = statisticsService.getRevenuePerDay(start, end);
 		model.addAttribute("revenuePerDay", revenuePerDay);
+
+		// Dish counts per week
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
+
+		// User Statistics
+		Map<LocalDate, Long> userRegistrationsPerDay = statisticsService.getUserRegistrationsPerDay(start, end);
+		model.addAttribute("userRegistrationsPerDay", userRegistrationsPerDay);
+
+		Map<LocalDate, Long> cumulativeUserCount = statisticsService.getCumulativeUserCount(start, end);
+		model.addAttribute("cumulativeUserCount", cumulativeUserCount);
 
 		return "admin";
 	}
@@ -221,9 +232,8 @@ public class AdminController {
 		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
 
 		return ResponseEntity.ok()
-				.header(HttpHeaders.CONTENT_DISPOSITION,
-						"attachment; filename=Registration_Letter.pdf")
-				.contentType(MediaType.APPLICATION_PDF)
-				.body(pdf);
-	}
-}
+			.header(HttpHeaders.CONTENT_DISPOSITION,
+				"attachment; filename=Registration_Letter.pdf")
+			.contentType(MediaType.APPLICATION_PDF)
+			.body(pdf);
+	}}

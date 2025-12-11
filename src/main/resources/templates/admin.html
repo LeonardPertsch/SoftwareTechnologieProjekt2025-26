@@ -198,7 +198,7 @@
         </a>
 
         <a href="/admin/requests" class="admin-nav-card">
-            <div class="nav-icon">🗒</div>
+            <div class="nav-icon">❓</div>
             <h2 th:text="#{admin.card.request}">Order Requests</h2>
             <p th:text="#{admin.card.requesttext}">Review and approve or reject user meal order requests.</p>
         </a>
@@ -431,7 +431,7 @@
                     <thead>
                     <tr>
                         <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
-                        <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amound Ordered</th>
+                        <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -444,6 +444,73 @@
             </div>
 
             <div class="revenue-export-group">
+                <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>
+            </div>
+        </div>
+
+        <!-- User Growth Statistics -->
+        <div id="userstats-card" class="card card-wide">
+            <div class="numordersweek-section">
+                <h2 style="margin-bottom: 20px;">User Growth</h2>
+                <div class="numordersweek-nav-group">
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
+                </div>
+            </div>
+
+            <canvas id="userStatsChart"></canvas>
+
+            <script th:inline="javascript">
+                const cumulativeUserData = [[${cumulativeUserCount}]];
+                const userLabels = Object.keys(cumulativeUserData);
+                const userCounts = Object.values(cumulativeUserData);
+
+                new Chart(document.getElementById('userStatsChart'), {
+                    type: 'line',
+                    data: {
+                        labels: userLabels,
+                        datasets: [{
+                            label: 'Total Users',
+                            data: userCounts,
+                            borderColor: '#005aff',
+                            backgroundColor: 'rgba(100, 149, 237, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Total Users: ' + context.parsed.y;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            </script>
+
+            <div class="revenue-export-group" style="margin-top: 20px;">
                 <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>
             </div>
         </div>
@@ -564,7 +631,7 @@
             </div>
         </div>
 
-            <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
+        <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
     </div>
 </div>
 

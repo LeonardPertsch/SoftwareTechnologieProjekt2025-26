@@ -3,20 +3,25 @@ package canteen.statistics;
 import canteen.menu.Dish;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderRepository;
+import canteen.user.User;
+import canteen.user.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 @Service
 public class StatisticsService {
 	private final MenuOrderRepository menuOrderRepository;
+	private final UserRepository userRepository;
 
-	public StatisticsService(MenuOrderRepository menuOrderRepository) {
+	public StatisticsService(MenuOrderRepository menuOrderRepository, UserRepository userRepository) {
 		this.menuOrderRepository = menuOrderRepository;
+		this.userRepository = userRepository;
 	}
 
 	public Map<LocalDate, Double> getRevenuePerDay(LocalDate start, LocalDate end) {
@@ -38,5 +43,47 @@ public class StatisticsService {
 				MenuOrder::getDish,
 				Collectors.counting()
 			));
+	}
+
+	/**
+	 * Gets the number of new user registrations per day within the given date range.
+	 *
+	 * @param start Start date (inclusive)
+	 * @param end End date (inclusive)
+	 * @return Map of dates to number of new registrations on that day
+	 */
+	public Map<LocalDate, Long> getUserRegistrationsPerDay(LocalDate start, LocalDate end) {
+		return userRepository.findAll().stream()
+			.filter(user -> {
+				LocalDate regDate = user.getRegistrationDate();
+				return regDate != null && !regDate.isBefore(start) && !regDate.isAfter(end);
+			})
+			.collect(Collectors.groupingBy(
+				User::getRegistrationDate,
+				Collectors.counting()
+			));
+	}
+
+	/**
+	 * Gets the cumulative user count per day (total users up to each day).
+	 *
+	 * @param start Start date
+	 * @param end End date
+	 * @return Map of dates to cumulative user count
+	 */
+	public Map<LocalDate, Long> getCumulativeUserCount(LocalDate start, LocalDate end) {
+		List<User> allUsers = userRepository.findAll().toList();
+		Map<LocalDate, Long> result = new LinkedHashMap<>();
+
+		for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
+			LocalDate currentDate = date;
+			long count = allUsers.stream()
+				.filter(user -> user.getRegistrationDate() != null &&
+					!user.getRegistrationDate().isAfter(currentDate))
+				.count();
+			result.put(date, count);
+		}
+
+		return result;
 	}
 }
