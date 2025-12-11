@@ -1,5 +1,7 @@
 package canteen.user.admin;
 
+import canteen.menu.Dish;
+import canteen.statistics.StatisticsService;
 import canteen.user.admin.RegistrationLetter.LetterForm;
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
@@ -15,16 +17,14 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
 import java.io.File;
@@ -35,6 +35,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -45,26 +46,30 @@ import java.time.format.DateTimeFormatter;
 public class AdminController {
 
 	private final RegistrationCodeService registrationCodeService;
+	private final StatisticsService statisticsService;
 	private final RegistrationCodeRepository registrationRepository;
 	private final UserRepository userRepository;
 
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
 	 *
-	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param registrationCodeService {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
-			RegistrationCodeService service,
+			RegistrationCodeService registrationCodeService,
+			StatisticsService statisticsService,
 			RegistrationCodeRepository repository,
 			UserRepository userRepository
 	) {
-		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
+		if(registrationCodeService == null) throw new NullPointerException("Failed to create AdminController. registrationCodeService must not be null");
+		if(statisticsService == null) throw new NullPointerException("Failed to create AdminController. statisticsService must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
 		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
 
-		this.registrationCodeService = service;
+		this.registrationCodeService = registrationCodeService;
+		this.statisticsService = statisticsService;
 		this.registrationRepository = repository;
 		this.userRepository = userRepository;
 	}
@@ -107,7 +112,14 @@ public class AdminController {
 	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping("/statistics")
-	public String showStatistics(Model model) {
+	public String showStatistics(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+		Model model
+	) {
+		if (date == null) {
+			return "redirect:/admin/statistics?date=" + LocalDate.now();
+		}
+
 		model.addAttribute("view", "statistics");
 
 		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
@@ -115,6 +127,9 @@ public class AdminController {
 
 		var customers = userRepository.findAll();
 		model.addAttribute("customers", customers);
+
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
 
 		return "admin";
 	}

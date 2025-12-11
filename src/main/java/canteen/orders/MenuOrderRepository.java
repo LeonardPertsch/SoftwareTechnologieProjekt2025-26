@@ -38,4 +38,6 @@ public interface MenuOrderRepository extends CrudRepository<MenuOrder, Order.Ord
 	Streamable<MenuOrder> findByServeDate(LocalDate serveDate);
 
 	Streamable<MenuOrder> findByUserAccountIdentifier(UserAccount.UserAccountIdentifier identifier);
+
+	Streamable<MenuOrder> findByServeDateBetween(LocalDate start, LocalDate end);
 }

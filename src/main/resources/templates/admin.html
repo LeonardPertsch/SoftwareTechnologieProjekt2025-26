@@ -423,28 +423,14 @@
                 <table class="customer-table">
                     <thead>
                     <tr>
-                        <th th:text="#{admin.userview.table.name}">Name</th>
-                        <th th:text="#{admin.userview.table.email}">E-Mail</th>
-                        <th th:text="#{admin.userview.table.cardID}">Card ID</th>
-                        <th th:text="#{admin.userview.table.role}">Role</th>
+                        <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                        <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amound Ordered</th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="c : ${customers}"
-                        th:with="roleName=${c.userAccount.roles.iterator().next().name}">
-                        <td th:text="${c.name}">Max Mustermann</td>
-                        <td th:text="${c.userAccount.username}">loginname</td>
-                        <td th:text="${c.cardID}">0123456789</td>
-                        <td th:text="${roleName}"
-                            th:classappend="${{
-                                'ADMIN': 'admin-role',
-                                'KITCHEN_STAFF': 'kitchen-role',
-                                'USER': 'user-role',
-                                'STUDENT': 'user-role',
-                                'EMPLOYEE': 'user-role',
-                                'EXTERNAL': 'user-role'
-                            }[roleName.toString()]}">
-                        </td>
+                    <tr th:each="entry : ${dishcountsperweek}">
+                        <td th:text="${entry.key.name}"></td>
+                        <td th:text="${entry.value}"></td>
                     </tr>
                     </tbody>
                 </table>
