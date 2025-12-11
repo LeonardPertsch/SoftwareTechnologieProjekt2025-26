@@ -456,7 +456,8 @@
             </div>
 
             <div class="revenue-export-group">
-                <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>
+                <a th:href="@{/admin/statistics/export-dish-counts(date=${selectedDate})}"
+                        th:text="#{admin.statisticsview.export}" class="ui user btn">Export</a>
             </div>
         </div>
 
