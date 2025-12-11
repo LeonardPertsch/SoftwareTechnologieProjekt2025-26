@@ -3,6 +3,7 @@ package canteen.menu;
 import canteen.time.Day;
 import canteen.time.Week;
 import jakarta.transaction.Transactional;
+import org.salespointframework.catalog.Product;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,7 @@ import org.springframework.util.Assert;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Optional;
 
 /**
  * Manages the menu's {@link MenuEntry} and {@link Dish} objects providing functionality to add, save and delete them as well as retrieve them from their repositories.
@@ -175,6 +177,10 @@ public class MenuManagement {
 	 */
 	public Streamable<Dish> findDishByName(String name, Sort sort){
 		return dishRepository.findByName(name);
+	}
+
+	public Optional<Dish> findDishById(Product.ProductIdentifier id){
+		return dishRepository.findById(id);
 	}
 
 	/**

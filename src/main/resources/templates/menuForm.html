@@ -37,6 +37,7 @@
 </style>
     <head>
         <meta charset="utf-8">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
         <link rel="stylesheet" th:href="@{/css/style.css}">
         <title th:text="${editing} ? #{menu.form.edit} : #{menu.form.title}">Create dish</title>
     </head>
@@ -75,7 +76,7 @@
         </div>
     </div>
 
-    <h1 th:text="#{menu.form.title}">Create dish</h1>
+    <h1 th:text="${editing} ? #{menu.form.edit} : #{menu.form.create}">Create entry</h1>
 
     <div class="horizontal-items">
         <div class="card equal-length">
@@ -226,14 +227,38 @@
             </section>
         </div>
 
-        <div class="card equal-length">
+        <div class="card equal-length hide-overflow">
             <h2 th:text="#{menu.form.dishes}">Dishes</h2>
-            <div th:each="dish : ${dishes}">
-                <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{${request.getRequestURI()} + '/set_dish/' + ${dish.getId()}}">
-                    <button class="button" name="action" value="to_new" type="submit">
-                        <span th:text="${dish.getName()}"></span>
-                    </button>
-                </form>
+            <form class="ui form" role="form" method="post" th:object="${dishSearch}" th:action="@{${request.getRequestURI()} + '/search_dish'}">
+                <input type="text" th:field="*{query}" th:errorclass="invalid-field"/>
+                <button type="submit" name="action" value="search" class="ui button btn-yellow">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button type="submit" name="action" value="clear" class="ui button btn-red">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </form>
+            <div class="scroll-list">
+                <div th:each="dish : ${dishes}">
+                    <div class="dish-card">
+                        <div class="dish-select">
+                            <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{${request.getRequestURI()} + '/set_dish/' + ${dish.getId()}}">
+                                    <button class="button btn-green" type="submit">
+                                        <i class="fa-solid fa-caret-left"></i>
+                                    </button>
+                            </form>
+                        </div>
+                        <div class="dish-content">
+                            <div class="dish-name left top" th:text="${dish.getName()}"></div>
+                            <div class="dish-sel-desc left" th:text="${dish.getDescription()}"></div>
+                            <div class="dish-price right top" th:text="${dish.getPriceString()}"></div>
+                            <div class="dish-foot horiz-center top">
+                                <i th:if="${dish.isVegetarian()}" class="fa-solid fa-leaf"></i>
+                                <i th:if="${dish.isVegan()}" class="fa-solid fa-leaf"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
