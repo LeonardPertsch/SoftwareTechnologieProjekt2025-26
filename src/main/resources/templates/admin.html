@@ -477,27 +477,70 @@
 
             <script th:inline="javascript">
                 const cumulativeUserData = [[${cumulativeUserCount}]];
+                const studentData = [[${studentCount}]];
+                const employeeData = [[${employeeCount}]];
+                const externalData = [[${externalCount}]];
+
                 const userLabels = Object.keys(cumulativeUserData);
                 const userCounts = Object.values(cumulativeUserData);
+                const studentCounts = Object.values(studentData);
+                const employeeCounts = Object.values(employeeData);
+                const externalCounts = Object.values(externalData);
 
                 new Chart(document.getElementById('userStatsChart'), {
                     type: 'line',
                     data: {
                         labels: userLabels,
-                        datasets: [{
-                            label: 'Total Users',
-                            data: userCounts,
-                            borderColor: '#005aff',
-                            backgroundColor: 'rgba(100, 149, 237, 0.1)',
-                            fill: true,
-                            tension: 0.4,
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            borderWidth: 2
-                        }]
+                        datasets: [
+                            {
+                                label: 'Total Users',
+                                data: userCounts,
+                                borderColor: '#005aff',
+                                backgroundColor: 'rgba(94,129,249,0.07)',
+                                fill: true,
+                                pointRadius: 4,
+                                pointHoverRadius: 6,
+                                borderWidth: 3
+                            },
+                            {
+                                label: 'Students',
+                                data: studentCounts,
+                                borderColor: '#28a745',
+                                backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                                fill: true,
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Employees',
+                                data: employeeCounts,
+                                borderColor: '#ff6b6b',
+                                backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                                fill: true,
+
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'External',
+                                data: externalCounts,
+                                borderColor: '#ffa500',
+                                backgroundColor: 'rgba(255, 165, 0, 0.1)',
+                                fill: true ,
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            }
+                        ]
                     },
                     options: {
                         responsive: true,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
                         scales: {
                             y: {
                                 beginAtZero: true,
@@ -514,7 +557,7 @@
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
-                                        return 'Total Users: ' + context.parsed.y;
+                                        return context.dataset.label + ': ' + context.parsed.y;
                                     }
                                 }
                             }
@@ -522,6 +565,7 @@
                     }
                 });
             </script>
+
 
             <div class="revenue-export-group" style="margin-top: 20px;">
                 <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>

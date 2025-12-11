@@ -160,6 +160,16 @@ public class AdminController {
 		Map<LocalDate, Long> cumulativeUserCount = statisticsService.getCumulativeUserCount(start, end);
 		model.addAttribute("cumulativeUserCount", cumulativeUserCount);
 
+		// User Statistics by Role
+		Map<LocalDate, Long> studentCount = statisticsService.getCumulativeUserCountByRole(start, end, "STUDENT");
+		model.addAttribute("studentCount", studentCount);
+
+		Map<LocalDate, Long> employeeCount = statisticsService.getCumulativeUserCountByRole(start, end, "EMPLOYEE");
+		model.addAttribute("employeeCount", employeeCount);
+
+		Map<LocalDate, Long> externalCount = statisticsService.getCumulativeUserCountByRole(start, end, "EXTERNAL");
+		model.addAttribute("externalCount", externalCount);
+
 		return "admin";
 	}
 

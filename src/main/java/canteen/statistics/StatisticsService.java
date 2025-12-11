@@ -99,4 +99,29 @@ public class StatisticsService {
 
 		return result;
 	}
+	/**
+	 * Gets the cumulative user count per day filtered by role.
+	 *
+	 * @param start Start date
+	 * @param end End date
+	 * @param roleName Role name to filter by (e.g., "STUDENT", "EMPLOYEE", "EXTERNAL")
+	 * @return Map of dates to cumulative user count for that role
+	 */
+	public Map<LocalDate, Long> getCumulativeUserCountByRole(LocalDate start, LocalDate end, String roleName) {
+		List<User> allUsers = userRepository.findAll().toList();
+		Map<LocalDate, Long> result = new LinkedHashMap<>();
+
+		for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
+			LocalDate currentDate = date;
+			long count = allUsers.stream()
+				.filter(user -> user.getRegistrationDate() != null &&
+					!user.getRegistrationDate().isAfter(currentDate) &&
+					user.getUserAccount().getRoles().stream()
+						.anyMatch(role -> role.getName().equals(roleName)))
+				.count();
+			result.put(date, count);
+		}
+
+		return result;
+	}
 }
