@@ -427,40 +427,6 @@
             </script>
         </div>
 
-        <div id="numordersweek-card" class="card card-wide">
-            <div class="numordersweek-section">
-                <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.numordersweek.title}">Number of Orders per Week</h2>
-                <div class="numordersweek-nav-group">
-                    <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})} + '#numordersweek-card'"> < </a>
-
-                    <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})} + '#numordersweek-card'"> > </a>
-                </div>
-            </div>
-            <div class="customer-table-wrapper">
-                <table class="customer-table">
-                    <thead>
-                    <tr>
-                        <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
-                        <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="entry : ${dishcountsperweek}">
-                        <td th:text="${entry.key.name}"></td>
-                        <td th:text="${entry.value}"></td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="revenue-export-group">
-                <a th:href="@{/admin/statistics/export-dish-counts(date=${selectedDate})}"
-                        th:text="#{admin.statisticsview.export}" class="ui user btn">Export</a>
-            </div>
-        </div>
-
         <!-- User Growth Statistics -->
         <div id="userstats-card" class="card card-wide">
             <div class="numordersweek-section">
@@ -645,6 +611,26 @@
                         </thead>
                         <tbody>
                         <tr th:each="entry : ${externaldishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card card-wide">
+                <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.total}">Total</h4>
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${dishcountsperweek}">
                             <td th:text="${entry.key.name}"></td>
                             <td th:text="${entry.value}"></td>
                         </tr>
