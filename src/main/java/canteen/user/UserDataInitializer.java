@@ -38,7 +38,7 @@ public class UserDataInitializer implements DataInitializer {
 		).forEach(userManagement::createUser);
 
 		userManagement.createAdmin(
-				new RegistrationForm("9876543210", "Admin User", "admin@weissbachkueche.de", password)
+				new RegistrationForm("0000000000", "Admin User", "admin@weissbachkueche.de", password)
 		);
 		userManagement.createStaff(
 			new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@weissbachkueche.de", password)
