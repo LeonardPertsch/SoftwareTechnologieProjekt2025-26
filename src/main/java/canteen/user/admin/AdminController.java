@@ -211,6 +211,45 @@ public class AdminController {
 			.body(resource);
 	}
 
+	@GetMapping("/statistics/export-dish-counts-by-category")
+	public ResponseEntity<Resource> exportDishCountsByCategory(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+	) {
+		if (date == null) {
+			date = LocalDate.now();
+		}
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "STUDENT");
+		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EMPLOYEE");
+		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EXTERNAL");
+
+		StringBuilder csvBuilder = new StringBuilder();
+		csvBuilder.append("Dish,Student Count,Employee Count,External Count,Total Count\n");
+		for (Map.Entry<Dish, Long> entry : dishCountsPerWeek.entrySet()) {
+			String dishName = entry.getKey().getName();
+			Long countStudent = studentDishCountsPerWeek.get(entry.getKey());
+			Long countEmployee = employeeDishCountsPerWeek.get(entry.getKey());
+			Long countExternal = externalDishCountsPerWeek.get(entry.getKey());
+			Long countTotal = entry.getValue();
+
+			csvBuilder
+				.append("\"").append(dishName).append("\",")
+				.append(countStudent).append(",")
+				.append(countEmployee).append(",")
+				.append(countExternal).append(",")
+				.append(countTotal)
+				.append("\n");
+		}
+
+		// Convert to resource
+		ByteArrayResource resource = new ByteArrayResource(csvBuilder.toString().getBytes());
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=export_dish_counts_by_category.csv")
+			.contentType(MediaType.TEXT_PLAIN)
+			.body(resource);
+	}
+
 	/**
 	 * Redirects to the registration letter form and generates a new code.
 	 * This replaces the old "Create Code" button functionality.
