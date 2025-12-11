@@ -51,14 +51,36 @@ public class UserController {
 			return "register";
 		}
 
+		// Check if registration code exists
 		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
 			result.rejectValue("cardID", "register.invalid.cardID");
 			return "register";
 		}
 
+		// Get the registration code
+		var registrationCodeOptional = registrationCodeRepository.findByCode(form.getCardID());
+		if(registrationCodeOptional.isEmpty()) {
+			result.rejectValue("cardID", "register.invalid.cardID");
+			return "register";
+		}
+		var registrationCode = registrationCodeOptional.get();
+
+		// Compare passwords directly (no hashing)
+		String enteredPassword = form.getCardPassword();
+		String storedPassword = registrationCode.getPassword();
+
+		if(enteredPassword == null || !enteredPassword.equals(storedPassword)) {
+			result.rejectValue("cardPassword", "register.invalid.password");
+			return "register";
+		}
+
+		// Create the user
 		userManagement.createUser(form);
 
-		// automatic login after registration
+		// Delete the registration code after successful use
+		registrationCodeRepository.deleteByCode(form.getCardID());
+
+		// Automatic login after registration
 		try{
 			request.login(form.getEmail(), form.getPassword());
 			return "redirect:/";

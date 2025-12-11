@@ -28,10 +28,10 @@ public class RegistrationCodeDataInitializer implements DataInitializer {
 		String dummyUserCode = "0123456789";
 
 		if (!registrationCodeRepository.existsByCode(testCodeForRegistration)) {
-			registrationCodeRepository.save(new RegistrationCode(testCodeForRegistration));
+			registrationCodeRepository.save(new RegistrationCode(testCodeForRegistration, "aaaaaa"));
 		}
 		if (!registrationCodeRepository.existsByCode(dummyUserCode)) {
-			registrationCodeRepository.save(new RegistrationCode(dummyUserCode));
+			registrationCodeRepository.save(new RegistrationCode(dummyUserCode, "bbbbbb"));
 		}
 	}
 }

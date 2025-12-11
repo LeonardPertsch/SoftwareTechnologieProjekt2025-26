@@ -1,5 +1,6 @@
 package canteen.user;
 
+import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.context.annotation.ComponentScan;
+
+import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -47,13 +50,25 @@ public class UserControllerTest {
 
 	@Test
 	void postRegistrationCreatesUserAndRedirects ()  throws Exception {
-		when(registrationCodeRepository.existsByCode(anyString())).thenReturn(true);
 		// GIVEN
+		String cardID = "1234567890";
+		String cardPassword = "aaaaaa";
+
+		// Create a mock RegistrationCode with the correct password
+		RegistrationCode mockRegistrationCode = new RegistrationCode(cardID, cardPassword);
+
+		// Mock the repository to return the registration code
+		when(registrationCodeRepository.existsByCode(cardID)).thenReturn(true);
+		when(registrationCodeRepository.findByCode(cardID)).thenReturn(Optional.of(mockRegistrationCode));
+
 		var form = new RegistrationForm();
 		form.setName("TestName");
 		form.setEmail("Test@test.de");
 		form.setPassword("TestPassword");
 		form.setPasswordCheck("TestPassword");
+		form.setCardID(cardID);
+		form.setCardPassword(cardPassword);
+
 		when(userManagement.createUser(any(RegistrationForm.class))).thenReturn(null);
 
 		// WHEN + THEN
@@ -63,12 +78,16 @@ public class UserControllerTest {
 					.param("email", form.getEmail())
 					.param("password", form.getPassword())
 					.param("passwordCheck", form.getPasswordCheck())
-					.param("cardID", "1234567890")
+					.param("cardID", form.getCardID())
+					.param("cardPassword", form.getCardPassword())
 			)
-			.andExpect(status().isOk())
-			.andExpect(view().name("register"));
+			.andExpect(status().is3xxRedirection())
+			.andExpect(redirectedUrl("/"));
 
+		// Verify user was created
 		verify(userManagement, times(1)).createUser(any(RegistrationForm.class));
 
+		// Verify registration code was deleted after successful use
+		verify(registrationCodeRepository, times(1)).deleteByCode(cardID);
 	}
 }

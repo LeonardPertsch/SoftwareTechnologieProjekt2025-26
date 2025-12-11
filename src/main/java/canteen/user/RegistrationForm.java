@@ -16,6 +16,9 @@ public class RegistrationForm {
 	@NotEmpty
 	private String password, passwordCheck;
 
+
+	@NotEmpty
+	private String cardPassword;
 	public RegistrationForm() {
 
 	}
@@ -92,4 +95,12 @@ public class RegistrationForm {
 
 	public String getPassword() { return password; }
 	public void setPassword(String password) { this.password = password; }
+
+	public String getCardPassword() {
+		return cardPassword;
+	}
+
+	public void setCardPassword(String cardPassword) {
+		this.cardPassword = cardPassword;
+	}
 }

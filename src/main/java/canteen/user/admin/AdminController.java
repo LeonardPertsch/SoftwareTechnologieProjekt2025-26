@@ -119,16 +119,19 @@ public class AdminController {
 	 */
 	@GetMapping("/registration-letter")
 	public String letterForm(Model model){
-		// Generate a new registration code
+		// Generate a new registration code (with password)
 		RegistrationCode generatedCode = registrationCodeService.generateRegistrationCode();
 
-		// Create form with pre-filled code
+		// Create form with pre-filled code AND password from the generated code
 		LetterForm letterForm = new LetterForm();
 		letterForm.setCardID(generatedCode.getCode());
+		letterForm.setPassword(generatedCode.getPassword());
 
 		model.addAttribute("letterForm", letterForm);
 		return "registration-letter";
 	}
+
+
 
 	/**
 	 * Generates and downloads a registration letter PDF with the provided form data.
