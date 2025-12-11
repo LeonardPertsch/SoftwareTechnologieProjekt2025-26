@@ -163,6 +163,34 @@ public class AdminController {
 		return "admin";
 	}
 
+	@GetMapping("/statistics/export-dish-counts")
+	public ResponseEntity<Resource> exportDishCounts(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+	) {
+		if (date == null) {
+			date = LocalDate.now();
+		}
+
+		// Get the dish counts for the week
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+
+		// Build CSV content
+		StringBuilder csvBuilder = new StringBuilder();
+		csvBuilder.append("Dish,Count\n"); // header
+		for (Map.Entry<Dish, Long> entry : dishCountsPerWeek.entrySet()) {
+			String dishName = entry.getKey().getName();
+			Long count = entry.getValue();
+			csvBuilder.append("\"").append(dishName).append("\",").append(count).append("\n");
+		}
+
+		// Convert to resource
+		ByteArrayResource resource = new ByteArrayResource(csvBuilder.toString().getBytes());
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=dish_counts_week.csv")
+			.contentType(MediaType.TEXT_PLAIN)
+			.body(resource);
+	}
 
 	/**
 	 * Redirects to the registration letter form and generates a new code.
