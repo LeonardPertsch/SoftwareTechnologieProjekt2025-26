@@ -373,8 +373,12 @@
                        th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
                 </div>
                 <div class="revenue-center-group">
-                    <button th:text="#{admin.statisticsview.revenue.month}" class="ui user btn" type="submit">Month</button>
-                    <button th:text="#{admin.statisticsview.revenue.week}" class="ui user btn" type="submit">Week</button>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')}"
+                       th:classappend="${mode == 'month'} ? 'active' : ''"
+                       class="ui user btn">Month</a>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')}"
+                       th:classappend="${mode == 'week'} ? 'active' : ''"
+                       class="ui user btn">Week</a>
                 </div>
                 <div class="revenue-export-group">
                     <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>
@@ -382,36 +386,33 @@
 
             </div>
 
-            <div class="customer-table-wrapper">
-                <table class="customer-table">
-                    <thead>
-                    <tr>
-                        <th th:text="#{admin.userview.table.name}">Name</th>
-                        <th th:text="#{admin.userview.table.email}">E-Mail</th>
-                        <th th:text="#{admin.userview.table.cardID}">Card ID</th>
-                        <th th:text="#{admin.userview.table.role}">Role</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="c : ${customers}"
-                        th:with="roleName=${c.userAccount.roles.iterator().next().name}">
-                        <td th:text="${c.name}">Max Mustermann</td>
-                        <td th:text="${c.userAccount.username}">loginname</td>
-                        <td th:text="${c.cardID}">0123456789</td>
-                        <td th:text="${roleName}"
-                            th:classappend="${{
-                                'ADMIN': 'admin-role',
-                                'KITCHEN_STAFF': 'kitchen-role',
-                                'USER': 'user-role',
-                                'STUDENT': 'user-role',
-                                'EMPLOYEE': 'user-role',
-                                'EXTERNAL': 'user-role'
-                            }[roleName.toString()]}">
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+            <canvas id="revenueChart"></canvas>
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script th:inline="javascript">
+                const revenueData = [[${revenuePerDay}]];
+                const labels = Object.keys(revenueData);
+                const data = Object.values(revenueData);
+
+                new Chart(document.getElementById('revenueChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Revenue (€)',
+                            data: data,
+                            backgroundColor: '#6495ED'
+
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            </script>
         </div>
 
         <div id="numordersweek-card" class="card card-wide">

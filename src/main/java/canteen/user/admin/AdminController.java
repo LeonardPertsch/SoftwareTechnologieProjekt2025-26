@@ -114,14 +114,15 @@ public class AdminController {
 	@GetMapping("/statistics")
 	public String showStatistics(
 		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+		@RequestParam(value = "mode", required = false, defaultValue = "week") String mode,
 		Model model
 	) {
 		if (date == null) {
-			return "redirect:/admin/statistics?date=" + LocalDate.now();
+			return "redirect:/admin/statistics?date=" + LocalDate.now() + "&mode=" + mode;
 		}
 
 		model.addAttribute("selectedDate", date);
-
+		model.addAttribute("mode", mode);
 		model.addAttribute("view", "statistics");
 
 		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
@@ -130,8 +131,23 @@ public class AdminController {
 		var customers = userRepository.findAll();
 		model.addAttribute("customers", customers);
 
+
 		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
 		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
+
+		// Revenue per day
+		LocalDate start, end;
+		if ("month".equals(mode)) {
+			start = date.withDayOfMonth(1);
+			end = date.withDayOfMonth(date.lengthOfMonth());
+		} else {
+			// Default: week mode
+			start = date.with(java.time.DayOfWeek.MONDAY);
+			end = date.with(java.time.DayOfWeek.SUNDAY);
+		}
+
+		Map<LocalDate, Double> revenuePerDay = statisticsService.getRevenuePerDay(start, end);
+		model.addAttribute("revenuePerDay", revenuePerDay);
 
 		return "admin";
 	}
