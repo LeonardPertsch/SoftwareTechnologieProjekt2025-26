@@ -366,8 +366,11 @@
             <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.revenue.title}">Revenue</h2>
             <div class="revenue-section">
                 <div class="revenue-nav-group">
-                    <button class="ui user btn" type="submit"> < </button>
-                    <button class="ui user btn" type="submit"> > </button>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
+
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
                 </div>
                 <div class="revenue-center-group">
                     <button th:text="#{admin.statisticsview.revenue.month}" class="ui user btn" type="submit">Month</button>
@@ -411,12 +414,15 @@
             </div>
         </div>
 
-        <div class="card card-wide">
+        <div id="numordersweek-card" class="card card-wide">
             <div class="numordersweek-section">
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.numordersweek.title}">Number of Orders per Week</h2>
                 <div class="numordersweek-nav-group">
-                    <button class="ui user btn" type="submit"> < </button>
-                    <button class="ui user btn" type="submit"> > </button>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})} + '#numordersweek-card'"> < </a>
+
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})} + '#numordersweek-card'"> > </a>
                 </div>
             </div>
             <div class="customer-table-wrapper">

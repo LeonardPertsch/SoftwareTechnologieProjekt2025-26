@@ -120,6 +120,8 @@ public class AdminController {
 			return "redirect:/admin/statistics?date=" + LocalDate.now();
 		}
 
+		model.addAttribute("selectedDate", date);
+
 		model.addAttribute("view", "statistics");
 
 		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
