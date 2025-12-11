@@ -375,13 +375,18 @@
                 <div class="revenue-center-group">
                     <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')}"
                        th:classappend="${mode == 'month'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.month}"
                        class="ui user btn">Month</a>
                     <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')}"
                        th:classappend="${mode == 'week'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.week}"
                        class="ui user btn">Week</a>
                 </div>
                 <div class="revenue-export-group">
-                    <button th:text="#{admin.statisticsview.export}" class="ui user btn" type="submit">Export</button>
+                    <button
+                            th:text="#{admin.statisticsview.export}"
+                            id="button-download-revenue-chart"
+                            class="ui user btn">Export</button>
                 </div>
 
             </div>
@@ -394,7 +399,7 @@
                 const labels = Object.keys(revenueData);
                 const data = Object.values(revenueData);
 
-                new Chart(document.getElementById('revenueChart'), {
+                const revenueChart = new Chart(document.getElementById('revenueChart'), {
                     type: 'bar',
                     data: {
                         labels: labels,
@@ -412,6 +417,13 @@
                         }
                     }
                 });
+
+                document.getElementById('button-download-revenue-chart').onclick = function() {
+                    var a = document.createElement('a');
+                    a.href = revenueChart.toBase64Image();
+                    a.download = 'revenue_chart.png';
+                    a.click();
+                }
             </script>
         </div>
 
