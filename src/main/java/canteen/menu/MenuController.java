@@ -28,21 +28,17 @@ public class MenuController {
 
 	private final MenuOrderManagement menuOrderManagement;
 
-	private final TimeManagement timeManagement;
-
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, TimeManagement timeManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
-		if(timeManagement == null) throw new NullPointerException("Failed to create MenuController. timeManagement must not be null");
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
-		this.timeManagement = timeManagement;
 	}
 
 	@ModelAttribute("week")
@@ -143,7 +139,7 @@ public class MenuController {
 		}
 
 		model.addAttribute("week", currentWeek);
-		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(timeManagement.getBusinessTime().getTime())));
+		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
 		model.addAttribute("menu", menu);
 		model.addAttribute("editing", menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
 		model.addAttribute("canOrder", currentWeek.getDate().isAfter(LocalDate.now().plusWeeks(2)));
@@ -210,8 +206,6 @@ public class MenuController {
 		BindingResult bindingResult,
 		@RequestParam(value="action") String action
 	){
-		System.out.println(menuForm.getPrice());
-		System.out.println(menuForm.getPriceAsMoney());
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dayIndex, model, menuForm);

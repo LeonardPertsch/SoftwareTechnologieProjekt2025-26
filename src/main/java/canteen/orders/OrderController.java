@@ -20,12 +20,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
-	private final TimeManagement timeManagement;
 	private final UserManagement userManagement;
 
-	OrderController(MenuOrderManagement orderManagement, TimeManagement timeManagement, UserManagement userManagement) {
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
 		this.orderManagement = orderManagement;
-		this.timeManagement = timeManagement;
 		this.userManagement = userManagement;
 	}
 
@@ -58,7 +56,7 @@ public class OrderController {
 		userAccount.ifPresent(account -> {
 			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
-				if(timeManagement.inOrderDeadline(entry.getDate())) {
+				if(TimeManagement.inOrderDeadline(entry.getDate())) {
 					orderManagement.save(menuOrder);
 				}
 			}catch(IllegalArgumentException ignored){}
@@ -77,7 +75,7 @@ public class OrderController {
 	@PostMapping("/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(timeManagement.inOrderDeadline(entry.getDate())) {
+			if(TimeManagement.inOrderDeadline(entry.getDate())) {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
@@ -103,7 +101,7 @@ public class OrderController {
 		userAccount.ifPresent(account -> {
 			var user = userManagement.findUser(account).orElseThrow();
 
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 				orderManagement.createRequest(user, entry);
 			}
 		});
@@ -121,7 +119,7 @@ public class OrderController {
 	@PostMapping("/order/cancel/request/{entry}")
 	public String requestCancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 
 				var user = userManagement.findUser(account).orElseThrow();
 

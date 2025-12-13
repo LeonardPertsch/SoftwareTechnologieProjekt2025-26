@@ -164,6 +164,10 @@ public class MenuManagement {
 		return menuStatuses.getOrDefault(week, MenuStatus.EMPTY);
 	}
 
+	public HashMap<Week, MenuStatus> getMenuStatuses() {
+		return menuStatuses;
+	}
+
 	/**
 	 * Adds a new {@link Dish} to the {@link DishCatalog} or replaces an existing one with the same identifier.
 	 *

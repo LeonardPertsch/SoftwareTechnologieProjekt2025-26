@@ -12,13 +12,13 @@ import java.time.temporal.WeekFields;
 @Service
 public class TimeManagement {
 
-	BusinessTime businessTime;
+	private static BusinessTime businessTime;
 
 	public TimeManagement(BusinessTime businessTime) {
-		this.businessTime = businessTime;
+		TimeManagement.businessTime = businessTime;
 	}
 
-	public boolean inOrderDeadline(LocalDate date) {
+	public static boolean inOrderDeadline(LocalDate date) {
 		LocalDate currentWeek = weekStart(LocalDate.from(businessTime.getTime()));
 
 		return weekStart(date).isAfter(currentWeek.plusWeeks(2));
@@ -49,7 +49,7 @@ public class TimeManagement {
 		return date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}
 
-	public BusinessTime getBusinessTime() {
+	public static BusinessTime getBusinessTime() {
 		return businessTime;
 	}
 

@@ -60,45 +60,59 @@
     </div>
 </div>
 
-<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)}, ${today})}"></p>
-<div style="display: flex; justify-content:flex-start;">
-    <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
-        <button type="submit" class="ui button">
-            <i class="fa-solid fa-caret-left"></i>
-        </button>
-    </form>
-    <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
-        <button type="submit" class="ui button">
-            <i class="fa-solid fa-caret-right"></i>
-        </button>
-    </form>
-    <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
-        <button type="submit" class="ui button btn-green">
-            <i class="fa-solid fa-plus"></i>
-        </button>
-    </form>
-    <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
-        <button type="submit" class="ui button btn-green">
-            <i class="fa-solid fa-check"></i>
-        </button>
-    </form>
-    <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
-        <button type="submit" class="ui button btn-yellow">
-            <i class="fa-solid fa-pencil"></i>
-        </button>
-    </form>
 
-    <form th:if="${!isSubscribed}" class="ui form" method="post" th:action="@{/subscribe}">
-        <button type="submit" class="ui button btn-green">
-            <i class="fa-solid fa-check"></i>
-        </button>
-    </form>
+<div style="display: flex;">
+    <div style="width: 20%; display: flex;">
+        <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+            <button type="submit" class="ui button">
+                <i class="fa-solid fa-caret-left"></i>
+            </button>
+        </form>
+        <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_next(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+            <button type="submit" class="ui button">
+                <i class="fa-solid fa-caret-right"></i>
+            </button>
+        </form>
+        <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
+            <button type="submit" class="ui button btn-green">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </form>
+        <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
+            <button type="submit" class="ui button btn-green">
+                <i class="fa-solid fa-check"></i>
+            </button>
+        </form>
+        <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+            <button type="submit" class="ui button btn-yellow">
+                <i class="fa-solid fa-pencil"></i>
+            </button>
+        </form>
+    </div>
 
-    <form th:if="${isSubscribed}" class="ui form" method="post" th:action="@{/unsubscribe}">
-        <button type="submit" class="ui button btn-red">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </form>
+    <div style="width: 60%; display: flex; justify-content: center">
+        <p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)}, ${today})}"></p>
+    </div>
+
+    <div style="width: 20%; display: flex;">
+        <div style="display: flex; align-items: center; justify-content: center">
+            <h3 th:text="#{menu.subscription}">subscription</h3>
+        </div>
+
+        <form th:if="${!isSubscribed}" class="ui form" style="margin-left: auto; width: 50%;" method="post" th:action="@{/subscribe}">
+            <button style="width: calc(100% - 0.5vmax);" type="submit" class="ui button btn-green">
+                <span th:text="#{menu.activate}">activate</span>
+                <i style="margin-left: 0.25vmax;" class="fa-solid fa-check"></i>
+            </button>
+        </form>
+
+        <form th:if="${isSubscribed}" class="ui form" style="margin-left: auto; width: 50%;" method="post" th:action="@{/unsubscribe}">
+            <button style="width: calc(100% - 0.5vmax);" type="submit" class="ui button btn-red">
+                <span th:text="#{menu.deactivate}">deactivate</span>
+                <i style="margin-left: 0.25vmax;" class="fa-solid fa-xmark"></i>
+            </button>
+        </form>
+    </div>
 </div>
 <table class="ui celled table">
     <thead>

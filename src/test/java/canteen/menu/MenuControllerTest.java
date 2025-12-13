@@ -20,9 +20,8 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
-	TimeManagement timeManagement = mock(TimeManagement.class);
 
-	MenuController controller = new MenuController(menuManagement, orderManagement, timeManagement);
+	MenuController controller = new MenuController(menuManagement, orderManagement);
 
 	@Test
 	void getMenuRedirectsToCurrentWeek() {

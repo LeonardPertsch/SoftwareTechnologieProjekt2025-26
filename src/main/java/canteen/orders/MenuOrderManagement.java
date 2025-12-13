@@ -4,11 +4,13 @@ import canteen.menu.MenuManagement;
 import canteen.time.Day;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
+import canteen.time.TimeManagement;
+import canteen.time.Week;
 import canteen.user.User;
+import canteen.user.UserManagement;
 import org.salespointframework.order.OrderManagement;
-import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
-import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier; // Import korrigiert
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static canteen.orders.OrderRequest.RequestStatus.APPROVED;
@@ -31,14 +35,16 @@ public class MenuOrderManagement {
 	private final OrderRequestRepository orderRequestRepository;
 	private final CancelOrderRequestRepository cancelOrderRequestRepository;
 	private final SubscriptionRepository subscriptionRepository;
+	private final UserManagement userManagement;
+	private final MenuManagement menuManagement;
 
 	public MenuOrderManagement(
 		MenuOrderRepository orderRepository,
 		OrderManagement<MenuOrder> orderManagement,
 		OrderRequestRepository orderRequestRepository,
 		CancelOrderRequestRepository cancelOrderRequestRepository,
-		SubscriptionRepository subscriptionRepository
-	) {
+		SubscriptionRepository subscriptionRepository,
+		UserManagement userManagement, MenuManagement menuManagement) {
 		Assert.notNull(orderRepository, "MenuOrderRepository must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(orderRequestRepository, "OrderRequestRepository must not be null!");
@@ -50,6 +56,8 @@ public class MenuOrderManagement {
 		this.orderRequestRepository = orderRequestRepository;
 		this.cancelOrderRequestRepository = cancelOrderRequestRepository;
 		this.subscriptionRepository = subscriptionRepository;
+		this.userManagement = userManagement;
+		this.menuManagement = menuManagement;
 	}
 
 	/**
@@ -85,15 +93,11 @@ public class MenuOrderManagement {
 	 */
 	@EventListener
 	void on(MenuManagement.MenuPostEvent event) {
-		for(Subscription subscription : subscriptionRepository.findAll()){
-			UserAccount account = subscription.getUserAccount();
+		if (TimeManagement.inOrderDeadline(event.getWeekStart())) {
+			for (Subscription subscription : subscriptionRepository.findAll()) {
+				UserAccount account = subscription.getUserAccount();
 
-			for(MenuEntry entry : event.getEntries()){
-				if(orderRepository.findByUserAccountIdentifier(account.getId()).filter(
-					order -> order.getServeDate().equals(entry.getDate())
-				).isEmpty()){
-					save(new MenuOrder(account, entry));
-				}
+				automaticOrder(new Week(event.getWeekStart()), account);
 			}
 		}
 	}
@@ -161,9 +165,10 @@ public class MenuOrderManagement {
 		Assert.notNull(dish, "Dish must not be null!");
 		Assert.notNull(serveDate, "ServeDate must not be null!");
 
-		return findBy(userIdentifier).filter(order -> {
-			return order.getDish().equals(dish) && order.getServeDate().equals(serveDate) && order.isOpen();
-		}).stream().findFirst().orElse(null);
+		return findBy(userIdentifier).filter(order ->
+				order.getDish().equals(dish) &&
+				order.getServeDate().equals(serveDate) && order.isOpen()
+		).stream().findFirst().orElse(null);
 	}
 
 	/**
@@ -172,7 +177,43 @@ public class MenuOrderManagement {
 	 * @param userAccount {@link UserAccount} for which the subscription should be enabled
 	 */
 	public void subscribe(UserAccount userAccount){
-		subscriptionRepository.save(new Subscription(userAccount));
+		if(userManagement.findUser(userAccount).isPresent()) {
+			subscriptionRepository.save(new Subscription(userAccount));
+
+			for(Week week : menuManagement.getMenuStatuses().keySet()){
+				if(menuManagement.getMenuStatuses().get(week).equals(MenuManagement.MenuStatus.POSTED)){
+					automaticOrder(week, userAccount);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Automatically orders the first entry for each day of the given {@link Week} for the given {@link User} if there is an entry and no order for that day.
+	 * Only works if the User has an active subscription.
+	 *
+	 * @param week {@link Week} for which the automatic orders should be created
+	 * @param account {@link UserAccount} for which the automatic orders should be created
+	 */
+	private void automaticOrder(Week week, UserAccount account){
+		if(subscriptionRepository.findByUserAccount(account).isEmpty()){
+			return;
+		}
+
+		for(int i = 0; i < 5; i++){
+			LocalDate date = week.getDate().plusDays(i);
+
+			if(!TimeManagement.inOrderDeadline(date)){
+				continue;
+			}
+
+			List<MenuEntry> entries = menuManagement.entryList(new Day(date));
+
+			if(!entries.isEmpty() && orderRepository.findByUserAccountIdentifier(account.getId()).stream().noneMatch(
+				order -> order.getServeDate().equals(date))){
+				save(new MenuOrder(account, entries.getFirst()));
+			}
+		}
 	}
 
 	/**
