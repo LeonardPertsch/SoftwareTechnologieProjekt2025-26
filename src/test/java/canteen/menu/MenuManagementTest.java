@@ -37,11 +37,39 @@ class MenuManagementTest {
 		MenuEntry entry = mock(MenuEntry.class);
 		Week week = new Week(LocalDate.now());
 		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(entry.getId())).thenReturn(true);
 
 		management.removeEntry(entry);
 
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.EDITING);
 		verify(entryRepo).delete(entry);
+	}
+
+	@Test
+	void removeEntryPublishesEvent() {
+		MenuEntry entry = mock(MenuEntry.class);
+		Week week = new Week(LocalDate.now());
+		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(entry.getId())).thenReturn(true);
+
+		management.removeEntry(entry);
+
+		verify(eventPublisher).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
+	}
+
+	@Test
+	void removeNonExistingEntryDoesntPublishEvent() {
+		MenuEntry entry = mock(MenuEntry.class);
+		Week week = new Week(LocalDate.now());
+		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(any())).thenReturn(false);
+
+		management.removeEntry(entry);
+
+		verify(eventPublisher, never()).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
 	}
 
 	@Test
@@ -66,6 +94,19 @@ class MenuManagementTest {
 		management.postMenu(week);
 
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.POSTED);
+	}
+
+	@Test
+	void postMenuPublishesEvent() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		management.postMenu(week);
+
+		verify(eventPublisher).publishEvent(any(MenuManagement.MenuPostEvent.class));
 	}
 
 	@Test

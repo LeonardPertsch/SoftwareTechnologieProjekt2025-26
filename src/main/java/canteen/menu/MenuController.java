@@ -9,12 +9,14 @@ import canteen.orders.MenuOrderManagement;
 import canteen.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -136,13 +138,16 @@ public class MenuController {
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
 			model.addAttribute("isSubscribed", menuOrderManagement.isSubscribed(userAccount.get()));
+		}else{
+			model.addAttribute("needsProfileCompletion", false);
+			model.addAttribute("isSubscribed", false);
 		}
 
 		model.addAttribute("week", currentWeek);
 		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
 		model.addAttribute("menu", menu);
 		model.addAttribute("editing", menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
-		model.addAttribute("canOrder", currentWeek.getDate().isAfter(LocalDate.now().plusWeeks(2)));
+		model.addAttribute("canOrder", TimeManagement.inOrderDeadline(currentWeek.getDate()));
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
 

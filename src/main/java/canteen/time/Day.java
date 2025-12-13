@@ -2,6 +2,7 @@ package canteen.time;
 
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
+import java.util.Objects;
 
 /**
  * Represents a date with the accuracy of days by storing the corresponding {@link Week} and the day of the week (starting at 1 (Monday) and going to 7(Sunday)).
@@ -76,5 +77,12 @@ public class Day {
 			.withYear(week.getYear())
 			.with(weekFields.weekOfYear(), week.getCalendarWeek())
 			.with(weekFields.dayOfWeek(), weekDay);
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+		Day day = (Day) o;
+		return weekDay == day.weekDay && week.equals(day.week);
 	}
 }

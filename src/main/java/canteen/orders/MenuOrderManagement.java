@@ -44,7 +44,8 @@ public class MenuOrderManagement {
 		OrderRequestRepository orderRequestRepository,
 		CancelOrderRequestRepository cancelOrderRequestRepository,
 		SubscriptionRepository subscriptionRepository,
-		UserManagement userManagement, MenuManagement menuManagement) {
+		UserManagement userManagement, MenuManagement menuManagement
+	) {
 		Assert.notNull(orderRepository, "MenuOrderRepository must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(orderRequestRepository, "OrderRequestRepository must not be null!");
@@ -102,8 +103,12 @@ public class MenuOrderManagement {
 		}
 	}
 
-	// --- Core CRUD Operations ---
-
+	/**
+	 * Saves a given {@link MenuOrder} in the repository
+	 *
+	 * @param order {@link MenuOrder} to be saved
+	 * @return the saved {@link MenuOrder}
+	 */
 	public MenuOrder save(MenuOrder order) {
 		Assert.notNull(order, "Order must not be null!");
 
@@ -128,6 +133,12 @@ public class MenuOrderManagement {
 		return orderRepository.save(order);
 	}
 
+	/**
+	 * Deletes a given {@link MenuOrder} from the repository
+	 *
+	 * @param order {@link MenuOrder} to be deleted
+	 * @return the deleted {@link MenuOrder}
+	 */
 	public MenuOrder delete(MenuOrder order) {
 		Assert.notNull(order, "Order must not be null!");
 
@@ -137,29 +148,70 @@ public class MenuOrderManagement {
 		return order;
 	}
 
-
+	/**
+	 * Returns a {@link Streamable} of all {@link MenuOrder} objects for the given {@link MenuOrder}
+	 *
+	 * @param entry {@link MenuEntry} for which all orders should be found
+	 * @return {@link Streamable} of all {@link MenuOrder} objects for the given {@link MenuOrder}
+	 */
 	public Streamable<MenuOrder> findBy(MenuEntry entry){
 		Assert.notNull(entry, "MenuEntry must not be null!");
 		return orderRepository.findByServeDate(entry.getDate()).filter(menuOrder -> menuOrder.getDish().equals(entry.getDish()));
 	}
 
+	/**
+	 * Returns a {@link Streamable} of all {@link MenuOrder} objects for the given {@link UserAccountIdentifier}
+	 *
+	 * @param accountIdentifier {@link UserAccountIdentifier} of the user for which all orders should be found
+	 * @return {@link Streamable} of all {@link MenuOrder} objects for the given {@link UserAccountIdentifier}
+	 */
 	public Streamable<MenuOrder> findBy(UserAccountIdentifier accountIdentifier) {
 		Assert.notNull(accountIdentifier, "UserAccountIdentifier must not be null!");
 		return orderRepository.findByUserAccountIdentifier(accountIdentifier);
 	}
 
+	/**
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and returns true if this is the case
+	 *
+	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
+	 * @param menuEntry {@link MenuEntry} that is checked for
+	 * @return true if an order from the user for the entry exists. Else returns false
+	 */
 	public boolean hasOrdered(UserAccountIdentifier userIdentifier, MenuEntry menuEntry) {
 		return getOpenOrder(userIdentifier, menuEntry) != null;
 	}
 
+	/**
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served on a specific date and returns true if this is the case
+	 *
+	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the dish
+	 * @param dish {@link Dish} that is checked for
+	 * @param serveDate date on which the dish should be served
+	 * @return true if an order from the user for the dish served on the given day exists. Else returns false
+	 */
 	public boolean hasOrdered(UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate) {
 		return getOpenOrder(userIdentifier, dish, serveDate) != null;
 	}
 
+	/**
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and returns the {@link MenuOrder} in this case
+	 *
+	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
+	 * @param menuEntry {@link MenuEntry} that is checked for
+	 * @return the {@link MenuOrder} if it exists. Else returns {@literal null}
+	 */
 	public MenuOrder getOpenOrder(UserAccountIdentifier userIdentifier, MenuEntry menuEntry){
 		return getOpenOrder(userIdentifier, menuEntry.getDish(), menuEntry.getDate());
 	}
 
+	/**
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served on a specific date and returns the {@link MenuOrder} in this case
+	 *
+	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
+	 * @param dish {@link Dish} that is checked for
+	 * @param serveDate date on which the dish should be served
+	 * @return the {@link MenuOrder} if it exists. Else returns {@literal null}
+	 */
 	public MenuOrder getOpenOrder(UserAccountIdentifier userIdentifier, Dish dish, LocalDate serveDate){
 		Assert.notNull(userIdentifier, "UserIdentifier must not be null!");
 		Assert.notNull(dish, "Dish must not be null!");
@@ -237,6 +289,12 @@ public class MenuOrderManagement {
 		return subscriptionRepository.findByUserAccount(userAccount).isPresent();
 	}
 
+	/**
+	 * Creates a {@link OrderRequest} from a {@link User} for a {@link MenuEntry}
+	 *
+	 * @param user {@link User} that requested the order
+	 * @param entry {@link MenuEntry} that the user wants to order
+	 */
 	public void createRequest(User user, MenuEntry entry){
 		Assert.notNull(user, "User must not be null!");
 		Assert.notNull(entry, "MenuEntry must not be null!");
@@ -253,6 +311,11 @@ public class MenuOrderManagement {
 		}
 	}
 
+	/**
+	 * Approve a pending {@link OrderRequest} given by its id
+	 *
+	 * @param requestId id of the {@link OrderRequest}
+	 */
 	public void approveRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
@@ -281,6 +344,11 @@ public class MenuOrderManagement {
 		save(newOrder);
 	}
 
+	/**
+	 * Reject a pending {@link OrderRequest} given by its id
+	 *
+	 * @param requestId id of the {@link OrderRequest}
+	 */
 	public void rejectedRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
@@ -289,10 +357,19 @@ public class MenuOrderManagement {
 		orderRequestRepository.save(request);
 	}
 
+	/**
+	 * @return all {@link OrderRequest} objects in the pending state
+	 */
 	public Streamable<OrderRequest> findPendingRequests(){
 		return orderRequestRepository.findAllByRequestStatus(PENDING);
 	}
 
+	/**
+	 * Creates a {@link CancelOrderRequest} from a {@link User} for a {@link MenuOrder}
+	 *
+	 * @param user {@link User} that requested the order
+	 * @param orderToCancel {@link MenuOrder} that the user wants to cancel
+	 */
 	public void createCancelRequest(User user, MenuOrder orderToCancel){
 		Assert.notNull(user, "User must not be null!");
 		Assert.notNull(orderToCancel, "Order must not be null!");
@@ -309,6 +386,11 @@ public class MenuOrderManagement {
 		}
 	}
 
+	/**
+	 * Approve a pending {@link CancelOrderRequest} given by its id
+	 *
+	 * @param requestId id of the {@link CancelOrderRequest}
+	 */
 	public void approveCancelRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
@@ -327,6 +409,11 @@ public class MenuOrderManagement {
 		delete(orderToDelete);
 	}
 
+	/**
+	 * Reject a pending {@link CancelOrderRequest} given by its id
+	 *
+	 * @param requestId id of the {@link CancelOrderRequest}
+	 */
 	public void rejectCancelRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
@@ -337,6 +424,9 @@ public class MenuOrderManagement {
 		cancelOrderRequestRepository.save(request);
 	}
 
+	/**
+	 * @return all {@link CancelOrderRequest} objects in the pending state
+	 */
 	public Streamable<CancelOrderRequest> findPendingCancelRequests(){
 		return cancelOrderRequestRepository.findAllByRequestStatus(PENDING);
 	}

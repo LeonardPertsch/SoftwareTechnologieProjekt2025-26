@@ -27,6 +27,12 @@ public class OrderController {
 		this.userManagement = userManagement;
 	}
 
+	/**
+	 * Enables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/subscribe")
 	public String subscribe(@LoggedIn Optional<UserAccount> userAccount){
@@ -35,6 +41,12 @@ public class OrderController {
 		return "redirect:/menu";
 	}
 
+	/**
+	 * Disables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/unsubscribe")
 	public String unsubscribe(@LoggedIn Optional<UserAccount> userAccount){
@@ -167,7 +179,7 @@ public class OrderController {
 	}
 
 	/**
-	 * NEU: Approves a cancel order request and redirects back to the order requests page.
+	 * Approves a cancel order request and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to approve
 	 * @return a {@link String} containing the redirect path
@@ -193,7 +205,7 @@ public class OrderController {
 	}
 
 	/**
-	 * NEU: Rejects a cancel order request (UC0103) and redirects back to the order requests page.
+	 * Rejects a cancel order request (UC0103) and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to reject
 	 * @return a {@link String} containing the redirect path

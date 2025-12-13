@@ -64,7 +64,7 @@ public class MenuManagement {
 	 * @param entry {@link MenuEntry} that should be removed. Can be {@literal  null} in which case nothing happens.
 	 */
 	public void removeEntry(MenuEntry entry) {
-		if(entry != null) {
+		if(entry != null && entry.getId() != null && entryRepository.existsById(entry.getId())) {
 			eventPublisher.publishEvent(new EntryDeletedEvent(entry));
 
 			entryRepository.delete(entry);
@@ -76,7 +76,7 @@ public class MenuManagement {
 	/**
 	 * Event that gets published when an entry got deleted
 	 */
-	public class EntryDeletedEvent {
+	public static class EntryDeletedEvent {
 
 		public EntryDeletedEvent(MenuEntry entry) {
 			this.entry = entry;
@@ -121,7 +121,7 @@ public class MenuManagement {
 	 * Event that gets published when a menu gets posted.
 	 * Stores the date of the first week day for which the menu got posted retrievable with getWeekStart().
 	 */
-	public class MenuPostEvent {
+	public static class MenuPostEvent {
 
 		public MenuPostEvent(LocalDate weekStart, List<MenuEntry> entries) {
 			this.weekStart = weekStart;
