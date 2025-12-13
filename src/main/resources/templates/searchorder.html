@@ -6,6 +6,17 @@
     <title>Bestellung suchen</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .status-open {
+            color: var(--yellow);
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: var(--green);
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
 <div class="statusbar">
@@ -62,7 +73,22 @@
 
 
     <div th:if="${specificOrder != null}" style="margin-top: 20px;">
+        <form th:if="${specificOrder.isOpen()}"
+              th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
+              method="post"
+              style="margin-bottom: 20px;">
+            <input type="hidden" name="cardID" th:value="${searchCardID}" />
+            <input type="hidden" name="date" th:value="${searchDate}" />
+            <button type="submit" class="ui user btn btn-green">
+                Ausgeben
+            </button>
+        </form>
 
+        <div th:unless="${specificOrder.isOpen()}" style="margin-bottom: 20px;">
+        <span style="color: var(--green); font-weight: bold;">
+            Bereits ausgegeben
+        </span>
+        </div>
         <table class="customer-table">
             <thead>
             <tr>
@@ -81,7 +107,11 @@
             </tr>
             <tr>
                 <td><strong>Status:</strong></td>
-                <td th:text="${specificOrder.orderStatus}">Open</td>
+                <td th:text="${specificOrder.orderStatus}"
+                    th:classappend="${{
+                        'OPEN': 'status-open',
+                        'COMPLETED': 'status-completed'
+                    }[specificOrder.orderStatus.toString()]}">Open</td>
             </tr>
             <tr>
                 <td><strong>Preis:</strong></td>

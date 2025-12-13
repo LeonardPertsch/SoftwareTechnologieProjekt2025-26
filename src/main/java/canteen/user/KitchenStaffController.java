@@ -7,10 +7,7 @@ import canteen.time.TimeManagement;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -18,6 +15,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.salespointframework.payment.Cash;
+
 
 /**
  * handles the order view for the kitchen staff
@@ -142,5 +141,34 @@ public class KitchenStaffController {
 
 		return orderManagement.getRepository().findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
 			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
+	}
+
+
+
+
+	@PreAuthorize("hasRole('KITCHEN_STAFF')")
+	@PostMapping("/completeorder/{orderId}")
+	public String completeOrder(
+			@PathVariable String orderId,
+			@RequestParam String cardID,
+			@RequestParam String date,
+			Model model) {
+
+		try {
+			MenuOrder order = orderManagement.getOrderManagement()
+					.get(MenuOrder.OrderIdentifier.of(orderId))
+					.orElseThrow();
+			if (order.isOpen()) {
+				order.setPaymentMethod(Cash.CASH);
+				orderManagement.getOrderManagement().payOrder(order);
+				orderManagement.getOrderManagement().completeOrder(order);
+
+				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
+			}
+		} catch (Exception e) {
+			model.addAttribute("searchError", "Fehler beim Abschließen der Bestellung: ");
+		}
+
+		return searchOrderByCardID(cardID, date, model);
 	}
 }
