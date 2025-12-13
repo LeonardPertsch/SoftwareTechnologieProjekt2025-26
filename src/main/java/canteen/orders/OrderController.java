@@ -205,7 +205,19 @@ public class OrderController {
 	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
 
 
-
+	/**
+	 * Exports the order for the current week (Monday to Friday) as a pdf
+	 * <p>
+	 * The generated PDF follows this structure:
+	 *  <ul>
+	 *  <li>Header: "Weissbach-Küche"</li>
+	 *  <li>Title: "Bestellübersicht"</li>
+	 *  <li>Date range: Monday to Friday of the current week</li>
+	 *  <li>Order list: Grouped by date, showing dish name and order count</li>
+	 *  <li>Footer: Creation date</li>
+	 * @return a {@link ResponseEntity} containing the PDF as a downloadable resource
+	 * @throws IOException if an error occurs during PDF generation or writing
+	 */
 	@GetMapping("/kitchenstaff/vieworders/export")
 	public ResponseEntity<Resource> exportOrdersForCurrentWeek() throws IOException {
 		LocalDate today = LocalDate.now();
