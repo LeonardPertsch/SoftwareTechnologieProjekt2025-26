@@ -198,7 +198,7 @@
         </a>
 
         <a href="/admin/requests" class="admin-nav-card">
-            <div class="nav-icon">❓</div>
+            <div class="nav-icon">📝</div>
             <h2 th:text="#{admin.card.request}">Order Requests</h2>
             <p th:text="#{admin.card.requesttext}">Review and approve or reject user meal order requests.</p>
         </a>
@@ -363,9 +363,11 @@
     <div class="column" th:if="${view == 'statistics'}">
 
         <div class="card card-wide">
-
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="revenue-section">
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.revenue.title}">Revenue</h2>
+
                 <div class="revenue-center-group">
                     <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')}"
                        th:classappend="${mode == 'month'} ? 'active' : ''"
@@ -430,6 +432,8 @@
 
         <!-- User Growth Statistics -->
         <div id="userstats-card" class="card card-wide">
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="numordersweek-section">
                 <h2 style="margin-bottom: 20px;">User Growth</h2>
                 <div class="revenue-center-group">
@@ -561,7 +565,10 @@
 
 
         <div id="groupstats-card" class="card card-wide">
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
+
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
