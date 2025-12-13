@@ -3,6 +3,7 @@ package canteen.menu;
 import canteen.time.Day;
 import canteen.time.Week;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.util.Streamable;
 
 import java.time.LocalDate;
@@ -15,8 +16,9 @@ class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);
 	DishCatalog dishRepo = mock(DishCatalog.class);
+	ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
 
-	MenuManagement management = new MenuManagement(entryRepo, dishRepo);
+	MenuManagement management = new MenuManagement(entryRepo, dishRepo, eventPublisher);
 
 	@Test
 	void addEntrySetsStatusEditing() {

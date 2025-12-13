@@ -3,6 +3,7 @@ package canteen.menu;
 import canteen.time.Day;
 import canteen.time.Week;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,7 @@ import org.springframework.util.Assert;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 /**
  * Manages the menu's {@link MenuEntry} and {@link Dish} objects providing functionality to add, save and delete them as well as retrieve them from their repositories.
@@ -23,6 +25,8 @@ public class MenuManagement {
 	private final MenuEntryRepository entryRepository;
 	private final DishCatalog dishRepository;
 
+	private final ApplicationEventPublisher eventPublisher;
+
 	private final HashMap<Week, MenuStatus> menuStatuses = new HashMap<>();
 
 	/**
@@ -31,12 +35,14 @@ public class MenuManagement {
 	 * @param entryRepository {@link MenuEntryRepository} persistently storing {@link MenuEntry} objects. Must not be {@literal  null}
 	 * @param dishRepository {@link DishCatalog} persistently storing {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuManagement(MenuEntryRepository entryRepository, DishCatalog dishRepository) {
+	MenuManagement(MenuEntryRepository entryRepository, DishCatalog dishRepository, ApplicationEventPublisher eventPublisher) {
 		Assert.notNull(entryRepository, "MenuEntryRepository must not be null!");
 		Assert.notNull(dishRepository, "DishRepository must not be null!");
+		Assert.notNull(eventPublisher, "eventPublisher must not be null!");
 
 		this.entryRepository = entryRepository;
 		this.dishRepository = dishRepository;
+		this.eventPublisher = eventPublisher;
 	}
 
 	/**
@@ -59,9 +65,27 @@ public class MenuManagement {
 	 */
 	public void removeEntry(MenuEntry entry) {
 		if(entry != null) {
+			eventPublisher.publishEvent(new EntryDeletedEvent(entry));
+
 			entryRepository.delete(entry);
 
 			menuStatuses.put(entry.getServeDay().getWeek(), MenuStatus.EDITING);
+		}
+	}
+
+	/**
+	 * Event that gets published when an entry got deleted
+	 */
+	public class EntryDeletedEvent {
+
+		public EntryDeletedEvent(MenuEntry entry) {
+			this.entry = entry;
+		}
+
+		private final MenuEntry entry;
+
+		public MenuEntry getEntry() {
+			return entry;
 		}
 	}
 
@@ -87,7 +111,33 @@ public class MenuManagement {
 			menuStatuses.put(week, MenuStatus.POSTED);
 		}
 
-		//TODO: update subscriptions and orders. It is probably necessary to keep track of changed menu entries
+		eventPublisher.publishEvent(new MenuPostEvent(
+			week.getDate(),
+			entryRepository.findAll().stream().filter(entry -> entry.getServeDay().getWeek().equals(week)).toList()
+		));
+	}
+
+	/**
+	 * Event that gets published when a menu gets posted.
+	 * Stores the date of the first week day for which the menu got posted retrievable with getWeekStart().
+	 */
+	public class MenuPostEvent {
+
+		public MenuPostEvent(LocalDate weekStart, List<MenuEntry> entries) {
+			this.weekStart = weekStart;
+			this.entries = entries;
+		}
+
+		private final LocalDate weekStart;
+		private final List<MenuEntry> entries;
+
+		public LocalDate getWeekStart() {
+			return weekStart;
+		}
+
+		public List<MenuEntry> getEntries() {
+			return entries;
+		}
 	}
 
 	/**
@@ -127,11 +177,16 @@ public class MenuManagement {
 
 	/**
 	 * Removes a {@link Dish} from the {@link DishCatalog} if a dish with the same identifier exists in there.
+	 * Also removes all {@link MenuEntry} objects that reference this dish
 	 *
 	 * @param dish {@link Dish} that should be removed. Can be {@literal  null} in which case nothing happens.
 	 */
 	public void removeDish(Dish dish) {
 		if(dish != null) {
+			for(MenuEntry entry : entryRepository.findByDish(dish, Sort.by(Sort.DEFAULT_DIRECTION))) {
+				removeEntry(entry);
+			}
+
 			dishRepository.delete(dish);
 		}
 	}

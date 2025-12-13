@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.WeekFields;
 
 @Service
@@ -34,6 +35,18 @@ public class TimeManagement {
 		if(date == null) throw new NullPointerException("date must not be null.");
 
 		return date.with(DayOfWeek.MONDAY);
+	}
+
+	/**
+	 * Returns a string representation of the given {@link LocalDate} in dd.MM.yyyy format
+	 *
+	 * @param date {@link LocalDate} for which the string representation gets returned
+	 * @return string representation of the given {@link LocalDate} in dd.MM.yyyy format
+	 */
+	public static String dateString(LocalDate date){
+		if(date == null) throw new NullPointerException("date must not be null.");
+
+		return date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}
 
 	public BusinessTime getBusinessTime() {

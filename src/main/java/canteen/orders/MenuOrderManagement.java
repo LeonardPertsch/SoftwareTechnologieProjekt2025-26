@@ -1,12 +1,15 @@
 package canteen.orders;
 
+import canteen.menu.MenuManagement;
 import canteen.time.Day;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
 import canteen.user.User;
 import org.salespointframework.order.OrderManagement;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier; // Import korrigiert
+import org.springframework.context.event.EventListener;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,19 +30,72 @@ public class MenuOrderManagement {
 	private final OrderManagement<MenuOrder> orderManagement;
 	private final OrderRequestRepository orderRequestRepository;
 	private final CancelOrderRequestRepository cancelOrderRequestRepository;
+	private final SubscriptionRepository subscriptionRepository;
 
-	public MenuOrderManagement(MenuOrderRepository orderRepository, OrderManagement<MenuOrder> orderManagement,
-							   OrderRequestRepository orderRequestRepository,
-							   CancelOrderRequestRepository cancelOrderRequestRepository) {
+	public MenuOrderManagement(
+		MenuOrderRepository orderRepository,
+		OrderManagement<MenuOrder> orderManagement,
+		OrderRequestRepository orderRequestRepository,
+		CancelOrderRequestRepository cancelOrderRequestRepository,
+		SubscriptionRepository subscriptionRepository
+	) {
 		Assert.notNull(orderRepository, "MenuOrderRepository must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(orderRequestRepository, "OrderRequestRepository must not be null!");
 		Assert.notNull(cancelOrderRequestRepository, "CancelOrderRequestRepository must not be null!");
+		Assert.notNull(subscriptionRepository, "subscriptionRepository must not be null!");
 
 		this.orderRepository = orderRepository;
 		this.orderManagement = orderManagement;
 		this.orderRequestRepository = orderRequestRepository;
 		this.cancelOrderRequestRepository = cancelOrderRequestRepository;
+		this.subscriptionRepository = subscriptionRepository;
+	}
+
+	/**
+	 * Event listener for menu entry deletion events. Removes all orders and requests for the deleted menu entry.
+	 *
+	 * @param event published {@link canteen.menu.MenuManagement.EntryDeletedEvent} containing the deleted entry
+	 */
+	@EventListener
+	void on(MenuManagement.EntryDeletedEvent event) {
+		MenuEntry entry = event.getEntry();
+
+		// delete orders for this entry
+		findBy(entry).forEach(this::delete);
+		// delete order requests for this entry
+		orderRequestRepository.findAll().forEach(orderRequest -> {
+			if(orderRequest.getDish().equals(entry.getDish()) && orderRequest.getServeDate().equals(entry.getDate())){
+				orderRequestRepository.delete(orderRequest);
+			}
+		});
+
+		// delete cancel order requests for this entry
+		cancelOrderRequestRepository.findAll().forEach(cancelRequest -> {
+			if(cancelRequest.getOrderToCancel().getDish().equals(entry.getDish()) && cancelRequest.getOrderToCancel().getServeDate().equals(entry.getDate())){
+				cancelOrderRequestRepository.delete(cancelRequest);
+			}
+		});
+	}
+
+	/**
+	 * Event listener for menu post events. Handles automatic ordering for customers with enabled subscription.
+	 *
+	 * @param event published {@link canteen.menu.MenuManagement.MenuPostEvent} containing the date of the first week day for the posted menu
+	 */
+	@EventListener
+	void on(MenuManagement.MenuPostEvent event) {
+		for(Subscription subscription : subscriptionRepository.findAll()){
+			UserAccount account = subscription.getUserAccount();
+
+			for(MenuEntry entry : event.getEntries()){
+				if(orderRepository.findByUserAccountIdentifier(account.getId()).filter(
+					order -> order.getServeDate().equals(entry.getDate())
+				).isEmpty()){
+					save(new MenuOrder(account, entry));
+				}
+			}
+		}
 	}
 
 	// --- Core CRUD Operations ---
@@ -110,6 +166,35 @@ public class MenuOrderManagement {
 		}).stream().findFirst().orElse(null);
 	}
 
+	/**
+	 * activates the subscription order for the passed {@link UserAccount}.
+	 *
+	 * @param userAccount {@link UserAccount} for which the subscription should be enabled
+	 */
+	public void subscribe(UserAccount userAccount){
+		subscriptionRepository.save(new Subscription(userAccount));
+	}
+
+	/**
+	 * deactivates the subscription order for the passed {@link UserAccount}.
+	 *
+	 * @param userAccount {@link UserAccount} for which the subscription should be disabled
+	 */
+	public void unsubscribe(UserAccount userAccount){
+		var subscription = subscriptionRepository.findByUserAccount(userAccount);
+
+		subscription.ifPresent(subscriptionRepository::delete);
+	}
+
+	/**
+	 * Returns true if the given {@link UserAccount} has an active subscription.
+	 *
+	 * @param userAccount {@link UserAccount} for which should be checked if a subscription exists.
+	 * @return true if the given {@link UserAccount} has an active subscription. Else returns false.
+	 */
+	public boolean isSubscribed(UserAccount userAccount){
+		return subscriptionRepository.findByUserAccount(userAccount).isPresent();
+	}
 
 	public void createRequest(User user, MenuEntry entry){
 		Assert.notNull(user, "User must not be null!");

@@ -60,7 +60,7 @@
     </div>
 </div>
 
-<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)})}"></p>
+<p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)}, ${today})}"></p>
 <div style="display: flex; justify-content:flex-start;">
     <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
         <button type="submit" class="ui button">
@@ -85,6 +85,18 @@
     <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
         <button type="submit" class="ui button btn-yellow">
             <i class="fa-solid fa-pencil"></i>
+        </button>
+    </form>
+
+    <form th:if="${!isSubscribed}" class="ui form" method="post" th:action="@{/subscribe}">
+        <button type="submit" class="ui button btn-green">
+            <i class="fa-solid fa-check"></i>
+        </button>
+    </form>
+
+    <form th:if="${isSubscribed}" class="ui form" method="post" th:action="@{/unsubscribe}">
+        <button type="submit" class="ui button btn-red">
+            <i class="fa-solid fa-xmark"></i>
         </button>
     </form>
 </div>
