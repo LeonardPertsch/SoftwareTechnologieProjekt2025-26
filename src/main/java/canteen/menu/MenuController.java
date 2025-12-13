@@ -214,9 +214,10 @@ public class MenuController {
 		model.addAttribute("menuForm", menuForm);
 		model.addAttribute("editing", false);
 		model.addAttribute("dayIndex", day <= 0 ? "" : "/" + day);
-		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish -> {
-			return dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) || dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase());
-		}));
+		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish ->
+			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
+			dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase()))
+		);
 
 		return "menuForm";
 	}
@@ -398,7 +399,7 @@ public class MenuController {
 
 	//TODO: JavaDoc
 	@PreAuthorize("hasRole('ADMIN')")
-	@PostMapping({"/menu/create/search_dish", "/menu/create/{dayIndex}/search_dish", "/menu/edit/{entry}/search_dish"})
+	@PostMapping({"/menu/create/search_dish", "/menu/create/*/search_dish", "/menu/edit/*/search_dish"})
 	public String searchDish(
 		@ModelAttribute("week") Week currentWeek,
 		@ModelAttribute("selectedDish") Dish selectedDish,
