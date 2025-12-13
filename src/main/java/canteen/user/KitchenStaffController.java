@@ -94,20 +94,29 @@ public class KitchenStaffController {
 	 */
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
-		@RequestParam(required = false) String cardID,
-		@RequestParam(required = false) String date,
-		Model model) {
+			@RequestParam(required = false) String cardID,
+			@RequestParam(required = false) String date,
+			Model model) {
 
 		if (cardID != null && date != null) {
 			try {
 				LocalDate searchDate = LocalDate.parse(date);
+
+				Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+
+				if (userOptional.isEmpty()) {
+					model.addAttribute("searchError", "Invalid CardID");
+					model.addAttribute("searchCardID", cardID);
+					model.addAttribute("searchDate", date);
+					return "searchorder";
+				}
+
 				Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
 
 				if (specificOrder.isPresent()) {
 					MenuOrder order = specificOrder.get();
 					model.addAttribute("specificOrder", order);
 
-					Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
 					userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
 				} else {
 					model.addAttribute("searchError", "Keine Bestellung gefunden.");
