@@ -123,8 +123,4 @@ class MenuControllerTest {
 
 		assertThat(result).isEqualTo("menuForm");
 	}
-
-
-
-
 }

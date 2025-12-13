@@ -48,6 +48,7 @@ class MenuManagementTest {
 	void postMenuSetsEmpty() {
 		Week week = new Week(LocalDate.now());
 		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.empty());
+		when(entryRepo.findAll()).thenReturn(Streamable.empty());
 
 		management.postMenu(week);
 
@@ -59,6 +60,8 @@ class MenuManagementTest {
 		Week week = new Week(LocalDate.now());
 		MenuEntry entry = mock(MenuEntry.class);
 		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
 
 		management.postMenu(week);
 

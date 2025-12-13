@@ -39,6 +39,8 @@ class OrderManagementTest {
 	private OrderRequestRepository orderRequestRepository;
 	@Mock
 	private CancelOrderRequestRepository cancelOrderRequestRepository;
+	@Mock
+	private SubscriptionRepository subscriptionRepository;
 
 	@InjectMocks
 	private MenuOrderManagement menuOrderManagement;
