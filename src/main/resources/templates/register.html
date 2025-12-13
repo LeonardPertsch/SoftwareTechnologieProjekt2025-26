@@ -95,72 +95,78 @@
 
 <h1>Register</h1>
 <div class="card">
-<section layout:fragment="content">
-    <form method="post" role="form" class="ui form" id="form"
-          th:action="@{/register}" th:object="${registrationForm}">
+    <section layout:fragment="content">
+        <form method="post" role="form" class="ui form" id="form"
+              th:action="@{/register}" th:object="${registrationForm}">
 
-        <!-- Name -->
-        <div class="input-group">
-            <label class="label" for="name" th:text="#{register.name}">Name</label>
-            <input autocomplete="off" id="name" class="input" type="text"
-                   th:field="*{name}" th:errorclass="invalid-field" required="required">
-        </div>
+            <!-- Name -->
+            <div class="input-group">
+                <label class="label" for="name" th:text="#{register.name}">Name</label>
+                <input autocomplete="off" id="name" class="input" type="text"
+                       th:field="*{name}" th:errorclass="invalid-field" required="required">
+            </div>
 
-        <!-- E-Mail -->
-        <div class="input-group">
-            <label class="label" for="email" th:text="#{register.email}">Email address</label>
-            <input autocomplete="on" id="email" class="input" type="email"
-                   th:field="*{email}" th:errorclass="invalid-field" required="required">
-        </div>
+            <!-- E-Mail -->
+            <div class="input-group">
+                <label class="label" for="email" th:text="#{register.email}">Email address</label>
+                <input autocomplete="on" id="email" class="input" type="email"
+                       th:field="*{email}" th:errorclass="invalid-field" required="required">
+            </div>
 
-        <!-- Passwort -->
-        <div class="input-group">
-            <label class="label" for="password" th:text="#{register.password}">Password</label>
-            <input autocomplete="off" id="password" class="input" type="password"
-                   th:field="*{password}"
-                   th:errorclass="invalid-field"
-                   th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
-                   required="required">
-        </div>
+            <!-- CardID -->
+            <div class="input-group">
+                <label class="label" for="cardID" th:text="#{register.cardID}">Card ID</label>
+                <input autocomplete="off" id="cardID" class="input" type="text"
+                       th:field="*{cardID}" th:errorclass="invalid-field"
+                       maxlength="10" pattern="\d{10}"
+                       title="Die Card-ID muss genau 10 Ziffern enthalten" required="required">
+            </div>
 
-        <!-- Passwort bestätigen -->
-        <div class="input-group">
-            <label class="label" for="passwordCheck" th:text="#{register.passwordCheck}">Password confirm</label>
-            <input autocomplete="off" id="passwordCheck" class="input" type="password"
-                   th:field="*{passwordCheck}"
-                   th:errorclass="invalid-field"
-                   th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
-                   required="required">
-        </div>
+            <!-- Card Passwort (für Verifizierung der Card ID) -->
+            <div class="input-group">
+                <label class="label" for="cardPassword" th:text="#{register.cardPassword}">Card Password</label>
+                <input autocomplete="off" id="cardPassword" class="input" type="password"
+                       th:field="*{cardPassword}" th:errorclass="invalid-field" required="required">
+            </div>
 
+            <!-- Passwort (für Login) -->
+            <div class="input-group">
+                <label class="label" for="password" th:text="#{register.password}">Password</label>
+                <input autocomplete="off" id="password" class="input" type="password"
+                       th:field="*{password}"
+                       th:errorclass="invalid-field"
+                       th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
+                       required="required">
+            </div>
 
-        <!-- CardID -->
-        <div class="input-group">
-            <label class="label" for="cardID" th:text="#{register.cardID}">Card ID</label>
-            <input autocomplete="off" id="cardID" class="input" type="text"
-                   th:field="*{cardID}" th:errorclass="invalid-field"
-                   maxlength="10" pattern="\d{10}"
-                   title="Die Card-ID muss genau 10 Ziffern enthalten" required="required">
-        </div>
+            <!-- Passwort bestätigen -->
+            <div class="input-group">
+                <label class="label" for="passwordCheck" th:text="#{register.passwordCheck}">Password confirm</label>
+                <input autocomplete="off" id="passwordCheck" class="input" type="password"
+                       th:field="*{passwordCheck}"
+                       th:errorclass="invalid-field"
+                       th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
+                       required="required">
+            </div>
 
-        <!-- Error Banner -->
-        <div class="error" th:if="${#fields.hasErrors('*')}" id="errorBanner">
-            <div class="error__icon"></div>
+            <!-- Error Banner -->
+            <div class="error" th:if="${#fields.hasErrors('*')}" id="errorBanner">
+                <div class="error__icon"></div>
 
-            <div class="error__title" style="flex:1;">
-                <div class="error__list" style="margin:0; padding-left:1rem;">
-                    <div th:each="err : ${#fields.errors('*')}" th:text="${err}"></div>
-                    <!-- globale Errors -->
-                    <div th:each="gerr : ${#fields.globalErrors()}" th:text="${gerr}"></div>
+                <div class="error__title" style="flex:1;">
+                    <div class="error__list" style="margin:0; padding-left:1rem;">
+                        <div th:each="err : ${#fields.errors('*')}" th:text="${err}"></div>
+                        <!-- globale Errors -->
+                        <div th:each="gerr : ${#fields.globalErrors()}" th:text="${gerr}"></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <button type="submit" class="ui user btn" th:text="#{register.submit}">Registrieren</button>
-    </form>
+            <button type="submit" class="ui user btn" th:text="#{register.submit}">Registrieren</button>
+        </form>
 
 
-</section>
+    </section>
 </div>
 </body>
 </html>
