@@ -1,19 +1,17 @@
 package canteen.user;
 
-import canteen.orders.CancelOrderRequest;
+import canteen.menu.MenuEntry;
+import canteen.menu.MenuManagement;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
-import canteen.time.TimeManagement;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -28,10 +26,12 @@ public class KitchenStaffController {
 
 	private final MenuOrderManagement orderManagement;
 	private final UserManagement userManagement;
+	private final MenuManagement menuManagement;
 
-	public KitchenStaffController(MenuOrderManagement orderManagement, UserManagement userManagement) {
+	public KitchenStaffController(MenuOrderManagement orderManagement, UserManagement userManagement, MenuManagement menuManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;
+		this.menuManagement = menuManagement;
 	}
 
 	/**
@@ -103,15 +103,28 @@ public class KitchenStaffController {
 			try {
 				LocalDate searchDate = LocalDate.parse(date);
 				Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
+				Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
 
 				if (specificOrder.isPresent()) {
 					MenuOrder order = specificOrder.get();
 					model.addAttribute("specificOrder", order);
 
-					Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+
 					userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
 				} else {
 					model.addAttribute("searchError", "Keine Bestellung gefunden.");
+					if (searchDate.equals(LocalDate.now()) && userOptional.isPresent()){
+						//Late order
+						ArrayList<MenuEntry> todaysMenu = new ArrayList<>();
+						for(MenuEntry entry : menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted())){
+							todaysMenu.add(entry);
+						}
+						if (todaysMenu.isEmpty()){
+							todaysMenu = null;
+						}
+						model.addAttribute("todaysMenuList", todaysMenu);
+						model.addAttribute("cardID", cardID);
+					}
 				}
 			} catch (Exception e) {
 				model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
@@ -122,6 +135,22 @@ public class KitchenStaffController {
 		model.addAttribute("searchDate", date);
 
 		return "searchorder";
+	}
+
+	@PostMapping("/searchorder")
+	public String lateOrder(
+		@RequestParam String cardID,
+		@RequestParam(required = false) MenuEntry.MenuEntryIdentifier entryID) {
+		if(cardID != null && entryID != null){
+			Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+			Optional<MenuEntry> entry = menuManagement.findEntryByID(entryID);
+
+			if(userOptional.isPresent() && entry.isPresent()){
+				MenuOrder lateOrder = new MenuOrder(userOptional.get().getUserAccount(), entry.get());
+				orderManagement.save(lateOrder);
+			}
+		}
+		return "redirect:/kitchenstaff/searchorder";
 	}
 
 	/**

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Bestellung suchen</title>
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -60,7 +61,6 @@
         <button type="submit" class="ui user btn">Suchen</button>
     </form>
 
-
     <div th:if="${specificOrder != null}" style="margin-top: 20px;">
 
         <table class="customer-table">
@@ -91,16 +91,37 @@
                 <td><strong>Bestelldatum</strong></td>
                 <td th:text="${#temporals.format(specificOrder.dateCreated, 'dd.MM.yyyy')}"></td>
             </tr>
-
-
-
-
-
-
             </tbody>
         </table>
     </div>
 </div>
+
+<div th:if="${searchError != null and todaysMenuList != null}" class="late_order_display">
+    <h3> Möchten Sie eine Nachbestellung durchführen? </h3>
+        <table>
+            <th:block th:each="entry : ${todaysMenuList}">
+                <tr>
+                    <th>
+                        <p th:text="${entry.getDish().getName()}">Name</p>
+                    </th>
+                    <td>
+                        <p th:text="${entry.getDish().getDescription()}">Description</p>
+                        <p th:text="${entry.getDish().getPrice()}">Preis</p>
+                        <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf green"></i>
+                        <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf green"></i>
+                        <form th:action="@{/kitchenstaff/searchorder(cardID=${cardID})}" method="post">
+                            <input type="hidden" name="entryID" th:value="${entry.getId()}">
+                            <button type="submit" class="ui user btn">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span th:text="#{menu.order}">Order</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </th:block>
+        </table>
+</div>
+
 
 </body>
 </html>
