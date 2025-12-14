@@ -223,8 +223,6 @@ public class MenuController {
 		BindingResult bindingResult,
 		@RequestParam(value="action") String action
 	){
-		System.out.println(menuForm.getPrice());
-		System.out.println(menuForm.getPriceAsMoney());
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dayIndex, model, menuForm);
