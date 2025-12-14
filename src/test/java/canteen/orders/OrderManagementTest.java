@@ -1,31 +1,42 @@
 package canteen.orders;
 
+import canteen.menu.MenuManagement;
 import canteen.time.Day;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
+import canteen.time.TimeManagement;
 import canteen.time.Week;
 import canteen.orders.OrderRequest.RequestStatus;
 import canteen.user.User;
+import canteen.user.UserManagement;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.salespointframework.order.OrderManagement;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
-
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT) // FIX: Behebt UnnecessaryStubbing
@@ -39,9 +50,21 @@ class OrderManagementTest {
 	private OrderRequestRepository orderRequestRepository;
 	@Mock
 	private CancelOrderRequestRepository cancelOrderRequestRepository;
+	@Mock
+	private SubscriptionRepository subscriptionRepository;
+	@Mock
+	private UserManagement userManagement;
+	@Mock
+	private MenuManagement menuManagement;
 
 	@InjectMocks
 	private MenuOrderManagement menuOrderManagement;
+
+	@Mock
+	private BusinessTime businessTime;
+
+	@InjectMocks
+	private TimeManagement timeManagement;
 
 	private UserAccount testAccount;
 	private User testUser;
@@ -66,7 +89,6 @@ class OrderManagementTest {
 		when(testUser.getUserAccount()).thenReturn(testAccount);
 
 		testOrder = createOrder(testAccount, 1);
-
 	}
 
 	@Test
@@ -229,5 +251,149 @@ class OrderManagementTest {
 
 		assertThat(pendingRequest.getRequestStatus()).isEqualTo(RequestStatus.REJECTED);
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
+	}
+
+	@Test
+	void subscribeSavesSubscription(){
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
+
+		menuOrderManagement.subscribe(testAccount);
+
+		verify(subscriptionRepository, times(1)).save(any(Subscription.class));
+	}
+
+	@Test
+	void subscribeDoesntSaveSubscriptionForInvalidUser(){
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.empty());
+
+		menuOrderManagement.subscribe(testAccount);
+
+		verify(subscriptionRepository, never()).save(any(Subscription.class));
+	}
+
+	@Test
+	void subscribeOrdersFirstEntries() {
+		Week week = new Week(LocalDate.now().plusWeeks(4));
+
+		// create entries on two days
+		Dish dish1 = createDish();
+		Dish dish2 = createDish();
+		MenuEntry entry1 = new MenuEntry(dish1, new Day(1, week));
+		MenuEntry entry2 = new MenuEntry(dish2, new Day(1, week));
+		MenuEntry entry3 = new MenuEntry(dish1, new Day(2, week));
+		MenuEntry entry4 = new MenuEntry(dish2, new Day(2, week));
+
+		ArrayList<MenuEntry> entries1 = new ArrayList<>(Arrays.asList(entry1, entry2));
+		ArrayList<MenuEntry> entries2 = new ArrayList<>(Arrays.asList(entry3, entry4));
+
+		when(menuManagement.entryList(new Day(1, week))).thenReturn(entries1);
+		when(menuManagement.entryList(new Day(2, week))).thenReturn(entries2);
+
+		HashMap<Week, MenuManagement.MenuStatus> menuStatuses = new HashMap<>();
+		menuStatuses.put(week, MenuManagement.MenuStatus.POSTED);
+		when(menuManagement.getMenuStatuses()).thenReturn(menuStatuses);
+
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription()));
+
+		when(menuManagement.findEntryByDate(any(), any())).thenReturn(Streamable.of(entry1));
+
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
+
+		// there are no existing orders so the subscription can create an order for each of the two days
+		when(repo.findByUserAccountIdentifier(testAccount.getId())).thenReturn(Streamable.empty());
+
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+
+		menuOrderManagement.subscribe(testAccount);
+
+		ArgumentCaptor<MenuOrder> captor = ArgumentCaptor.forClass(MenuOrder.class);
+		verify(repo, times(2)).save(captor.capture());
+
+		assertThat(captor.getAllValues().size()).isEqualTo(2);
+		assertThat(captor.getAllValues().get(0).getDish()).isEqualTo(dish1);
+		assertThat(captor.getAllValues().get(1).getDish()).isEqualTo(dish1);
+	}
+
+	@Test
+	void subscribeOrdersOnlyWhenNoOrderPresent() {
+		Week week = new Week(LocalDate.now().plusWeeks(4));
+
+		// create entries on two days
+		Dish dish1 = createDish();
+		Dish dish2 = createDish();
+		MenuEntry entry1 = new MenuEntry(dish1, new Day(1, week));
+		MenuEntry entry2 = new MenuEntry(dish2, new Day(1, week));
+		MenuEntry entry3 = new MenuEntry(dish1, new Day(2, week));
+		MenuEntry entry4 = new MenuEntry(dish2, new Day(2, week));
+
+		ArrayList<MenuEntry> entries1 = new ArrayList<>(Arrays.asList(entry1, entry2));
+		ArrayList<MenuEntry> entries2 = new ArrayList<>(Arrays.asList(entry3, entry4));
+
+		when(menuManagement.entryList(new Day(1, week))).thenReturn(entries1);
+		when(menuManagement.entryList(new Day(2, week))).thenReturn(entries2);
+
+		HashMap<Week, MenuManagement.MenuStatus> menuStatuses = new HashMap<>();
+		menuStatuses.put(week, MenuManagement.MenuStatus.POSTED);
+		when(menuManagement.getMenuStatuses()).thenReturn(menuStatuses);
+
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription()));
+
+		when(menuManagement.findEntryByDate(any(), any())).thenReturn(Streamable.of(entry1));
+
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
+
+		// create existing order so on first of the two days so only one new order should be created by the subscription
+		MenuOrder order = new MenuOrder(testAccount, entry1);
+		when(repo.findByUserAccountIdentifier(testAccount.getId())).thenReturn(Streamable.of(order));
+
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+
+		menuOrderManagement.subscribe(testAccount);
+
+		verify(repo, times(1)).save(any());
+	}
+
+	@Test
+	void unsubscribeDeletesSubscription(){
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
+		Subscription subscription = new Subscription();
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(subscription));
+
+		menuOrderManagement.unsubscribe(testAccount);
+
+		verify(subscriptionRepository, times(1)).delete(subscription);
+	}
+
+	@Test
+	void unsubscribeDoesntDeleteWhenNoSubscription(){
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
+
+		menuOrderManagement.unsubscribe(testAccount);
+
+		verify(subscriptionRepository, never()).delete(any(Subscription.class));
+	}
+
+	@Test
+	void unsubscribeDoesntDeleteSubscriptionForInvalidUser(){
+		when(userManagement.findUser(testAccount)).thenReturn(Optional.empty());
+
+		menuOrderManagement.unsubscribe(testAccount);
+
+		verify(subscriptionRepository, never()).delete(any(Subscription.class));
+	}
+
+	@Test
+	void isSubscribedReturnsTrueWhenUserIsSubscribed(){
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription()));
+
+		assertThat(menuOrderManagement.isSubscribed(testAccount)).isTrue();
+	}
+
+	@Test
+	void isSubscribedReturnsFalseWhenUserIsNotSubscribed(){
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
+
+		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
 	}
 }

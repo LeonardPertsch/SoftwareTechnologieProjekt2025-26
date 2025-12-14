@@ -75,12 +75,14 @@ public class Application {
 						"/register",
 						"/css/**",
 						"/menu/**",
+						"/menu",
 						"/fonts/**",
 						"/webjars/**"
 					).permitAll()
 
 					// rest for authenticated users
 					.anyRequest().authenticated()
+
 				)
 				.formLogin(login -> login
 					.loginPage(LOGIN_ROUTE)

@@ -1,20 +1,22 @@
 package canteen.menu;
 
 import canteen.time.Day;
+import canteen.time.TimeManagement;
 import canteen.time.Week;
 import jakarta.validation.Valid;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
-import canteen.orders.OrderRequestRepository;
 import canteen.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -27,21 +29,18 @@ public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final MenuOrderManagement menuOrderManagement;
-	private final OrderRequestRepository orderRequestRepository;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, OrderRequestRepository orderRequestRepository) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
 		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
-		if(orderRequestRepository == null) throw new NullPointerException("Failed to create MenuController. orderRequestRepository must not be null");
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
-		this.orderRequestRepository = orderRequestRepository;
 	}
 
 	@ModelAttribute("week")
@@ -79,82 +78,52 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu/{weekString}")
-	String menu(@ModelAttribute("week") Week currentWeek, @PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
+	String menu(@PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
 
 		String[] subStrings = weekString.split("_");
-		if(subStrings.length < 2) {
+		if(subStrings.length < 2 || subStrings.length > 3) {
 			return "redirect:/menu";
 		}
 
-		Week week = parseWeek(subStrings[0], subStrings[1]);
+		Week currentWeek = parseWeek(subStrings[0], subStrings[1]);
 
-		if (week == null) {
+		if (currentWeek == null) {
 			return "redirect:/menu";
 		}
+
+		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
 			if(subStrings[2].equals("next")) {
-				week.increment();
+				currentWeek.increment();
 			}else if(subStrings[2].equals("prev")) {
-				week.decrement();
-			}else{
-				return "redirect:/menu";
+				currentWeek.decrement();
 			}
 
-			return "redirect:/menu/" + week.toString();
-		}else if(subStrings.length > 3){
 			return "redirect:/menu";
 		}
 
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
 
+		int rowCount = 0;
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
 		for(int i = 0; i < days.length; i++) {
-			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, week))));
-		}
-
-		int rowCount = 0;
-		for(var day : menu){
-			rowCount = Math.max(rowCount, day.getValue().size());
+			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, currentWeek))));
+			rowCount = Math.max(rowCount, menu.get(i).getValue().size());
 		}
 
 		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
 
 		if(userAccount.isPresent()) {
 			for(int i = 0; i < days.length; i++){
-				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
+				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, currentWeek));
 
 				for(MenuEntry entry : entries){
 					if(menuOrderManagement.hasOrdered(userAccount.get().getId(), entry)){
 						orderedEntries.set(i, entry.getId());
 					}
-				}
-			}
 
-			var account = userAccount.get();
-
-			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
-				!account.hasRole(UserManagement.STUDENT) &&
-				!account.hasRole(UserManagement.EMPLOYEE) &&
-				!account.hasRole(UserManagement.EXTERNAL);
-
-			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
-		}
-
-		model.addAttribute("week", week);
-		model.addAttribute("menu", menu);
-		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
-		model.addAttribute("canOrder", week.getDate().isAfter(LocalDate.now().plusWeeks(2)));
-		model.addAttribute("rowCount", rowCount);
-		model.addAttribute("orderedEntries", orderedEntries);
-
-		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
-
-		if(userAccount.isPresent()) {
-			for(int i = 0; i < days.length; i++){
-				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, week));
-
-				for(MenuEntry entry : entries){
 					if(menuOrderManagement.hasRequested(userAccount.get().getId(), entry)){
 						requestedEntries.set(i, entry.getId());
 					}
@@ -169,13 +138,19 @@ public class MenuController {
 				!account.hasRole(UserManagement.EXTERNAL);
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
+			model.addAttribute("isSubscribed", menuOrderManagement.isSubscribed(userAccount.get()));
+		}else{
+			model.addAttribute("needsProfileCompletion", false);
+			model.addAttribute("isSubscribed", false);
 		}
 
-		model.addAttribute("week", week);
+		model.addAttribute("week", currentWeek);
+		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
 		model.addAttribute("menu", menu);
-		model.addAttribute("editing", menuManagement.getMenuStatus(week) == MenuManagement.MenuStatus.EDITING);
-		model.addAttribute("canOrder", week.getDate().isAfter(LocalDate.now().plusWeeks(2)));
+		model.addAttribute("editing", menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
+		model.addAttribute("canOrder", TimeManagement.inOrderDeadline(currentWeek.getDate()));
 		model.addAttribute("rowCount", rowCount);
+		model.addAttribute("orderedEntries", orderedEntries);
 		model.addAttribute("requestedEntries", requestedEntries);
 
 		return "menu";
@@ -246,7 +221,7 @@ public class MenuController {
 		@ModelAttribute("week") Week currentWeek,
 		@Valid @ModelAttribute("menuForm") MenuForm menuForm,
 		BindingResult bindingResult,
-		@RequestParam(value="action", required=true) String action
+		@RequestParam(value="action") String action
 	){
 		System.out.println(menuForm.getPrice());
 		System.out.println(menuForm.getPriceAsMoney());
@@ -271,8 +246,6 @@ public class MenuController {
 			entry.getDish().fromForm(menuForm);
 			menuManagement.saveDish(entry.getDish());
 		}else if(action.equals("to_new")) {
-			menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
-
 			Dish dish = menuForm.toDish();
 			menuManagement.saveDish(dish);
 
@@ -294,17 +267,7 @@ public class MenuController {
 	 */
 	@PostMapping("/menu/delete/{entry}")
 	public String deleteDish(@PathVariable MenuEntry entry){
-		// delete orders for this entry
-		menuOrderManagement.findBy(entry).forEach(menuOrderManagement::delete);
-		// delete order requests for this entry
-		orderRequestRepository.findAll().forEach(orderRequest -> {
-			if(orderRequest.getDish().equals(entry.getDish()) && orderRequest.getServeDate().equals(entry.getDate())){
-				orderRequestRepository.delete(orderRequest);
-			}
-		});
-
 		menuManagement.removeEntry(entry);
-
 		return "redirect:/menu";
 	}
 
