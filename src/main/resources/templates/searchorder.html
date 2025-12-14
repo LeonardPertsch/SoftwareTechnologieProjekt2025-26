@@ -125,7 +125,7 @@
 </div>
     <div th:if="${searchError != null and todaysMenuList != null}" class="late_order_display">
 
-    <h3> Möchten Sie eine Nachbestellung durchführen? </h3>
+    <h3 th:text="#{kitchenstaff.terminal.lateorder}"> Do you want to place a late order? </h3>
         <table>
             <th:block th:each="entry : ${todaysMenuList}">
                 <tr>
@@ -134,7 +134,7 @@
                     </th>
                     <td>
                         <p th:text="${entry.getDish().getDescription()}">Description</p>
-                        <p th:text="${entry.getDish().getPrice()}">Preis</p>
+                        <p th:text="${entry.getDish().getPrice()}">Price</p>
                         <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf green"></i>
                         <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf green"></i>
                         <form th:action="@{/kitchenstaff/searchorder(cardID=${cardID})}" method="post">
