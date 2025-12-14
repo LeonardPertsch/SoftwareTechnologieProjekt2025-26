@@ -6,34 +6,44 @@
     <title>Bestellung suchen</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .status-open {
+            color: var(--yellow);
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: var(--green);
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
 <div class="statusbar">
-    <a class="btn menu-left" href="/menu">Menu</a>
-    <a class="btn menu-left " href="/">Home</a>
 
-    <div th:if="${#authorization.expression('isAuthenticated()')}">
-        <span class="user-info">Logged in as <strong th:text="${#authentication.name}">username</strong></span>
-
+    <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
+    <a class="btn menu-left" href="/" th:text="#{nav.home}">Home</a>
+    <div sec:authorize="isAuthenticated()">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
-            <a class="btn" th:href="@{/admin}">Admin</a>
+            <a class="btn" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
         </div>
         <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
-            <a class="btn" th:href="@{/kitchenstaff}">KitchenStaff</a>
+            <a class="btn" th:href="@{/kitchenstaff}" th:text="#{nav.kitchenstaff}">KitchenStaff</a>
         </div>
-
-        <a class="btn" th:href="@{/UserData}">Profile</a>
-
+        <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
+        <a class="btn" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
         <a class="lBtn" href="/logout">
+
             <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-            <div class="text">Logout</div>
+
+            <div class="text" th:text="#{nav.logout}">Logout</div>
         </a>
     </div>
-
-    <div th:unless="${#authorization.expression('isAuthenticated()')}">
-        Not logged in
-        <a class="btn" th:href="@{/login}">Login</a>
-        <a class="btn" th:href="@{/register}">Register</a>
+    <div sec:authorize="not isAuthenticated()">
+        <span th:text="#{nav.notLoggedIn}">Not logged in</span>
+        <a class="btn" th:href="@{/login}" th:text="#{login.login}">Login</a>
+        <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
     </div>
 </div>
 
@@ -62,7 +72,22 @@
 
 
     <div th:if="${specificOrder != null}" style="margin-top: 20px;">
+        <form th:if="${specificOrder.isOpen()}"
+              th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
+              method="post"
+              style="margin-bottom: 20px;">
+            <input type="hidden" name="cardID" th:value="${searchCardID}" />
+            <input type="hidden" name="date" th:value="${searchDate}" />
+            <button type="submit" class="ui user btn btn-green">
+                Ausgeben
+            </button>
+        </form>
 
+        <div th:unless="${specificOrder.isOpen()}" style="margin-bottom: 20px;">
+        <span style="color: var(--green); font-weight: bold;">
+            Bereits ausgegeben
+        </span>
+        </div>
         <table class="customer-table">
             <thead>
             <tr>
@@ -78,6 +103,14 @@
             <tr>
                 <td><strong>Gericht:</strong></td>
                 <td th:text="${specificOrder.dish.name}">Gericht</td>
+            </tr>
+            <tr>
+                <td><strong>Status:</strong></td>
+                <td th:text="${specificOrder.orderStatus}"
+                    th:classappend="${{
+                        'OPEN': 'status-open',
+                        'COMPLETED': 'status-completed'
+                    }[specificOrder.orderStatus.toString()]}">Open</td>
             </tr>
             <tr>
                 <td><strong>Preis:</strong></td>

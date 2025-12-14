@@ -51,6 +51,12 @@ h2 {
     text-align:center;
 }
 
+h3 {
+    font-size:1.2vmax;
+    line-height:1.3vmax;
+    text-align:center;
+}
+
 input {
     background:var(--light-gray);
     font-size:0.9vmax;
@@ -198,7 +204,7 @@ table td {
     background:var(--accent);
     color:var(--white);
     padding:0 0.2vmax;
-    margin:0.15vmax;
+    margin:0.25vmax;
     border:0.25vmax solid transparent;
     border-radius:0.5vmax;
     min-width:2vmax;
@@ -636,6 +642,7 @@ table td {
     background: #EF665B;
     border-radius: 6px;
     box-shadow: 0 0 5px -3px #111;
+    border-left: 4px solid #e7483a;
 }
 
 .error__icon {

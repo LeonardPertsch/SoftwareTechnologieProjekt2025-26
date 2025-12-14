@@ -1048,7 +1048,6 @@ EMPTY: There are no menu entries in the week of the menu. +
 EDITING: The menu is currently being edited by an admin. Normal customers can't see and interact with the menu in this state. +
 POSTED: The menu has been posted. In this state the customers can see it and interact with it (e.g. order). The menu cannot be edited in this state.
 |Menu Management | Manages the menus, including storing, creating, editing and deleting Dishes and Menu Entries and Menus
-|Date | Represents a certain date/time frame
 |Order | Represents an order in the system, containing which menu entry has been ordered, when and for who. Orders can be created by the customer themselves for themselves, by a Subscription and by an admin for another customer.
 |Order Status | current status of an order. +
 OPEN: The order has been created but the customer hasn't received his food yet. +
@@ -1057,6 +1056,8 @@ CANCELLED: The previously create order has been cancelled. +
 PAID: The order is complete and the food has been paid for
 |Order Management | Stores and manages all orders in the system. Provides information on how many orders have been placed for a menu entry and how many dishes have been made for that entry so kitchen staff know how much food they have to make and the system can check if a late order is possible when there is food left. The orders can be exported by an admin in a machine readable format.
 |Statistics | Keeps track of certain statistics useful for the company, e.g. the earnings, which dish gets ordered how often, the ordering habits of the different user roles, etc.
+|Day statistic | stores statistic data for a business day, like the revenue on that day and the amount of orders. Holds Group Statistics for every user group
+|Group Statistics | Stores dayly statistic data for a user group (student, employee, external) including which dish has been ordered how often by that group, and at what time people from that group get their food on average
 |Subscription | Represents a subscription that can be created and cancelled by a customer which, when active, automatically orders the first dish of each day when a new menu is posted.
 |===
 

@@ -16,7 +16,6 @@
         }
         .error.warning {
             background: #f45c66;
-            width: 1150px;
             max-width: 90%;
             margin: 30px auto 20px;
             box-shadow: 0 1px 5px #642529;
@@ -118,40 +117,35 @@
 <body>
 
 <div class="statusbar">
-    <!-- LINKS: Menu & Home -->
-    <a class="btn menu-left" href="/menu">Menu</a>
-    <a class="btn menu-left disabled" href="/">Home</a>
-
-    <div th:if="${#authorization.expression('isAuthenticated()')}">
-        <span class="user-info">Logged in as <strong th:text="${#authentication.name}">username</strong></span>
-
+    <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
+    <a class="btn menu-left disabled" href="/" th:text="#{nav.home}">Home</a>
+    <div sec:authorize="isAuthenticated()">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
-            <a class="btn" th:href="@{/admin}">Admin</a>
+            <a class="btn" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
         </div>
         <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
-            <a class="btn" th:href="@{/kitchenstaff}">KitchenStaff</a>
+            <a class="btn" th:href="@{/kitchenstaff}" th:text="#{nav.kitchenstaff}">KitchenStaff</a>
         </div>
+        <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
+        <a class="btn" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
+        <a class="lBtn" href="/logout">
 
-        <a class="btn" th:href="@{/UserData}">Profile</a>
-
-        <a class="lBtn"href="/logout">
             <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-            <div class="text">Logout</div>
+
+            <div class="text" th:text="#{nav.logout}">Logout</div>
         </a>
     </div>
-
-    <!-- Ausgeloggt -->
-    <div th:unless="${#authorization.expression('isAuthenticated()')}">
-        Not logged in
-        <a class="btn" th:href="@{/login}">Login</a>
-        <a class="btn" th:href="@{/register}">Register</a>
+    <div sec:authorize="not isAuthenticated()">
+        <span th:text="#{nav.notLoggedIn}">Not logged in</span>
+        <a class="btn" th:href="@{/login}" th:text="#{login.login}">Login</a>
+        <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
     </div>
 </div>
 
-<!-- just some filler text and ui so it feels more vibrant feel free to change the layout if u dont vibe with it :)) -->
 <div class="opening-text-section">
     <h1 th:text="#{home.opening.header}">Welcome to Weissbach-Kitchen</h1>
-    <p>Lorem ipsum labore et dolore magna aliquyam Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+    <p th:text="#{home.hero}">Your campus dining destination offering delicious, affordable meals for students, staff, and visitors. Enjoy fresh, locally-sourced ingredients prepared daily by our culinary team.</p>
 </div>
 
 <div class="error warning" th:if="${needsProfileCompletion}">
@@ -173,28 +167,26 @@
     <div class="information-card">
         <div class="information-icon">👨🏻‍🍳</div>
         <h2 th:text="#{home.card.localfood}">Local Food</h2>
-        <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et</p>
+        <p   th:text="#{home.localfood}">We partner with regional farms and suppliers to bring you fresh, seasonal ingredients. Our commitment to local sourcing supports our community while ensuring the highest quality meals.</p>
     </div>
 
     <div class="information-card">
         <div class="information-icon">⏱️</div>
         <h2 th:text="#{home.card.fastservice}">Fast Service</h2>
-        <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et</p>
+        <p th:text="#{home.fastservice}">Pre-order through our app to ensure a good quality of food and a wide selection of meals.</p>
     </div>
 
     <div class="information-card">
         <div class="information-icon">🌱</div>
         <h2 th:text="#{home.card.premiumquality}">Premium Quality</h2>
-        <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et</p>
+        <p th:text="#{home.premiumquality}">Every dish is crafted with care by our professional kitchen staff. We maintain strict quality standards and offer options including vegetarian, vegan, and more allergen-friendly choices.</p>
     </div>
 </div>
 
 <div class="information-banner">
     <h2 th:text="#{home.banner}">About Weissbach-Kitchen</h2>
-    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+    <p th:text="#{home.about}">Our mission is to provide nutritious, affordable, and delicious meals in a welcoming environment. We cater to all members of our campus community—students, faculty, staff, and external guests—with flexible meal plans and daily specials. Whether you're grabbing a quick lunch between classes or enjoying with friends, we're here to make your academic journey better.</p>
 </div>
-
-
 
 </body>
 </html>
