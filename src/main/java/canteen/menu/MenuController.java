@@ -104,11 +104,18 @@ public class MenuController {
 		}
 
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
+		boolean[] canRequest = new boolean[days.length];
+		boolean[] canOrder = new boolean[days.length];
 
 		int rowCount = 0;
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
 		for(int i = 0; i < days.length; i++) {
-			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(new Day(i + 1, currentWeek))));
+			Day day = new Day(i + 1, currentWeek);
+			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(day)));
+
+			canRequest[i] = !day.getDate().isBefore(TimeManagement.getCurrentDate()) && !TimeManagement.inOrderDeadline(day.getDate());
+			canOrder[i] = TimeManagement.inOrderDeadline(day.getDate());
+
 			rowCount = Math.max(rowCount, menu.get(i).getValue().size());
 		}
 
@@ -148,10 +155,11 @@ public class MenuController {
 		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
 		model.addAttribute("menu", menu);
 		model.addAttribute("editing", menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
-		model.addAttribute("canOrder", TimeManagement.inOrderDeadline(currentWeek.getDate()));
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
 		model.addAttribute("requestedEntries", requestedEntries);
+		model.addAttribute("canOrder", canOrder);
+		model.addAttribute("canRequest", canRequest);
 
 		return "menu";
 	}

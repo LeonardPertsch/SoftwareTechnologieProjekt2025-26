@@ -328,6 +328,10 @@ public class MenuOrderManagement {
 		Assert.notNull(user, "User must not be null!");
 		Assert.notNull(entry, "MenuEntry must not be null!");
 
+		if(entry.getDate().isBefore(TimeManagement.getCurrentDate())){
+			throw new IllegalArgumentException("entry serve date must not be before current date!");
+		}
+
 		Optional<OrderRequest> existingRequest = orderRequestRepository.findByUserAndServeDate(user, entry.getDate());
 		if(existingRequest.isPresent()){
 			OrderRequest orderRequest = existingRequest.get();
@@ -402,6 +406,10 @@ public class MenuOrderManagement {
 	public void createCancelRequest(User user, MenuOrder orderToCancel){
 		Assert.notNull(user, "User must not be null!");
 		Assert.notNull(orderToCancel, "Order must not be null!");
+
+		if(orderToCancel.getServeDate().isBefore(TimeManagement.getCurrentDate())){
+			throw new IllegalArgumentException("serve date must not be before current date!");
+		}
 
 		Optional<CancelOrderRequest> existingRequest = cancelOrderRequestRepository.findByUserAndOrderToCancel(user, orderToCancel);
 

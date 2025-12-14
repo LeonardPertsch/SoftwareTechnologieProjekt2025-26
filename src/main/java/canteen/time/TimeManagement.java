@@ -73,6 +73,8 @@ public class TimeManagement {
 		return businessTime;
 	}
 
+	public static LocalDate getCurrentDate(){ return businessTime.getTime().toLocalDate(); }
+
 	@EventListener
 	void on(BusinessTime.DayHasPassed event) {
 		System.out.println("day passed");

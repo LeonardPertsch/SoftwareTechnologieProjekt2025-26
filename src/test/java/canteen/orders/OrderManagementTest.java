@@ -22,10 +22,8 @@ import org.mockito.quality.Strictness;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 import java.math.BigDecimal;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -76,12 +74,14 @@ class OrderManagementTest {
 
 	private MenuOrder createOrder(UserAccount account, int dayIndex) {
 		Dish dish = createDish();
-		MenuEntry entry = new MenuEntry(dish, new Day(dayIndex, new Week(LocalDate.now())));
+		MenuEntry entry = new MenuEntry(dish, new Day(dayIndex, new Week(TimeManagement.getCurrentDate().plusWeeks(3))));
 		return new MenuOrder(account, entry);
 	}
 
 	@BeforeEach
 	void setUp() {
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+
 		testAccount = mock(UserAccount.class);
 		when(testAccount.getId()).thenReturn(mock(UserAccount.UserAccountIdentifier.class));
 
@@ -174,12 +174,41 @@ class OrderManagementTest {
 	}
 
 	@Test
+	void createOrderRequest_shouldThrowException_whenServeDateInThePast() {
+		LocalDate date = TimeManagement.getCurrentDate().minusDays(1);
+		Dish dish = createDish();
+		MenuEntry entry = new MenuEntry(dish, new Day(date));
+		when(orderRequestRepository.findByUserAndServeDate(testUser, date)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> menuOrderManagement.createRequest(testUser, entry))
+			.isInstanceOf(IllegalArgumentException.class)
+			.hasMessageContaining("must not be before");
+
+		verify(orderRequestRepository, never()).save(any(OrderRequest.class));
+	}
+
+	@Test
 	void createCancelRequest_shouldCreateNewRequest_whenNoneExists() {
 		when(cancelOrderRequestRepository.findByUserAndOrderToCancel(testUser, testOrder)).thenReturn(Optional.empty());
 
 		menuOrderManagement.createCancelRequest(testUser, testOrder);
 
 		verify(cancelOrderRequestRepository, times(1)).save(any(CancelOrderRequest.class));
+	}
+
+	@Test
+	void createCancelRequest_shouldThrowException_whenServeDateInThePast() {
+		LocalDate date = TimeManagement.getCurrentDate().minusDays(1);
+		Dish dish = createDish();
+		MenuEntry entry = new MenuEntry(dish, new Day(date));
+		MenuOrder order = new MenuOrder(testAccount, entry);
+		when(cancelOrderRequestRepository.findByUserAndOrderToCancel(testUser, order)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> menuOrderManagement.createCancelRequest(testUser, order))
+			.isInstanceOf(IllegalArgumentException.class)
+			.hasMessageContaining("must not be before");
+
+		verify(cancelOrderRequestRepository, never()).save(any(CancelOrderRequest.class));
 	}
 
 	@Test
@@ -345,8 +374,6 @@ class OrderManagementTest {
 		// create existing order so on first of the two days so only one new order should be created by the subscription
 		MenuOrder order = new MenuOrder(testAccount, entry1);
 		when(repo.findByUserAccountIdentifier(testAccount.getId())).thenReturn(Streamable.of(order));
-
-		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
 
 		menuOrderManagement.subscribe(testAccount);
 
