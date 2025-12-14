@@ -54,7 +54,9 @@ public class MenuForm {
 	){
 		this.name = name;
 		this.description = description;
-		if(price != null) price = price.setScale(2, RoundingMode.HALF_EVEN);
+		if(price != null) {
+			price = price.setScale(2, RoundingMode.HALF_EVEN);
+		}
 		this.price = price;
 		this.serveDate = serveDate;
 		this.allergens = new ArrayList<>();

@@ -64,8 +64,12 @@ public class RegistrationForm {
 	 */
 	@AssertTrue(message = "The passwords don't match.")
 	public boolean isPasswordMatching() {
-		if (password == null) return false;
-		if (passwordCheck == null) return true;
+		if (password == null) {
+			return false;
+		}
+		if (passwordCheck == null) {
+			return true;
+		}
 
 		return password.equals(passwordCheck);
 	}
