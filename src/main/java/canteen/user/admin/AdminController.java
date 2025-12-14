@@ -332,7 +332,7 @@ public class AdminController {
 		throws IOException {
 		Assert.notNull(form, "Registration letter form must not be null!");
 
-		ClassPathResource resource = new ClassPathResource("Registration_Letter_template.pdf");
+		ClassPathResource resource = new ClassPathResource("Weißbach-Registration_Letter_template_new.pdf");
 
 		File temp = File.createTempFile("template", ".pdf");
 		try (InputStream is = resource.getInputStream()) {
