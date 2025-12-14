@@ -197,6 +197,12 @@ public class AdminController {
 		Map<LocalDate, Long> externalCount = statisticsService.getCumulativeUserCountByRole(start, end, "EXTERNAL");
 		model.addAttribute("externalCount", externalCount);
 
+		// Pickup Heatmap
+		model.addAttribute("pickupHeatmapTotal", statisticsService.getWeeklyPickupHeatmap(date));
+		model.addAttribute("pickupHeatmapStudents", statisticsService.getWeeklyPickupHeatmapByRole(date, "STUDENT"));
+		model.addAttribute("pickupHeatmapEmployees", statisticsService.getWeeklyPickupHeatmapByRole(date, "EMPLOYEE"));
+		model.addAttribute("pickupHeatmapExternal", statisticsService.getWeeklyPickupHeatmapByRole(date, "EXTERNAL"));
+
 		return "admin";
 	}
 
