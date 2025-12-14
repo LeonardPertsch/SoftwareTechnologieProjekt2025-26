@@ -50,8 +50,8 @@ public class MenuForm {
 		BigDecimal price,
 		LocalDate serveDate,
 		Boolean vegetarian,
-		Boolean vegan)
-	{
+		Boolean vegan
+	){
 		this.name = name;
 		this.description = description;
 		if(price != null) price = price.setScale(2, RoundingMode.HALF_EVEN);
