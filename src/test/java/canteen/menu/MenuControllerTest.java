@@ -1,16 +1,20 @@
 package canteen.menu;
 
 import canteen.orders.MenuOrderManagement;
-import canteen.orders.OrderRequestRepository;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.salespointframework.time.BusinessTime;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,6 +26,14 @@ class MenuControllerTest {
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 
 	MenuController controller = new MenuController(menuManagement, orderManagement);
+
+	BusinessTime businessTime = mock(BusinessTime.class);
+	TimeManagement timeManagement = new TimeManagement(businessTime);
+
+	@BeforeEach
+	void setUp() {
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+	}
 
 	@Test
 	void getMenuRedirectsToCurrentWeek() {
