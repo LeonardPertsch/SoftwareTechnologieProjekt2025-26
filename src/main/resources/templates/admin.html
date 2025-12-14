@@ -564,6 +564,32 @@
 
 
         <div id="groupstats-card" class="card card-wide">
+            <script>
+                function gradientColor(alpha) {
+                        // Each color is now [r, g, b, a]
+                        const dark  = [230, 230, 230, 0];
+                        const mid   = [230, 200, 0, 1];
+                        const light = [255, 0, 0, 1];
+
+                        let r, g, b, a;
+
+                        if (alpha < 0.5) {
+                            const t = alpha / 0.5;
+                            r = Math.round(dark[0] + t * (mid[0] - dark[0]));
+                            g = Math.round(dark[1] + t * (mid[1] - dark[1]));
+                            b = Math.round(dark[2] + t * (mid[2] - dark[2]));
+                            a = dark[3] + t * (mid[3] - dark[3]);
+                        } else {
+                            const t = (alpha - 0.5) / 0.5;
+                            r = Math.round(mid[0] + t * (light[0] - mid[0]));
+                            g = Math.round(mid[1] + t * (light[1] - mid[1]));
+                            b = Math.round(mid[2] + t * (light[2] - mid[2]));
+                            a = mid[3] + t * (light[3] - mid[3]);
+                        }
+
+                        return `rgba(${r},${g},${b},${a})`;
+                    }
+            </script>
             <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
                 th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
@@ -652,6 +678,8 @@
                         </tbody>
                     </table>
                 </div>
+                <canvas id="pickupHeatmap"></canvas>
+
                 <script th:inline="javascript">
                     const heatmapRaw = [[${pickupHeatmapTotal}]];
 
@@ -669,29 +697,31 @@
                             });
                         });
                     });
-                </script>
-                <canvas id="pickupHeatmap"></canvas>
 
-                <script>
+                    const maxValue = Math.max(...heatmapData.map(d => d.v));
+
                     new Chart(document.getElementById("pickupHeatmap"), {
                         type: 'matrix',
                         data: {
                             datasets: [{
-	                            label: 'Food Pickup Heatmap',
-	                            data: heatmapData,
+                                type: 'matrix',
+                                data: heatmapData,
+                                backgroundColor: (ctx) => {
+                                    const v = ctx.raw.v;
+                                    const alpha = v / maxValue;
+                                    return gradientColor(alpha);
+                                },
+                                borderWidth: 1,
+                                borderColor: 'rgba(0,0,0,0.1)',
                                 width: (ctx) => {
-                                    const area = ctx.chart.chartArea;
-                                    return area ? area.width / 24 - 1 : 10;
+                                    const chartArea = ctx.chart.chartArea;
+                                    return chartArea ? chartArea.width / 24 : 20;
                                 },
                                 height: (ctx) => {
-                                    const area = ctx.chart.chartArea;
-                                    return area ? area.height / 7 - 1 : 10;
+                                    const chartArea = ctx.chart.chartArea;
+                                    return chartArea ? chartArea.height / 7 : 20;
                                 },
-                                backgroundColor(ctx) {
-                                    const value = ctx.raw.v;
-                                    const alpha = Math.min(value / 50, 1);
-                                    return `rgba(255, 99, 132, ${alpha})`;
-                                }
+                                borderRadius: 5
                             }]
                         },
                         options: {
@@ -699,17 +729,32 @@
                                 x: {
                                     type: 'linear',
                                     position: 'top',
-                                    min: 0,
-                                    max: 23,
-                                    ticks: { stepSize: 1 }
+                                    min: -0.5,
+                                    max: 23.5,
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: function(value) {
+                                            if(value < 0) return "0:00";
+                                            if(value > 23) return "23:00";
+                                            return `${value}:00`;
+                                        }
+                                    },
+                                    grid: { display: false }
                                 },
                                 y: {
                                     type: 'linear',
-                                    min: 0,
-                                    max: 6,
+                                    min: -0.5,
+                                    max: 6.5,
                                     ticks: {
-                                        callback: v => days[v]
-                                    }
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: (value) => {
+                                            const days = ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+                                            return days[value] ?? "";
+                                        }
+                                    },
+                                    grid: { display: false }
                                 }
                             }
                         }
