@@ -31,7 +31,8 @@ public class UserChangePasswordController {
 	/**
 	 * Initiating password change
 	 *
-	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
+	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently
+	 * logged-in {@link User}.
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
 	 */
@@ -54,7 +55,8 @@ public class UserChangePasswordController {
 	 * Apply changed password
 	 *
 	 * @param form {@link ChangePasswordForm} containing the new password
-	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
+	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently
+	 * logged-in {@link User}.
 	 * @param result errors e.g. from invalid inputs in the password fields
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
@@ -83,12 +85,11 @@ public class UserChangePasswordController {
 			}
 		}
 
-		if(result.hasErrors()) {
-			return "passwordchange";
-		}
-
 		if(!form.isNewPasswordMatching()) {
 			result.reject("passwordchange.error.isnotmatching");
+		}
+
+		if(result.hasErrors()) {
 			return "passwordchange";
 		}
 

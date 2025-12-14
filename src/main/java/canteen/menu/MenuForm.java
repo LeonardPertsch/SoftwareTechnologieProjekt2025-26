@@ -16,7 +16,8 @@ import java.util.stream.Collectors;
 import static org.salespointframework.core.Currencies.*;
 
 /**
- * Stores the data that is inputted in the menu creation/editing form by the user and is used to create {@link MenuEntry} and {@link Dish} objects
+ * Stores the data that is inputted in the menu creation/editing form by the user and is used to create
+ * {@link MenuEntry} and {@link Dish} objects
  */
 public class MenuForm {
 	@NotEmpty
@@ -43,7 +44,14 @@ public class MenuForm {
 	 * @param vegetarian decides if the dish is vegetarian.
 	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
 	 */
-	public MenuForm(String name, String description, BigDecimal price, LocalDate serveDate, Boolean vegetarian, Boolean vegan) {
+	public MenuForm(
+		String name,
+		String description,
+		BigDecimal price,
+		LocalDate serveDate,
+		Boolean vegetarian,
+		Boolean vegan)
+	{
 		this.name = name;
 		this.description = description;
 		if(price != null) price = price.setScale(2, RoundingMode.HALF_EVEN);
@@ -105,7 +113,8 @@ public class MenuForm {
 
 	/**
 	 * Creates a {@link Dish} from the parameters of the menu form.
-	 * The {@link Dish} constructor throws an exception if any of the required values stored in the {@link MenuForm} object are null or otherwise invalid.
+	 * The {@link Dish} constructor throws an exception if any of the required values stored in the {@link MenuForm}
+	 * object are null or otherwise invalid.
 	 *
 	 * @return {@link Dish} created from the form's values
 	 */
@@ -117,7 +126,8 @@ public class MenuForm {
 				try {
 					newAllergens.add(Allergens.valueOf(element));
 				}catch(IllegalArgumentException ignored){
-					System.err.println("Unrecognized allergen value found: " + element);				}
+					System.err.println("Unrecognized allergen value found: " + element);
+				}
 			}
 		}
 
@@ -131,12 +141,27 @@ public class MenuForm {
 	 */
 	public void fromEntry(MenuEntry entry) {
 		Dish dish = entry.getDish();
-		if(name == null || name.isEmpty()) name = dish.getName();
-		if(description == null || description.isEmpty()) description = dish.getDescription();
-		if(price == null) price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
-		if(serveDate == null) serveDate = entry.getDate();
-		if(allergens == null || allergens.isEmpty()) allergens = dish.getAllergens().stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
-		if(vegetarian == null) vegetarian = dish.isVegetarian();
-		if(vegan == null) vegan = dish.isVegan();
+		if(name == null || name.isEmpty()) {
+			name = dish.getName();
+		}
+		if(description == null || description.isEmpty()) {
+			description = dish.getDescription();
+		}
+		if(price == null) {
+			price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
+		}
+		if(serveDate == null) {
+			serveDate = entry.getDate();
+		}
+		if(allergens == null || allergens.isEmpty()) {
+			allergens = dish.getAllergens()
+				.stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
+		}
+		if(vegetarian == null) {
+			vegetarian = dish.isVegetarian();
+		}
+		if(vegan == null) {
+			vegan = dish.isVegan();
+		}
 	}
 }

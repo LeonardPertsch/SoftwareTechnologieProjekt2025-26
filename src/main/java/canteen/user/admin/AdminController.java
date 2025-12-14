@@ -49,10 +49,13 @@ public class AdminController {
 	private final UserRepository userRepository;
 
 	/**
-	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
+	 * Creates a new AdminController with a given {@link RegistrationCodeService} and
+	 * {@link RegistrationCodeRepository}.
 	 *
-	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
-	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode}
+	 * objects. Must not be {@literal  null}
+	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be
+	 * {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
@@ -60,9 +63,15 @@ public class AdminController {
 			RegistrationCodeRepository repository,
 			UserRepository userRepository
 	) {
-		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
-		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
-		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		if(service == null) {
+			throw new NullPointerException("Failed to create AdminController. service must not be null");
+		}
+		if(repository == null) {
+			throw new NullPointerException("Failed to create AdminController. repository must not be null");
+		}
+		if(userRepository == null) {
+			throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		}
 
 		this.registrationCodeService = service;
 		this.registrationRepository = repository;
@@ -157,7 +166,8 @@ public class AdminController {
 
 		PDDocumentCatalog catalog = doc.getDocumentCatalog();
 		PDAcroForm acroForm = catalog.getAcroForm();
-		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+		acroForm.getField("Datum")
+			.setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
 		acroForm.getField("Karten-Nr").setValue(form.getCardID());
 		acroForm.getField("Passwort").setValue(form.getPassword());
 

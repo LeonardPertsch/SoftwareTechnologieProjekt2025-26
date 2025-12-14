@@ -19,7 +19,8 @@ public interface SubscriptionRepository extends CrudRepository<Subscription, Lon
 	Streamable<Subscription> findAll();
 
 	/**
-	 * Returns a {@link Streamable} of all {@link Subscription} objects in the {@link SubscriptionRepository} for a certain {@link UserAccount}.
+	 * Returns a {@link Streamable} of all {@link Subscription} objects in the {@link SubscriptionRepository} for a
+	 * certain {@link UserAccount}.
 	 *
 	 * @param userAccount {@link UserAccount} for which should be checked if a subscription exists.
 	 *

@@ -81,7 +81,10 @@ public class MenuOrderManagement {
 
 		// delete cancel order requests for this entry
 		cancelOrderRequestRepository.findAll().forEach(cancelRequest -> {
-			if(cancelRequest.getOrderToCancel().getDish().equals(entry.getDish()) && cancelRequest.getOrderToCancel().getServeDate().equals(entry.getDate())){
+			if(
+				cancelRequest.getOrderToCancel().getDish().equals(entry.getDish()) &&
+				cancelRequest.getOrderToCancel().getServeDate().equals(entry.getDate())
+			){
 				cancelOrderRequestRepository.delete(cancelRequest);
 			}
 		});
@@ -90,7 +93,8 @@ public class MenuOrderManagement {
 	/**
 	 * Event listener for menu post events. Handles automatic ordering for customers with enabled subscription.
 	 *
-	 * @param event published {@link canteen.menu.MenuManagement.MenuPostEvent} containing the date of the first week day for the posted menu
+	 * @param event published {@link canteen.menu.MenuManagement.MenuPostEvent} containing the date of the first week
+	 * day for the posted menu
 	 */
 	@EventListener
 	void on(MenuManagement.MenuPostEvent event) {
@@ -116,14 +120,20 @@ public class MenuOrderManagement {
 		LocalDate serveDate = order.getServeDate();
 
 		boolean hasOrderForSameDate = findBy(userId).stream()
-			.anyMatch(existing -> existing.getServeDate().equals(serveDate) && !existing.hasId(order.getId()));
+			.anyMatch(existing ->
+				existing.getServeDate().equals(serveDate) &&
+				!existing.hasId(order.getId())
+			);
 
 		if (hasOrderForSameDate) {
 			throw new IllegalArgumentException("Different order with the same date already exists");
 		}
 
 		boolean alreadyExists = findBy(userId).stream()
-			.anyMatch(existing -> existing.getDish().equals(order.getDish()) && existing.getServeDate().equals(order.getServeDate()) && !existing.hasId(order.getId()));
+			.anyMatch(existing ->
+				existing.getDish().equals(order.getDish()) &&
+				existing.getServeDate().equals(order.getServeDate()) && !existing.hasId(order.getId())
+			);
 
 		if (alreadyExists) {
 			throw new IllegalArgumentException("Different order with the same dish and date already exists");
@@ -156,7 +166,9 @@ public class MenuOrderManagement {
 	 */
 	public Streamable<MenuOrder> findBy(MenuEntry entry){
 		Assert.notNull(entry, "MenuEntry must not be null!");
-		return orderRepository.findByServeDate(entry.getDate()).filter(menuOrder -> menuOrder.getDish().equals(entry.getDish()));
+		return orderRepository.findByServeDate(entry.getDate()).filter(
+			menuOrder -> menuOrder.getDish().equals(entry.getDish())
+		);
 	}
 
 	/**
@@ -171,7 +183,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and returns true if this is the case
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and
+	 * returns true if this is the case
 	 *
 	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
 	 * @param menuEntry {@link MenuEntry} that is checked for
@@ -182,7 +195,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served on a specific date and returns true if this is the case
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served
+	 * on a specific date and returns true if this is the case
 	 *
 	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the dish
 	 * @param dish {@link Dish} that is checked for
@@ -194,7 +208,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and returns the {@link MenuOrder} in this case
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link MenuEntry} and
+	 * returns the {@link MenuOrder} in this case
 	 *
 	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
 	 * @param menuEntry {@link MenuEntry} that is checked for
@@ -205,7 +220,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served on a specific date and returns the {@link MenuOrder} in this case
+	 * Checks if a {@link User} given its {@link UserAccountIdentifier} has ordered a given {@link Dish} that is served
+	 * on a specific date and returns the {@link MenuOrder} in this case
 	 *
 	 * @param userIdentifier {@link UserAccountIdentifier} of the user for which is checked if it ordered the entry
 	 * @param dish {@link Dish} that is checked for
@@ -224,7 +240,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending order request for a given {@link MenuEntry}
+	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending order request for a given
+	 * {@link MenuEntry}
 	 *
 	 * @param userIdentifier identifier for user for whom is checked if he has requested the entry
 	 * @param menuEntry requested {@link MenuEntry}
@@ -249,7 +266,9 @@ public class MenuOrderManagement {
 	public Streamable<OrderRequest> findRequestsByUser(User user){
 		Assert.notNull(user, "User must not be null!");
 
-		return Streamable.of(orderRequestRepository.findAll()).filter(request -> request.getUser().equals(user));
+		return Streamable.of(orderRequestRepository.findAll()).filter(
+			request -> request.getUser().equals(user)
+		);
 	}
 
 	/**
@@ -270,7 +289,8 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Automatically orders the first entry for each day of the given {@link Week} for the given {@link User} if there is an entry and no order for that day.
+	 * Automatically orders the first entry for each day of the given {@link Week} for the given {@link User} if there
+	 * is an entry and no order for that day.
 	 * Only works if the User has an active subscription.
 	 *
 	 * @param week {@link Week} for which the automatic orders should be created
@@ -352,7 +372,8 @@ public class MenuOrderManagement {
 	public void approveRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
-		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
+		OrderRequest request = orderRequestRepository.findById(requestId)
+			.orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
 
 		if(request.getRequestStatus() != PENDING){
 			return;
@@ -361,7 +382,10 @@ public class MenuOrderManagement {
 		User user = request.getUser();
 		UserAccount userAccount = user.getUserAccount();
 
-		var sameDateOrder = findBy(userAccount.getId()).filter(ord -> ord.getServeDate().equals(request.getServeDate()) && ord.isOpen()).stream().findFirst().orElse(null);
+		var sameDateOrder = findBy(userAccount.getId()).filter(ord ->
+			ord.getServeDate().equals(request.getServeDate()) &&
+			ord.isOpen()
+		).stream().findFirst().orElse(null);
 
 		if(sameDateOrder != null){
 			delete(sameDateOrder);
@@ -385,7 +409,8 @@ public class MenuOrderManagement {
 	public void rejectedRequest(Long requestId){
 		Assert.notNull(requestId, "RequestId must not be null!");
 
-		OrderRequest request = orderRequestRepository.findById(requestId).orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
+		OrderRequest request = orderRequestRepository.findById(requestId)
+			.orElseThrow(() -> new IllegalArgumentException("No request found with id: " + requestId));
 		request.setStatus(REJECTED);
 		orderRequestRepository.save(request);
 	}
@@ -411,7 +436,8 @@ public class MenuOrderManagement {
 			throw new IllegalArgumentException("serve date must not be before current date!");
 		}
 
-		Optional<CancelOrderRequest> existingRequest = cancelOrderRequestRepository.findByUserAndOrderToCancel(user, orderToCancel);
+		Optional<CancelOrderRequest> existingRequest =
+			cancelOrderRequestRepository.findByUserAndOrderToCancel(user, orderToCancel);
 
 		if(existingRequest.isPresent()){
 			CancelOrderRequest cancelRequest = existingRequest.get();
