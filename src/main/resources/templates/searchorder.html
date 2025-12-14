@@ -10,7 +10,7 @@
 <body>
 <div class="statusbar">
 
-    <a class="btn menu-left disabled" href="/menu" th:text="#{nav.menu}">Menu</a>
+    <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
     <a class="btn menu-left" href="/" th:text="#{nav.home}">Home</a>
     <div th:if="${#authorization.expression('isAuthenticated()')}">
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
