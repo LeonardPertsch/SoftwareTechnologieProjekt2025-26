@@ -85,16 +85,12 @@ public class MenuController {
 			return "redirect:/menu";
 		}
 
-		int year;
-		byte calendarWeek;
-		try {
-			year = Integer.parseInt(subStrings[0]);
-			calendarWeek = Byte.parseByte(subStrings[1]);
-		} catch (NumberFormatException e) {
+		Week currentWeek = parseWeek(subStrings[0], subStrings[1]);
+
+		if (currentWeek == null) {
 			return "redirect:/menu";
 		}
 
-		Week currentWeek = new Week(calendarWeek, year);
 		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
@@ -117,6 +113,7 @@ public class MenuController {
 		}
 
 		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
 
 		if(userAccount.isPresent()) {
 			for(int i = 0; i < days.length; i++){
@@ -125,6 +122,10 @@ public class MenuController {
 				for(MenuEntry entry : entries){
 					if(menuOrderManagement.hasOrdered(userAccount.get().getId(), entry)){
 						orderedEntries.set(i, entry.getId());
+					}
+
+					if(menuOrderManagement.hasRequested(userAccount.get().getId(), entry)){
+						requestedEntries.set(i, entry.getId());
 					}
 				}
 			}
@@ -150,8 +151,19 @@ public class MenuController {
 		model.addAttribute("canOrder", TimeManagement.inOrderDeadline(currentWeek.getDate()));
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
+		model.addAttribute("requestedEntries", requestedEntries);
 
 		return "menu";
+	}
+
+	private Week parseWeek(String yearStr, String weekStr) {
+		try {
+			int year = Integer.parseInt(yearStr);
+			byte calendarWeek = Byte.parseByte(weekStr);
+			return new Week(calendarWeek, year);
+		} catch (NumberFormatException e) {
+			return null;
+		}
 	}
 
 	/**
@@ -211,6 +223,8 @@ public class MenuController {
 		BindingResult bindingResult,
 		@RequestParam(value="action") String action
 	){
+		System.out.println(menuForm.getPrice());
+		System.out.println(menuForm.getPriceAsMoney());
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dayIndex, model, menuForm);

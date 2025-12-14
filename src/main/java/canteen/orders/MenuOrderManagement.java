@@ -16,7 +16,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-
+import canteen.orders.OrderRequest.RequestStatus;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -221,6 +221,35 @@ public class MenuOrderManagement {
 				order.getDish().equals(dish) &&
 				order.getServeDate().equals(serveDate) && order.isOpen()
 		).stream().findFirst().orElse(null);
+	}
+
+	/**
+	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending order request for a given {@link MenuEntry}
+	 *
+	 * @param userIdentifier identifier for user for whom is checked if he has requested the entry
+	 * @param menuEntry requested {@link MenuEntry}
+	 * @return true if the entry is requested or false if it isn't
+	 */
+	public boolean hasRequested(UserAccountIdentifier userIdentifier, MenuEntry menuEntry) {
+		Assert.notNull(userIdentifier, "UserAccountIdentifier must not be null!");
+		Assert.notNull(menuEntry, "MenuEntry must not be null!");
+
+		return Streamable.of(orderRequestRepository.findAll()).stream()
+			.anyMatch(request ->
+				request.getUser().getUserAccount().getId().equals(userIdentifier) &&
+					request.getDish().equals(menuEntry.getDish())&&
+					request.getServeDate().equals(menuEntry.getDate())&&
+					request.getRequestStatus()== RequestStatus.PENDING);
+	}
+
+	/**
+	 * @param user {@link User} for whom all requests should be returned
+	 * @return {@link Streamable} of all {@link OrderRequest} objects from the given {@link User}
+	 */
+	public Streamable<OrderRequest> findRequestsByUser(User user){
+		Assert.notNull(user, "User must not be null!");
+
+		return Streamable.of(orderRequestRepository.findAll()).filter(request -> request.getUser().equals(user));
 	}
 
 	/**

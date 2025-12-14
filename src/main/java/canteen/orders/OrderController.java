@@ -4,6 +4,7 @@ import java.util.Optional;
 import canteen.time.TimeManagement;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
+import canteen.user.User;
 import canteen.user.UserManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -157,12 +158,36 @@ public class OrderController {
 		model.addAttribute("view", "requests");
 
 		var orderRequests = orderManagement.findPendingRequests();
-		model.addAttribute("orderRequests", orderRequests); // Attributname für Klarheit geändert
+		model.addAttribute("orderRequests", orderRequests);
 
 		var cancelRequests = orderManagement.findPendingCancelRequests();
 		model.addAttribute("cancelRequests", cancelRequests);
 
 		return "admin";
+	}
+
+	/**
+	 * Shows all requests of a given user
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param userAccount {@link UserAccount} for whom all requests should be shown
+	 * @return a {@link String} containing the view name
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/my-requests")
+	public String showUserRequests(Model model, @LoggedIn Optional<UserAccount> userAccount){
+
+		if(userAccount.isEmpty()){
+			return "redirect:/login";
+		}
+
+		User user = userManagement.findUser(userAccount.get())
+			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+
+		var myRequests = orderManagement.findRequestsByUser(user);
+		model.addAttribute("requests", myRequests);
+
+		return "my-requests";
 	}
 
 	/**
