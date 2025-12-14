@@ -34,8 +34,12 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 	 * @param day {@link Day} on which the dish is served. Must not be {@literal  null}
 	 */
 	public MenuEntry(Dish dish, Day day) {
-		if(dish == null) throw new NullPointerException("Failed to create menu entry. dish must not be null.");
-		if(day == null) throw new NullPointerException("Failed to create menu entry. day must not be null.");
+		if(dish == null) {
+			throw new NullPointerException("Failed to create menu entry. dish must not be null.");
+		}
+		if(day == null) {
+			throw new NullPointerException("Failed to create menu entry. day must not be null.");
+		}
 
 		this.dish = dish;
 		this.date = day.getDate();
@@ -68,8 +72,12 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) return true;
-		if (!(obj instanceof MenuEntry other)) return false;
+		if (this == obj) {
+			return true;
+		}
+		if (!(obj instanceof MenuEntry other)) {
+			return false;
+		}
 		return Objects.equals(this.id, other.id);
 	}
 
@@ -119,8 +127,12 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 		 */
 		@Override
 		public boolean equals(Object obj) {
-			if (this == obj) return true;
-			if (!(obj instanceof MenuEntryIdentifier other)) return false;
+			if (this == obj) {
+				return true;
+			}
+			if (!(obj instanceof MenuEntryIdentifier other)) {
+				return false;
+			}
 			return Objects.equals(this.identifier, other.identifier);
 		}
 

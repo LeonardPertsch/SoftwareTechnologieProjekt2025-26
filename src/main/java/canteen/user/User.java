@@ -10,6 +10,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.springframework.util.Assert;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -26,6 +27,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 	private UserAccount userAccount;
 	private String name;
 	private String cardID;
+	private LocalDate registrationDate;
 
 	/**
 	 * Creates a user from the given parameters without a card id.
@@ -39,6 +41,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 
 		this.userAccount = userAccount;
 		this.name = name;
+		this.registrationDate = LocalDate.now();
 	}
 
 	/**
@@ -56,6 +59,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.userAccount = userAccount;
 		this.name = name;
 		this.cardID = cardID;
+		this.registrationDate = LocalDate.now();
 	}
 
 	/**
@@ -69,10 +73,11 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.userAccount = userAccount;
 		this.name = "Unnamed";
 		this.id = new UserIdentifier(UUID.randomUUID());
+		this.registrationDate = LocalDate.now();
 	}
 
 	public User(){
-
+		// Leerer Konstruktor für JPA
 	}
 
 	public String getName() {
@@ -95,7 +100,17 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.userAccount = userAccount;
 	}
 
-	public String getCardID() {return cardID;}
+	public String getCardID() {
+		return cardID;
+	}
+
+	public LocalDate getRegistrationDate() {
+		return registrationDate;
+	}
+
+	public void setRegistrationDate(LocalDate registrationDate) {
+		this.registrationDate = registrationDate;
+	}
 
 	/**
 	 * A unique identifier used as key for {@link User} objects in a {@link UserRepository}
@@ -118,31 +133,18 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 			this.identifier = identifier;
 		}
 
-		/*
-		 * (non-Javadoc)
-		 * @see java.lang.Object#toString(java.lang.Object)
-		 */
 		@Override
 		public String toString() {
 			return identifier.toString();
 		}
 
-		/*
-		 * (non-Javadoc)
-		 * @see java.lang.Object#hashCode()
-		 */
 		@Override
 		public int hashCode() {
 			return Objects.hash(identifier);
 		}
 
-		/*
-		 * (non-Javadoc)
-		 * @see java.lang.Object#equals(java.lang.Object)
-		 */
 		@Override
 		public boolean equals(Object obj) {
-
 			if (obj == this) {
 				return true;
 			}

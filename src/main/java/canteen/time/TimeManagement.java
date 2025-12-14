@@ -21,7 +21,8 @@ public class TimeManagement {
 	}
 
 	/**
-	 * Checks if the current date is within the order deadline from the given date (at least 2 weeks before monday of the week the given date is in)
+	 * Checks if the current date is within the order deadline from the given date (at least 2 weeks before monday of
+	 * the week the given date is in)
 	 *
 	 * @param date date where the ordered dish will be served
 	 * @return true, if the current date is in the order deadline from the given date
@@ -39,7 +40,9 @@ public class TimeManagement {
 	 * @return he calendar week number of the given date
 	 */
 	public static int calendarWeek(LocalDate date){
-		if(date == null) throw new NullPointerException("date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("date must not be null.");
+		}
 
 		WeekFields weekFields = WeekFields.ISO;
 		return date.get(weekFields.weekOfWeekBasedYear());
@@ -52,7 +55,9 @@ public class TimeManagement {
 	 * @return the date of monday of the week the given date is in
 	 */
 	public static LocalDate weekStart(LocalDate date){
-		if(date == null) throw new NullPointerException("date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("date must not be null.");
+		}
 
 		return date.with(DayOfWeek.MONDAY);
 	}
@@ -64,7 +69,9 @@ public class TimeManagement {
 	 * @return string representation of the given {@link LocalDate} in dd.MM.yyyy format
 	 */
 	public static String dateString(LocalDate date){
-		if(date == null) throw new NullPointerException("date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("date must not be null.");
+		}
 
 		return date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}

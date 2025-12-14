@@ -67,12 +67,14 @@ public class OrderController {
 	@PostMapping("/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			MenuOrder menuOrder = new MenuOrder(account, entry);
-			try {
-				if(TimeManagement.inOrderDeadline(entry.getDate())) {
+			if(TimeManagement.inOrderDeadline(entry.getDate())) {
+				MenuOrder menuOrder = new MenuOrder(account, entry);
+				try {
 					orderManagement.save(menuOrder);
+				} catch (IllegalArgumentException ignored) {
+					//do nothing
 				}
-			}catch(IllegalArgumentException ignored){}
+			}
 		});
 		return "redirect:/menu";
 	}
@@ -81,7 +83,8 @@ public class OrderController {
 	 * Cancels an existing {@link MenuOrder} for the current user.
 	 * Can only be called for users that are logged in.
 	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
+	 * entry for which the corresponding {@link MenuOrder} should be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("isAuthenticated()")
@@ -94,6 +97,7 @@ public class OrderController {
 					try {
 						orderManagement.delete(menuOrder);
 					} catch (IllegalArgumentException ignored) {
+						//do nothing
 					}
 				}
 			}

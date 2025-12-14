@@ -41,7 +41,9 @@ public class MenuOrder extends Order {
 	public MenuOrder(UserAccount account, MenuEntry order) {
 		super(account.getId());
 
-		if(order == null) throw new NullPointerException("Failed to create menu order. Order must not be null.");
+		if(order == null) {
+			throw new NullPointerException("Failed to create menu order. Order must not be null.");
+		}
 
 		this.dish = order.getDish();
 		this.serveDate = order.getDate();
@@ -61,4 +63,5 @@ public class MenuOrder extends Order {
 	public LocalDate getServeDate() {
 		return serveDate;
 	}
+
 }

@@ -41,9 +41,11 @@ public class UserViewData {
 	}
 
 	/**
-	 * Adds the data of the currently logged-in user to the model when accessing the user data page so it can be displayed.
+	 * Adds the data of the currently logged-in user to the model when accessing the user data page so it can be
+	 * displayed.
 	 *
-	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
+	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently
+	 * logged-in {@link User}.
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
 	 */
@@ -78,7 +80,12 @@ public class UserViewData {
 
 		String currentRole = account.get().getRoles().stream()
 			.map(Role::toString)
-			.filter(input ->input.equals("USER")| input.equals("STUDENT") || input.equals("EMPLOYEE") || input.equals("EXTERNAL"))
+			.filter(input ->
+				input.equals("USER") ||
+				input.equals("STUDENT") ||
+				input.equals("EMPLOYEE") ||
+				input.equals("EXTERNAL")
+			)
 			.findFirst()
 			.orElse("USER");
 
@@ -95,12 +102,13 @@ public class UserViewData {
 	}
 
 	@PostMapping("/UserData")
-	String udEditApply(@Valid EditUserDataForm form,
-					   @LoggedIn Optional<UserAccount> account,
-					   Errors result,
-					   Model model,
-					   HttpServletRequest request,
-					   HttpServletResponse response
+	String udEditApply(
+		@Valid EditUserDataForm form,
+	   	@LoggedIn Optional<UserAccount> account,
+	   	Errors result,
+	   	Model model,
+	   	HttpServletRequest request,
+	   	HttpServletResponse response
 	) {
 		Assert.notNull(form, "EditUserData form must not be null!");
 
@@ -143,9 +151,6 @@ public class UserViewData {
 					return "redirect:/login?emailChanged=true";
 				} catch (ServletException e) {
 					// If logout fails, continue normally
-					model.addAttribute("editing", false);
-					model.addAttribute("showRoleInfoIcon", false);
-					return "userdata";
 				}
 			}
 		}
