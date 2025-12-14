@@ -22,7 +22,7 @@ public class StatisticsService {
 	private final UserRepository userRepository;
 
 	// USE THIS FOR DISPLAYING FAKE HEATMAP DATA (easier testing :) )
-	private static final boolean USE_FAKE_HEATMAP_DATA = true;
+	private static final boolean USE_FAKE_HEATMAP_DATA = false;
 
 
 	public StatisticsService(MenuOrderRepository menuOrderRepository, UserRepository userRepository) {
