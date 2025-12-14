@@ -51,13 +51,11 @@ public class UserController {
 			return "register";
 		}
 
-		// Check if registration code exists
 		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
 			result.rejectValue("cardID", "register.invalid.cardID");
 			return "register";
 		}
 
-		// Get the registration code
 		var registrationCodeOptional = registrationCodeRepository.findByCode(form.getCardID());
 		if(registrationCodeOptional.isEmpty()) {
 			result.rejectValue("cardID", "register.invalid.cardID");
@@ -65,7 +63,6 @@ public class UserController {
 		}
 		var registrationCode = registrationCodeOptional.get();
 
-		// Compare passwords directly (no hashing)
 		String enteredPassword = form.getCardPassword();
 		String storedPassword = registrationCode.getPassword();
 
@@ -73,11 +70,8 @@ public class UserController {
 			result.rejectValue("cardPassword", "register.invalid.password");
 			return "register";
 		}
-
-		// Create the user
 		userManagement.createUser(form);
 
-		// Delete the registration code after successful use
 		registrationCodeRepository.deleteByCode(form.getCardID());
 
 		// Automatic login after registration
