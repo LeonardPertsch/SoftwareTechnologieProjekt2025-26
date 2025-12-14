@@ -4,8 +4,11 @@
 <head>
     <meta charset="utf-8">
     <title>Admin Dashboard</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         .row {
@@ -393,8 +396,6 @@
                         id="button-download-revenue-chart"
                         class="ui user btn">Export</button>
             </div>
-
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script th:inline="javascript">
                 const revenueData = [[${revenuePerDay}]];
                 const labels = Object.keys(revenueData);
@@ -651,6 +652,69 @@
                         </tbody>
                     </table>
                 </div>
+                <script th:inline="javascript">
+                    const heatmapRaw = [[${pickupHeatmapTotal}]];
+
+                    const days = ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+
+                    const heatmapData = [];
+
+                    days.forEach((day, y) => {
+                        const hours = heatmapRaw[day];
+                        Object.keys(hours).forEach(hour => {
+                            heatmapData.push({
+                                x: Number(hour),
+                                y: y,
+                                v: hours[hour]
+                            });
+                        });
+                    });
+                </script>
+                <canvas id="pickupHeatmap"></canvas>
+
+                <script>
+                    new Chart(document.getElementById("pickupHeatmap"), {
+                        type: 'matrix',
+                        data: {
+                            datasets: [{
+	                            label: 'Food Pickup Heatmap',
+	                            data: heatmapData,
+                                width: (ctx) => {
+                                    const area = ctx.chart.chartArea;
+                                    return area ? area.width / 24 - 1 : 10;
+                                },
+                                height: (ctx) => {
+                                    const area = ctx.chart.chartArea;
+                                    return area ? area.height / 7 - 1 : 10;
+                                },
+                                backgroundColor(ctx) {
+                                    const value = ctx.raw.v;
+                                    const alpha = Math.min(value / 50, 1);
+                                    return `rgba(255, 99, 132, ${alpha})`;
+                                }
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                x: {
+                                    type: 'linear',
+                                    position: 'top',
+                                    min: 0,
+                                    max: 23,
+                                    ticks: { stepSize: 1 }
+                                },
+                                y: {
+                                    type: 'linear',
+                                    min: 0,
+                                    max: 6,
+                                    ticks: {
+                                        callback: v => days[v]
+                                    }
+                                }
+                            }
+                        }
+                    });
+                </script>
             </div>
 
             <div class="revenue-export-group">
