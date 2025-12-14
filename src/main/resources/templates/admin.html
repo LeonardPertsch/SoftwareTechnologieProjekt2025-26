@@ -16,10 +16,10 @@
             gap: 15px;
         }
         .card-wide{
-            max-width: 1200px;
+            max-width: 1000px;
         }
         .admin-dashboard-container {
-            max-width: 1200px;
+            max-width: 1500px;
             margin: 3vmax auto;
             padding: 0 2vmax;
         }
@@ -128,6 +128,31 @@
             border-top: 1px solid #ddd;
             padding-top: 20px;
         }
+
+        .revenue-section,
+        .numordersweek-section,
+        .groups-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .revenue-nav-group,
+        .revenue-center-group,
+        .revenue-export-group,
+        .numordersweek-nav-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .revenue-center-group {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
     </style>
 </head>
 <body>
@@ -171,9 +196,15 @@
         </a>
 
         <a href="/admin/requests" class="admin-nav-card">
-            <div class="nav-icon">🗒</div>
+            <div class="nav-icon">📝</div>
             <h2 th:text="#{admin.card.request}">Order Requests</h2>
             <p th:text="#{admin.card.requesttext}">Review and approve or reject user meal order requests.</p>
+        </a>
+
+        <a href="/admin/statistics" class="admin-nav-card">
+            <div class="nav-icon">📈</div>
+            <h2 th:text="#{admin.card.statistics}">Statistics</h2>
+            <p th:text="#{admin.card.statisticstext}">Review and export statistics.</p>
         </a>
     </div>
 
@@ -324,6 +355,311 @@
                 </div>
             </th:block>
         </div>
+    </div>
+
+    <!-- Statistics View -->
+    <div class="column" th:if="${view == 'statistics'}">
+
+        <div class="card card-wide">
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
+            <div class="revenue-section">
+                <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.revenue.title}">Revenue</h2>
+
+                <div class="revenue-center-group">
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')}"
+                       th:classappend="${mode == 'month'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.month}"
+                       class="ui user btn">Month</a>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')}"
+                       th:classappend="${mode == 'week'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.week}"
+                       class="ui user btn">Week</a>
+                </div>
+                <div class="revenue-nav-group">
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
+
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
+                </div>
+
+            </div>
+
+            <canvas id="revenueChart"></canvas>
+            <div class="revenue-export-group" style="margin-top: 20px;">
+                <button
+                        th:text="#{admin.statisticsview.export}"
+                        id="button-download-revenue-chart"
+                        class="ui user btn">Export</button>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script th:inline="javascript">
+                const revenueData = [[${revenuePerDay}]];
+                const labels = Object.keys(revenueData);
+                const data = Object.values(revenueData);
+
+                const revenueChart = new Chart(document.getElementById('revenueChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Revenue (€)',
+                            data: data,
+                            backgroundColor: '#6495ED'
+
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+
+                document.getElementById('button-download-revenue-chart').onclick = function() {
+                    var a = document.createElement('a');
+                    a.href = revenueChart.toBase64Image();
+                    a.download = 'revenue_chart.png';
+                    a.click();
+                }
+            </script>
+        </div>
+
+        <!-- User Growth Statistics -->
+        <div id="userstats-card" class="card card-wide">
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
+            <div class="numordersweek-section">
+                <h2 style="margin-bottom: 20px;">User Growth</h2>
+                <div class="revenue-center-group">
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')} + '#userstats-card'"
+                       th:classappend="${mode == 'month'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.month}"
+                       class="ui user btn">Month</a>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')} + '#userstats-card'"
+                       th:classappend="${mode == 'week'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.week}"
+                       class="ui user btn">Week</a>
+                </div>
+                <div class="numordersweek-nav-group">
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
+                </div>
+            </div>
+
+            <canvas id="userStatsChart"></canvas>
+
+            <div class="revenue-export-group" style="margin-top: 20px;">
+                <button th:text="#{admin.statisticsview.export}"
+                        id="button-download-user-stats-chart"
+                        class="ui user btn" type="submit">Export</button>
+            </div>
+
+            <script th:inline="javascript">
+                const cumulativeUserData = [[${cumulativeUserCount}]];
+                const studentData = [[${studentCount}]];
+                const employeeData = [[${employeeCount}]];
+                const externalData = [[${externalCount}]];
+
+                const userLabels = Object.keys(cumulativeUserData);
+                const userCounts = Object.values(cumulativeUserData);
+                const studentCounts = Object.values(studentData);
+                const employeeCounts = Object.values(employeeData);
+                const externalCounts = Object.values(externalData);
+
+                const userStatsChart = new Chart(document.getElementById('userStatsChart'), {
+                    type: 'line',
+                    data: {
+                        labels: userLabels,
+                        datasets: [
+                            {
+                                label: 'Total Users',
+                                data: userCounts,
+                                borderColor: '#005aff',
+                                backgroundColor: 'rgba(94,129,249,0.07)',
+                                fill: true,
+                                pointRadius: 4,
+                                pointHoverRadius: 6,
+                                borderWidth: 3
+                            },
+                            {
+                                label: 'Students',
+                                data: studentCounts,
+                                borderColor: '#28a745',
+                                backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                                fill: true,
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Employees',
+                                data: employeeCounts,
+                                borderColor: '#ff6b6b',
+                                backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                                fill: true,
+
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'External',
+                                data: externalCounts,
+                                borderColor: '#ffa500',
+                                backgroundColor: 'rgba(255, 165, 0, 0.1)',
+                                fill: true ,
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
+                                borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                document.getElementById('button-download-user-stats-chart').onclick = function() {
+                    var a = document.createElement('a');
+                    a.href = userStatsChart.toBase64Image();
+                    a.download = 'user-stats-chart.png';
+                    a.click();
+                }
+            </script>
+        </div>
+
+        <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
+
+
+        <div id="groupstats-card" class="card card-wide">
+            <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
+                th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
+            <div class="groups-section">
+
+                <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
+                <div class="numordersweek-nav-group">
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
+                    <a class="ui user btn"
+                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
+                </div>
+            </div>
+            <div class="card card-wide">
+                <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.student}">Student</h4>
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${studentdishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card card-wide">
+                <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.employee}">Employee</h4>
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${employeedishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card card-wide">
+                <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.extern}">Extern</h4>
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${externaldishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card card-wide">
+                <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.total}">Total</h4>
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.dish}">Dish</th>
+                            <th th:text="#{admin.statisticsview.numordersweek.table.amountorderd}">Amount Ordered</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${dishcountsperweek}">
+                            <td th:text="${entry.key.name}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="revenue-export-group">
+                <a th:href="@{/admin/statistics/export-dish-counts-by-category(date=${selectedDate})}"
+                   th:text="#{admin.statisticsview.export}" class="ui user btn">Export</a>
+            </div>
+        </div>
+
+        <p th:text="${msg}" th:if="${msg}" style="color: green; font-weight: bold;"></p>
     </div>
 </div>
 
