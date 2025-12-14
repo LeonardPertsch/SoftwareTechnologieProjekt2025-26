@@ -1,0 +1,71 @@
+package canteen.user;
+
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
+import canteen.user.admin.RegistrationLetter.LetterForm;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class LetterFormTest {
+	private static ValidatorFactory factory;
+	private static Validator validator;
+
+	@BeforeAll
+	static void beforeAll() {
+		factory = Validation.buildDefaultValidatorFactory();
+		validator = factory.getValidator();
+	}
+
+	@Test
+	void testLetterForm() {
+
+		LetterForm form = new LetterForm("123", "pass123");
+		assertEquals("123", form.getCardID());
+		assertEquals("pass123", form.getPassword());
+
+		LetterForm formNew = new LetterForm();
+		formNew.setCardID("567");
+		formNew.setPassword("567pass");
+
+		assertEquals("567", formNew.getCardID());
+		assertEquals("567pass", formNew.getPassword());
+
+	}
+
+	@Test
+	void validFormHasNoViolations() {
+		LetterForm form = new LetterForm("123", "pass123");
+		Set<ConstraintViolation<LetterForm>> violations = validator.validate(form);
+		assertThat(violations).isEmpty();
+	}
+
+
+	@Test
+	void emptyFieldsCauseViolations() {
+		LetterForm invalidForm = new LetterForm("", "");
+		Set<ConstraintViolation<LetterForm>> violations = validator.validate(invalidForm);
+		assertThat(violations).hasSize(2);
+		assertThat(violations)
+			.extracting(violation -> violation.getPropertyPath().toString())
+			.containsExactlyInAnyOrder("cardID", "password");
+	}
+
+	@Test
+	void nullFieldsCauseViolations() {
+		LetterForm invalidForm = new LetterForm(null, null);
+		Set<ConstraintViolation<LetterForm>> violations = validator.validate(invalidForm);
+		assertThat(violations).hasSize(2);
+		assertThat(violations)
+			.extracting(violation -> violation.getPropertyPath().toString())
+			.containsExactlyInAnyOrder("cardID", "password");
+	}
+}

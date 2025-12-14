@@ -20,7 +20,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
@@ -159,6 +158,23 @@ public class OrderController {
 		model.addAttribute("cancelRequests", cancelRequests);
 
 		return "admin";
+	}
+
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/my-requests")
+	public String showUserRequests(Model model, @LoggedIn Optional<UserAccount> userAccount){
+
+		if(userAccount.isEmpty()){
+			return "redirect:/login";
+		}
+
+		User user = userManagement.findUser(userAccount.get())
+			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+
+		var myRequests = orderManagement.findRequestsByUser(user);
+		model.addAttribute("requests", myRequests);
+
+		return "my-requests";
 	}
 
 	/**
