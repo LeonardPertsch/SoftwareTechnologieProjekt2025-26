@@ -86,6 +86,18 @@
 </div>
 <h1 th:text="#{login.title}">Login</h1>
 
+<div class="error warning" th:if="${param.emailChanged}"
+     style="background: #68a40c; border-left: 4px solid #4e9a10; margin:20px auto">
+    <div class="error__icon" style="background-color: white;">
+    </div>
+    <div class="error__title" style="flex:1;">
+        <strong th:text="#{login.newEmail}">Email-Adresse geändert</strong>
+        <div style="margin-top:8px;" th:text="#{login.newEmail.content}">
+            Ihre Email-Adresse wurde erfolgreich geändert. Bitte melden Sie sich mit Ihrer neuen Email-Adresse an.
+        </div>
+    </div>
+</div>
+
 <div class="card">
 
 <section layout:fragment="content">
