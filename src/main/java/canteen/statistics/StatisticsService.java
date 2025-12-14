@@ -20,7 +20,9 @@ import java.util.stream.Collectors;
 public class StatisticsService {
 	private final MenuOrderRepository menuOrderRepository;
 	private final UserRepository userRepository;
-	private static final boolean USE_FAKE_HEATMAP_DATA = true;
+
+	// USE THIS FOR DISPLAYING FAKE HEATMAP DATA (easier testing :) )
+	private static final boolean USE_FAKE_HEATMAP_DATA = false;
 
 
 	public StatisticsService(MenuOrderRepository menuOrderRepository, UserRepository userRepository) {
@@ -190,6 +192,11 @@ public class StatisticsService {
 	}
 
 	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmapByRole(LocalDate anyDayInWeek, String roleName) {
+
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
 		LocalDate start = anyDayInWeek.with(DayOfWeek.MONDAY);
 		LocalDate end = anyDayInWeek.with(DayOfWeek.SUNDAY);
 
