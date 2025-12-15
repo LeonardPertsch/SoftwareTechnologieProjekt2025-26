@@ -203,7 +203,10 @@ public class MenuController {
 					orderedEntries.set(i, entry.getId());
 				}
 
-				if(menuOrderManagement.hasRequested(userAccount.getId(), entry)){
+				if(
+					menuOrderManagement.hasRequested(userAccount.getId(), entry) ||
+					menuOrderManagement.hasCancelRequest(userAccount.getId(), entry)
+				){
 					requestedEntries.set(i, entry.getId());
 				}
 			}

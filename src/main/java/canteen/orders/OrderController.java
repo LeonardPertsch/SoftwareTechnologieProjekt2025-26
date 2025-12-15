@@ -191,6 +191,9 @@ public class OrderController {
 		var myRequests = orderManagement.findRequestsByUser(user);
 		model.addAttribute("requests", myRequests);
 
+		var myCancelRequests = orderManagement.findCancelRequestsByUser(user);
+		model.addAttribute("cancelRequests", myCancelRequests);
+
 		return "my-requests";
 	}
 

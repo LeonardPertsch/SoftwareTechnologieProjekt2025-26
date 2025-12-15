@@ -120,6 +120,8 @@
 
         .action-buttons {
             display: flex;
+            flex-direction: row;
+            justify-content: center;
             gap: 10px;
         }
 
@@ -287,9 +289,10 @@
                         <tbody>
                         <tr th:each="req : ${orderRequests}">
                             <td>
-                                <span th:text="${req.user.name}">User Name</span>
-                                <br/>
-                                <small th:text="${req.user.userAccount.username}" style="color:gray;"></small>
+                                <div style="display: flex; flex-direction: column;">
+                                    <span th:text="${req.user.name}">User Name</span>
+                                    <small th:text="${req.user.userAccount.username}" style="color:gray; font-size: 0.75vw;"></small>
+                                </div>
                             </td>
                             <td th:text="${req.dish.name}">Dish Name</td>
                             <td th:text="${#temporals.format(req.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
@@ -297,9 +300,15 @@
                             <td>
                                 <div class="action-buttons">
                                     <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
-                                        <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
+                                        <button type="submit" class="button btn-green">
+                                        <!--<span th:text="#{admin.request.approve}"></span>-->
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
                                     </form>
-                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
+                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red">
+                                    <!--<span th:text="#{admin.request.reject}"></span>-->
+                                        <i class="fa-solid fa-times"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>
@@ -324,19 +333,18 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th>User</th>
-                            <th>Order to Cancel</th>
-                            <th>Serve Date</th>
-                            <th>Request Time</th>
-                            <th>Actions</th>
+                            <th th:text="#{admin.request.table.user}">User</th>
+                            <th th:text="#{admin.request.table.dishname}">Dish Name</th>
+                            <th th:text="#{admin.request.table.servedate}">Serve Date</th>
+                            <th th:text="#{admin.request.table.requesttime}">Request Time</th>
+                            <th th:text="#{admin.request.table.actions}">Actions</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr th:each="creq : ${cancelRequests}">
                             <td>
                                 <span th:text="${creq.user.name}">User Name</span>
-                                <br/>
-                                <small th:text="${creq.user.userAccount.username}" style="color:gray;"></small>
+                                <small th:text="${creq.user.userAccount.username}" style="color:gray; font-size: 0.75vw"></small>
                             </td>
                             <td th:text="${creq.orderToCancel.dish.name}">Dish Name</td>
                             <td th:text="${#temporals.format(creq.orderToCancel.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
@@ -344,9 +352,15 @@
                             <td>
                                 <div class="action-buttons">
                                     <form method="post" th:action="@{/admin/requests/cancel/approve/{id}(id=${creq.id})}">
-                                        <button type="submit" class="button btn-green"><i class="fa-solid fa-check"></i> Approve</button>
+                                        <button type="submit" class="button btn-green">
+                                        <!--<span th:text="#{admin.request.approve}"></span>-->
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
                                     </form>
-                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red"><i class="fa-solid fa-times"></i> Reject</a>
+                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red">
+                                    <!--<span th:text="#{admin.request.reject}"></span>-->
+                                        <i class="fa-solid fa-times"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>

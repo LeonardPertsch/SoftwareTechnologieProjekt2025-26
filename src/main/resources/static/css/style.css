@@ -1,9 +1,9 @@
-/* CSS RESET */
-
 :root{
     --white: #f0f0f0;
     --light-gray: #cfcfcf;
     --light-light-gray: #e7e7e7;
+    --gray: #afafaf;
+    --light-accent: #76abf3;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
     --light-red: rgba(234, 87, 118, 0.47); /* Hab ich mal Transparent gemacht für die Errors*/
@@ -15,6 +15,8 @@
     --dark-yellow: #c67313;
     --input-gray: #05060f0a;
 }
+
+/* CSS RESET */
 
 * {
 	margin:0;
@@ -89,7 +91,7 @@ table td {
 
 
 .card-wide {
-    max-width: 1100px;
+    max-width: 1100px !important;
 }
 
 
@@ -99,7 +101,7 @@ table td {
     border-spacing: 0;
 }
 
-.customer-table thead tr {
+.customer-table thead th {
     background: var(--accent);
     color: var(--white);
 }
@@ -108,7 +110,7 @@ table td {
     text-align: center;
 }
 
-.customer-table tbody tr {
+.customer-table tbody td {
     background: var(--light-light-gray);
 }
 
@@ -116,7 +118,7 @@ table td {
 .customer-table td {
     border-radius: 0;
     background: transparent;
-    padding: 0.8vmax;
+    padding: 0.7vmax;
 }
 
 
@@ -135,10 +137,18 @@ table td {
     border-bottom-right-radius: 0.7vmax;
 }
 
-
 .customer-table tbody tr + tr td {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--light-gray);
 }
+
+.customer-table tbody td:not(:last-child) {
+    border-right: 1px solid var(--gray);
+}
+
+.customer-table thead th:not(:last-child) {
+    border-right: 1px solid var(--light-accent);
+}
+
 .admin-flex {
     display: flex;
     gap: 2vmax;
