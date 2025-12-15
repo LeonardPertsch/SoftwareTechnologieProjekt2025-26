@@ -1,6 +1,7 @@
 package canteen.card;
 
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -21,9 +22,18 @@ import java.util.UUID;
 public class AdminCardController {
 
 	private final CardService cardService;
+	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
+	private final NewCardRequestRepository newCardRequestRepository;
 
-	public AdminCardController(CardService cardService) {
+	// Aktualisierter Konstruktor mit allen Abhängigkeiten
+	public AdminCardController(
+		CardService cardService,
+		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
+		NewCardRequestRepository newCardRequestRepository
+	) {
 		this.cardService = cardService;
+		this.userAccountManagement = userAccountManagement;
+		this.newCardRequestRepository = newCardRequestRepository;
 	}
 
 	/**
@@ -68,6 +78,39 @@ public class AdminCardController {
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
 					"Fehler bei der Genehmigung: " + e.getMessage()
+			);
+		}
+
+		return "redirect:/admin/card/requests";
+	}
+
+	/**
+	 * TEMPORÄR: Erstellt einen NewCardRequest zum Testen der Admin-Funktionalität.
+	 * MUSS NACH ERFOLGREICHEM TEST ENTFERNT WERDEN!
+	 */
+	@GetMapping("/test-create-request")
+	public String createTestRequest(RedirectAttributes redirectAttributes) {
+		// Wir verwenden userAccountManagement, um den UserAccount zu finden,
+		// da dies die unter der Haube verwendete Methode ist.
+		UserAccount testUserAccount = userAccountManagement.findByUsername("admin@weissbachkueche.de")
+			.orElseThrow(() -> new IllegalStateException("Test-User (admin@weissbachkueche.de) nicht gefunden!"));
+
+		try {
+			// 1. Hole den neuen, eindeutigen Code vom Service
+			String uniqueNewCode = cardService.generateNewCardId();
+
+			// 2. Erstelle das Request-Objekt (muss den UserAccount übergeben)
+			NewCardRequest testRequest = new NewCardRequest(testUserAccount, uniqueNewCode);
+
+			// 3. Speichere es in der DB
+			newCardRequestRepository.save(testRequest);
+
+			redirectAttributes.addFlashAttribute("successMessage",
+				"Test-Anfrage für " + testUserAccount.getEmail() + " mit neuem Code " + uniqueNewCode + " erfolgreich erstellt."
+			);
+		} catch (Exception e) {
+			redirectAttributes.addFlashAttribute("errorMessage",
+				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
 			);
 		}
 
