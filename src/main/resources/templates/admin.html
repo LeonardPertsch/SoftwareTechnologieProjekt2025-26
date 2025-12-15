@@ -298,7 +298,6 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th th:text="#{admin.card.request.table.requestId}">Request ID</th>
                             <th th:text="#{admin.card.request.table.user}">Benutzer</th>
                             <th th:text="#{admin.card.request.table.newCode}">Neue ID</th>
                             <th th:text="#{admin.card.request.table.requestTime}">Anfragezeit</th>
@@ -307,11 +306,11 @@
                         </thead>
                         <tbody>
                         <tr th:each="request : ${requests}">
-                            <td th:text="${request.id}">123</td>
+
 
                             <td>
                                 <div style="display: flex; flex-direction: column;">
-                                    <span th:text="${request.getRequestingUser().email}">user@uni.de</span>
+                                    <span th:text="${request.getRequestingUser().username}">user@gmail.de</span>
                                 </div>
                             </td>
 
