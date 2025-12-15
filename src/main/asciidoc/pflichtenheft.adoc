@@ -583,17 +583,17 @@ User clicks on "Menu" in the navigation bar.
 [[UC0310]]
 |===
 |ID                         |**<<UC0310>>**
-|Name                       |send chip card
-|Description                |An Admin can send a new chip card to a user. In that case the old card gets invalid.
+|Name                       |issue new chip card
+|Description                |An Admin can issue a new chip card to a user. In that case the old card gets invalidated.
 |Actors                     |Admin
 |Trigger                    |A user needs a new chip card
 |Precondition(s)           a|A user has requested a new chip card
 |Essential Steps           a|
 1. User requests new chip card.
 2. The admin can accept the request by pressing an "Accept new chip card request" button
-3. The system invalidates the user's old chip card
-4. The user is assigned a new chip card id by the system
-5. The new chip card is scheduled to be ordered.
+3. The user is assigned a new chip card id by the system
+4. The admin confirms the changes
+5. The user's old chip card gets invalidated and the old id is overwritten
 |Extensions                 |-
 |Functional Requirements    |<<F0310>>
 |===
@@ -1002,6 +1002,29 @@ image::./images/RegLetterFilled_prototype.png[Admin, 50%, 25%, pdfwidth=25%, tit
 
 The admin can access this part of the site from the navigation bar to view users and issue registration letters, manage order requests, send chip cards or view business statistics.
 
+**Statistics**
+[[statistics_image]]
+image::./images/wireframe_statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "View statistics", align=center]
+
+* Charts (if Javascript is activated in browser) and tables to show the latest business data
+* Buttons to export the tables as csv and the charts as image
+
+The admin can access this page from the admin page to view the statistics. New data is transferred in real time and is accessible as soon as the page is reloaded.
+Statistics include:
+
+* Revenue (monthly and weekly)
+* User growth (monthly and weekly)
+* Overview of what food certain groups (student, employee, external) have ordered in a week
+* Overview of when certain groups usually get their food
+
+**Chip card**
+[[chipcard_image]]
+image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+
+* List of all the requests users have send
+* form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
+* button for the admin to confirm the id change and invalidate the old card
+
 **Staff Page**
 [[staff_image]]
 image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
@@ -1014,8 +1037,6 @@ image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title=
 * List of dishes for the week and how many orders were placed for them
 
 The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
-
-
 
 == Data Model
 
