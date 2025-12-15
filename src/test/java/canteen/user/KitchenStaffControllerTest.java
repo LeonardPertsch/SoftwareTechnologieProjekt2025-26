@@ -7,188 +7,193 @@ import canteen.menu.MenuEntry;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
 import canteen.orders.MenuOrderRepository;
-import canteen.time.TimeManagement;
+import canteen.time.Day;
+import canteen.menu.Dish;
+import canteen.menu.MenuEntry;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.salespointframework.order.OrderManagement;
+import org.salespointframework.payment.Cash;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.core.io.Resource;
 import org.springframework.data.util.Streamable;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
 
-import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
-public class KitchenStaffControllerTest {
+class KitchenStaffControllerTest {
+
 	@Mock
-	MenuOrderRepository orderRepository = mock(MenuOrderRepository.class);
+	MenuOrderRepository orderRepository;
+
+	@Mock
+	MenuOrderManagement orderManagement;
+
+	@Mock
+	UserManagement userManagement;
+
+	@Mock
+	UserRepository userRepository;
+
+	@Mock
+	OrderManagement<MenuOrder> salespointOrderManagement;
+
 	@InjectMocks
-	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
+	KitchenStaffController controller;
 
-	UserManagement userManagement = mock(UserManagement.class);
+	@Mock
+	MenuManagement menuManagement;
 
-	MenuManagement menuManagement = mock(MenuManagement.class);
+	@BeforeEach
+	void setUp() {
+		MockitoAnnotations.openMocks(this);
 
-	KitchenStaffController controller = new KitchenStaffController(orderManagement, userManagement, menuManagement);
-
-	@Test
-	void showOrdersForCurrentWeekShowsOrders(){
-		UserAccount acc = mock(UserAccount.class);
-		when(acc.getId()).thenReturn(mock(UserAccount.UserAccountIdentifier.class));
-
-		LocalDate date = TimeManagement.weekStart(LocalDate.now());
-		LocalDate date2 = TimeManagement.weekStart(LocalDate.now().plusWeeks(1));
-
-		// create dishes
-		Dish dish1 = mock(Dish.class);
-		when(dish1.getName()).thenReturn("dish1");
-		Dish dish2 = mock(Dish.class);
-		when(dish2.getName()).thenReturn("dish2");
-		Dish dish3 = mock(Dish.class);
-		when(dish3.getName()).thenReturn("dish3");
-
-		// create entries
-		MenuEntry entry1 = new MenuEntry(dish1, new Day(date.with(DayOfWeek.MONDAY)));
-		MenuEntry entry2 = new MenuEntry(dish2, new Day(date.with(DayOfWeek.THURSDAY)));
-		MenuEntry entry3 = new MenuEntry(dish3, new Day(date.with(DayOfWeek.FRIDAY)));
-		// this entry shouldn't be shown because it is in the next week
-		MenuEntry entry4 = new MenuEntry(dish3, new Day(date2));
-
-		// create orders
-		Streamable<MenuOrder> orders = Streamable.of(
-			new MenuOrder(acc, entry1),
-			new MenuOrder(acc, entry2),
-			new MenuOrder(acc, entry2),
-			new MenuOrder(acc, entry3),
-			new MenuOrder(acc, entry3),
-			new MenuOrder(acc, entry3),
-			new MenuOrder(acc, entry4)
+		controller = new KitchenStaffController(
+			orderManagement,
+			userManagement,
+			menuManagement
 		);
 
-		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findAll()).thenReturn(orders);
-
-		// expected model content
-		List<KitchenStaffController.OrderRow> orderRows = List.of(
-			new KitchenStaffController.OrderRow(entry1.getDate(), dish1.getName(), 1),
-			new KitchenStaffController.OrderRow(entry2.getDate(), dish2.getName(), 2),
-			new KitchenStaffController.OrderRow(entry3.getDate(), dish3.getName(), 3)
-		);
-
-		Model model = new ConcurrentModel();
-		var result = controller.showOrdersForCurrentWeek(model);
-
-		assertThat(result).isEqualTo("kitchenstaff");
-		assertThat(model.getAttribute("orders")).isEqualTo(orderRows);
+		when(userManagement.getUserRepository()).thenReturn(userRepository);
 	}
 
 	@Test
-	void showOrdersForCurrentWeekDoesntShowOrdersForOtherWeeks(){
-		UserAccount acc = mock(UserAccount.class);
-		when(acc.getId()).thenReturn(mock(UserAccount.UserAccountIdentifier.class));
-
-		LocalDate date = LocalDate.now();
-		LocalDate saturday = date.with(DayOfWeek.SATURDAY);
-		LocalDate sunday = date.with(DayOfWeek.SUNDAY);
-		LocalDate lastSunday = date.minusWeeks(1).with(DayOfWeek.SUNDAY);
-		LocalDate nextMonday = date.plusWeeks(1).with(DayOfWeek.MONDAY);
-
-		// create dishes
-		Dish dish1 = mock(Dish.class);
-		when(dish1.getName()).thenReturn("dish1");
-
-		// create entries
-		MenuEntry entry1 = new MenuEntry(dish1, new Day(saturday));
-		MenuEntry entry2 = new MenuEntry(dish1, new Day(sunday));
-		MenuEntry entry3 = new MenuEntry(dish1, new Day(lastSunday));
-		MenuEntry entry4 = new MenuEntry(dish1, new Day(nextMonday));
-
-		// create orders
-		Streamable<MenuOrder> orders = Streamable.of(
-			new MenuOrder(acc, entry1),
-			new MenuOrder(acc, entry2),
-			new MenuOrder(acc, entry3),
-			new MenuOrder(acc, entry4)
-		);
-
-		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findAll()).thenReturn(orders);
-
-		// expected model content
-		// list should be empty because all entries are in other weeks or on saturday and sunday
-		List<KitchenStaffController.OrderRow> orderRows = List.of();
-
+	void kitchenStaffDashboardReturnsCorrectView() {
 		Model model = new ConcurrentModel();
-		var result = controller.showOrdersForCurrentWeek(model);
+		String view = controller.kitchenStaffDashboard(model);
 
-		assertThat(result).isEqualTo("kitchenstaff");
-		assertThat(model.getAttribute("orders")).isEqualTo(orderRows);
+		assertThat(view).isEqualTo("kitchenstaff");
+		assertThat(model.getAttribute("view")).isEqualTo("dashboard");
 	}
 
 	@Test
-	void searchOrderByCardIDReturnsOrder(){
-		UserAccount acc = mock(UserAccount.class);
-		when(acc.getId()).thenReturn(mock(UserAccount.UserAccountIdentifier.class));
-		UserRepository userRepository = mock(UserRepository.class);
-		User user = mock(User.class);
-		when(user.getUserAccount()).thenReturn(acc);
+	void searchOrderByCardID_UserNotFound_ReturnsError() {
+		String cardID = "NON_EXISTENT_ID";
+		String date = LocalDate.now().toString();
 
-		String cardId = "0123456789";
+		when(userRepository.findByCardID(cardID)).thenReturn(Optional.empty());
 
-		LocalDate date = TimeManagement.weekStart(LocalDate.now());
+		Model model = new ConcurrentModel();
+		String view = controller.searchOrderByCardID(cardID, date, model);
 
+		assertThat(view).isEqualTo("searchorder");
+		assertThat(model.getAttribute("searchError")).isEqualTo("Invalid CardID");
+		assertThat(model.getAttribute("searchCardID")).isEqualTo(cardID);
+	}
+
+	@Test
+	void searchOrderByCardID_InvalidDateFormat_ReturnsError() {
+		String cardID = "123456";
+		String invalidDate = "NOT_A_DATE";
+
+		Model model = new ConcurrentModel();
+		String view = controller.searchOrderByCardID(cardID, invalidDate, model);
+
+		assertThat(view).isEqualTo("searchorder");
+		assertThat(model.getAttribute("searchError")).asString().contains("Ungültiges Datum");
+	}
+
+	@Test
+	void searchOrderByCardID_NullParams_ReturnsViewOnly() {
+		Model model = new ConcurrentModel();
+		String view = controller.searchOrderByCardID(null, null, model);
+
+		assertThat(view).isEqualTo("searchorder");
+		assertThat(model.getAttribute("searchCardID")).isNull();
+		assertThat(model.getAttribute("searchDate")).isEqualTo(LocalDate.now().toString());
+	}
+
+	@Test
+	void exportOrdersForCurrentWeek_ReturnsPdf() throws Exception {
+		LocalDate today = LocalDate.now();
 		Dish dish = mock(Dish.class);
-		when(dish.getName()).thenReturn("dish1");
-		MenuEntry entry = new MenuEntry(dish, new Day(date));
-		MenuOrder order = new MenuOrder(acc, entry);
-		Streamable<MenuOrder> orders = Streamable.of(order);
+		when(dish.getName()).thenReturn("Test Dish");
+		MenuEntry entry = new MenuEntry(dish, new Day(today));
+
+		UserAccount userAccount = mock(UserAccount.class);
+
+		when(userAccount.getId()).thenReturn(UserAccount.UserAccountIdentifier.of("test-user-id"));
+
+		MenuOrder order = new MenuOrder(userAccount, entry);
 
 		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findByUserAccountIdentifier(any())).thenReturn(orders);
+		when(orderRepository.findAll()).thenReturn(Streamable.of(order));
 
-		when(userManagement.getUserRepository()).thenReturn(userRepository);
-		when(userRepository.findByCardID(cardId)).thenReturn(Optional.of(user));
+		ResponseEntity<Resource> response = controller.exportOrdersForCurrentWeek();
 
-		Model model = new ConcurrentModel();
-
-		var result = controller.searchOrderByCardID(cardId, date.toString(), model);
-
-		assertThat(result).isEqualTo("searchorder");
-		assertThat(model.getAttribute("specificOrder")).isEqualTo(order);
+		assertThat(response.getStatusCode().value()).isEqualTo(200);
+		assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_PDF);
+		assertThat(response.getHeaders().getContentDisposition().toString()).contains("attachment; filename=");
 	}
 
 	@Test
-	void searchOrderByCardIDReturnsSearchErrorWhenNoOrder(){
-		UserAccount acc = mock(UserAccount.class);
-		when(acc.getId()).thenReturn(mock(UserAccount.UserAccountIdentifier.class));
-		UserRepository userRepository = mock(UserRepository.class);
-		User user = mock(User.class);
-		when(user.getUserAccount()).thenReturn(acc);
+	void completeOrder_Success() {
+		String orderId = "order-123";
+		String cardId = "card-123";
+		String date = LocalDate.now().toString();
 
-		String cardId = "0123456789";
+		when(orderManagement.getOrderManagement()).thenReturn(salespointOrderManagement);
 
-		LocalDate date = TimeManagement.weekStart(LocalDate.now());
+		MenuOrder mockOrder = mock(MenuOrder.class);
+		when(mockOrder.isOpen()).thenReturn(true);
 
-		Streamable<MenuOrder> orders = Streamable.of();
+		when(salespointOrderManagement.get(any())).thenReturn(Optional.of(mockOrder));
 
-		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findByUserAccountIdentifier(any())).thenReturn(orders);
-
-		when(userManagement.getUserRepository()).thenReturn(userRepository);
-		when(userRepository.findByCardID(cardId)).thenReturn(Optional.of(user));
+		when(userRepository.findByCardID(cardId)).thenReturn(Optional.empty());
 
 		Model model = new ConcurrentModel();
+		String view = controller.completeOrder(orderId, cardId, date, model);
 
-		var result = controller.searchOrderByCardID(cardId, date.toString(), model);
+		verify(mockOrder).setPaymentMethod(Cash.CASH);
 
-		assertThat(result).isEqualTo("searchorder");
-		assertThat(model.getAttribute("searchError")).isEqualTo("Keine Bestellung gefunden.");
+		verify(salespointOrderManagement).payOrder(mockOrder);
+
+		verify(mockOrder).markAsReceived();
+
+		verify(salespointOrderManagement).completeOrder(mockOrder);
+
+		assertThat(model.getAttribute("successMessage")).isEqualTo("Bestellung erfolgreich ausgegeben!");
+
+		assertThat(view).isEqualTo("searchorder");
+	}
+
+	@Test
+	void completeOrder_OrderNotFound_ReturnsError() {
+		String orderId = "invalid-id";
+		String cardId = "card-123";
+		String date = LocalDate.now().toString();
+
+		when(orderManagement.getOrderManagement()).thenReturn(salespointOrderManagement);
+		when(salespointOrderManagement.get(any())).thenReturn(Optional.empty());
+		User mockUser = mock(User.class);
+		UserAccount mockAccount = mock(UserAccount.class);
+		when(mockUser.getUserAccount()).thenReturn(mockAccount);
+		when(mockAccount.getId()).thenReturn(UserAccount.UserAccountIdentifier.of("test-user-id"));
+		when(userRepository.findByCardID(cardId)).thenReturn(Optional.of(mockUser));
+
+		MenuOrder dummyOrder = mock(MenuOrder.class);
+		when(dummyOrder.getServeDate()).thenReturn(LocalDate.parse(date));
+
+		when(orderManagement.getRepository()).thenReturn(orderRepository);
+		when(orderRepository.findByUserAccountIdentifier(any())).thenReturn(Streamable.of(dummyOrder));
+
+		Model model = new ConcurrentModel();
+		String view = controller.completeOrder(orderId, cardId, date, model);
+
+		assertThat(model.getAttribute("searchError")).asString().contains("Fehler beim Abschließen");
+
+		verify(salespointOrderManagement, never()).payOrder(any());
+		verify(salespointOrderManagement, never()).completeOrder(any());
 	}
 }

@@ -1,0 +1,143 @@
+= Protokoll Gruppe 29
+
+Treffen am 2.12.2025
+
+Ort:      MER/0E23/U  +
+Beginn:   13:56 Uhr +
+Ende:     14:45 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+09.12.2025, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+- UC Initial registration letter
+ * Beim Erstellen eines Users kennt der Admin Vorname/Name noch nicht → Felder entfernen
+* Letter und Registrierung noch uneinheitlich: Passwort wird nicht verwendet → ergänzen
+
+- Kitchenstaff
+* Terminal soll automatisch aktuelles Datum prüfen und vorausfüllen
+- Request Order
+
+* Unangemeldete Nutzer sehen Buttons → verstecken
+* Gesendeter Request soll für Nutzer sichtbar sein
+* "Cancel request" noch nicht auf Deutsch
+
+- Registrierung
+
+* Bereits bei Registrierung Gruppenzugehörigkeit auswählen
+
+=== Tutorengespräch
+==== Pflichtenheft
+
+- Dialoglandkarte in DevDoku → übersichtlicher, abstrakter (keine HTML-Pfade)
+→ State-Chart & Komponentendiagramm ergänzen (bis nächster Meilenstein)
+
+- Vollständiger GUI-Prototyp erforderlich (Statistik, Admin – Chip Card UC300)
+
+- UC030 hat keinen Akzeptanztestfall → mehrere hinzufügen
+
+- Analyseklassendiagramm:
+
+* Order Assoziationsklasse braucht keine Aggregation
+
+* Subscription, Statistic, Date leer → Attribute ergänzen
+
+
+==== Entwicklerdokumentation
+
+- Top-Level / Package-Diagramm überarbeiten
+
+- Klassendiagramm:
+
+* package common: Nutzen prüfen → ggf. nach menu verschieben
+
+* Implementierte Interfaces bei Identifiers ergänzen
+
+* Innere Klassen markieren
+
+* Konstruktoren immer als erste Methode
+
+* userRepository fehlt
+
+- Admin-Package eigenes Diagramm (Übersicht)
+→ Referenzen als leere Klassen modellieren
+
+- Diagramme bis nächster Meilenstein aktualisieren
+
+- Packages konsistent halten
+
+=== Weitere Punkte
+
+- E-Mail-Adressen für Testnutzer sinnvoll vergeben (z. B. testnutzer@tu-dresden.de
+)
+
+- SonarCube Coverage zu gering → mehr Tests schreiben
+
+- High/Medium Issues lösen
+
+- Zwischenpräsentation: APB/2101, Dienstag 09.12.2025, 16:40–18:10 Uhr
+
+- Form-Validation zeigen
+
+
+
+
+=== Bis nächstes Treffen (hier eher was kommt auf uns zu)
+
+- Muss-Kriterien für nächsten Meilenstein:
+UC300, 310, 103, 110, 111, 130, 140, 141 (Export), 400
+→ alles unter Pflichtenheft 7.1 abschließen
+
+- Cross-Testing über Weihnachten + Report
+
+- Anfang Woche 10: spontane Kunden-Requests möglich
+
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+- Initial-Registration-Letter und Registrierung noch nicht konsistent
+
+- Date-Handling bei Kitchenstaff noch nicht automatisiert
+
+- Request-Order-Sichtbarkeit für User verbessern
+
+- Mehrere GUI-Elemente noch nicht vollständig integriert
+
+- Diagramme nicht vollständig aktuell
+
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
