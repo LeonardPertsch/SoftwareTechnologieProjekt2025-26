@@ -8,7 +8,7 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.2     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
+|1.0     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
 |===
 
 == Purpose of this Document
