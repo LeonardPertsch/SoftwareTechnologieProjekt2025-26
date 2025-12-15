@@ -52,11 +52,15 @@ public class AdminController {
 	private final UserRepository userRepository;
 
 	/**
-	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
+	 * Creates a new AdminController with a given {@link RegistrationCodeService} and
+	 * {@link RegistrationCodeRepository}.
 	 *
-	 * @param registrationCodeService {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
-	 * @param statisticsService {@link StatisticsService} that provides statistics functionality. Must not be {@literal  null}
-	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param registrationCodeService {@link RegistrationCodeService} that provides functionality for managing
+	 * {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param statisticsService {@link StatisticsService} that provides statistics functionality.
+	 * Must not be {@literal  null}
+	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects.
+	 * Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
@@ -65,10 +69,20 @@ public class AdminController {
 		RegistrationCodeRepository repository,
 		UserRepository userRepository
 	) {
-		if(registrationCodeService == null) throw new NullPointerException("Failed to create AdminController. registrationCodeService must not be null");
-		if(statisticsService == null) throw new NullPointerException("Failed to create AdminController. statisticsService must not be null");
-		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
-		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		if(registrationCodeService == null) {
+			throw new NullPointerException(
+				"Failed to create AdminController. registrationCodeService must not be null"
+			);
+		}
+		if(statisticsService == null) {
+			throw new NullPointerException("Failed to create AdminController. statisticsService must not be null");
+		}
+		if(repository == null) {
+			throw new NullPointerException("Failed to create AdminController. repository must not be null");
+		}
+		if(userRepository == null) {
+			throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		}
 
 		this.registrationCodeService = registrationCodeService;
 		this.statisticsService = statisticsService;
@@ -280,8 +294,6 @@ public class AdminController {
 		}
 	}
 
-
-
 	/**
 	 * Redirects to the registration letter form and generates a new code.
 	 * This replaces the old "Create Code" button functionality.
@@ -313,8 +325,6 @@ public class AdminController {
 		return "registration-letter";
 	}
 
-
-
 	/**
 	 * Generates and downloads a registration letter PDF with the provided form data.
 	 *
@@ -339,7 +349,8 @@ public class AdminController {
 
 		PDDocumentCatalog catalog = doc.getDocumentCatalog();
 		PDAcroForm acroForm = catalog.getAcroForm();
-		acroForm.getField("Datum").setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+		acroForm.getField("Datum")
+			.setValue(LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
 		acroForm.getField("Karten-Nr").setValue(form.getCardID());
 		acroForm.getField("Passwort").setValue(form.getPassword());
 

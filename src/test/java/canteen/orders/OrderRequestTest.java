@@ -14,7 +14,7 @@ class OrderRequestTest {
 
 	private final User mockUser = mock(User.class);
 	private final Dish mockDish = mock(Dish.class);
-	private final LocalDate SERVE_DATE = LocalDate.now().plusDays(5);
+	private final LocalDate serveDate = LocalDate.now().plusDays(5);
 
 	@Test
 	void defaultConstructorSetsInitialValues() {
@@ -30,11 +30,11 @@ class OrderRequestTest {
 
 	@Test
 	void parameterizedConstructorSetsFieldsAndInitialStatusCorrectly() {
-		OrderRequest request = new OrderRequest(mockUser, mockDish, SERVE_DATE);
+		OrderRequest request = new OrderRequest(mockUser, mockDish, serveDate);
 
 		assertThat(request.getUser()).isEqualTo(mockUser);
 		assertThat(request.getDish()).isEqualTo(mockDish);
-		assertThat(request.getServeDate()).isEqualTo(SERVE_DATE);
+		assertThat(request.getServeDate()).isEqualTo(serveDate);
 
 		assertThat(request.getRequestStatus()).isEqualTo(OrderRequest.RequestStatus.PENDING);
 

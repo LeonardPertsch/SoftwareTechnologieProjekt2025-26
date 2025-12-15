@@ -5,7 +5,8 @@ import java.time.temporal.WeekFields;
 import java.util.Objects;
 
 /**
- * Represents a date with the accuracy of days by storing the corresponding {@link Week} and the day of the week (starting at 1 (Monday) and going to 7(Sunday)).
+ * Represents a date with the accuracy of days by storing the corresponding {@link Week} and the day of the week
+ * (starting at 1 (Monday) and going to 7(Sunday)).
  */
 public class Day {
 
@@ -19,8 +20,14 @@ public class Day {
 	 * @param week {@link Week} the day is in. Must not be {@literal  null}
 	 */
 	public Day(int weekDay, Week week) {
-		if(week == null) throw new NullPointerException("Failed to create day. week must not be null.");
-		if(weekDay <= 0 || weekDay > 7) throw new IllegalArgumentException("Failed to create day. weekDay must not be smaller than 1 or larger than 7.");
+		if(week == null) {
+			throw new NullPointerException("Failed to create day. week must not be null.");
+		}
+		if(weekDay <= 0 || weekDay > 7) {
+			throw new IllegalArgumentException(
+				"Failed to create day. weekDay must not be smaller than 1 or larger than 7."
+			);
+		}
 
 		this.weekDay = (byte)weekDay;
 		this.week = week;
@@ -29,10 +36,13 @@ public class Day {
 	/**
 	 * Creates a day from a {@link LocalDate}.
 	 *
-	 * @param date {@link LocalDate} from which the day is extracted and converted to week and week day. Must not be {@literal  null}
+	 * @param date {@link LocalDate} from which the day is extracted and converted to week and week day. Must not be
+	 * {@literal  null}
 	 */
 	public Day(LocalDate date) {
-		if(date == null) throw new NullPointerException("Failed to create day. date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("Failed to create day. date must not be null.");
+		}
 
 		fromDate(date);
 	}
@@ -52,10 +62,13 @@ public class Day {
 	/**
 	 * Sets the day's week and week day from a {@link LocalDate}.
 	 *
-	 * @param date {@link LocalDate} from which the day is extracted and converted to week and week day. Must not be {@literal  null}
+	 * @param date {@link LocalDate} from which the day is extracted and converted to week and week day. Must not be
+	 * {@literal  null}
 	 */
 	public void fromDate(LocalDate date){
-		if(date == null) throw new NullPointerException("Failed to set day from date. date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("Failed to set day from date. date must not be null.");
+		}
 
 		WeekFields weekFields = WeekFields.ISO;
 
@@ -81,7 +94,9 @@ public class Day {
 
 	@Override
 	public boolean equals(Object o) {
-		if (o == null || getClass() != o.getClass()) return false;
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
 		Day day = (Day) o;
 		return weekDay == day.weekDay && week.equals(day.week);
 	}

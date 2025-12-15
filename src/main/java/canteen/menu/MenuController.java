@@ -33,11 +33,16 @@ public class MenuController {
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
 	 *
-	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
+	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu
+	 * including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
 	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
-		if(menuManagement == null) throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
-		if(menuOrderManagement == null) throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
+		if(menuManagement == null) {
+			throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
+		}
+		if(menuOrderManagement == null) {
+			throw new NullPointerException("Failed to create MenuController. menuOrderManagement must not be null");
+		}
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
@@ -71,9 +76,11 @@ public class MenuController {
 	}
 
 	/**
-	 * Adds the necessary data to the {@link Model} to display the current week's menu when the user arrives at a /menu/{weekString} url.
+	 * Adds the necessary data to the {@link Model} to display the current week's menu when the user arrives at a
+	 * /menu/{weekString} url.
 	 *
-	 * @param weekString {@link String} path variable storing a string representation of the date from the week that should be displayed.
+	 * @param weekString {@link String} path variable storing a string representation of the date from the week that
+	 * should be displayed.
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
 	 */
@@ -81,11 +88,11 @@ public class MenuController {
 	String menu(@PathVariable String weekString, Model model, @LoggedIn Optional<UserAccount> userAccount) {
 
 		String[] subStrings = weekString.split("_");
-		if(subStrings.length < 2 || subStrings.length > 3) {
-			return "redirect:/menu";
-		}
+		Week currentWeek = null;
 
-		Week currentWeek = parseWeek(subStrings[0], subStrings[1]);
+		if(subStrings.length == 2 || subStrings.length == 3){
+			currentWeek = parseWeek(subStrings[0], subStrings[1]);
+		}
 
 		if (currentWeek == null) {
 			return "redirect:/menu";
@@ -113,29 +120,20 @@ public class MenuController {
 			Day day = new Day(i + 1, currentWeek);
 			menu.add(new AbstractMap.SimpleEntry<>(days[i], menuManagement.entryList(day)));
 
-			canRequest[i] = !day.getDate().isBefore(TimeManagement.getCurrentDate()) && !TimeManagement.inOrderDeadline(day.getDate());
+			canRequest[i] =
+				!day.getDate().isBefore(TimeManagement.getCurrentDate()) &&
+				!TimeManagement.inOrderDeadline(day.getDate());
+
 			canOrder[i] = TimeManagement.inOrderDeadline(day.getDate());
 
 			rowCount = Math.max(rowCount, menu.get(i).getValue().size());
 		}
 
-		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
-		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries = new ArrayList<>(Collections.nCopies(days.length, null));
+		var orderedEntries = new ArrayList<MenuEntry.MenuEntryIdentifier>(Collections.nCopies(days.length, null));
+		var requestedEntries = new ArrayList<MenuEntry.MenuEntryIdentifier>(Collections.nCopies(days.length, null));
 
 		if(userAccount.isPresent()) {
-			for(int i = 0; i < days.length; i++){
-				ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, currentWeek));
-
-				for(MenuEntry entry : entries){
-					if(menuOrderManagement.hasOrdered(userAccount.get().getId(), entry)){
-						orderedEntries.set(i, entry.getId());
-					}
-
-					if(menuOrderManagement.hasRequested(userAccount.get().getId(), entry)){
-						requestedEntries.set(i, entry.getId());
-					}
-				}
-			}
+			fillOrdersAndRequests(userAccount.get(), currentWeek, orderedEntries, requestedEntries);
 
 			var account = userAccount.get();
 
@@ -152,9 +150,11 @@ public class MenuController {
 		}
 
 		model.addAttribute("week", currentWeek);
-		model.addAttribute("today", TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
+		model.addAttribute("today",
+			TimeManagement.dateString(LocalDate.from(TimeManagement.getBusinessTime().getTime())));
 		model.addAttribute("menu", menu);
-		model.addAttribute("editing", menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
+		model.addAttribute("editing",
+			menuManagement.getMenuStatus(currentWeek) == MenuManagement.MenuStatus.EDITING);
 		model.addAttribute("rowCount", rowCount);
 		model.addAttribute("orderedEntries", orderedEntries);
 		model.addAttribute("requestedEntries", requestedEntries);
@@ -164,6 +164,13 @@ public class MenuController {
 		return "menu";
 	}
 
+	/**
+	 * creates a {@link Week} from a given week based year and calendar week given as strings
+	 *
+	 * @param yearStr week based year number as string
+	 * @param weekStr calendar week number as string
+	 * @return created {@link Week} or null if the given Strings have an invalid format
+	 */
 	private Week parseWeek(String yearStr, String weekStr) {
 		try {
 			int year = Integer.parseInt(yearStr);
@@ -175,17 +182,52 @@ public class MenuController {
 	}
 
 	/**
+	 * fills lists of all orders and requests for the given {@link UserAccount} in the given {@link Week}
+	 *
+	 * @param userAccount {@link UserAccount} for whom orders and requests are filled
+	 * @param currentWeek {@link Week} in which orders and requests are filled
+	 * @param orderedEntries list for ordered {@link MenuEntry}
+	 * @param requestedEntries list for requested {@link MenuEntry}
+	 */
+	private void fillOrdersAndRequests(
+		UserAccount userAccount,
+		Week currentWeek,
+		ArrayList<MenuEntry.MenuEntryIdentifier> orderedEntries,
+		ArrayList<MenuEntry.MenuEntryIdentifier> requestedEntries
+	){
+		for(int i = 0; i < 5; i++){
+			ArrayList<MenuEntry> entries = menuManagement.entryList(new Day(i + 1, currentWeek));
+
+			for(MenuEntry entry : entries){
+				if(menuOrderManagement.hasOrdered(userAccount.getId(), entry)){
+					orderedEntries.set(i, entry.getId());
+				}
+
+				if(menuOrderManagement.hasRequested(userAccount.getId(), entry)){
+					requestedEntries.set(i, entry.getId());
+				}
+			}
+		}
+	}
+
+	/**
 	 * Initializes a {@link MenuForm} for creating a dish.
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param dayIndex {@link String} path variable storing a string representation of the index of the day in the current week when a dish should be created (1 = Monday, 5 = Friday)
+	 * @param dayIndex {@link String} path variable storing a string representation of the index of the day in the
+	 * current week when a dish should be created (1 = Monday, 5 = Friday)
 	 * @param model {@link Model} storing the current view's data
 	 * @param menuForm {@link MenuForm} that gets initialized
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping({"/menu/create", "/menu/create/{dayIndex}"})
-	public String createDish(@ModelAttribute("week") Week currentWeek, @PathVariable(required = false) String dayIndex, Model model, MenuForm menuForm){
+	public String createDish(
+		@ModelAttribute("week") Week currentWeek,
+		@PathVariable(required = false) String dayIndex,
+		Model model,
+		MenuForm menuForm
+	){
 		LocalDate date;
 		int day = 0;
 		if(dayIndex != null && !dayIndex.isEmpty()) {
@@ -209,15 +251,20 @@ public class MenuController {
 	}
 
 	/**
-	 * Creates or updates a {@link MenuEntry} and the corresponding {@link Dish} when a {@link MenuForm} has been submitted.
+	 * Creates or updates a {@link MenuEntry} and the corresponding {@link Dish} when a {@link MenuForm} has been
+	 * submitted.
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param entry optional {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id when an existing entry is edited
-	 * @param dayIndex optional {@link String} path variable storing a string representation of the index of the day in the current week when a dish should be created (1 = Monday, 5 = Friday)
+	 * @param entry optional {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of
+	 * the menu entry's id when an existing entry is edited
+	 * @param dayIndex optional {@link String} path variable storing a string representation of the index of the day
+	 * in the current week when a dish should be created (1 = Monday, 5 = Friday)
 	 * @param model {@link Model} storing the current view's data
 	 * @param menuForm the submitted {@link MenuForm} containing the data to create or edit an entry
-	 * @param bindingResult {@link BindingResult} containing the result and potential errors of binding the user input to the {@link MenuForm}
-	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been submitted to determine if a new entry needs to be created or an exiting entry edited
+	 * @param bindingResult {@link BindingResult} containing the result and potential errors of binding the user input
+	 * to the {@link MenuForm}
+	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been
+	 * submitted to determine if a new entry needs to be created or an exiting entry edited
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -265,10 +312,12 @@ public class MenuController {
 	}
 
 	/**
-	 * Removes a {@link MenuEntry} from the {@link MenuEntryRepository} and deletes all {@link MenuOrder} objects related to this entry from the {@link canteen.orders.MenuOrderRepository}.
+	 * Removes a {@link MenuEntry} from the {@link MenuEntryRepository} and deletes all {@link MenuOrder} objects
+	 * related to this entry from the {@link canteen.orders.MenuOrderRepository}.
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that needs to be deleted
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
+	 * entry's id that needs to be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/menu/delete/{entry}")
@@ -307,7 +356,8 @@ public class MenuController {
 	 * Initialize a {@link MenuForm} for editing an existing {@link MenuEntry} and the corresponding {@link Dish}.
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be edited
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
+	 * entry's id that should be edited
 	 * @param model {@link Model} storing the current view's data
 	 * @param menuForm {@link MenuForm} that gets initialized
 	 * @return a {@link String} containing the redirect path

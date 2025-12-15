@@ -24,8 +24,10 @@ public class UserController {
 	/**
 	 * Creates a new UserController with a given {@link UserManagement} and {@link RegistrationCodeRepository}.
 	 *
-	 * @param userManagement {@link UserManagement} that provides functionality for managing {@link User} objects. Must not be {@literal  null}
-	 * @param registrationCodeRepository {@link RegistrationCodeRepository} that stores {@link canteen.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
+	 * @param userManagement {@link UserManagement} that provides functionality for managing {@link User} objects.
+	 * Must not be {@literal  null}
+	 * @param registrationCodeRepository {@link RegistrationCodeRepository} that stores
+	 * {@link canteen.user.admin.RegistrationLetter.RegistrationCode} objects. Must not be {@literal  null}
 	 */
 	UserController(UserManagement userManagement, RegistrationCodeRepository registrationCodeRepository) {
 		Assert.notNull(userManagement,"UserManagement must not be null!");
@@ -44,7 +46,11 @@ public class UserController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/register")
-	String registerNew(@ModelAttribute("registrationForm") @Valid RegistrationForm form, Errors result, HttpServletRequest request) {
+	String registerNew(
+		@ModelAttribute("registrationForm") @Valid RegistrationForm form,
+		Errors result,
+		HttpServletRequest request
+	) {
 
 		Assert.notNull(form, "Registration form must not be null!");
 		if(result.hasErrors()) {
@@ -79,7 +85,10 @@ public class UserController {
 			request.login(form.getEmail(), form.getPassword());
 			return "redirect:/";
 		} catch (ServletException exception) {
-			result.reject("login.failed", "Automatic login has failed: " + exception.getMessage());
+			result.reject(
+				"login.failed",
+				"Automatic login has failed: " + exception.getMessage()
+			);
 			return "register";
 		}
 	}

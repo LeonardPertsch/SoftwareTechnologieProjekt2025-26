@@ -26,10 +26,13 @@ public class Week {
 	/**
 	 * Creates a week from a {@link LocalDate}.
 	 *
-	 * @param date {@link LocalDate} from which the week is extracted and converted to calendar week and week based year. Must not be {@literal  null}
+	 * @param date {@link LocalDate} from which the week is extracted and converted to calendar week and week based
+	 *                                 year. Must not be {@literal  null}
 	 */
 	public Week(LocalDate date) {
-		if(date == null) throw new NullPointerException("Failed to create week. date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("Failed to create week. date must not be null.");
+		}
 
 		fromDate(date);
 	}
@@ -89,6 +92,10 @@ public class Week {
 		return year;
 	}
 
+	public void setYear(int year) {
+		this.year = year;
+	}
+
 	/**
 	 * Converts the week based year from a number to a {@link String} and returns it.
 	 */
@@ -98,6 +105,10 @@ public class Week {
 
 	public byte getCalendarWeek(){
 		return calendarWeek;
+	}
+
+	public void setCalendarWeek(byte calendarWeek) {
+		this.calendarWeek = calendarWeek;
 	}
 
 	/**
@@ -110,10 +121,13 @@ public class Week {
 	/**
 	 * Sets the week's calendar week and week based year from a {@link LocalDate}.
 	 *
-	 * @param date {@link LocalDate} from which the week is extracted and converted to calendar week and week based year. Must not be {@literal  null}
+	 * @param date {@link LocalDate} from which the week is extracted and converted to calendar week and week based
+	 * year. Must not be {@literal  null}
 	 */
 	public void fromDate(LocalDate date){
-		if(date == null) throw new NullPointerException("Failed to set week from date. date must not be null.");
+		if(date == null) {
+			throw new NullPointerException("Failed to set week from date. date must not be null.");
+		}
 
 		WeekFields weekFields = WeekFields.ISO;
 
@@ -137,13 +151,17 @@ public class Week {
 	}
 
 	/**
-	 * Converts the week's calendar week and week based year as well as a day offset into the week to a {@link String} representing the date in dd.MM.yyyy format and returns it.
+	 * Converts the week's calendar week and week based year as well as a day offset into the week to a {@link String}
+	 * representing the date in dd.MM.yyyy format and returns it.
 	 *
-	 * @param dayOffset week day offset of which the date should be returned. an offset of 0 (min. value) means Monday and 6 (max. value) is Sunday.
+	 * @param dayOffset week day offset of which the date should be returned. an offset of 0 (min. value) means Monday
+	 * and 6 (max. value) is Sunday.
 	 * @return a {@link String} representing the date of monday of the week
 	 */
 	public String dateString(int dayOffset){
-		if(dayOffset < 0 || dayOffset > 6) throw new IllegalArgumentException("Failed to get date string of week. dayOffset must be between 0 and 6!");
+		if(dayOffset < 0 || dayOffset > 6) {
+			throw new IllegalArgumentException("Failed to get date string of week. dayOffset must be between 0 and 6!");
+		}
 
 		return getDate().plusDays(dayOffset).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}

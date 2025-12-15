@@ -33,14 +33,31 @@ public class Dish extends Product {
 	 * @param vegetarian decides if the dish is vegetarian.
 	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
 	 */
-	public Dish(String name, String description, Money price, ArrayList<Allergens> allergens, boolean vegetarian, boolean vegan) {
+	public Dish(
+		String name,
+		String description,
+		Money price,
+		ArrayList<Allergens> allergens,
+		boolean vegetarian,
+		boolean vegan
+	) {
 		super(name, price);
 
-		if(name.isEmpty()) throw new IllegalArgumentException("Failed to create dish. name must not be empty.");
-		if(description == null) throw new NullPointerException("Failed to create dish. description must not be null.");
-		if(description.isEmpty()) throw new IllegalArgumentException("Failed to create dish. description must not be empty.");
-		if(allergens == null) throw new NullPointerException("Failed to create dish. allergens must not be null.");
-		if(allergens.size() > Allergens.values().length) throw new IllegalArgumentException("Failed to create dish. to many allergens given");
+		if(name.isEmpty()) {
+			throw new IllegalArgumentException("Failed to create dish. name must not be empty.");
+		}
+		if(description == null) {
+			throw new NullPointerException("Failed to create dish. description must not be null.");
+		}
+		if(description.isEmpty()) {
+			throw new IllegalArgumentException("Failed to create dish. description must not be empty.");
+		}
+		if(allergens == null) {
+			throw new NullPointerException("Failed to create dish. allergens must not be null.");
+		}
+		if(allergens.size() > Allergens.values().length) {
+			throw new IllegalArgumentException("Failed to create dish. to many allergens given");
+		}
 
 		this.description = description;
 		this.allergens = allergens;
@@ -99,7 +116,9 @@ public class Dish extends Product {
 	 * @param form a {@link MenuForm} containing the necessary data to create a dish
 	 */
 	public void fromForm(MenuForm form){
-		if(form == null) throw new NullPointerException("Failed to create dish from form. form must not be null.");
+		if(form == null) {
+			throw new NullPointerException("Failed to create dish from form. form must not be null.");
+		}
 
 		setName(form.getName());
 		description = form.getDescription();
