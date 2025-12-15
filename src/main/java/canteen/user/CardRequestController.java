@@ -14,13 +14,13 @@ import java.util.Optional;
 @Controller
 @RequestMapping("/card-request")
 @PreAuthorize("isAuthenticated()")
-public class MyRequestsController {
+public class CardRequestController {
 
 
 	private final CardService cardService;
 	private final UserRepository userRepository;
 
-	public MyRequestsController(
+	public CardRequestController(
 
 		CardService cardService,
 		UserRepository userRepository

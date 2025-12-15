@@ -184,7 +184,7 @@ public class OrderController {
 		}
 
 		User user = userManagement.findUser(userAccount.get())
-			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+				.orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
 		var myRequests = orderManagement.findRequestsByUser(user);
 		model.addAttribute("requests", myRequests);
@@ -192,7 +192,7 @@ public class OrderController {
 		var myCancelRequests = orderManagement.findCancelRequestsByUser(user);
 		model.addAttribute("cancelRequests", myCancelRequests);
 
-		return "cardRequest";
+		return "my-requests";
 	}
 
 	/**
