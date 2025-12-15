@@ -248,7 +248,6 @@ public class KitchenStaffController {
         if (cardID != null && date != null) {
             try {
                 LocalDate searchDate = LocalDate.parse(date);
-
                 Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
 
                 if (userOptional.isEmpty()) {
@@ -263,11 +262,10 @@ public class KitchenStaffController {
                 if (specificOrder.isPresent()) {
                     MenuOrder order = specificOrder.get();
                     model.addAttribute("specificOrder", order);
-
-                    userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
+                    model.addAttribute("orderUser", userOptional.get());
                 } else {
                     model.addAttribute("searchError", "Keine Bestellung gefunden.");
-                    if (searchDate.equals(LocalDate.now()) && userOptional.isPresent()){
+                    if (searchDate.equals(LocalDate.now())){
                         //Late order
                         ArrayList<MenuEntry> todaysMenu = new ArrayList<>();
                         for(MenuEntry entry : menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted())){
