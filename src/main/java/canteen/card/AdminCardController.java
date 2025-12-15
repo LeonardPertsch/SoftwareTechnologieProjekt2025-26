@@ -22,12 +22,13 @@ import java.util.UUID;
 public class AdminCardController {
 
 	private final CardService cardService;
-	private final UserAccountManagement userAccountManagement;
+	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
 	private final NewCardRequestRepository newCardRequestRepository;
 
+	// Aktualisierter Konstruktor mit allen Abhängigkeiten
 	public AdminCardController(
 		CardService cardService,
-		UserAccountManagement userAccountManagement,
+		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
 		NewCardRequestRepository newCardRequestRepository
 	) {
 		this.cardService = cardService;
@@ -46,8 +47,7 @@ public class AdminCardController {
 		model.addAttribute("requests", pendingRequests);
 		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
 
-
-		return "admin";
+		return "admin"; // Verwendet das bestehende admin.html Template
 	}
 
 	/**
@@ -110,10 +110,9 @@ public class AdminCardController {
 			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler beim Erstellen der Testanfrage: " + e.getMessage()
+				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
 			);
 		}
-
 
 		return "redirect:/admin/card/requests";
 	}
