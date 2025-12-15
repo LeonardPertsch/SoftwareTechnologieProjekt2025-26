@@ -22,7 +22,6 @@ __Teilnehmer:__
 - Leonard (Protokoll)
 
 == Bemerkungen
-Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
 
 - Prüfungseinschreibung bis Mitte November
 - Git-Einstellungen

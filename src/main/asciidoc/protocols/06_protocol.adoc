@@ -1,0 +1,87 @@
+= Protokoll Gruppe 29
+
+Treffen am 25.11.2025
+
+Ort:      MER/0E23/U  +
+Beginn:   13:50 Uhr +
+Ende:     14:35 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+02.12.2025, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Fahri
+- Maria
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+- Keine Fragen im Kundengespräch
+- GitHub-Branches einheitlich benennen
+- Commits mit Issue-ID machen, Issues Personen zuweisen
+- Backlog aktuell halten
+- Zwischenpräsenation Inhalt
+    * kurze Einführung in Aufgabenstellung (1 min)
+    * Folienpräsentation mit Designentscheidung, Aufbau Projekt, Design Pattern, Lessons learned, Probleme, Auschnitte aus UML
+(10 min)
+    * Anwendungsprototype zeigen, roten Faden mit Storyline, mehrere Browser Sessions nutzen um mehrere Nutzer anzuzeigen (10 min)
+    * Fragen von Tutor (10 min)
+- Terminvorschläge Zwischenpräsentation (Zeitraum)
+    * 8.12.  14:50-16:20
+    * 9.12.  16:40-18:15
+    * 11.12.  14:50-16:20
+- Features die noch bearbeitet werden müssem
+    * Speiseplan-Eintrag funktioniert auch aus Liste bereits erstellter Gerichte
+    * Rollenzuteilung (Student, Mitarbeiter, Extern)
+    * Druckbarer Brief (PDF) für Erst-Registrierung
+- Bei Errors / Bugs (wenn zu wenig Zeit um zu fixen)  eine Issuecard in Entwicklerdoku anlegen
+
+
+=== Bis nächstes Treffen
+- Meilenstein-Abgabe
+    * GUI-Protoype
+    * Pflichtenheft vervollständigen und aktualisieren
+    * Entwicklerdokumentation vollständig und Aktualität der Diagramme
+    * Test Coverage mindestens 60% + CI Build
+    * Features für Anwendungsprototype
+
+
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+- Registrierungsvorgang funktioniert zwar (Back End), ist aber nicht wie der Benutzer es verlangt (Brief)
+- Class-Diagramm noch nicht aktuell
+
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
