@@ -283,7 +283,8 @@ public class MenuController {
 	 * Initialize a {@link MenuForm} for editing an existing {@link MenuEntry} and the corresponding {@link Dish}.
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's id that should be edited
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
+	 *                                                      entry's id that should be edited
 	 * @param model {@link Model} storing the current view's data
 	 * @param menuForm {@link MenuForm} that gets initialized
 	 * @return a {@link String} containing the redirect path
@@ -310,7 +311,8 @@ public class MenuController {
 		model.addAttribute("editing", true);
 		model.addAttribute("entryId", entry.getId());
 		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish -> {
-			return dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) || dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase());
+			return dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
+				dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase());
 		}));
 
 		if(model.getAttribute("selectedDishId") == null) {
@@ -401,7 +403,9 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
-	//TODO: JavaDoc
+	/**
+	 * sets the currently selected dish
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create/set_dish/{dish}", "/menu/create/{dayIndex}/set_dish/{dish}", "/menu/edit/{entry}/set_dish/{dish}"})
 	public String setDish(
@@ -428,7 +432,7 @@ public class MenuController {
 				return "redirect:/menu";
 			}
 
-			serveDate = currentWeek.getDate().plusDays(day - 1);
+			serveDate = currentWeek.getDate().plusDays(day - 1L);
 		}
 
 		menuForm.fromDish(dish, serveDate);
@@ -456,7 +460,9 @@ public class MenuController {
 		}
 	}
 
-	//TODO: JavaDoc
+	/**
+	 * handles dish search
+	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create/search_dish", "/menu/create/*/search_dish", "/menu/edit/*/search_dish"})
 	public String searchDish(
@@ -514,24 +520,4 @@ public class MenuController {
 		menuManagement.editMenu(currentWeek);
 		return "redirect:/menu";
 	}
-
-//	/**
-//	 * Initialize a {@link MenuForm} for editing an existing {@link MenuEntry} and the corresponding {@link Dish}.
-//	 * Can only be called for users with the role ADMIN.
-//	 *
-//	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
-//	 * entry's id that should be edited
-//	 * @param model {@link Model} storing the current view's data
-//	 * @param menuForm {@link MenuForm} that gets initialized
-//	 * @return a {@link String} containing the redirect path
-//	 */
-//	@PreAuthorize("hasRole('ADMIN')")
-//	@GetMapping("/menu/edit/{entry}")
-//	public String editDish(@PathVariable MenuEntry entry, Model model, MenuForm menuForm){
-//		menuForm.fromEntry(entry);
-//		model.addAttribute("menuForm", menuForm);
-//		model.addAttribute("editing", true);
-//		model.addAttribute("entryId", entry.getId());
-//		return "menuForm";
-//	}
 }
