@@ -30,6 +30,51 @@ public class StatisticsService {
 		this.userRepository = userRepository;
 	}
 
+	private record WeekRange(LocalDate start, LocalDate end) {}
+
+	private WeekRange getWeekRange(LocalDate anyDayInWeek) {
+		return new WeekRange(
+			anyDayInWeek.with(DayOfWeek.MONDAY),
+			anyDayInWeek.with(DayOfWeek.SUNDAY)
+		);
+	}
+
+	private Map<DayOfWeek, Map<Integer, Long>> initializeEmptyHeatmap() {
+		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
+
+		for (DayOfWeek day : DayOfWeek.values()) {
+			Map<Integer, Long> hours = new LinkedHashMap<>();
+			for (int h = 0; h < 24; h++) {
+				hours.put(h, 0L);
+			}
+			heatmap.put(day, hours);
+		}
+
+		return heatmap;
+	}
+
+	private Map<DayOfWeek, Map<Integer, Long>> buildHeatmap(Iterable<MenuOrder> orders, LocalDate start, LocalDate end) {
+		Map<DayOfWeek, Map<Integer, Long>> heatmap = initializeEmptyHeatmap();
+
+		for (MenuOrder order : orders) {
+			if (order.getReceivedAt() == null) {
+				continue;
+			}
+
+			LocalDate date = order.getReceivedAt().toLocalDate();
+			if (date.isBefore(start) || date.isAfter(end)) {
+				continue;
+			}
+
+			DayOfWeek day = order.getReceivedAt().getDayOfWeek();
+			int hour = order.getReceivedAt().getHour();
+
+			heatmap.get(day).merge(hour, 1L, Long::sum);
+		}
+
+		return heatmap;
+	}
+
 	public Map<LocalDate, Double> getRevenuePerDay(LocalDate start, LocalDate end) {
 		// Get revenue for days that have orders
 		Map<LocalDate, Double> revenueMap = menuOrderRepository.findByServeDateBetween(start, end)
@@ -51,10 +96,10 @@ public class StatisticsService {
 	}
 
 	public Map<Dish, Long> getDishCountsPerWeek(LocalDate dayInWeek) {
-		LocalDate startOfWeek = dayInWeek.with(DayOfWeek.MONDAY);
-		LocalDate endOfWeek = dayInWeek.with(DayOfWeek.SUNDAY);
 
-		return menuOrderRepository.findByServeDateBetween(startOfWeek, endOfWeek)
+		WeekRange range = getWeekRange(dayInWeek);
+
+		return menuOrderRepository.findByServeDateBetween(range.start, range.end)
 			.stream()
 			.collect(Collectors.groupingBy(
 				MenuOrder::getDish,
@@ -64,10 +109,9 @@ public class StatisticsService {
 
 	public Map<Dish, Long> getDishCountsPerWeekByRole(LocalDate dayInWeek, String roleName) {
 
-		LocalDate startOfWeek = dayInWeek.with(DayOfWeek.MONDAY);
-		LocalDate endOfWeek = dayInWeek.with(DayOfWeek.SUNDAY);
+		WeekRange range = getWeekRange(dayInWeek);
 
-		return menuOrderRepository.findByServeDateBetween(startOfWeek, endOfWeek)
+		return menuOrderRepository.findByServeDateBetween(range.start, range.end)
 			.stream()
 			.filter(order -> {
 				var userId = order.getUserAccountIdentifier();
@@ -160,78 +204,35 @@ public class StatisticsService {
 			return generateFakeHeatmap();
 		}
 
-		LocalDate start = anyDayInWeek.with(DayOfWeek.MONDAY);
-		LocalDate end = anyDayInWeek.with(DayOfWeek.SUNDAY);
+		WeekRange range = getWeekRange(anyDayInWeek);
 
-		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
-		for (DayOfWeek day : DayOfWeek.values()) {
-			Map<Integer, Long> hours = new LinkedHashMap<>();
-			for (int h = 0; h < 24; h++) {
-				hours.put(h, 0L);
-			}
-			heatmap.put(day, hours);
-		}
-
-		menuOrderRepository.findAll().stream()
-			.filter(order -> order.getReceivedAt() != null)
-			.filter(order -> {
-				LocalDate d = order.getReceivedAt().toLocalDate();
-				return !d.isBefore(start) && !d.isAfter(end);
-			})
-			.forEach(order -> {
-				DayOfWeek day = order.getReceivedAt().getDayOfWeek();
-				int hour = order.getReceivedAt().getHour();
-
-				heatmap.get(day).put(
-					hour,
-					heatmap.get(day).get(hour) + 1
-				);
-			});
-
-		return heatmap;
+		return buildHeatmap(
+			menuOrderRepository.findAll(),
+			range.start(),
+			range.end()
+		);
 	}
 
-	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmapByRole(LocalDate anyDayInWeek, String roleName) {
+	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmapByRole(
+		LocalDate anyDayInWeek,
+		String roleName
+	) {
 
 		if (USE_FAKE_HEATMAP_DATA) {
 			return generateFakeHeatmap();
 		}
 
-		LocalDate start = anyDayInWeek.with(DayOfWeek.MONDAY);
-		LocalDate end = anyDayInWeek.with(DayOfWeek.SUNDAY);
+		WeekRange range = getWeekRange(anyDayInWeek);
 
-		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
-		for (DayOfWeek day : DayOfWeek.values()) {
-			Map<Integer, Long> hours = new LinkedHashMap<>();
-			for (int h = 0; h < 24; h++) {
-				hours.put(h, 0L);
-			}
-			heatmap.put(day, hours);
-		}
-
-		menuOrderRepository.findAll().stream()
-			.filter(order -> order.getReceivedAt() != null)
-			.filter(order -> {
-				LocalDate d = order.getReceivedAt().toLocalDate();
-				return !d.isBefore(start) && !d.isAfter(end);
-			})
+		Iterable<MenuOrder> filteredOrders = menuOrderRepository.findAll().stream()
 			.filter(order -> {
 				var user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
-
 				return user != null && user.getUserAccount().getRoles().stream()
 					.anyMatch(r -> r.getName().equals(roleName));
 			})
-			.forEach(order -> {
-				DayOfWeek day = order.getReceivedAt().getDayOfWeek();
-				int hour = order.getReceivedAt().getHour();
+			.toList();
 
-				heatmap.get(day).put(
-					hour,
-					heatmap.get(day).get(hour) + 1
-				);
-			});
-
-		return heatmap;
+		return buildHeatmap(filteredOrders, range.start(), range.end());
 	}
 
 	private Map<DayOfWeek, Map<Integer, Long>> generateFakeHeatmap() {

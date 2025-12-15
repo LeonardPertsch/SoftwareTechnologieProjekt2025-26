@@ -22,10 +22,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
 	private final UserManagement userManagement;
+	private final TimeManagement timeManagement;
 
-	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement, TimeManagement timeManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;
+		this.timeManagement = timeManagement;
 	}
 
 	/**
@@ -71,9 +73,7 @@ public class OrderController {
 				MenuOrder menuOrder = new MenuOrder(account, entry);
 				try {
 					orderManagement.save(menuOrder);
-				} catch (IllegalArgumentException ignored) {
-					//do nothing
-				}
+				} catch (IllegalArgumentException ignored) {}
 			}
 		});
 		return "redirect:/menu";
@@ -96,9 +96,7 @@ public class OrderController {
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {
-						//do nothing
-					}
+					} catch (IllegalArgumentException ignored) {}
 				}
 			}
 		});
