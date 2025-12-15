@@ -104,6 +104,11 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		return cardID;
 	}
 
+	public void setCardID(String cardID) {
+		Assert.notNull(cardID, "cardID must not be null!");
+		this.cardID = cardID;
+	}
+
 	public LocalDate getRegistrationDate() {
 		return registrationDate;
 	}

@@ -1,0 +1,105 @@
+package canteen.card;
+
+import org.salespointframework.useraccount.UserAccount;
+import org.jmolecules.ddd.types.AggregateRoot;
+import org.jmolecules.ddd.types.Identifier;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.OneToOne;
+import jakarta.validation.constraints.NotNull;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.UUID;
+import java.util.Objects;
+
+@Entity
+public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequest.NewCardRequestId> {
+
+	@EmbeddedId
+	private NewCardRequestId id;
+
+	@OneToOne
+	@NotNull
+	private UserAccount requestingUser;
+
+	@Enumerated(EnumType.STRING)
+	@NotNull
+	private RequestStatus status;
+
+	@NotNull
+	@Column(unique = true)
+	private String newCodeIdentifier;
+
+	private LocalDateTime requestedAt;
+
+	protected NewCardRequest() {}
+
+	public NewCardRequest(UserAccount requestingUser, String newCodeIdentifier) {
+		this.id = NewCardRequestId.of(UUID.randomUUID());
+		this.requestingUser = requestingUser;
+		this.newCodeIdentifier = newCodeIdentifier;
+		this.status = RequestStatus.PENDING;
+		this.requestedAt = LocalDateTime.now();
+	}
+
+	@Override
+	public NewCardRequestId getId() { return id; }
+
+	// --- ERFORDERLICHE GETTER UND SETTER FÜR SERVICE UND CONTROLLER ---
+
+	public UserAccount getRequestingUser() {
+		return requestingUser;
+	}
+
+	public RequestStatus getStatus() {
+		return status;
+	}
+
+	public void setStatus(RequestStatus status) {
+		this.status = status;
+	}
+
+	public String getNewCodeIdentifier() {
+		return newCodeIdentifier;
+	}
+	// -------------------------------------------------------------------
+
+	public static class NewCardRequestId implements Identifier, Serializable {
+
+		private static final long serialVersionUID = 1L;
+
+		private final UUID id;
+
+		protected NewCardRequestId() {
+			this.id = null;
+		}
+
+		private NewCardRequestId(UUID id) {
+			this.id = id;
+		}
+
+		public static NewCardRequestId of(UUID id) {
+			return new NewCardRequestId(id);
+		}
+
+		public UUID toUUID() { return id; }
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) return true;
+			if (o == null || getClass() != o.getClass()) return false;
+			NewCardRequestId that = (NewCardRequestId) o;
+			return Objects.equals(id, that.id);
+		}
+
+		@Override
+		public int hashCode() {
+			return Objects.hash(id);
+		}
+	}
+}
