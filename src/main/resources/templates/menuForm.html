@@ -203,14 +203,20 @@
 
             <h3 th:text="#{menu.form.vegan_or_vegetarian}">Vegan/Vegetarian</h3>
 
-            <div class="checkboxes">
-                <input type="checkbox" th:field="*{vegan}"/>
-                <label th:for="vegan" th:text="#{menu.form.vegan}" >Vegan</label>
-            </div>
-            <div class="checkboxes">
-                <input type="checkbox" th:field="*{vegetarian}"/>
-                <label th:for="vegetarian" th:text="#{menu.form.vegetarian}" >Vegetarian</label>
-            </div>
+            <select id="role" th:class="input" style="margin: 0.25vmax" th:field="*{classification}">
+                <option value="NOT_VEGETARIAN" th:text="#{menu.form.notVegetarian}">not vegetarian</option>
+                <option value="VEGETARIAN" th:text="#{menu.form.vegetarian}">vegetarian</option>
+                <option value="VEGAN" th:text="#{menu.form.vegan}">vegan</option>
+            </select>
+
+<!--            <div class="checkboxes">-->
+<!--                <input type="checkbox" th:field="*{vegan}"/>-->
+<!--                <label th:for="vegan" th:text="#{menu.form.vegan}" >Vegan</label>-->
+<!--            </div>-->
+<!--            <div class="checkboxes">-->
+<!--                <input type="checkbox" th:field="*{vegetarian}"/>-->
+<!--                <label th:for="vegetarian" th:text="#{menu.form.vegetarian}" >Vegetarian</label>-->
+<!--            </div>-->
 
             <button th:if="${!editing}" name="action" value="create" type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
             <button th:if="${editing}" name="action" value="save" type="submit" th:text="#{menu.form.save}" class="ui button btn-green">Create Meal</button>

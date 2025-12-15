@@ -207,8 +207,11 @@
                 <div class="dish-price" th:text="${entry.getDish().getPriceString()}"></div>
                 <div th:if="${!entry.getDish().getAllergens().isEmpty()}" class="dish-allergens" th:text="#{menu.form.allergens} + ': ' +${#strings.arrayJoin(entry.getDish().getAllergens().![symbol()], ',')}"></div>
                 <div class="dish-foot">
-                    <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf"></i>
-                    <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf"></i>
+                    <i th:if="
+                        ${entry.getDish().getClassification().name() == 'VEGETARIAN'} or
+                        ${entry.getDish().getClassification().name() == 'VEGAN'}
+                    " class="fa-solid fa-leaf"></i>
+                    <i th:if="${entry.getDish().getClassification().name() == 'VEGAN'}" class="fa-solid fa-leaf"></i>
                 </div>
             </div>
         </td>

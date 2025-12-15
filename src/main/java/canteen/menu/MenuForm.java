@@ -32,7 +32,7 @@ public class MenuForm {
 	@NotNull
 	private ArrayList<String> allergens;
 	@NotNull
-	private Boolean vegetarian, vegan;
+	private Dish.DishClassification classification;
 
 	/**
 	 * Creates a menu form from the given parameters. The parameters can be null.
@@ -41,16 +41,14 @@ public class MenuForm {
 	 * @param description more detailed description of the dish.
 	 * @param price {@link BigDecimal} value representing the price of the dish.
 	 * @param serveDate {@link LocalDate} date on which the food is served.
-	 * @param vegetarian decides if the dish is vegetarian.
-	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
+	 * @param classification {@link canteen.menu.Dish.DishClassification} decides if the dish is vegetarian, vegan or none of them.
 	 */
 	public MenuForm(
 		String name,
 		String description,
 		BigDecimal price,
 		LocalDate serveDate,
-		Boolean vegetarian,
-		Boolean vegan
+		Dish.DishClassification classification
 	){
 		this.name = name;
 		this.description = description;
@@ -60,12 +58,7 @@ public class MenuForm {
 		this.price = price;
 		this.serveDate = serveDate;
 		this.allergens = new ArrayList<>();
-		this.vegetarian = vegetarian;
-		this.vegan = vegan;
-
-		if(vegan != null && vegan){
-			this.vegetarian = true;
-		}
+		this.classification = classification;
 	}
 
 	public void setAllergens(ArrayList<String> allergens) {
@@ -105,12 +98,8 @@ public class MenuForm {
 		return allergens;
 	}
 
-	public Boolean getVegan(){
-		return vegan;
-	}
-
-	public Boolean getVegetarian(){
-		return vegetarian;
+	public Dish.DishClassification getClassification(){
+		return classification;
 	}
 
 	/**
@@ -133,7 +122,7 @@ public class MenuForm {
 			}
 		}
 
-		return new Dish(name, description, getPriceAsMoney(), newAllergens, vegetarian, vegan);
+		return new Dish(name, description, getPriceAsMoney(), newAllergens, classification);
 	}
 
 	/**
@@ -159,11 +148,8 @@ public class MenuForm {
 			allergens = dish.getAllergens()
 				.stream().map(Allergens::name).collect(Collectors.toCollection(ArrayList::new));
 		}
-		if(vegetarian == null) {
-			vegetarian = dish.isVegetarian();
-		}
-		if(vegan == null) {
-			vegan = dish.isVegan();
+		if(classification == null) {
+			classification = dish.getClassification();
 		}
 	}
 }

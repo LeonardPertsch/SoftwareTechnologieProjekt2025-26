@@ -69,7 +69,8 @@ class OrderManagementTest {
 	private MenuOrder testOrder;
 
 	private Dish createDish() {
-		return new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(), false, false);
+		return new Dish("x", "y", Money.of(BigDecimal.ONE, "EUR"), new ArrayList<>(),
+			Dish.DishClassification.NOT_VEGETARIAN);
 	}
 
 	private MenuOrder createOrder(UserAccount account, int dayIndex) {

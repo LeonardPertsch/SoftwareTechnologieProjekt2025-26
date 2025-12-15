@@ -20,8 +20,7 @@ class MenuEntryTest {
 			"b",
 			Money.of(BigDecimal.TEN, "EUR"),
 			new ArrayList<>(),
-			false,
-			false
+			Dish.DishClassification.NOT_VEGETARIAN
 		);
 
 		Week week = new Week(LocalDate.now());
@@ -53,8 +52,7 @@ class MenuEntryTest {
 			"y",
 			Money.of(BigDecimal.ONE, "EUR"),
 			new ArrayList<>(),
-			false,
-			false
+			Dish.DishClassification.NOT_VEGETARIAN
 		);
 
 		Day day = new Day(1, new Week(LocalDate.now()));

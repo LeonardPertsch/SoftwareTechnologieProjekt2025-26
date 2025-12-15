@@ -95,7 +95,7 @@ class MenuControllerTest {
 	@Test
 	void getCreateDishRendersForm() {
 		MenuForm form = new MenuForm("n", "d", BigDecimal.ONE,
-			LocalDate.now(), false, false);
+			LocalDate.now(), Dish.DishClassification.NOT_VEGETARIAN);
 
 		Model model = new ConcurrentModel();
 		var result = controller.createDish(new Week(LocalDate.now()), null, model, form);
@@ -107,7 +107,7 @@ class MenuControllerTest {
 	@Test
 	void postCreateDishValidCreatesDish() {
 		MenuForm form = new MenuForm("Name", "Desc", BigDecimal.TEN,
-			LocalDate.now(), false, false);
+			LocalDate.now(), Dish.DishClassification.NOT_VEGETARIAN);
 
 		BindingResult binding = mock(BindingResult.class);
 		when(binding.hasErrors()).thenReturn(false);
@@ -124,7 +124,7 @@ class MenuControllerTest {
 	@Test
 	void postCreateDishInvalidReturnsToForm() {
 		MenuForm form = new MenuForm("Name", "Desc", BigDecimal.TEN,
-			LocalDate.now(), false, false);
+			LocalDate.now(), Dish.DishClassification.NOT_VEGETARIAN);
 
 		BindingResult binding = mock(BindingResult.class);
 		when(binding.hasErrors()).thenReturn(true);
