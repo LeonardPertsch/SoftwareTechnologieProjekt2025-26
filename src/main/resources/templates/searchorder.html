@@ -7,6 +7,33 @@
     <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .search-container {
+            display: flex;
+            gap: 20px;
+            margin: 40px auto;
+            max-width: 1200px;
+            align-items: flex-start;
+            justify-content: center;
+            transition: justify-content 0.3s ease;
+        }
+
+        .search-container.has-late-order {
+            justify-content: flex-start;
+        }
+
+        .search-container .card {
+            flex: 0 0 400px;
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .search-container .late_order_display {
+            flex: 1;
+            margin: 0;
+            min-width: 500px;
+        }
+    </style>
 </head>
 <body>
 <div class="statusbar">
@@ -42,6 +69,7 @@
 <h1>Kitchen Staff</h1>
 <h2>Bestellung suchen</h2>
 
+<div class="search-container" th:classappend="${searchError != null and todaysMenuList != null} ? 'has-late-order' : ''">
 <div class="card">
     <form th:action="@{/kitchenstaff/searchorder}" method="get">
         <div class="input-group">
@@ -95,8 +123,8 @@
         </table>
     </div>
 </div>
+    <div th:if="${searchError != null and todaysMenuList != null}" class="late_order_display">
 
-<div th:if="${searchError != null and todaysMenuList != null}" class="late_order_display">
     <h3> Möchten Sie eine Nachbestellung durchführen? </h3>
         <table>
             <th:block th:each="entry : ${todaysMenuList}">
@@ -121,7 +149,7 @@
             </th:block>
         </table>
 </div>
-
+</div>
 
 </body>
 </html>

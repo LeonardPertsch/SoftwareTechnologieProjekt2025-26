@@ -148,7 +148,12 @@ public class KitchenStaffController {
 			if(userOptional.isPresent() && entry.isPresent()){
 				MenuOrder lateOrder = new MenuOrder(userOptional.get().getUserAccount(), entry.get());
 				orderManagement.save(lateOrder);
+
+
+				LocalDate today = LocalDate.now();
+				return "redirect:/kitchenstaff/searchorder?cardID=" + cardID.trim() + "&date=" + today;
 			}
+
 		}
 		return "redirect:/kitchenstaff/searchorder";
 	}
