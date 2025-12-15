@@ -56,7 +56,12 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
     * Fehlende Features
     * Allg. Verbesserungsvorschläge (auch positive Anmerkungen)
 
-
+==== Meilenstein Crosstesting 5. Januar
+- zip Datei
+    * Pflichtenheft als PDF
+    * Anwendung als jar
+    * Hinweisdokument Passwörter, Nutzername, Hinweise, Einstiegspunkte (bestimmte URLs), bekannte Probleme
+- Methode der Distribution: auf TU Cloud hochladen -> Christoph den Link schicken
 
 
 == Retrospektive des letzten Sprints
