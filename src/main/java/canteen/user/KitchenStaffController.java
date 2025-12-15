@@ -17,10 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -31,6 +28,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.salespointframework.payment.Cash;
+
 
 /**
  * handles the order view for the kitchen staff
@@ -239,20 +238,29 @@ public class KitchenStaffController {
 	 */
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
-		@RequestParam(required = false) String cardID,
-		@RequestParam(required = false) String date,
-		Model model) {
+			@RequestParam(required = false) String cardID,
+			@RequestParam(required = false) String date,
+			Model model) {
 
 		if (cardID != null && date != null) {
 			try {
 				LocalDate searchDate = LocalDate.parse(date);
+
+				Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+
+				if (userOptional.isEmpty()) {
+					model.addAttribute("searchError", "Invalid CardID");
+					model.addAttribute("searchCardID", cardID);
+					model.addAttribute("searchDate", date);
+					return "searchorder";
+				}
+
 				Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
 
 				if (specificOrder.isPresent()) {
 					MenuOrder order = specificOrder.get();
 					model.addAttribute("specificOrder", order);
 
-					Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
 					userOptional.ifPresent(user -> model.addAttribute("orderUser", user));
 				} else {
 					model.addAttribute("searchError", "Keine Bestellung gefunden.");
@@ -286,5 +294,34 @@ public class KitchenStaffController {
 
 		return orderManagement.getRepository().findByUserAccountIdentifier(user.getUserAccount().getId()).stream()
 			.filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
+	}
+
+
+
+
+	@PreAuthorize("hasRole('KITCHEN_STAFF')")
+	@PostMapping("/completeorder/{orderId}")
+	public String completeOrder(
+			@PathVariable String orderId,
+			@RequestParam String cardID,
+			@RequestParam String date,
+			Model model) {
+
+		try {
+			MenuOrder order = orderManagement.getOrderManagement()
+					.get(MenuOrder.OrderIdentifier.of(orderId))
+					.orElseThrow();
+			if (order.isOpen()) {
+				order.setPaymentMethod(Cash.CASH);
+				orderManagement.getOrderManagement().payOrder(order);
+				orderManagement.getOrderManagement().completeOrder(order);
+
+				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
+			}
+		} catch (Exception e) {
+			model.addAttribute("searchError", "Fehler beim Abschließen der Bestellung: ");
+		}
+
+		return searchOrderByCardID(cardID, date, model);
 	}
 }
