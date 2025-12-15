@@ -21,6 +21,10 @@ public class StatisticsService {
 	private final MenuOrderRepository menuOrderRepository;
 	private final UserRepository userRepository;
 
+	// USE THIS FOR DISPLAYING FAKE HEATMAP DATA (easier testing :) )
+	private static final boolean USE_FAKE_HEATMAP_DATA = false;
+
+
 	public StatisticsService(MenuOrderRepository menuOrderRepository, UserRepository userRepository) {
 		this.menuOrderRepository = menuOrderRepository;
 		this.userRepository = userRepository;
@@ -148,5 +152,113 @@ public class StatisticsService {
 		}
 
 		return result;
+	}
+
+	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmap(LocalDate anyDayInWeek) {
+
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		LocalDate start = anyDayInWeek.with(DayOfWeek.MONDAY);
+		LocalDate end = anyDayInWeek.with(DayOfWeek.SUNDAY);
+
+		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
+		for (DayOfWeek day : DayOfWeek.values()) {
+			Map<Integer, Long> hours = new LinkedHashMap<>();
+			for (int h = 0; h < 24; h++) {
+				hours.put(h, 0L);
+			}
+			heatmap.put(day, hours);
+		}
+
+		menuOrderRepository.findAll().stream()
+			.filter(order -> order.getReceivedAt() != null)
+			.filter(order -> {
+				LocalDate d = order.getReceivedAt().toLocalDate();
+				return !d.isBefore(start) && !d.isAfter(end);
+			})
+			.forEach(order -> {
+				DayOfWeek day = order.getReceivedAt().getDayOfWeek();
+				int hour = order.getReceivedAt().getHour();
+
+				heatmap.get(day).put(
+					hour,
+					heatmap.get(day).get(hour) + 1
+				);
+			});
+
+		return heatmap;
+	}
+
+	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmapByRole(LocalDate anyDayInWeek, String roleName) {
+
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		LocalDate start = anyDayInWeek.with(DayOfWeek.MONDAY);
+		LocalDate end = anyDayInWeek.with(DayOfWeek.SUNDAY);
+
+		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
+		for (DayOfWeek day : DayOfWeek.values()) {
+			Map<Integer, Long> hours = new LinkedHashMap<>();
+			for (int h = 0; h < 24; h++) {
+				hours.put(h, 0L);
+			}
+			heatmap.put(day, hours);
+		}
+
+		menuOrderRepository.findAll().stream()
+			.filter(order -> order.getReceivedAt() != null)
+			.filter(order -> {
+				LocalDate d = order.getReceivedAt().toLocalDate();
+				return !d.isBefore(start) && !d.isAfter(end);
+			})
+			.filter(order -> {
+				var user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+
+				return user != null && user.getUserAccount().getRoles().stream()
+					.anyMatch(r -> r.getName().equals(roleName));
+			})
+			.forEach(order -> {
+				DayOfWeek day = order.getReceivedAt().getDayOfWeek();
+				int hour = order.getReceivedAt().getHour();
+
+				heatmap.get(day).put(
+					hour,
+					heatmap.get(day).get(hour) + 1
+				);
+			});
+
+		return heatmap;
+	}
+
+	private Map<DayOfWeek, Map<Integer, Long>> generateFakeHeatmap() {
+		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
+
+		for (DayOfWeek day : DayOfWeek.values()) {
+			Map<Integer, Long> hours = new LinkedHashMap<>();
+
+			for (int h = 0; h < 24; h++) {
+				long value = 0;
+
+				if (h >= 11 && h <= 13) {
+					value = switch (day) {
+						case MONDAY -> 10 + h;
+						case TUESDAY -> 20 + h * 2;
+						case WEDNESDAY -> 30 + h * 3;
+						case THURSDAY -> 25 + h * 2;
+						case FRIDAY -> 15 + h;
+						default -> 0;
+					};
+				}
+
+				hours.put(h, value);
+			}
+			heatmap.put(day, hours);
+		}
+
+		return heatmap;
 	}
 }

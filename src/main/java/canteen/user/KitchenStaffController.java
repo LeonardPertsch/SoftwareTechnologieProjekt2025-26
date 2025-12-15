@@ -314,6 +314,9 @@ public class KitchenStaffController {
 			if (order.isOpen()) {
 				order.setPaymentMethod(Cash.CASH);
 				orderManagement.getOrderManagement().payOrder(order);
+
+				order.markAsReceived();
+
 				orderManagement.getOrderManagement().completeOrder(order);
 
 				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");

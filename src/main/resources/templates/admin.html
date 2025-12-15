@@ -4,8 +4,11 @@
 <head>
     <meta charset="utf-8">
     <title>Admin Dashboard</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         .row {
@@ -407,8 +410,6 @@
                         id="button-download-revenue-chart"
                         class="ui user btn">Export</button>
             </div>
-
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script th:inline="javascript">
                 const revenueData = [[${revenuePerDay}]];
                 const labels = Object.keys(revenueData);
@@ -577,6 +578,9 @@
 
 
         <div id="groupstats-card" class="card card-wide">
+            <script>
+
+            </script>
             <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
                 th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
@@ -607,6 +611,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapStudent"></canvas>
             </div>
             <div class="card card-wide">
                 <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.employee}">Employee</h4>
@@ -626,6 +632,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapEmployee"></canvas>
             </div>
             <div class="card card-wide">
                 <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.extern}">Extern</h4>
@@ -645,6 +653,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapExternal"></canvas>
             </div>
 
             <div class="card card-wide">
@@ -665,7 +675,127 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapTotal"></canvas>
             </div>
+
+            <script th:inline="javascript">
+                function createHeatmap(canvasId, heatmapRaw, globalMax, gradientColors) {
+                    const days = ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+                    const heatmapData = [];
+
+                    days.forEach((day, y) => {
+                        const hours = heatmapRaw[day] || {};
+                        Object.keys(hours).forEach(hour => {
+                            heatmapData.push({
+                                x: Number(hour),
+                                y: y,
+                                v: hours[hour]
+                            });
+                        });
+                    });
+
+                    const maxValue = globalMax || Math.max(...heatmapData.map(d => d.v)) || 1;
+
+                    const gradient = gradientColors || {
+                        dark: [230, 230, 230, 0],
+                        mid:  [230, 200, 0, 1],
+                        light:[255, 0, 0, 1]
+                    };
+
+                    function gradientColor(alpha) {
+                        let r, g, b, a;
+                        if (alpha < 0.5) {
+                            const t = alpha / 0.5;
+                            r = Math.round(gradient.dark[0] + t * (gradient.mid[0]-gradient.dark[0]));
+                            g = Math.round(gradient.dark[1] + t * (gradient.mid[1]-gradient.dark[1]));
+                            b = Math.round(gradient.dark[2] + t * (gradient.mid[2]-gradient.dark[2]));
+                            a = gradient.dark[3] + t * (gradient.mid[3]-gradient.dark[3]);
+                        } else {
+                            const t = (alpha-0.5)/0.5;
+                            r = Math.round(gradient.mid[0] + t * (gradient.light[0]-gradient.mid[0]));
+                            g = Math.round(gradient.mid[1] + t * (gradient.light[1]-gradient.mid[1]));
+                            b = Math.round(gradient.mid[2] + t * (gradient.light[2]-gradient.mid[2]));
+                            a = gradient.mid[3] + t * (gradient.light[3]-gradient.mid[3]);
+                        }
+                        return `rgba(${r},${g},${b},${a})`;
+                    }
+
+                    new Chart(document.getElementById(canvasId), {
+                        type: 'matrix',
+                        data: {
+                            datasets: [{
+                                type: 'matrix',
+                                data: heatmapData,
+                                backgroundColor: (ctx) => gradientColor(ctx.raw.v / maxValue),
+                                borderWidth: 1,
+                                borderColor: 'rgba(0,0,0,0.1)',
+                                width: (ctx) => ctx.chart.chartArea ? ctx.chart.chartArea.width / 24 : 20,
+                                height: (ctx) => ctx.chart.chartArea ? ctx.chart.chartArea.height / 7 : 20,
+                                borderRadius: 5
+                            }]
+                        },
+                        options: {
+                            plugins: {
+                                tooltip: {
+                                    enabled: true,
+                                    callbacks: {
+                                        label: function(context) {
+                                            const x = context.raw.x;
+                                            const y = context.raw.y;
+                                            const value = context.raw.v;
+                                            const day = days[y] ?? "";
+                                            const hourLabel = x < 0 ? "0:00" : x > 23 ? "23:00" : `${x}:00`;
+                                            return `${day} ${hourLabel}: ${value} received`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    type: 'linear',
+                                    position: 'top',
+                                    min: -0.5,
+                                    max: 23.5,
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: (v) => v < 0 ? "0:00" : v > 23 ? "23:00" : `${v}:00`
+                                    },
+                                    grid: { display: false }
+                                },
+                                y: {
+                                    type: 'linear',
+                                    min: -0.5,
+                                    max: 6.5,
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: (v) => days[v] ?? ""
+                                    },
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Calculate global max across all datasets
+                const heatmaps = [
+                    [[${pickupHeatmapTotal}]],
+                    [[${pickupHeatmapStudents}]],
+                    [[${pickupHeatmapEmployees}]],
+                    [[${pickupHeatmapExternal}]]
+                ];
+                const globalMax = Math.max(...heatmaps.flatMap(h => {
+                    return Object.values(h).flatMap(day => Object.values(day));
+                }));
+
+                createHeatmap("pickupHeatmapTotal", [[${pickupHeatmapTotal}]], globalMax);
+                createHeatmap("pickupHeatmapStudent", [[${pickupHeatmapStudents}]], globalMax);
+                createHeatmap("pickupHeatmapEmployee", [[${pickupHeatmapEmployees}]], globalMax);
+                createHeatmap("pickupHeatmapExternal", [[${pickupHeatmapExternal}]], globalMax);
+            </script>
 
             <div class="revenue-export-group">
                 <a th:href="@{/admin/statistics/export-dish-counts-by-category(date=${selectedDate})}"
