@@ -97,7 +97,8 @@
         </form>
 
         <div th:if="${specificOrder != null}" style="margin-top: 20px;">
-            <form th:if="${specificOrder.isOpen()}"
+
+            <form th:if="${specificOrder.isOpen() and specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}"
                   th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
                   method="post"
                   style="margin-bottom: 20px;">
@@ -108,10 +109,18 @@
                 </button>
             </form>
 
+
+            <div th:if="${specificOrder.isOpen() and !specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}" style="margin-bottom: 20px;">
+                <span style="color: var(--yellow); font-weight: bold;">
+                    Ausgabe nur am Servierdatum möglich
+                </span>
+            </div>
+
+
             <div th:unless="${specificOrder.isOpen()}" style="margin-bottom: 20px;">
-        <span style="color: var(--green); font-weight: bold;">
-            Bereits ausgegeben
-        </span>
+                <span style="color: var(--green); font-weight: bold;">
+                    Bereits ausgegeben
+                </span>
             </div>
 
             <table class="customer-table">
