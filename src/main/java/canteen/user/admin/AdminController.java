@@ -1,5 +1,7 @@
 package canteen.user.admin;
 
+import canteen.menu.Dish;
+import canteen.statistics.StatisticsService;
 import canteen.user.admin.RegistrationLetter.LetterForm;
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
@@ -15,16 +17,14 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
 import java.io.File;
@@ -35,6 +35,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 /**
  * Controls the program flow of admin-exclusive parts of the system.
@@ -45,26 +46,31 @@ import java.time.format.DateTimeFormatter;
 public class AdminController {
 
 	private final RegistrationCodeService registrationCodeService;
+	private final StatisticsService statisticsService;
 	private final RegistrationCodeRepository registrationRepository;
 	private final UserRepository userRepository;
 
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and {@link RegistrationCodeRepository}.
 	 *
-	 * @param service {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param registrationCodeService {@link RegistrationCodeService} that provides functionality for managing {@link RegistrationCode} objects. Must not be {@literal  null}
+	 * @param statisticsService {@link StatisticsService} that provides statistics functionality. Must not be {@literal  null}
 	 * @param repository {@link RegistrationCodeRepository} that stores {@link RegistrationCode} objects. Must not be {@literal  null}
 	 * @param userRepository {@link UserRepository} that stores {@link User} objects. Must not be {@literal  null}
 	 */
 	public AdminController(
-			RegistrationCodeService service,
-			RegistrationCodeRepository repository,
-			UserRepository userRepository
+		RegistrationCodeService registrationCodeService,
+		StatisticsService statisticsService,
+		RegistrationCodeRepository repository,
+		UserRepository userRepository
 	) {
-		if(service == null) throw new NullPointerException("Failed to create AdminController. service must not be null");
+		if(registrationCodeService == null) throw new NullPointerException("Failed to create AdminController. registrationCodeService must not be null");
+		if(statisticsService == null) throw new NullPointerException("Failed to create AdminController. statisticsService must not be null");
 		if(repository == null) throw new NullPointerException("Failed to create AdminController. repository must not be null");
 		if(userRepository == null) throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
 
-		this.registrationCodeService = service;
+		this.registrationCodeService = registrationCodeService;
+		this.statisticsService = statisticsService;
 		this.registrationRepository = repository;
 		this.userRepository = userRepository;
 	}
@@ -98,6 +104,150 @@ public class AdminController {
 		model.addAttribute("customers", customers);
 
 		return "admin";
+	}
+
+	/**
+	 * Shows the statistics page with revenue, dish counts, and user growth.
+	 *
+	 * @param date selected date for the statistics view
+	 * @param mode view mode (week or month)
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/statistics")
+	public String showStatistics(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+		@RequestParam(value = "mode", required = false, defaultValue = "week") String mode,
+		Model model
+	) {
+		if (date == null) {
+			return "redirect:/admin/statistics?date=" + LocalDate.now() + "&mode=" + mode;
+		}
+
+		model.addAttribute("selectedDate", date);
+		model.addAttribute("mode", mode);
+		model.addAttribute("view", "statistics");
+
+		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+		model.addAttribute("codes", codes);
+
+		var customers = userRepository.findAll();
+		model.addAttribute("customers", customers);
+
+		// Calculate date range based on mode
+		LocalDate start, end;
+		if ("month".equals(mode)) {
+			start = date.withDayOfMonth(1);
+			end = date.withDayOfMonth(date.lengthOfMonth());
+		} else {
+			// Default: week mode
+			start = date.with(java.time.DayOfWeek.MONDAY);
+			end = date.with(java.time.DayOfWeek.SUNDAY);
+		}
+
+		// Revenue per day
+		Map<LocalDate, Double> revenuePerDay = statisticsService.getRevenuePerDay(start, end);
+		model.addAttribute("revenuePerDay", revenuePerDay);
+
+		// Dish counts per week
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
+
+		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "STUDENT");
+		model.addAttribute("studentdishcountsperweek", studentDishCountsPerWeek);
+
+		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EMPLOYEE");
+		model.addAttribute("employeedishcountsperweek", employeeDishCountsPerWeek);
+
+		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EXTERNAL");
+		model.addAttribute("externaldishcountsperweek", externalDishCountsPerWeek);
+
+		// User Statistics
+		Map<LocalDate, Long> userRegistrationsPerDay = statisticsService.getUserRegistrationsPerDay(start, end);
+		model.addAttribute("userRegistrationsPerDay", userRegistrationsPerDay);
+
+		Map<LocalDate, Long> cumulativeUserCount = statisticsService.getCumulativeUserCount(start, end);
+		model.addAttribute("cumulativeUserCount", cumulativeUserCount);
+
+		// User Statistics by Role
+		Map<LocalDate, Long> studentCount = statisticsService.getCumulativeUserCountByRole(start, end, "STUDENT");
+		model.addAttribute("studentCount", studentCount);
+
+		Map<LocalDate, Long> employeeCount = statisticsService.getCumulativeUserCountByRole(start, end, "EMPLOYEE");
+		model.addAttribute("employeeCount", employeeCount);
+
+		Map<LocalDate, Long> externalCount = statisticsService.getCumulativeUserCountByRole(start, end, "EXTERNAL");
+		model.addAttribute("externalCount", externalCount);
+
+		return "admin";
+	}
+
+	@GetMapping("/statistics/export-dish-counts")
+	public ResponseEntity<Resource> exportDishCounts(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+	) {
+		if (date == null) {
+			date = LocalDate.now();
+		}
+
+		// Get the dish counts for the week
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+
+		// Build CSV content
+		StringBuilder csvBuilder = new StringBuilder();
+		csvBuilder.append("Dish,Count\n"); // header
+		for (Map.Entry<Dish, Long> entry : dishCountsPerWeek.entrySet()) {
+			String dishName = entry.getKey().getName();
+			Long count = entry.getValue();
+			csvBuilder.append("\"").append(dishName).append("\",").append(count).append("\n");
+		}
+
+		// Convert to resource
+		ByteArrayResource resource = new ByteArrayResource(csvBuilder.toString().getBytes());
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=dish_counts_week.csv")
+			.contentType(MediaType.TEXT_PLAIN)
+			.body(resource);
+	}
+
+	@GetMapping("/statistics/export-dish-counts-by-category")
+	public ResponseEntity<Resource> exportDishCountsByCategory(
+		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+	) {
+		if (date == null) {
+			date = LocalDate.now();
+		}
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "STUDENT");
+		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EMPLOYEE");
+		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EXTERNAL");
+
+		StringBuilder csvBuilder = new StringBuilder();
+		csvBuilder.append("Dish,Student Count,Employee Count,External Count,Total Count\n");
+		for (Map.Entry<Dish, Long> entry : dishCountsPerWeek.entrySet()) {
+			String dishName = entry.getKey().getName();
+			Long countStudent = studentDishCountsPerWeek.get(entry.getKey());
+			Long countEmployee = employeeDishCountsPerWeek.get(entry.getKey());
+			Long countExternal = externalDishCountsPerWeek.get(entry.getKey());
+			Long countTotal = entry.getValue();
+
+			csvBuilder
+				.append("\"").append(dishName).append("\",")
+				.append(countStudent).append(",")
+				.append(countEmployee).append(",")
+				.append(countExternal).append(",")
+				.append(countTotal)
+				.append("\n");
+		}
+
+		// Convert to resource
+		ByteArrayResource resource = new ByteArrayResource(csvBuilder.toString().getBytes());
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=export_dish_counts_by_category.csv")
+			.contentType(MediaType.TEXT_PLAIN)
+			.body(resource);
 	}
 
 	/**
@@ -171,9 +321,9 @@ public class AdminController {
 		ByteArrayResource pdf = new ByteArrayResource(Files.readAllBytes(tempPath));
 
 		return ResponseEntity.ok()
-				.header(HttpHeaders.CONTENT_DISPOSITION,
-						"attachment; filename=Registration_Letter.pdf")
-				.contentType(MediaType.APPLICATION_PDF)
-				.body(pdf);
+			.header(HttpHeaders.CONTENT_DISPOSITION,
+				"attachment; filename=Registration_Letter.pdf")
+			.contentType(MediaType.APPLICATION_PDF)
+			.body(pdf);
 	}
 }

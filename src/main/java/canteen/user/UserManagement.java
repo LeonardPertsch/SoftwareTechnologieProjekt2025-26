@@ -107,7 +107,7 @@
 		public User createAdmin(RegistrationForm form) {
 			var password = Password.UnencryptedPassword.of(form.getPassword());
 			var userAccount = userAccountManagement.create(form.getEmail(), password, ADMIN_ROLE);
-			return userRepository.save(new User(userAccount, form.getName()));
+			return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
 		}
 
 		/**
