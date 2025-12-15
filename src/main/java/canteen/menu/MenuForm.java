@@ -139,7 +139,8 @@ public class MenuForm {
 			description = dish.getDescription();
 		}
 		if(price == null) {
-			price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact());
+			price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact())
+				.setScale(2, RoundingMode.HALF_EVEN);
 		}
 		if(serveDate == null) {
 			serveDate = entry.getDate();
