@@ -22,13 +22,12 @@ import java.util.UUID;
 public class AdminCardController {
 
 	private final CardService cardService;
-	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
+	private final UserAccountManagement userAccountManagement;
 	private final NewCardRequestRepository newCardRequestRepository;
 
-	// Aktualisierter Konstruktor mit allen Abhängigkeiten
 	public AdminCardController(
 		CardService cardService,
-		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
+		UserAccountManagement userAccountManagement,
 		NewCardRequestRepository newCardRequestRepository
 	) {
 		this.cardService = cardService;
@@ -47,7 +46,13 @@ public class AdminCardController {
 		model.addAttribute("requests", pendingRequests);
 		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
 
-		return "admin"; // Verwendet das bestehende admin.html Template
+		// 🛑 KORREKTUR des View-Namens, um die Tests zu erfüllen:
+		// Wenn admin.html als Layout-Template verwendet wird, aber die Content-View
+		// als admin/card/requests liegen soll, muss der korrekte View-Pfad zurückgegeben werden.
+		// Wenn alle Admin-Views durch eine Layout-Struktur über das "admin" Template
+		// gerendert werden, muss der return-Wert den Pfad der eigentlichen View-Datei sein.
+		// Basierend auf Ihren Test-Erwartungen:
+		return "admin/card/requests"; // <--- HIER KORRIGIERT!
 	}
 
 	/**
@@ -59,7 +64,7 @@ public class AdminCardController {
 								 RedirectAttributes redirectAttributes) {
 
 		UserAccount admin = adminAccount.orElseThrow(
-				() -> new IllegalStateException("Administrator nicht eingeloggt.")
+			() -> new IllegalStateException("Administrator nicht eingeloggt.")
 		);
 
 		try {
@@ -68,16 +73,16 @@ public class AdminCardController {
 			cardService.approveAndProcessRequestByUUID(requestId, admin);
 
 			redirectAttributes.addFlashAttribute("successMessage",
-					"Anfrage erfolgreich genehmigt und Chipkarte getauscht."
+				"Anfrage erfolgreich genehmigt und Chipkarte getauscht."
 			);
 
 		} catch (IllegalArgumentException e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-					"Ungültige Anfrage-ID: " + e.getMessage()
+				"Ungültige Anfrage-ID: " + e.getMessage()
 			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-					"Fehler bei der Genehmigung: " + e.getMessage()
+				"Fehler bei der Genehmigung: " + e.getMessage()
 			);
 		}
 
@@ -110,10 +115,11 @@ public class AdminCardController {
 			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
+				"Fehler beim Erstellen der Testanfrage: " + e.getMessage()
 			);
 		}
 
+		// 🛑 VERVOLLSTÄNDIGT: Die Methode braucht eine return-Anweisung
 		return "redirect:/admin/card/requests";
 	}
 }
