@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Manages the menu's {@link MenuEntry} and {@link Dish} objects providing functionality to add, save and delete them
@@ -37,6 +38,7 @@ public class MenuManagement {
 	 * @param entryRepository {@link MenuEntryRepository} persistently storing {@link MenuEntry} objects. Must not be
 	 * {@literal  null}
 	 * @param dishRepository {@link DishCatalog} persistently storing {@link Dish} objects. Must not be {@literal  null}
+	 * @param eventPublisher {@link ApplicationEventPublisher} for publishing events. Must not be {@literal  null}
 	 */
 	MenuManagement(
 		MenuEntryRepository entryRepository,
@@ -228,6 +230,16 @@ public class MenuManagement {
 	 */
 	public Streamable<MenuEntry> findEntryByDate(LocalDate date, Sort sort){
 		return entryRepository.findByDate(date, sort);
+	}
+
+	/**
+	 * Returns a {@link Optional} of {@link MenuEntry} containing either the menu entry in the {@link MenuEntryRepository} with the corresponding {@link canteen.menu.MenuEntry.MenuEntryIdentifier} or null.
+	 *
+	 * @param id {@link canteen.menu.MenuEntry.MenuEntryIdentifier} unique entry identifier
+	 * @return {@link Optional} of {@link MenuEntry} containing either null or the entry with the provided id
+	 */
+	public Optional<MenuEntry> findEntryByID(MenuEntry.MenuEntryIdentifier id){
+		return entryRepository.findById(id);
 	}
 
 	/**

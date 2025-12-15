@@ -4,8 +4,11 @@
 <head>
     <meta charset="utf-8">
     <title>Admin Dashboard</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         .row {
@@ -120,6 +123,8 @@
 
         .action-buttons {
             display: flex;
+            flex-direction: row;
+            justify-content: center;
             gap: 10px;
         }
 
@@ -227,7 +232,9 @@
                     <tr th:each="c : ${customers}"
                         th:with="roleName=${c.userAccount.roles.iterator().next().name}">
                         <td th:text="${c.name}">Max Mustermann</td>
-                        <td th:text="${c.userAccount.username}">loginname</td>
+                        <td>
+                            <div style="font-size: 0.8vmax; overflow: auto;" th:text="${c.userAccount.username}">loginname</div>
+                        </td>
                         <td th:text="${c.cardID}">0123456789</td>
                         <td th:text="${roleName}"
                             th:classappend="${{
@@ -287,9 +294,10 @@
                         <tbody>
                         <tr th:each="req : ${orderRequests}">
                             <td>
-                                <span th:text="${req.user.name}">User Name</span>
-                                <br/>
-                                <small th:text="${req.user.userAccount.username}" style="color:gray;"></small>
+                                <div style="display: flex; flex-direction: column;">
+                                    <span th:text="${req.user.name}">User Name</span>
+                                    <small th:text="${req.user.userAccount.username}" style="color:gray; font-size: 0.75vw;"></small>
+                                </div>
                             </td>
                             <td th:text="${req.dish.name}">Dish Name</td>
                             <td th:text="${#temporals.format(req.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
@@ -297,9 +305,15 @@
                             <td>
                                 <div class="action-buttons">
                                     <form method="post" th:action="@{/admin/requests/approve/{id}(id=${req.id})}">
-                                        <button type="submit" class="button btn-green" th:text="#{admin.request.approve}"><i class="fa-solid fa-check"></i> Approve</button>
+                                        <button type="submit" class="button btn-green">
+                                        <!--<span th:text="#{admin.request.approve}"></span>-->
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
                                     </form>
-                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red" th:text="#{admin.request.reject}"><i class="fa-solid fa-times"></i> Reject</a>
+                                    <a th:href="@{/admin/requests/reject/{id}(id=${req.id})}" class="button btn-red">
+                                    <!--<span th:text="#{admin.request.reject}"></span>-->
+                                        <i class="fa-solid fa-times"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>
@@ -324,19 +338,18 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th>User</th>
-                            <th>Order to Cancel</th>
-                            <th>Serve Date</th>
-                            <th>Request Time</th>
-                            <th>Actions</th>
+                            <th th:text="#{admin.request.table.user}">User</th>
+                            <th th:text="#{admin.request.table.dishname}">Dish Name</th>
+                            <th th:text="#{admin.request.table.servedate}">Serve Date</th>
+                            <th th:text="#{admin.request.table.requesttime}">Request Time</th>
+                            <th th:text="#{admin.request.table.actions}">Actions</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr th:each="creq : ${cancelRequests}">
                             <td>
                                 <span th:text="${creq.user.name}">User Name</span>
-                                <br/>
-                                <small th:text="${creq.user.userAccount.username}" style="color:gray;"></small>
+                                <small th:text="${creq.user.userAccount.username}" style="color:gray; font-size: 0.75vw"></small>
                             </td>
                             <td th:text="${creq.orderToCancel.dish.name}">Dish Name</td>
                             <td th:text="${#temporals.format(creq.orderToCancel.serveDate, 'dd.MM.yyyy')}">2023-11-01</td>
@@ -344,9 +357,15 @@
                             <td>
                                 <div class="action-buttons">
                                     <form method="post" th:action="@{/admin/requests/cancel/approve/{id}(id=${creq.id})}">
-                                        <button type="submit" class="button btn-green"><i class="fa-solid fa-check"></i> Approve</button>
+                                        <button type="submit" class="button btn-green">
+                                        <!--<span th:text="#{admin.request.approve}"></span>-->
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
                                     </form>
-                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red"><i class="fa-solid fa-times"></i> Reject</a>
+                                    <a th:href="@{/admin/requests/cancel/reject/{id}(id=${creq.id})}" class="button btn-red">
+                                    <!--<span th:text="#{admin.request.reject}"></span>-->
+                                        <i class="fa-solid fa-times"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>
@@ -393,8 +412,6 @@
                         id="button-download-revenue-chart"
                         class="ui user btn">Export</button>
             </div>
-
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script th:inline="javascript">
                 const revenueData = [[${revenuePerDay}]];
                 const labels = Object.keys(revenueData);
@@ -563,6 +580,9 @@
 
 
         <div id="groupstats-card" class="card card-wide">
+            <script>
+
+            </script>
             <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
                 th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
@@ -593,6 +613,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapStudent"></canvas>
             </div>
             <div class="card card-wide">
                 <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.employee}">Employee</h4>
@@ -612,6 +634,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapEmployee"></canvas>
             </div>
             <div class="card card-wide">
                 <h4 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.extern}">Extern</h4>
@@ -631,6 +655,8 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapExternal"></canvas>
             </div>
 
             <div class="card card-wide">
@@ -651,7 +677,127 @@
                         </tbody>
                     </table>
                 </div>
+                <h5 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.pickuptimes}">Pickup Times</h5>
+                <canvas id="pickupHeatmapTotal"></canvas>
             </div>
+
+            <script th:inline="javascript">
+                function createHeatmap(canvasId, heatmapRaw, globalMax, gradientColors) {
+                    const days = ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+                    const heatmapData = [];
+
+                    days.forEach((day, y) => {
+                        const hours = heatmapRaw[day] || {};
+                        Object.keys(hours).forEach(hour => {
+                            heatmapData.push({
+                                x: Number(hour),
+                                y: y,
+                                v: hours[hour]
+                            });
+                        });
+                    });
+
+                    const maxValue = globalMax || Math.max(...heatmapData.map(d => d.v)) || 1;
+
+                    const gradient = gradientColors || {
+                        dark: [230, 230, 230, 0],
+                        mid:  [230, 200, 0, 1],
+                        light:[255, 0, 0, 1]
+                    };
+
+                    function gradientColor(alpha) {
+                        let r, g, b, a;
+                        if (alpha < 0.5) {
+                            const t = alpha / 0.5;
+                            r = Math.round(gradient.dark[0] + t * (gradient.mid[0]-gradient.dark[0]));
+                            g = Math.round(gradient.dark[1] + t * (gradient.mid[1]-gradient.dark[1]));
+                            b = Math.round(gradient.dark[2] + t * (gradient.mid[2]-gradient.dark[2]));
+                            a = gradient.dark[3] + t * (gradient.mid[3]-gradient.dark[3]);
+                        } else {
+                            const t = (alpha-0.5)/0.5;
+                            r = Math.round(gradient.mid[0] + t * (gradient.light[0]-gradient.mid[0]));
+                            g = Math.round(gradient.mid[1] + t * (gradient.light[1]-gradient.mid[1]));
+                            b = Math.round(gradient.mid[2] + t * (gradient.light[2]-gradient.mid[2]));
+                            a = gradient.mid[3] + t * (gradient.light[3]-gradient.mid[3]);
+                        }
+                        return `rgba(${r},${g},${b},${a})`;
+                    }
+
+                    new Chart(document.getElementById(canvasId), {
+                        type: 'matrix',
+                        data: {
+                            datasets: [{
+                                type: 'matrix',
+                                data: heatmapData,
+                                backgroundColor: (ctx) => gradientColor(ctx.raw.v / maxValue),
+                                borderWidth: 1,
+                                borderColor: 'rgba(0,0,0,0.1)',
+                                width: (ctx) => ctx.chart.chartArea ? ctx.chart.chartArea.width / 24 : 20,
+                                height: (ctx) => ctx.chart.chartArea ? ctx.chart.chartArea.height / 7 : 20,
+                                borderRadius: 5
+                            }]
+                        },
+                        options: {
+                            plugins: {
+                                tooltip: {
+                                    enabled: true,
+                                    callbacks: {
+                                        label: function(context) {
+                                            const x = context.raw.x;
+                                            const y = context.raw.y;
+                                            const value = context.raw.v;
+                                            const day = days[y] ?? "";
+                                            const hourLabel = x < 0 ? "0:00" : x > 23 ? "23:00" : `${x}:00`;
+                                            return `${day} ${hourLabel}: ${value} received`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    type: 'linear',
+                                    position: 'top',
+                                    min: -0.5,
+                                    max: 23.5,
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: (v) => v < 0 ? "0:00" : v > 23 ? "23:00" : `${v}:00`
+                                    },
+                                    grid: { display: false }
+                                },
+                                y: {
+                                    type: 'linear',
+                                    min: -0.5,
+                                    max: 6.5,
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        callback: (v) => days[v] ?? ""
+                                    },
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Calculate global max across all datasets
+                const heatmaps = [
+                    [[${pickupHeatmapTotal}]],
+                    [[${pickupHeatmapStudents}]],
+                    [[${pickupHeatmapEmployees}]],
+                    [[${pickupHeatmapExternal}]]
+                ];
+                const globalMax = Math.max(...heatmaps.flatMap(h => {
+                    return Object.values(h).flatMap(day => Object.values(day));
+                }));
+
+                createHeatmap("pickupHeatmapTotal", [[${pickupHeatmapTotal}]], globalMax);
+                createHeatmap("pickupHeatmapStudent", [[${pickupHeatmapStudents}]], globalMax);
+                createHeatmap("pickupHeatmapEmployee", [[${pickupHeatmapEmployees}]], globalMax);
+                createHeatmap("pickupHeatmapExternal", [[${pickupHeatmapExternal}]], globalMax);
+            </script>
 
             <div class="revenue-export-group">
                 <a th:href="@{/admin/statistics/export-dish-counts-by-category(date=${selectedDate})}"

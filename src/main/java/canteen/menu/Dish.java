@@ -21,7 +21,7 @@ public class Dish extends Product {
 	@ElementCollection
 	@Enumerated(EnumType.STRING)
 	private List<Allergens> allergens = new ArrayList<>();
-	private boolean vegetarian, vegan;
+	private DishClassification classification;
 
 	/**
 	 * Creates a dish from the given parameters.
@@ -30,16 +30,14 @@ public class Dish extends Product {
 	 * @param description more detailed description of the dish. Must not be {@literal  null}
 	 * @param price {@link Money} value representing the price of the dish. Must not be {@literal  null}
 	 * @param allergens {@link ArrayList} of {@link Allergens} storing all allergens contained in the dish. Must not be {@literal  null}
-	 * @param vegetarian decides if the dish is vegetarian.
-	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
+	 * @param classification {@link DishClassification} decides if the dish is vegetarian, vegan or none of them.
 	 */
 	public Dish(
 		String name,
 		String description,
 		Money price,
 		ArrayList<Allergens> allergens,
-		boolean vegetarian,
-		boolean vegan
+		DishClassification classification
 	) {
 		super(name, price);
 
@@ -61,12 +59,7 @@ public class Dish extends Product {
 
 		this.description = description;
 		this.allergens = allergens;
-		this.vegetarian = vegetarian;
-		this.vegan = vegan;
-
-		if(vegan){
-			this.vegetarian = true;
-		}
+		this.classification = classification;
 	}
 
 	/*
@@ -102,12 +95,16 @@ public class Dish extends Product {
 		this.allergens.addAll(allergens);
 	}
 
-	public boolean isVegetarian() {
-		return vegetarian;
+	public DishClassification getClassification() {
+		return classification;
 	}
 
-	public boolean isVegan() {
-		return vegan;
+	public boolean isVegetarian(){
+		return classification == DishClassification.VEGETARIAN || classification == DishClassification.VEGAN;
+	}
+
+	public boolean isVegan(){
+		return classification == DishClassification.VEGAN;
 	}
 
 	/**
@@ -124,7 +121,8 @@ public class Dish extends Product {
 		description = form.getDescription();
 		setPrice(form.getPriceAsMoney());
 		allergens = form.getAllergens().stream().map(Allergens::valueOf).collect(Collectors.toCollection(ArrayList::new));
-		vegetarian = form.getVegetarian();
-		vegan = form.getVegan();
+		classification = form.getClassification();
 	}
+
+	public enum DishClassification {NOT_VEGETARIAN, VEGETARIAN, VEGAN}
 }

@@ -4,9 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <title>Bestellung suchen</title>
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+        .search-container {
+            display: flex;
+            gap: 20px;
+            margin: 40px auto;
+            max-width: 1200px;
+            align-items: flex-start;
+            justify-content: center;
+            transition: justify-content 0.3s ease;
+        }
+
+        .search-container.has-late-order {
+            justify-content: flex-start;
+        }
+
+        .search-container .card {
+            flex: 0 0 400px;
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .search-container .late_order_display {
+            flex: 1;
+            margin: 0;
+            min-width: 500px;
+        }
+
         .status-open {
             color: var(--yellow);
             font-weight: bold;
@@ -20,9 +47,9 @@
 </head>
 <body>
 <div class="statusbar">
-
     <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
     <a class="btn menu-left" href="/" th:text="#{nav.home}">Home</a>
+
     <div sec:authorize="isAuthenticated()">
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
@@ -34,9 +61,7 @@
         <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
         <a class="btn" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
         <a class="lBtn" href="/logout">
-
             <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-
             <div class="text" th:text="#{nav.logout}">Logout</div>
         </a>
     </div>
@@ -51,86 +76,116 @@
 <h1>Kitchen Staff</h1>
 <h2>Bestellung suchen</h2>
 
-<div class="card">
-    <form th:action="@{/kitchenstaff/searchorder}" method="get">
-        <div class="input-group">
-            <label class="label" for="cardID">CardID:</label>
-            <input class="input" type="text" id="cardID" name="cardID" maxlength="10" pattern="\d{10}" th:value="${searchCardID != null ? searchCardID : ''}" required/>
-        </div>
+<div class="search-container" th:classappend="${searchError != null and todaysMenuList != null} ? 'has-late-order' : ''">
+    <div class="card">
+        <form th:action="@{/kitchenstaff/searchorder}" method="get">
+            <div class="input-group">
+                <label class="label" for="cardID">CardID:</label>
+                <input class="input" type="text" id="cardID" name="cardID" maxlength="10" pattern="\d{10}" th:value="${searchCardID != null ? searchCardID : ''}" required/>
+            </div>
 
-        <div class="input-group">
-            <label class="label" for="date">Datum:</label>
-            <input class="input" type="date" id="date" name="date" th:value="${searchDate}" required/>
-        </div>
+            <div class="input-group">
+                <label class="label" for="date">Datum:</label>
+                <input class="input" type="date" id="date" name="date" th:value="${searchDate}" required/>
+            </div>
 
-        <div th:if="${searchError != null}" class="error">
-            <div class="error__icon"></div>
-            <div class="error__title" th:text="${searchError}">Fehler</div>
-        </div>
-        <button type="submit" class="ui user btn">Suchen</button>
-    </form>
-
-
-    <div th:if="${specificOrder != null}" style="margin-top: 20px;">
-        <form th:if="${specificOrder.isOpen()}"
-              th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
-              method="post"
-              style="margin-bottom: 20px;">
-            <input type="hidden" name="cardID" th:value="${searchCardID}" />
-            <input type="hidden" name="date" th:value="${searchDate}" />
-            <button type="submit" class="ui user btn btn-green">
-                Ausgeben
-            </button>
+            <div th:if="${searchError != null}" class="error">
+                <div class="error__icon"></div>
+                <div class="error__title" th:text="${searchError}">Fehler</div>
+            </div>
+            <button type="submit" class="ui user btn">Suchen</button>
         </form>
 
-        <div th:unless="${specificOrder.isOpen()}" style="margin-bottom: 20px;">
-        <span style="color: var(--green); font-weight: bold;">
-            Bereits ausgegeben
-        </span>
-        </div>
-        <table class="customer-table">
-            <thead>
-            <tr>
-                <th colspan="2">Bestellung gefunden</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td><strong>Name:</strong></td>
-                <td th:text="${orderUser != null ? orderUser.name : 'Unbekannt'}">Username</td>
-            </tr>
+        <div th:if="${specificOrder != null}" style="margin-top: 20px;">
 
-            <tr>
-                <td><strong>Gericht:</strong></td>
-                <td th:text="${specificOrder.dish.name}">Gericht</td>
-            </tr>
-            <tr>
-                <td><strong>Status:</strong></td>
-                <td th:text="${specificOrder.orderStatus}"
-                    th:classappend="${{
+            <form th:if="${specificOrder.isOpen() and specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}"
+                  th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
+                  method="post"
+                  style="margin-bottom: 20px;">
+                <input type="hidden" name="cardID" th:value="${searchCardID}" />
+                <input type="hidden" name="date" th:value="${searchDate}" />
+                <button type="submit" class="ui user btn btn-green">
+                    Ausgeben
+                </button>
+            </form>
+
+
+            <div th:if="${specificOrder.isOpen() and !specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}" style="margin-bottom: 20px;">
+                <span style="color: var(--yellow); font-weight: bold;">
+                    Ausgabe nur am Servierdatum möglich
+                </span>
+            </div>
+
+
+            <div th:unless="${specificOrder.isOpen()}" style="margin-bottom: 20px;">
+                <span style="color: var(--green); font-weight: bold;">
+                    Bereits ausgegeben
+                </span>
+            </div>
+
+            <table class="customer-table">
+                <thead>
+                <tr>
+                    <th colspan="2">Bestellung gefunden</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong>Name:</strong></td>
+                    <td th:text="${orderUser != null ? orderUser.name : 'Unbekannt'}">Username</td>
+                </tr>
+                <tr>
+                    <td><strong>Gericht:</strong></td>
+                    <td th:text="${specificOrder.dish.name}">Gericht</td>
+                </tr>
+                <tr>
+                    <td><strong>Status:</strong></td>
+                    <td th:text="${specificOrder.orderStatus}"
+                        th:classappend="${{
                         'OPEN': 'status-open',
                         'COMPLETED': 'status-completed'
                     }[specificOrder.orderStatus.toString()]}">Open</td>
-            </tr>
-            <tr>
-                <td><strong>Preis:</strong></td>
-                <td th:text="${specificOrder.dish.price}">Preis</td>
-            </tr>
-            <tr>
-                <td><strong>Ausgabedatum</strong></td>
-                <td th:text="${#temporals.format(specificOrder.serveDate, 'dd.MM.yyyy')}"></td>
-            </tr>
-            <tr>
-                <td><strong>Bestelldatum</strong></td>
-                <td th:text="${#temporals.format(specificOrder.dateCreated, 'dd.MM.yyyy')}"></td>
-            </tr>
+                </tr>
+                <tr>
+                    <td><strong>Preis:</strong></td>
+                    <td th:text="${specificOrder.dish.price}">Preis</td>
+                </tr>
+                <tr>
+                    <td><strong>Ausgabedatum</strong></td>
+                    <td th:text="${#temporals.format(specificOrder.serveDate, 'dd.MM.yyyy')}"></td>
+                </tr>
+                <tr>
+                    <td><strong>Bestelldatum</strong></td>
+                    <td th:text="${#temporals.format(specificOrder.dateCreated, 'dd.MM.yyyy')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-
-
-
-
-
-            </tbody>
+    <div th:if="${searchError != null and todaysMenuList != null}" class="late_order_display">
+        <h3 th:text="#{kitchenstaff.terminal.lateorder}"> Do you want to place a late order? </h3>
+        <table>
+            <th:block th:each="entry : ${todaysMenuList}">
+                <tr>
+                    <th>
+                        <p th:text="${entry.getDish().getName()}">Name</p>
+                    </th>
+                    <td>
+                        <p th:text="${entry.getDish().getDescription()}">Description</p>
+                        <p th:text="${entry.getDish().getPrice()}">Price</p>
+                        <i th:if="${entry.getDish().isVegetarian()}" class="fa-solid fa-leaf green"></i>
+                        <i th:if="${entry.getDish().isVegan()}" class="fa-solid fa-leaf green"></i>
+                        <form th:action="@{/kitchenstaff/searchorder(cardID=${cardID})}" method="post">
+                            <input type="hidden" name="entryID" th:value="${entry.getId()}">
+                            <button type="submit" class="ui user btn">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span th:text="#{menu.order}">Order</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </th:block>
         </table>
     </div>
 </div>

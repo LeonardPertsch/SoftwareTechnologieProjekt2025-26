@@ -240,7 +240,7 @@ public class MenuOrderManagement {
 	}
 
 	/**
-	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending order request for a given
+	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending {@link OrderRequest} for a given
 	 * {@link MenuEntry}
 	 *
 	 * @param userIdentifier identifier for user for whom is checked if he has requested the entry
@@ -260,6 +260,26 @@ public class MenuOrderManagement {
 	}
 
 	/**
+	 * Checks if a user given by its {@link UserAccountIdentifier} has a pending {@link CancelOrderRequest} for a given
+	 * {@link MenuEntry}
+	 *
+	 * @param userIdentifier identifier for user for whom is checked if he has a cancel request for the entry
+	 * @param menuEntry {@link MenuEntry} requested for cancelling
+	 * @return true if the entry has a cancel request or false if it isn't
+	 */
+	public boolean hasCancelRequest(UserAccountIdentifier userIdentifier, MenuEntry menuEntry) {
+		Assert.notNull(userIdentifier, "UserAccountIdentifier must not be null!");
+		Assert.notNull(menuEntry, "MenuEntry must not be null!");
+
+		return Streamable.of(cancelOrderRequestRepository.findAll()).stream()
+			.anyMatch(cancelRequest ->
+				cancelRequest.getUser().getUserAccount().getId().equals(userIdentifier) &&
+				cancelRequest.getOrderToCancel().getDish().equals(menuEntry.getDish())&&
+				cancelRequest.getOrderToCancel().getServeDate().equals(menuEntry.getDate())&&
+				cancelRequest.getRequestStatus()== RequestStatus.PENDING);
+	}
+
+	/**
 	 * @param user {@link User} for whom all requests should be returned
 	 * @return {@link Streamable} of all {@link OrderRequest} objects from the given {@link User}
 	 */
@@ -267,6 +287,18 @@ public class MenuOrderManagement {
 		Assert.notNull(user, "User must not be null!");
 
 		return Streamable.of(orderRequestRepository.findAll()).filter(
+			request -> request.getUser().equals(user)
+		);
+	}
+
+	/**
+	 * @param user {@link User} for whom all cancel requests should be returned
+	 * @return {@link Streamable} of all {@link CancelOrderRequest} objects from the given {@link User}
+	 */
+	public Streamable<CancelOrderRequest> findCancelRequestsByUser(User user){
+		Assert.notNull(user, "User must not be null!");
+
+		return Streamable.of(cancelOrderRequestRepository.findAll()).filter(
 			request -> request.getUser().equals(user)
 		);
 	}

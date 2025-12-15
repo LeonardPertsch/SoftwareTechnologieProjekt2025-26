@@ -51,31 +51,30 @@ public class UserController {
 		Errors result,
 		HttpServletRequest request
 	) {
-
 		Assert.notNull(form, "Registration form must not be null!");
-		if(result.hasErrors()) {
-			return "register";
-		}
 
 		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
 			result.rejectValue("cardID", "register.invalid.cardID");
-			return "register";
 		}
 
 		var registrationCodeOptional = registrationCodeRepository.findByCode(form.getCardID());
 		if(registrationCodeOptional.isEmpty()) {
 			result.rejectValue("cardID", "register.invalid.cardID");
+		}else {
+			var registrationCode = registrationCodeOptional.get();
+
+			String enteredPassword = form.getCardPassword();
+			String storedPassword = registrationCode.getPassword();
+
+			if (enteredPassword == null || !enteredPassword.equals(storedPassword)) {
+				result.rejectValue("cardPassword", "register.invalid.password");
+			}
+		}
+
+		if(result.hasErrors()) {
 			return "register";
 		}
-		var registrationCode = registrationCodeOptional.get();
 
-		String enteredPassword = form.getCardPassword();
-		String storedPassword = registrationCode.getPassword();
-
-		if(enteredPassword == null || !enteredPassword.equals(storedPassword)) {
-			result.rejectValue("cardPassword", "register.invalid.password");
-			return "register";
-		}
 		userManagement.createUser(form);
 
 		registrationCodeRepository.deleteByCode(form.getCardID());
