@@ -16,9 +16,9 @@ __Teilnehmer:__
 
 - Christoph Baitis (Kunde)
 - Fahri
-- Maria
+- Maria (Protokoll)
 - Gordian
-- Iain (Protokoll)
+- Iain
 - Leonard (Protokoll)
 
 == Bemerkungen

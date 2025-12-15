@@ -1,0 +1,91 @@
+= Protokoll Gruppe 29
+
+Treffen am 9.12.2025
+
+Ort:      MER/0E23/U  +
+Beginn:   13:46 Uhr +
+Ende:     14:25 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+09.12.2025, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Fahri
+- Maria (Protokoll)
+- Gordian
+- Iain
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+=== Kundengespräch
+- UC300 neue Chipcard (bzw. cardID) wird im System eingetragen
+
+=== Tutorengespräch
+
+==== GitHub
+- ist sehr veraltet
+    * neue Issues anlegen und alte Issues überarbeiten
+    * Projekt einheitlich mitführen
+
+
+
+
+
+
+=== Bis nächstes Treffen
+==== Meilenstein 15.12.2025
+- SonarQube 60% Testcoverage, CI-Build muss bestehen
+- Mussfunktionalitäten alle abgedeckt
+- Crosstesting zip
+- bisher noch ausstehend an UseCases
+    * UC300, UC310, Uc110, UC111, UC130, UC141, UC400
+
+
+=== Inhalt Crosstesting Report
+- Template in GitHub
+- Fehlerreport mit Eingabe, Beschreibung, Rüclgabe
+- Sonstiges
+    * Optik der Anwendung
+    * Fehlende Features
+    * Allg. Verbesserungsvorschläge (auch positive Anmerkungen)
+
+==== Meilenstein Crosstesting 5. Januar
+- zip Datei
+    * Pflichtenheft als PDF
+    * Anwendung als jar
+    * Hinweisdokument Passwörter, Nutzername, Hinweise, Einstiegspunkte (bestimmte URLs), bekannte Probleme
+- Methode der Distribution: auf TU Cloud hochladen -> Christoph den Link schicken
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+- viele Tests geschrieben, aber immer noch nah an 60% Grenze, Vorsicht bei großen Commits
+- Aufgaben über die Woche waren fast ausnahmslos Präsentationsaufgaben
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
