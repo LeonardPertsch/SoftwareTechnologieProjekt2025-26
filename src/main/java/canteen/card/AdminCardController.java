@@ -46,13 +46,8 @@ public class AdminCardController {
 		model.addAttribute("requests", pendingRequests);
 		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
 
-		// 🛑 KORREKTUR des View-Namens, um die Tests zu erfüllen:
-		// Wenn admin.html als Layout-Template verwendet wird, aber die Content-View
-		// als admin/card/requests liegen soll, muss der korrekte View-Pfad zurückgegeben werden.
-		// Wenn alle Admin-Views durch eine Layout-Struktur über das "admin" Template
-		// gerendert werden, muss der return-Wert den Pfad der eigentlichen View-Datei sein.
-		// Basierend auf Ihren Test-Erwartungen:
-		return "admin/card/requests"; // <--- HIER KORRIGIERT!
+
+		return "admin";
 	}
 
 	/**
@@ -119,7 +114,7 @@ public class AdminCardController {
 			);
 		}
 
-		// 🛑 VERVOLLSTÄNDIGT: Die Methode braucht eine return-Anweisung
+
 		return "redirect:/admin/card/requests";
 	}
 }
