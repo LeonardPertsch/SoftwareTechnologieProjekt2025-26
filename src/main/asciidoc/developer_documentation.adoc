@@ -230,6 +230,8 @@ image::models/design/class_diagram_time.svg[alt="Class diagram for time package 
 ==== User
 image::models/design/class_diagram_user.svg[alt="Class diagram for user package in UML", width=900]
 
+image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.admin package in UML", width=900]
+
 [options="header"]
 |=== 
 |Class/Enumeration |Description
@@ -259,6 +261,7 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 |===
 |Class/Enumeration |Description
 |Dish | Represents a meal with information like name, description, price, allergens, ...
+|DishClassification | stores if a dish is vegetarian, vegan or none of both
 |Allergens | enum containing all allergens registered in the EU and used for marking what allergens a Dish contains
 |DishCatalog | Catalog for persistently storing and retrieving every Dish object
 |MenuEntry | specific entry in the menu specifying that a certain Dish is offered on a certain Day
@@ -267,6 +270,8 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 |MenuForm | Stores user inputed data for creating a MenuEntry
 |MenuController | Controls the program flow for menu related parts of the program like creating/removing menu entries, changing the week of which the menu is currently looked at, ...
 |MenuManagement | Manages MenuEntry and Dish objects allowing to create, remove and retrieve them as well as managing the MenuStatus of the menu in each week
+|EntryDeletedEvent | event that is published when an entry gets deleted containing the deleted entry
+|MenuPostEvent | event that is published when a weekly menu gets posted, containing the date of the week and the entries in that menu
 |MenuStatus | status of a menu in a certain week. either: EMPTY, EDITING or POSTED
 |MenuDataInitializer | Creates sample Dishes and MenuEntries on program startup that can be used for testing purposes
 |===
@@ -285,6 +290,18 @@ image::models/design/class_diagram_orders.svg[alt="Class diagram for order packa
 |RequestStatus |Represents the status of an OrderRequest
 |OrderRequestRepository |persistently stores and allows retrieving OrderRequest objects
 |OrderCancelRequestRepository |persistently stores and allows retrieving OrderCancelRequest objects
+|Subscription |Represents a subscription containing the user that subscribed
+|SubscriptionRepository |persistently stores and allows retrieving Subscription objects
+|===
+
+==== Statistics
+image::models/design/class_diagram_statistics.svg[alt="Class diagram for order package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|WeekRange |Helper class representing the range from start to end of a week
+|StatisticsService |Creates the different statistics (e.g. food receive time heatmap, revenue, user count, ...)
 |===
 
 === Traceability between Analysis- and Design Model
@@ -336,10 +353,14 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.orders.OrderManagement
 - canteen.orders.OrderController
 - canteen.orders.MenuOrderRepository
-|Statistics             | not implemented yet
-|Day Statistic          | not implemented yet
-|Group Statistics       | not implemented yet
-|Subscription           | not implemented yet
+|Statistics            a| 
+- canteen.statistics.StatisticsService
+- canteen.user.admin.AdminController
+|Day Statistic          | canteen.statistics.StatisticsService
+|Group Statistics       | canteen.statistics.StatisticsService
+|Subscription          a| 
+- canteen.orders.Subscription
+- canteen.orders.SubscriptionRepository
 |===
 
 == Runtime view
