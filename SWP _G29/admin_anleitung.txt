@@ -35,8 +35,8 @@ SPEISEPLAN-BEARBEITUNG
 ................
 - "+" - Button für die Hinzufügung eines Gerichts zum Speiseplan
 - "Stift" - Button für Editierungs-Modus versetz die Woche in standby und die Woche ist für alle Benutzer nicht einsehbar, solang im Editiermodus
-- solang im Editierungs-Modus Gerichte löschbar und editierbar
-- Bereits existierende Gerichte kann man widerverwenden wenn neuer Speiseplan-Eintrag
+- solang im Editierungs-Modus Gerichte löschbar(Mülleimer Button) und editierbar(Stift Button)
+- Bereits existierende Gerichte kann man widerverwenden wenn neuer Speiseplan-Eintrag (Die Auswahl von existierenden Gerichten ist noch etwas experimentell und enthält ein paar Bugs)
 - "Haken" - Button zum Verlassen des Editier-Modus und veröffentlichen des neuen Menüs
 
 
