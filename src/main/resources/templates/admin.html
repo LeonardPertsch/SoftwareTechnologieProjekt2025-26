@@ -232,7 +232,9 @@
                     <tr th:each="c : ${customers}"
                         th:with="roleName=${c.userAccount.roles.iterator().next().name}">
                         <td th:text="${c.name}">Max Mustermann</td>
-                        <td th:text="${c.userAccount.username}">loginname</td>
+                        <td>
+                            <div style="font-size: 0.8vmax; overflow: auto;" th:text="${c.userAccount.username}">loginname</div>
+                        </td>
                         <td th:text="${c.cardID}">0123456789</td>
                         <td th:text="${roleName}"
                             th:classappend="${{
