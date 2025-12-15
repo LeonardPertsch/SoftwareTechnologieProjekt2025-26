@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <title>Chipkarten-Anfrage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .card-info-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .card-info-box code {
+            background: rgba(255, 255, 255, 0);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1976d2;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-danger {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c00;
+        }
+
+        .alert-success {
+            background: #efe;
+            border-left: 5px solid #01aa01;
+            color: #060;
+        }
+
+        .alert-warning {
+            background: #ebcdff;
+            border-left: 5px solid #aa20c9;
+
+            color: #850476;
+        }
+
+        .request-container {
+            max-width: 800px;
+            margin: 3vmax auto;
+            padding: 0 2vmax;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2vmax;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2vmax;
+        }
+    </style>
+</head>
+<body>
+
+<div class="statusbar">
+    <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
+    <a class="btn menu-left" href="/" th:text="#{nav.home}">Home</a>
+    <div sec:authorize="isAuthenticated()">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
+        </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{/kitchenstaff}" th:text="#{nav.kitchenstaff}">KitchenStaff</a>
+        </div>
+        <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
+        <a class="btn" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
+        <a class="lBtn" href="/logout">
+            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+            <div class="text" th:text="#{nav.logout}">Logout</div>
+        </a>
+    </div>
+    <div sec:authorize="not isAuthenticated()">
+        <span th:text="#{nav.notLoggedIn}">Not logged in</span>
+        <a class="btn" th:href="@{/login}" th:text="#{login.login}">Login</a>
+        <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
+    </div>
+</div>
+
+<h1 th:text="#{profile.headline}">Profile</h1>
+<div class="request-container">
+    <div class="card">
+        <h2>Chipkarten-Anfrage</h2>
+
+        <!-- Success Message -->
+        <div th:if="${successMessage}" class="alert alert-success" role="alert">
+            <i class="fa-solid fa-check-circle"></i>
+            <span th:text="${successMessage}">Erfolg</span>
+        </div>
+
+        <!-- Error Message -->
+        <div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+            <i class="fa-solid fa-exclamation-triangle"></i>
+            <span th:text="${errorMessage}">Fehler</span>
+        </div>
+
+        <!-- Card Error -->
+        <div th:if="${cardError}" class="alert alert-warning" role="alert">
+            <i class="fa-solid fa-exclamation-triangle"></i>
+            <span th:text="${cardError}">Warnung</span>
+        </div>
+
+        <!-- Pending Request Info -->
+        <div th:if="${hasPendingRequest}" class="alert alert-warning">
+            <i class="fa-solid fa-clock"></i>
+            <span th:text="#{admin.request.card.pending}">Sie haben bereits eine ausstehende Chipkarten-Anfrage. Bitte warten Sie auf die Genehmigung durch einen Administrator.</span>
+        </div>
+
+        <!-- Current Card Info -->
+        <div th:if="${hasActiveCard}" class="card-info-box">
+            <strong th:text="#{admin.request.card.current}">Ihre aktuelle Chipkarten-ID:</strong><br>
+            <code th:text="${currentCardId}">1234567890</code>
+        </div>
+
+        <!-- Request Form -->
+        <div th:if="${hasActiveCard and not hasPendingRequest}">
+            <p style="margin: 15px 0;" th:text="#{admin.request.card.requestform}">
+                Beantragen Sie hier Ihre neue Chipkarte. Haben Sie dann Geduld, der Administrator muss Ihre neue Chipkarte noch genehmigen.
+            </p>
+            <form method="post" th:action="@{/card/request}" style="display: inline;">
+                <button type="submit" class="ui user btn" th:text="#{admin.request.card.requestform.button}">
+                    Neue Chipkarte beantragen
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

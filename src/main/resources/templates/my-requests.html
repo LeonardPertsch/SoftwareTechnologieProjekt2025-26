@@ -67,12 +67,12 @@
         <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
     </div>
 </div>
-    <div style="padding: 20px; text-align: center;">
-        <h1>Meine Bestell-Anfragen</h1>
-        <p>Hier sehen Sie den Status Ihrer Sonderwünsche.</p>
-        <div th:if="${requests.isEmpty()}" style="margin-top: 30px; color: grey;">
-             <h3>Sie haben noch keine Anfragen gestellt.</h3>
-             <a href="/menu" class="ui button blue">Zum Speiseplan</a>
+<div style="padding: 20px; text-align: center;">
+    <h1>Meine Bestell-Anfragen</h1>
+    <p>Hier sehen Sie den Status Ihrer Sonderwünsche.</p>
+    <div th:if="${requests.isEmpty()}" style="margin-top: 30px; color: grey;">
+        <h3>Sie haben noch keine Anfragen gestellt.</h3>
+        <a href="/menu" class="ui button blue">Zum Speiseplan</a>
     </div>
     <div class="card card-wide" th:unless="${requests.isEmpty()}">
         <h2 style="margin-bottom: 20px;" th:text="#{myRequests.headline}">Pending Order Requests (Bestellen)</h2>
@@ -87,28 +87,28 @@
             </thead>
             <tbody>
             <tr th:each="request : ${requests}">
-            <td th:text="${#temporals.format(request.serveDate, 'dd.MM.yyyy')}">01.01.2025</td>
+                <td th:text="${#temporals.format(request.serveDate, 'dd.MM.yyyy')}">01.01.2025</td>
 
-            <td>
-                <div  style="display: flex">
-                    <strong th:text="${request.dish.name}">Pizza</strong><br/>
-                    <small style="margin-left: auto" th:text="${request.dish.priceString}">5.0</small>
-                </div>
-            </td>
+                <td>
+                    <div  style="display: flex">
+                        <strong th:text="${request.dish.name}">Pizza</strong><br/>
+                        <small style="margin-left: auto" th:text="${request.dish.priceString}">5.0</small>
+                    </div>
+                </td>
 
-            <td>
+                <td>
                 <span th:if="${request.requestStatus.name() == 'PENDING'}" class="badge bg-pending">
                     <i class="fa-solid fa-hourglass-half"></i> Warten
                 </span>
-                <span th:if="${request.requestStatus.name() == 'APPROVED'}" class="badge bg-success">
+                    <span th:if="${request.requestStatus.name() == 'APPROVED'}" class="badge bg-success">
                     <i class="fa-solid fa-check"></i> Genehmigt
                 </span>
-                <span th:if="${request.requestStatus.name() == 'REJECTED'}" class="badge bg-warning">
+                    <span th:if="${request.requestStatus.name() == 'REJECTED'}" class="badge bg-warning">
                     <i class="fa-solid fa-xmark"></i> Abgelehnt
                 </span>
-            </td>
+                </td>
 
-            <td th:text="${#temporals.format(request.createdDate, 'dd.MM.yyyy')}">Create Date</td>
+                <td th:text="${#temporals.format(request.createdDate, 'dd.MM.yyyy')}">Create Date</td>
             </tr>
             </tbody>
         </table>
