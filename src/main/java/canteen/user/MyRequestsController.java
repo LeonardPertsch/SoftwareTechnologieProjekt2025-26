@@ -39,19 +39,19 @@ public class MyRequestsController {
 
 		UserAccount account = userAccount.get();
 
-		// Finde den User
+
 		User user = userRepository.findByUserAccount(account)
 			.orElseThrow(() -> new IllegalStateException("Benutzer nicht gefunden."));
 
 
 
-		// Card Information
+
 		Optional<String> activeCardId = cardService.findActiveCardId(account);
-		// Add boolean attribute for easier checking in template
+
 		model.addAttribute("hasActiveCard", activeCardId.isPresent());
 		activeCardId.ifPresent(id -> model.addAttribute("currentCardId", id));
 
-		// Check if user has pending card request
+
 		boolean hasPendingRequest = cardService.findPendingRequests().stream()
 			.anyMatch(r -> r.getRequestingUser().equals(account));
 
