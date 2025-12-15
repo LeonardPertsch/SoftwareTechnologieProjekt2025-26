@@ -1179,6 +1179,18 @@ Finally, he presses "Submit" to send the information.
 - An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
 |===
 
+[[AT0030]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0030>>
+|Use Case      |<<UC0030>>
+|{Pre}        a|An admin is using the system.
+|{Event}      a|The admin presses "Manage users" in the Admin panel. 
+
+|{Result}     a|
+- He is presented with a table of all registered users, listing their name, email, card ID and role.
+|===
+
 [[AT0032]]
 [cols="1h, 4"]
 |===
@@ -1418,6 +1430,32 @@ The "export" button is pressed.
 - The old menu stays visible for users for the time being
 |===
 
+[[AT0300]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0300>>
+|Use Case      |<<UC0300>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The user enters his profile and clicks on a button "Request new card" to request a new chip card.
+
+|{Result}     a|
+- A request is sent to the admin.
+|===
+
+[[AT0310]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0310>>
+|Use Case      |<<UC0310>>
+|{Pre}        a|An admin is using the system and there are users who have sent requests for a new chip card.
+|{Event}      a|The admin enters the "Issue chipcard" page from the admin panel and is presented with a table of all the users who have sent a request for a new chip card.
+He can choose for each user individually to reject or accept the request. The latter opens a form with fields for the user's name, their old card ID and the new card ID. All fields are filled automatically and the new card ID is checked to be unique. The admin can then click a button to confirm the changes.
+
+|{Result}     a|
+- The old chip card and card ID of the user are invalidated
+- The user is assigned a new unique card ID
+|===
+
 [[AT0400]]
 [cols="1h, 4"]
 |===
@@ -1602,59 +1640,6 @@ Open issues get noted directly inside the requirement specification. When the re
 |Use-Case
 |Issue
 |Sub-Issues
-
-|#63
-|<<UC0210>>, <<UC0100>>
-|Set Order Deadline
-a| 
-- #64 Check Order Deadline
-- #65 Test Deadline passed
-
-|#74
-|<<UC0210>> 
-|Modify/Cancel Order
-a| 
-- #77 Manage button availability (no longer visible after deadline)
-- #78 Send order change request
-- Change/Cancel user order
-- #79 Tests
-
-|#80
-|<<UC0110>> 
-|Subscription Order 
-a| 
-- #81 Create Subscription
-- #82 Register for subscription
-- #83 Subscription chooses meal automatically
-- #84 Tests
-
-|#85
-|<<UC0120>> 
-|Counter System
-a|
-- #86 View for counter employee
-- #87 Scan RFID
-- #88 Get user's order
-- #90 Confirm issued order
-- #91 Send issued message to server
-- #94 Late order
-- #89, 92, 93, 95 Tests
-
-|#99
-|<<UC0030>>, <<UC0140>>, <<UC0141>>, <<UC0400>>
-|Site administration
-a| 
-- Statistics view for administration
-- View orders
-- Export orders
-- View customer data
-
-|#100
-|<<UC0300>>, <<UC0310>>
-|Chip card
-a| 
-- Request new chip card
-- Send chip card
 
 |===
 
