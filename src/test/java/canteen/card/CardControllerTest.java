@@ -48,7 +48,8 @@ class CardControllerTest {
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		assertEquals("card/request", viewName);
+		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
 			.addAttribute("currentCardId", MOCK_CARD_ID);
 		verify(model, times(1))
@@ -65,7 +66,8 @@ class CardControllerTest {
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		assertEquals("card/request", viewName);
+		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
 			.addAttribute(eq("cardError"), anyString());
 		verify(model, never())
@@ -87,7 +89,8 @@ class CardControllerTest {
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		assertEquals("card/request", viewName);
+		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
 			.addAttribute("currentCardId", MOCK_CARD_ID);
 		verify(model, times(1))
