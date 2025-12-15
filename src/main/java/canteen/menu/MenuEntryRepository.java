@@ -26,4 +26,14 @@ public interface MenuEntryRepository extends CrudRepository<MenuEntry, MenuEntry
 	 * @return a {@link Streamable} of {@link MenuEntry} objects.
 	 */
 	Streamable<MenuEntry> findByDate(LocalDate date, Sort sort);
+
+	/**
+	 * Returns a {@link Streamable} of {@link MenuEntry} objects with a certain {@link Dish} and a sorting order specified with a {@link Sort}
+	 *
+	 * @param dish {@link Dish} for which all menu entries with this dish should be returned.
+	 * @param sort {@link Sort} specifying the sorting order of the returned objects.
+	 *
+	 * @return a {@link Streamable} of {@link MenuEntry} objects.
+	 */
+	Streamable<MenuEntry> findByDish(Dish dish, Sort sort);
 }

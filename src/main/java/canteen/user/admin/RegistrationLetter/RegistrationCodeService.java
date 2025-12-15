@@ -27,22 +27,33 @@ public class RegistrationCodeService {
 	 * @return generated {@link RegistrationCode} object
 	 */
 	public RegistrationCode generateRegistrationCode() {
-		// has to be a string because integers don't allow leading zeroes (001234 gets converted to 1234 when using integers)
 		String code;
 
-		//loop until unique code has been found
-		do{
+		// Generate unique code
+		do {
 			stringbuilder.setLength(0);
 			for (int i = 0; i < 10; i++) {
 				int digit = random.nextInt(10);
-				// 0–9 equally distributed
 				stringbuilder.append(digit);
 			}
-
 			code = stringbuilder.toString();
 		} while (registrationCodeRepository.existsByCode(code));
 
-		RegistrationCode registrationCode = new RegistrationCode(code);
+
+		String password = generateRandomPassword(6);
+
+		RegistrationCode registrationCode = new RegistrationCode(code, password);
 		return registrationCodeRepository.save(registrationCode);
+	}
+
+	private String generateRandomPassword(int length) {
+		String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+		StringBuilder password = new StringBuilder();
+
+		for (int i = 0; i < length; i++) {
+			password.append(chars.charAt(random.nextInt(chars.length())));
+		}
+
+		return password.toString();
 	}
 }

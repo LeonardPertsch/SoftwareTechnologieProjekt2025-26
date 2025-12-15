@@ -16,6 +16,9 @@ public class RegistrationForm {
 	@NotEmpty
 	private String password, passwordCheck;
 
+
+	@NotEmpty
+	private String cardPassword;
 	public RegistrationForm() {
 
 	}
@@ -23,7 +26,8 @@ public class RegistrationForm {
 	/**
 	 * Creates a registration form from the given parameters. The parameters can be null.
 	 *
-	 * @param cardID 10-digit code that must correspond to an  existing {@link canteen.user.admin.RegistrationLetter.RegistrationCode}.
+	 * @param cardID 10-digit code that must correspond to an  existing
+	 * {@link canteen.user.admin.RegistrationLetter.RegistrationCode}.
 	 * @param name name for the new {@link User}.
 	 * @param email email for the new {@link User}.
 	 * @param password password for the new {@link User}.
@@ -42,7 +46,8 @@ public class RegistrationForm {
 	 * @param email email for the new {@link User}.
 	 * @param password password for the new {@link User}.
 	 * @param passwordCheck password entered a second time to detect mistakes when entering the password.
-	 * @param cardID 10-digit code that must correspond to an  existing {@link canteen.user.admin.RegistrationLetter.RegistrationCode}.
+	 * @param cardID 10-digit code that must correspond to an  existing
+	 * {@link canteen.user.admin.RegistrationLetter.RegistrationCode}.
 	 */
 	public RegistrationForm(String cardID, String name, String email, String password, String passwordCheck) {
 		this.name = name;
@@ -59,8 +64,12 @@ public class RegistrationForm {
 	 */
 	@AssertTrue(message = "The passwords don't match.")
 	public boolean isPasswordMatching() {
-		if (password == null) return false;
-		if (passwordCheck == null) return true;
+		if (password == null) {
+			return false;
+		}
+		if (passwordCheck == null) {
+			return true;
+		}
 
 		return password.equals(passwordCheck);
 	}
@@ -92,4 +101,12 @@ public class RegistrationForm {
 
 	public String getPassword() { return password; }
 	public void setPassword(String password) { this.password = password; }
+
+	public String getCardPassword() {
+		return cardPassword;
+	}
+
+	public void setCardPassword(String cardPassword) {
+		this.cardPassword = cardPassword;
+	}
 }

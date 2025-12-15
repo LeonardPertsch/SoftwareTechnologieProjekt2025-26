@@ -26,6 +26,7 @@ public class UserDataInitializerTest {
 		assert form.getEmail().equals("alice@gmail.com");
 		assert form.getPassword().equals("123");
 		assert form.getCardID().equals("0123456789");
+		assert form.getCardPassword().equals("bbbbbb");
 
 	}
 

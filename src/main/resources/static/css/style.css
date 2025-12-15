@@ -5,6 +5,8 @@
     --near-white: #f0f0f0;
     --light-gray: #cfcfcf;
     --light-light-gray: #e7e7e7;
+    --gray: #afafaf;
+    --light-accent: #76abf3;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
     --light-red: rgba(234, 87, 118, 0.47); /* Hab ich mal Transparent gemacht für die Errors*/
@@ -16,6 +18,8 @@
     --dark-yellow: #c67313;
     --input-gray: #05060f0a;
 }
+
+/* CSS RESET */
 
 * {
 	margin:0;
@@ -51,6 +55,12 @@ h2 {
     text-align:center;
 }
 
+h3 {
+    font-size:1.2vmax;
+    line-height:1.3vmax;
+    text-align:center;
+}
+
 input {
     background:var(--light-gray);
     font-size:0.9vmax;
@@ -81,7 +91,7 @@ table td {
 }
 
 .card-wide {
-    max-width: 1100px;
+    max-width: 1100px !important;
 }
 
 .customer-table {
@@ -90,7 +100,7 @@ table td {
     border-spacing: 0;
 }
 
-.customer-table thead tr {
+.customer-table thead th {
     background: var(--accent);
     color: var(--near-white);
 }
@@ -99,7 +109,7 @@ table td {
     text-align: center;
 }
 
-.customer-table tbody tr {
+.customer-table tbody td {
     background: var(--light-light-gray);
 }
 
@@ -107,7 +117,7 @@ table td {
 .customer-table td {
     border-radius: 0;
     background: transparent;
-    padding: 0.8vmax;
+    padding: 0.7vmax;
 }
 
 .customer-table thead th:first-child {
@@ -126,8 +136,17 @@ table td {
 }
 
 .customer-table tbody tr + tr td {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--light-gray);
 }
+
+.customer-table tbody td:not(:last-child) {
+    border-right: 1px solid var(--gray);
+}
+
+.customer-table thead th:not(:last-child) {
+    border-right: 1px solid var(--light-accent);
+}
+
 .admin-flex {
     display: flex;
     gap: 2vmax;
@@ -218,6 +237,7 @@ table td {
 
 .equal-length{
     flex: 1 !important;
+    margin: 0 2vmax !important;
 }
 
 .hide-overflow{
@@ -238,8 +258,8 @@ table td {
     justify-content: center;
     background:var(--accent);
     color:var(--near-white);
-    padding:0 ;
-    margin:0.15vmax;
+    padding:0 0.2vmax;
+    margin:0.25vmax;
     border:0.25vmax solid transparent;
     border-radius:0.5vmax;
     min-width:2vmax;
@@ -446,14 +466,28 @@ table td {
     color:var(--green);
 }
 
+
+
+
 .card {
+    border: 1px solid grey;
     border-radius: 8px;
     padding: 16px 24px;
-    margin: 24px;
+    margin: 40px auto;
     max-width: 400px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     background: var(--white);
     position: relative;
+}
+
+.late_order_display {
+    border: 1px solid grey;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin: 40px auto;
+    max-width: 800px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #ffffff;
 }
 
 .statusbar {
@@ -689,6 +723,7 @@ a.btn.disabled {
     background: #EF665B;
     border-radius: 6px;
     box-shadow: 0 0 5px -3px #111;
+    border-left: 4px solid #e7483a;
 }
 
 .error__icon {

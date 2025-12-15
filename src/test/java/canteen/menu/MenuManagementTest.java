@@ -3,6 +3,7 @@ package canteen.menu;
 import canteen.time.Day;
 import canteen.time.Week;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.util.Streamable;
 
 import java.time.LocalDate;
@@ -15,8 +16,9 @@ class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);
 	DishCatalog dishRepo = mock(DishCatalog.class);
+	ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
 
-	MenuManagement management = new MenuManagement(entryRepo, dishRepo);
+	MenuManagement management = new MenuManagement(entryRepo, dishRepo, eventPublisher);
 
 	@Test
 	void addEntrySetsStatusEditing() {
@@ -35,6 +37,8 @@ class MenuManagementTest {
 		MenuEntry entry = mock(MenuEntry.class);
 		Week week = new Week(LocalDate.now());
 		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(entry.getId())).thenReturn(true);
 
 		management.removeEntry(entry);
 
@@ -43,9 +47,36 @@ class MenuManagementTest {
 	}
 
 	@Test
+	void removeEntryPublishesEvent() {
+		MenuEntry entry = mock(MenuEntry.class);
+		Week week = new Week(LocalDate.now());
+		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(entry.getId())).thenReturn(true);
+
+		management.removeEntry(entry);
+
+		verify(eventPublisher).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
+	}
+
+	@Test
+	void removeNonExistingEntryDoesntPublishEvent() {
+		MenuEntry entry = mock(MenuEntry.class);
+		Week week = new Week(LocalDate.now());
+		when(entry.getServeDay()).thenReturn(new Day(1, week));
+		when(entry.getId()).thenReturn(new MenuEntry.MenuEntryIdentifier());
+		when(entryRepo.existsById(any())).thenReturn(false);
+
+		management.removeEntry(entry);
+
+		verify(eventPublisher, never()).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
+	}
+
+	@Test
 	void postMenuSetsEmpty() {
 		Week week = new Week(LocalDate.now());
 		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.empty());
+		when(entryRepo.findAll()).thenReturn(Streamable.empty());
 
 		management.postMenu(week);
 
@@ -57,10 +88,25 @@ class MenuManagementTest {
 		Week week = new Week(LocalDate.now());
 		MenuEntry entry = mock(MenuEntry.class);
 		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
 
 		management.postMenu(week);
 
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.POSTED);
+	}
+
+	@Test
+	void postMenuPublishesEvent() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		management.postMenu(week);
+
+		verify(eventPublisher).publishEvent(any(MenuManagement.MenuPostEvent.class));
 	}
 
 	@Test

@@ -21,7 +21,7 @@ public class Dish extends Product {
 	@ElementCollection
 	@Enumerated(EnumType.STRING)
 	private List<Allergens> allergens = new ArrayList<>();
-	private boolean vegetarian, vegan;
+	private DishClassification classification;
 
 	/**
 	 * Creates a dish from the given parameters.
@@ -30,26 +30,36 @@ public class Dish extends Product {
 	 * @param description more detailed description of the dish. Must not be {@literal  null}
 	 * @param price {@link Money} value representing the price of the dish. Must not be {@literal  null}
 	 * @param allergens {@link ArrayList} of {@link Allergens} storing all allergens contained in the dish. Must not be {@literal  null}
-	 * @param vegetarian decides if the dish is vegetarian.
-	 * @param vegan decides if the dish is vegan. If the dish is vegan it is automatically vegetarian.
+	 * @param classification {@link DishClassification} decides if the dish is vegetarian, vegan or none of them.
 	 */
-	public Dish(String name, String description, Money price, ArrayList<Allergens> allergens, boolean vegetarian, boolean vegan) {
+	public Dish(
+		String name,
+		String description,
+		Money price,
+		ArrayList<Allergens> allergens,
+		DishClassification classification
+	) {
 		super(name, price);
 
-		if(name.isEmpty()) throw new IllegalArgumentException("Failed to create dish. name must not be empty.");
-		if(description == null) throw new NullPointerException("Failed to create dish. description must not be null.");
-		if(description.isEmpty()) throw new IllegalArgumentException("Failed to create dish. description must not be empty.");
-		if(allergens == null) throw new NullPointerException("Failed to create dish. allergens must not be null.");
-		if(allergens.size() > Allergens.values().length) throw new IllegalArgumentException("Failed to create dish. to many allergens given");
+		if(name.isEmpty()) {
+			throw new IllegalArgumentException("Failed to create dish. name must not be empty.");
+		}
+		if(description == null) {
+			throw new NullPointerException("Failed to create dish. description must not be null.");
+		}
+		if(description.isEmpty()) {
+			throw new IllegalArgumentException("Failed to create dish. description must not be empty.");
+		}
+		if(allergens == null) {
+			throw new NullPointerException("Failed to create dish. allergens must not be null.");
+		}
+		if(allergens.size() > Allergens.values().length) {
+			throw new IllegalArgumentException("Failed to create dish. to many allergens given");
+		}
 
 		this.description = description;
 		this.allergens = allergens;
-		this.vegetarian = vegetarian;
-		this.vegan = vegan;
-
-		if(vegan){
-			this.vegetarian = true;
-		}
+		this.classification = classification;
 	}
 
 	/*
@@ -85,12 +95,16 @@ public class Dish extends Product {
 		this.allergens.addAll(allergens);
 	}
 
-	public boolean isVegetarian() {
-		return vegetarian;
+	public DishClassification getClassification() {
+		return classification;
 	}
 
-	public boolean isVegan() {
-		return vegan;
+	public boolean isVegetarian(){
+		return classification == DishClassification.VEGETARIAN || classification == DishClassification.VEGAN;
+	}
+
+	public boolean isVegan(){
+		return classification == DishClassification.VEGAN;
 	}
 
 	/**
@@ -99,13 +113,16 @@ public class Dish extends Product {
 	 * @param form a {@link MenuForm} containing the necessary data to create a dish
 	 */
 	public void fromForm(MenuForm form){
-		if(form == null) throw new NullPointerException("Failed to create dish from form. form must not be null.");
+		if(form == null) {
+			throw new NullPointerException("Failed to create dish from form. form must not be null.");
+		}
 
 		setName(form.getName());
 		description = form.getDescription();
 		setPrice(form.getPriceAsMoney());
 		allergens = form.getAllergens().stream().map(Allergens::valueOf).collect(Collectors.toCollection(ArrayList::new));
-		vegetarian = form.getVegetarian();
-		vegan = form.getVegan();
+		classification = form.getClassification();
 	}
+
+	public enum DishClassification {NOT_VEGETARIAN, VEGETARIAN, VEGAN}
 }

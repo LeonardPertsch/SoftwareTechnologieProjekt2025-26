@@ -56,7 +56,7 @@ class OrderRequestRepositoryTest {
 		testUser = new User(userAccount, "Test User", "12345");
 		entityManager.persist(testUser);
 
-		testDish = new Dish("Test Dish", "Description", Money.of(10, EURO), new ArrayList<>(), false, false);
+		testDish = new Dish("Test Dish", "Description", Money.of(10, EURO), new ArrayList<>(), Dish.DishClassification.NOT_VEGETARIAN);
 		entityManager.persist(testDish);
 
 		testDate = LocalDate.now().plusDays(5);

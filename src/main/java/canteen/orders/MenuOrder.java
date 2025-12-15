@@ -9,6 +9,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * Represents an order of a {@link MenuEntry} from a {@link  User}.
@@ -24,6 +25,9 @@ public class MenuOrder extends Order {
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern="dd-MM-yyyy")
 	private LocalDate serveDate;
+
+	@Column
+	private LocalDateTime receivedAt;
 
 	/**
 	 * The constructor without args is deprecated in salespoint.
@@ -41,7 +45,9 @@ public class MenuOrder extends Order {
 	public MenuOrder(UserAccount account, MenuEntry order) {
 		super(account.getId());
 
-		if(order == null) throw new NullPointerException("Failed to create menu order. Order must not be null.");
+		if(order == null) {
+			throw new NullPointerException("Failed to create menu order. Order must not be null.");
+		}
 
 		this.dish = order.getDish();
 		this.serveDate = order.getDate();
@@ -61,4 +67,13 @@ public class MenuOrder extends Order {
 	public LocalDate getServeDate() {
 		return serveDate;
 	}
+
+	public LocalDateTime getReceivedAt() {
+		return receivedAt;
+	}
+
+	public void markAsReceived() {
+		this.receivedAt = LocalDateTime.now();
+	}
+
 }

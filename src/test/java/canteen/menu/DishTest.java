@@ -22,8 +22,7 @@ public class DishTest{
 			"Suppe mit Linsen",
 			price,
 			allergens,
-			true, // vegetarian
-			true  // vegan
+			Dish.DishClassification.VEGAN
 		);
 	}
 
@@ -55,8 +54,7 @@ public class DishTest{
 			"Suppe mit Linsen",
 			price,
 			allergens,
-			false,
-			true
+			Dish.DishClassification.VEGAN
 		);
 
 		assertThat(veganDish.isVegan()).isTrue();
@@ -67,8 +65,7 @@ public class DishTest{
 			"Suppe mit Yoghurt",
 			price,
 			allergens,
-			true,
-			false
+			Dish.DishClassification.VEGETARIAN
 		);
 
 		assertThat(vegetarianDish.isVegetarian()).isTrue();
@@ -82,38 +79,38 @@ public class DishTest{
 
 
 		assertThatThrownBy(() -> {
-			new Dish(null, "description", price, allergens, false, false);
+			new Dish(null, "description", price, allergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Name must not be null or empty!");
 
 
 		assertThatThrownBy(() -> {
-			new Dish("", "description", price, allergens, false, false);
+			new Dish("", "description", price, allergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Name must not be null or empty!");
 
 		assertThatThrownBy(() -> {
-			new Dish("name", null, price, allergens, false, false);
+			new Dish("name", null, price, allergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(NullPointerException.class)
 			.hasMessage("Failed to create dish. description must not be null.");
 
 		assertThatThrownBy(() -> {
-			new Dish("name", "", price, allergens, false, false);
+			new Dish("name", "", price, allergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Failed to create dish. description must not be empty.");
 
 		assertThatThrownBy(() -> {
-			new Dish("name", "description", null, allergens, false, false);
+			new Dish("name", "description", null, allergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Price must not be null!");
 
 		assertThatThrownBy(() -> {
-			new Dish("name", "description", price, null, false, false);
+			new Dish("name", "description", price, null,Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(NullPointerException.class)
 			.hasMessage("Failed to create dish. allergens must not be null.");
@@ -125,7 +122,7 @@ public class DishTest{
 			tooManyAllergens.add(oneValidAllergen);
 		}
 		assertThatThrownBy(() -> {
-			new Dish("name", "description", price, tooManyAllergens, false, false);
+			new Dish("name", "description", price, tooManyAllergens, Dish.DishClassification.NOT_VEGETARIAN);
 		})
 			.isInstanceOf(IllegalArgumentException.class)
 			.hasMessage("Failed to create dish. to many allergens given");
@@ -141,8 +138,7 @@ public class DishTest{
 			"Suppe mit Linsen",
 			price,
 			allergens,
-			false,
-			true
+			Dish.DishClassification.VEGAN
 		);
 
 		assertThat(veganDish.getPriceString()).isEqualTo("8,00 €");
@@ -154,7 +150,8 @@ public class DishTest{
 		ArrayList<String> allergens = new ArrayList<>();
 		allergens.add("GLUTEN");
 		Dish dish = new Dish();
-		MenuForm menuFormDish = new MenuForm("Yoghurtsuppe", "Suppe mit Yogurth", price, LocalDate.now(), true, false );
+		MenuForm menuFormDish = new MenuForm("Yoghurtsuppe", "Suppe mit Yogurth", price, LocalDate.now(),
+			Dish.DishClassification.VEGETARIAN );
 		menuFormDish.setAllergens(allergens);
 		dish.fromForm(menuFormDish);
 		assertThat(dish.getName()).isEqualTo("Yoghurtsuppe");

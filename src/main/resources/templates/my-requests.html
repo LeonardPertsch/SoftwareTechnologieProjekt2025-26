@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Meine Anfragen</title>
+    <style>
+        .badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        .bg-pending {background-color: #e6b310;}
+        .bg-success {background-color: #368f36;}
+        .bg-warning {background-color: crimson;}
+
+        .request-table {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border-collapse: separate;
+            /*border-collapse: collapse;*/
+            /*box-shadow: 0 2px 10px rgba(0,0,0,0.1);*/
+        }
+        /*.request-table th, .request-table td {*/
+        /*    border: 1px solid #ddd;*/
+        /*    padding: 15px;*/
+        /*    text-align: left*/
+        /*}*/
+        /*.request-table th {*/
+        /*    background-color: cornflowerblue;*/
+        /*    color: white;*/
+        /*}*/
+    </style>
+</head>
+<body>
+
+<div class="statusbar">
+    <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
+    <a class="btn menu-left" href="/" th:text="#{nav.home}">Home</a>
+    <div sec:authorize="isAuthenticated()">
+        <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
+        <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
+            <a class="btn" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
+        </div>
+        <div class="admin-wrapper" sec:authorize="hasRole('KITCHEN_STAFF')">
+            <a class="btn" th:href="@{/kitchenstaff}" th:text="#{nav.kitchenstaff}">KitchenStaff</a>
+        </div>
+        <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
+        <a class="btn disabled" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
+        <a class="lBtn" href="/logout">
+
+            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+
+            <div class="text" th:text="#{nav.logout}">Logout</div>
+        </a>
+    </div>
+    <div sec:authorize="not isAuthenticated()">
+        <span th:text="#{nav.notLoggedIn}">Not logged in</span>
+        <a class="btn" th:href="@{/login}" th:text="#{login.login}">Login</a>
+        <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
+    </div>
+</div>
+    <div style="padding: 20px; text-align: center;">
+        <h1>Meine Bestell-Anfragen</h1>
+        <p>Hier sehen Sie den Status Ihrer Sonderwünsche.</p>
+        <div th:if="${requests.isEmpty()}" style="margin-top: 30px; color: grey;">
+             <h3>Sie haben noch keine Anfragen gestellt.</h3>
+             <a href="/menu" class="ui button blue">Zum Speiseplan</a>
+    </div>
+    <div class="card card-wide" th:unless="${requests.isEmpty()}">
+        <h2 style="margin-bottom: 20px;" th:text="#{myRequests.headline}">Pending Order Requests (Bestellen)</h2>
+        <table class="customer-table">
+            <thead>
+            <tr>
+                <th>Servierdatum</th>
+                <th>Gericht</th>
+                <th>Status</th>
+                <th>Erstellt am</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${requests}">
+            <td th:text="${#temporals.format(request.serveDate, 'dd.MM.yyyy')}">01.01.2025</td>
+
+            <td>
+                <div  style="display: flex">
+                    <strong th:text="${request.dish.name}">Pizza</strong><br/>
+                    <small style="margin-left: auto" th:text="${request.dish.priceString}">5.0</small>
+                </div>
+            </td>
+
+            <td>
+                <span th:if="${request.requestStatus.name() == 'PENDING'}" class="badge bg-pending">
+                    <i class="fa-solid fa-hourglass-half"></i> Warten
+                </span>
+                <span th:if="${request.requestStatus.name() == 'APPROVED'}" class="badge bg-success">
+                    <i class="fa-solid fa-check"></i> Genehmigt
+                </span>
+                <span th:if="${request.requestStatus.name() == 'REJECTED'}" class="badge bg-warning">
+                    <i class="fa-solid fa-xmark"></i> Abgelehnt
+                </span>
+            </td>
+
+            <td th:text="${#temporals.format(request.createdDate, 'dd.MM.yyyy')}">Create Date</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card card-wide" th:unless="${cancelRequests.isEmpty()}" >
+        <h2 style="margin-bottom: 20px;" th:text="#{myRequests.cancel.headline}">Pending Cancel Requests (Stornieren)</h2>
+        <table class="customer-table">
+            <thead>
+            <tr>
+                <th>Servierdatum</th>
+                <th>Gericht</th>
+                <th>Status</th>
+                <th>Erstellt am</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cancelRequest : ${cancelRequests}">
+                <td th:text="${#temporals.format(cancelRequest.orderToCancel.serveDate, 'dd.MM.yyyy')}">01.01.2025</td>
+
+                <td>
+                    <div  style="display: flex">
+                        <strong th:text="${cancelRequest.orderToCancel.dish.name}">Pizza</strong><br/>
+                        <small style="margin-left: auto" th:text="${cancelRequest.orderToCancel.dish.priceString}">5.0</small>
+                    </div>
+                </td>
+
+                <td>
+            <span th:if="${cancelRequest.requestStatus.name() == 'PENDING'}" class="badge bg-pending">
+                <i class="fa-solid fa-hourglass-half"></i> Warten
+            </span>
+                    <span th:if="${cancelRequest.requestStatus.name() == 'APPROVED'}" class="badge bg-success">
+                <i class="fa-solid fa-check"></i> Genehmigt
+            </span>
+                    <span th:if="${cancelRequest.requestStatus.name() == 'REJECTED'}" class="badge bg-warning">
+                <i class="fa-solid fa-xmark"></i> Abgelehnt
+            </span>
+                </td>
+
+                <td th:text="${#temporals.format(cancelRequest.createdDate, 'dd.MM.yyyy')}">Create Date</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -16,7 +16,7 @@ class MenuFormTest {
 	@Test
 	void toDishConvertsCorrectly() {
 		MenuForm form = new MenuForm(
-			"Name", "Desc", BigDecimal.TEN, LocalDate.now(), true, false
+			"Name", "Desc", BigDecimal.TEN, LocalDate.now(), Dish.DishClassification.NOT_VEGETARIAN
 		);
 
 		ArrayList<String> allergens = new ArrayList<>();
@@ -37,13 +37,12 @@ class MenuFormTest {
 			"d",
 			Money.of(BigDecimal.TEN, "EUR"),
 			new ArrayList<>(),
-			false,
-			false
+			Dish.DishClassification.NOT_VEGETARIAN
 		);
 
 		MenuEntry entry = new MenuEntry(dish, new Day(1, new Week(LocalDate.now())));
 
-		MenuForm form = new MenuForm("", "", null, null, null, null);
+		MenuForm form = new MenuForm("", "", null, null, null);
 		form.fromEntry(entry);
 
 		assertThat(form.getName()).isEqualTo("TestDish");

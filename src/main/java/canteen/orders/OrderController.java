@@ -1,12 +1,6 @@
 package canteen.orders;
 
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-
 import canteen.time.TimeManagement;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
@@ -20,7 +14,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Controls the program flow of the order system
@@ -28,13 +21,41 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
-	private final TimeManagement timeManagement;
 	private final UserManagement userManagement;
+	private final TimeManagement timeManagement;
 
-	OrderController(MenuOrderManagement orderManagement, TimeManagement timeManagement, UserManagement userManagement) {
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement, TimeManagement timeManagement) {
 		this.orderManagement = orderManagement;
-		this.timeManagement = timeManagement;
 		this.userManagement = userManagement;
+		this.timeManagement = timeManagement;
+	}
+
+	/**
+	 * Enables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/subscribe")
+	public String subscribe(@LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(orderManagement::subscribe);
+
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Disables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/unsubscribe")
+	public String unsubscribe(@LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(orderManagement::unsubscribe);
+
+		return "redirect:/menu";
 	}
 
 	/**
@@ -48,12 +69,12 @@ public class OrderController {
 	@PostMapping("/order/{entry}")
 	public String orderDish(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			MenuOrder menuOrder = new MenuOrder(account, entry);
-			try {
-				if(timeManagement.inOrderDeadline(entry.getDate())) {
+			if(TimeManagement.inOrderDeadline(entry.getDate())) {
+				MenuOrder menuOrder = new MenuOrder(account, entry);
+				try {
 					orderManagement.save(menuOrder);
-				}
-			}catch(IllegalArgumentException ignored){}
+				} catch (IllegalArgumentException ignored) {}
+			}
 		});
 		return "redirect:/menu";
 	}
@@ -62,20 +83,20 @@ public class OrderController {
 	 * Cancels an existing {@link MenuOrder} for the current user.
 	 * Can only be called for users that are logged in.
 	 *
-	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu entry's for which the corresponding {@link MenuOrder} should be deleted
+	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
+	 * entry for which the corresponding {@link MenuOrder} should be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(timeManagement.inOrderDeadline(entry.getDate())) {
+			if(TimeManagement.inOrderDeadline(entry.getDate())) {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {
-					}
+					} catch (IllegalArgumentException ignored) {}
 				}
 			}
 		});
@@ -95,7 +116,7 @@ public class OrderController {
 		userAccount.ifPresent(account -> {
 			var user = userManagement.findUser(account).orElseThrow();
 
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 				orderManagement.createRequest(user, entry);
 			}
 		});
@@ -113,7 +134,7 @@ public class OrderController {
 	@PostMapping("/order/cancel/request/{entry}")
 	public String requestCancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 
 				var user = userManagement.findUser(account).orElseThrow();
 
@@ -139,12 +160,39 @@ public class OrderController {
 		model.addAttribute("view", "requests");
 
 		var orderRequests = orderManagement.findPendingRequests();
-		model.addAttribute("orderRequests", orderRequests); // Attributname für Klarheit geändert
+		model.addAttribute("orderRequests", orderRequests);
 
 		var cancelRequests = orderManagement.findPendingCancelRequests();
 		model.addAttribute("cancelRequests", cancelRequests);
 
 		return "admin";
+	}
+
+	/**
+	 * Shows all requests of a given user
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param userAccount {@link UserAccount} for whom all requests should be shown
+	 * @return a {@link String} containing the view name
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/my-requests")
+	public String showUserRequests(Model model, @LoggedIn Optional<UserAccount> userAccount){
+
+		if(userAccount.isEmpty()){
+			return "redirect:/login";
+		}
+
+		User user = userManagement.findUser(userAccount.get())
+			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+
+		var myRequests = orderManagement.findRequestsByUser(user);
+		model.addAttribute("requests", myRequests);
+
+		var myCancelRequests = orderManagement.findCancelRequestsByUser(user);
+		model.addAttribute("cancelRequests", myCancelRequests);
+
+		return "my-requests";
 	}
 
 	/**
@@ -161,7 +209,7 @@ public class OrderController {
 	}
 
 	/**
-	 * NEU: Approves a cancel order request and redirects back to the order requests page.
+	 * Approves a cancel order request and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to approve
 	 * @return a {@link String} containing the redirect path
@@ -185,8 +233,9 @@ public class OrderController {
 		orderManagement.rejectedRequest(id);
 		return "redirect:/admin/requests";
 	}
+
 	/**
-	 * Rejects a cancel order request and redirects back to the order requests page.
+	 * Rejects a cancel order request (UC0103) and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to reject
 	 * @return a {@link String} containing the redirect path

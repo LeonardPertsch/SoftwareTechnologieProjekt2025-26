@@ -1,9 +1,11 @@
 package canteen.user;
 
+import jakarta.servlet.ServletException;
 import jakarta.validation.Valid;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
@@ -11,6 +13,10 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 
 import java.util.Optional;
 
@@ -35,9 +41,11 @@ public class UserViewData {
 	}
 
 	/**
-	 * Adds the data of the currently logged-in user to the model when accessing the user data page so it can be displayed.
+	 * Adds the data of the currently logged-in user to the model when accessing the user data page so it can be
+	 * displayed.
 	 *
-	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently logged-in {@link User}.
+	 * @param account {@link Optional} of type {@link UserAccount} containing the {@link UserAccount} of the currently
+	 * logged-in {@link User}.
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
 	 */
@@ -72,7 +80,12 @@ public class UserViewData {
 
 		String currentRole = account.get().getRoles().stream()
 			.map(Role::toString)
-			.filter(input ->input.equals("USER")| input.equals("STUDENT") || input.equals("EMPLOYEE") || input.equals("EXTERNAL"))
+			.filter(input ->
+				input.equals("USER") ||
+				input.equals("STUDENT") ||
+				input.equals("EMPLOYEE") ||
+				input.equals("EXTERNAL")
+			)
 			.findFirst()
 			.orElse("USER");
 
@@ -82,7 +95,6 @@ public class UserViewData {
 		model.addAttribute("editUserDataForm", form);
 		model.addAttribute("editing", true);
 
-		// Icon anzeigen wenn vom Banner weitergeleitet
 		boolean showRoleInfoIcon = Boolean.TRUE.equals(fromBanner);
 		model.addAttribute("showRoleInfoIcon", showRoleInfoIcon);
 
@@ -90,10 +102,13 @@ public class UserViewData {
 	}
 
 	@PostMapping("/UserData")
-	String udEditApply(@Valid EditUserDataForm form,
-					   @LoggedIn Optional<UserAccount> account,
-					   Errors result,
-					   Model model
+	String udEditApply(
+		@Valid EditUserDataForm form,
+	   	@LoggedIn Optional<UserAccount> account,
+	   	Errors result,
+	   	Model model,
+	   	HttpServletRequest request,
+	   	HttpServletResponse response
 	) {
 		Assert.notNull(form, "EditUserData form must not be null!");
 
@@ -106,9 +121,11 @@ public class UserViewData {
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
 
+			// Check if email (username) has changed
+			boolean emailChanged = !account.get().getUsername().equals(form.getEmail());
+
 			user.setName(form.getUsername());
 			account.get().setUsername(form.getEmail());
-
 
 			if (form.getRole() != null && !form.getRole().isEmpty()) {
 				account.get().remove(Role.of("STUDENT"));
@@ -119,19 +136,27 @@ public class UserViewData {
 				account.get().add(Role.of(form.getRole()));
 			}
 
-
-
 			userManagement.saveUserAccount(account.get());
-
 			user.setUserAccount(account.get());
 			userRepository.save(user);
 			userManagement.saveUserAccount(account.get());
 
+			// If email changed, logout and redirect to login
+			if (emailChanged) {
+				try {
+					request.getSession().invalidate();
+					request.logout();
+					SecurityContextHolder.clearContext();
+
+					return "redirect:/login?emailChanged=true";
+				} catch (ServletException e) {
+					// If logout fails, continue normally
+				}
+			}
 		}
 
 		model.addAttribute("editing", false);
 		model.addAttribute("showRoleInfoIcon", false);
 		return "userdata";
-
 	}
 }

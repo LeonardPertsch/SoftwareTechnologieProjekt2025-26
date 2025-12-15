@@ -11,7 +11,8 @@ import java.time.LocalDateTime;
 /**
  * Represents a request from a {@link User} for ordering a {@link Dish} after the ordering deadline. <br/>
  * The request can be approved which creates a new {@link MenuOrder} or rejected by an admin. <br/>
- * A request can have one of three statuses: <br/> PENDING (waiting for action from admin) <br/> APPROVED (request approved by admin) <br/> REJECTED (request rejected by admin)
+ * A request can have one of three statuses: <br/> PENDING (waiting for action from admin) <br/> APPROVED (request
+ * approved by admin) <br/> REJECTED (request rejected by admin)
  */
 @Entity
 public class OrderRequest {

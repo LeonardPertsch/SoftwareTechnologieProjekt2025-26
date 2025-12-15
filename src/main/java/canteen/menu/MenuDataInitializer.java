@@ -45,10 +45,10 @@ public class MenuDataInitializer implements DataInitializer {
 		LOG.info("Creating default menu entries");
 
 		List.of(
-			new Dish("Pizza", "Pizza", Money.of(4.20, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), false, false),
-			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", Money.of(1.23, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), true, false),
-			new Dish("Lasagne", "Lasagne", Money.of(13.37, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), true, false),
-			new Dish("Ramen", "Ramen", Money.of(2, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), false, true)
+			new Dish("Pizza", "Pizza", Money.of(4.20, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), Dish.DishClassification.NOT_VEGETARIAN),
+			new Dish("Spaghetti", "Spaghetti with tomato sauce and cheese", Money.of(1.23, EURO), new ArrayList<>(List.of(Allergens.GLUTEN)), Dish.DishClassification.VEGETARIAN),
+			new Dish("Lasagne", "Lasagne", Money.of(13.37, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.CRUSTACEANS)), Dish.DishClassification.VEGETARIAN),
+			new Dish("Ramen", "Ramen", Money.of(2, EURO), new ArrayList<>(List.of(Allergens.GLUTEN, Allergens.EGGS, Allergens.SESAME)), Dish.DishClassification.VEGAN)
 		).forEach(menuManagement::saveDish);
 
 		Dish pizzaDish = menuManagement.findDishByName("Pizza", Sort.by(Sort.Direction.DESC, "name")).stream().findFirst().orElse(null);
@@ -67,7 +67,10 @@ public class MenuDataInitializer implements DataInitializer {
 				new MenuEntry(dish3, new Day(2, week)),
 				new MenuEntry(dish4, new Day(2, week)),
 				new MenuEntry(dish3, new Day(3, week)),
-				new MenuEntry(spaghettiDish, new Day(3, week))
+				new MenuEntry(spaghettiDish, new Day(3, week)),
+				new MenuEntry(spaghettiDish, new Day(4, week)),
+				new MenuEntry(dish4, new Day(4, week)),
+				new MenuEntry(spaghettiDish, new Day(5, week))
 			).forEach(menuManagement::saveEntry);
 
 			menuManagement.postMenu(week);
