@@ -81,4 +81,31 @@ public class CardService {
 		String uuid = UUID.randomUUID().toString().replace("-", "");
 		return uuid.substring(0, 10).replaceAll("[^0-9]", "1");
 	}
+	@Transactional
+	public void approveAndProcessRequestByUUID(UUID requestUUID, UserAccount admin) {
+
+		NewCardRequest.NewCardRequestId requestId = NewCardRequest.NewCardRequestId.of(requestUUID);
+
+		NewCardRequest request = requestRepository.findById(requestId)
+				.orElseThrow(() -> new IllegalArgumentException("Anfrage nicht gefunden."));
+
+		if (request.getStatus() != RequestStatus.PENDING) {
+			throw new IllegalStateException("Anfrage ist nicht im PENDING-Status.");
+		}
+
+		UserAccount requestingUserAccount = request.getRequestingUser();
+		String newCode = request.getNewCodeIdentifier();
+
+		User requestingUser = userManagement.findUser(requestingUserAccount)
+				.orElseThrow(() -> new IllegalStateException(
+						"Kein aktives Benutzerprofil zum Ersetzen gefunden."
+				));
+
+		requestingUser.setCardID(newCode);
+		userManagement.getUserRepository().save(requestingUser);
+
+		request.setStatus(RequestStatus.PROCESSED);
+		requestRepository.save(request);
+		requestRepository.delete(request);
+	}
 }

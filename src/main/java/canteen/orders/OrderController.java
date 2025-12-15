@@ -192,7 +192,7 @@ public class OrderController {
 		var myCancelRequests = orderManagement.findCancelRequestsByUser(user);
 		model.addAttribute("cancelRequests", myCancelRequests);
 
-		return "my-requests";
+		return "cardRequest";
 	}
 
 	/**

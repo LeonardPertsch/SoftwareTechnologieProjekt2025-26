@@ -13,6 +13,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/admin/card")
@@ -34,32 +35,39 @@ public class AdminCardController {
 		List<NewCardRequest> pendingRequests = cardService.findPendingRequests();
 
 		model.addAttribute("requests", pendingRequests);
+		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
 
-		return "admin/card/requests";
+		return "admin"; // Verwendet das bestehende admin.html Template
 	}
 
 	/**
 	 * Verarbeitet die Genehmigung und den Tausch des Chipkarten-Codes.
 	 */
 	@PostMapping("/approve")
-	public String approveRequest(@RequestParam("requestId") Long requestId,
+	public String approveRequest(@RequestParam("requestId") String requestIdString,
 								 @LoggedIn Optional<UserAccount> adminAccount,
 								 RedirectAttributes redirectAttributes) {
 
 		UserAccount admin = adminAccount.orElseThrow(
-			() -> new IllegalStateException("Administrator nicht eingeloggt.")
+				() -> new IllegalStateException("Administrator nicht eingeloggt.")
 		);
 
 		try {
-			cardService.approveAndProcessRequest(requestId, admin);
+			// Konvertiere String UUID zurück zu UUID
+			UUID requestId = UUID.fromString(requestIdString);
+			cardService.approveAndProcessRequestByUUID(requestId, admin);
 
 			redirectAttributes.addFlashAttribute("successMessage",
-				"Anfrage " + requestId + " erfolgreich genehmigt und Chipkarte getauscht."
+					"Anfrage erfolgreich genehmigt und Chipkarte getauscht."
 			);
 
+		} catch (IllegalArgumentException e) {
+			redirectAttributes.addFlashAttribute("errorMessage",
+					"Ungültige Anfrage-ID: " + e.getMessage()
+			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler bei der Genehmigung: " + e.getMessage()
+					"Fehler bei der Genehmigung: " + e.getMessage()
 			);
 		}
 

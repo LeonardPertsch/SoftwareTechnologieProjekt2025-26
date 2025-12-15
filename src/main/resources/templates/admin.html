@@ -28,10 +28,21 @@
         }
 
         .admin-card-grid {
+
+
+
+
+
+            gap: 2rem;
+
+            justify-content: center;
+
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2vmax;
-            margin-bottom: 3vmax;
+            grid-template-columns: repeat(2, 1fr);
+
+
+            max-width: 700px;
+            margin: 0 auto;
         }
 
         .admin-nav-card {
@@ -287,9 +298,9 @@
                     <table class="customer-table">
                         <thead>
                         <tr>
-                            <th th:text="#{admin.card.request.table.requestId}">Request ID (DB)</th>
-                            <th th:text="#{admin.card.request.table.user}">Benutzer (E-Mail)</th>
-                            <th th:text="#{admin.card.request.table.newCode}">Gewünschte Neue ID</th>
+                            <th th:text="#{admin.card.request.table.requestId}">Request ID</th>
+                            <th th:text="#{admin.card.request.table.user}">Benutzer</th>
+                            <th th:text="#{admin.card.request.table.newCode}">Neue ID</th>
                             <th th:text="#{admin.card.request.table.requestTime}">Anfragezeit</th>
                             <th th:text="#{admin.card.request.table.actions}">Aktionen</th>
                         </tr>
@@ -309,10 +320,10 @@
 
                             <td>
                                 <div class="action-buttons">
-                                    <form method="post" th:action="@{/admin/card/approve}"
-                                          onsubmit="return confirm('Soll diese Chipkarten-Anfrage genehmigt werden? Die alte Karte wird ungültig!');">
+                                    <form method="post" th:action="@{/admin/card/approve}">
 
-                                        <input type="hidden" name="requestId" th:value="${request.id}"/>
+                                        <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
+
 
                                         <button type="submit" class="button btn-green">
                                             <i class="fa-solid fa-check"></i> Genehmigen

@@ -47,6 +47,13 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 		this.requestedAt = LocalDateTime.now();
 	}
 
+	public LocalDateTime getRequestedAt() {
+		return requestedAt;
+	}
+	public Long getNumericId() {
+		return this.id.toUUID().getMostSignificantBits() & Long.MAX_VALUE;
+	}
+
 	@Override
 	public NewCardRequestId getId() { return id; }
 

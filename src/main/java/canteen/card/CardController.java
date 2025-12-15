@@ -27,32 +27,34 @@ public class CardController {
 	public String cardRequestForm(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 
 		UserAccount user = userAccount.orElseThrow(
-			() -> new IllegalStateException("Benutzer nicht eingeloggt.")
+				() -> new IllegalStateException("Benutzer nicht eingeloggt.")
 		);
 
 		Optional<String> activeCardId = cardService.findActiveCardId(user);
 
-		if (activeCardId.isEmpty() || activeCardId.get() == null) {
+		// WICHTIG: hasActiveCard muss IMMER gesetzt werden!
+		boolean hasActiveCard = activeCardId.isPresent() && activeCardId.get() != null;
+		model.addAttribute("hasActiveCard", hasActiveCard);
+
+		if (!hasActiveCard) {
 			model.addAttribute("cardError", "Sie besitzen keine aktive Karte zum Tauschen. Bitte registrieren Sie zuerst eine Karte.");
+		} else {
+			model.addAttribute("currentCardId", activeCardId.get());
 		}
 
-		activeCardId.ifPresent(id ->
-			model.addAttribute("currentCardId", id)
-		);
-
 		boolean hasPendingRequest = cardService.findPendingRequests().stream()
-			.anyMatch(r -> r.getRequestingUser().equals(user));
+				.anyMatch(r -> r.getRequestingUser().equals(user));
 
 		model.addAttribute("hasPendingRequest", hasPendingRequest);
 
-		return "card/request";
+		return "cardRequest";
 	}
 
 	@PostMapping("/request")
 	public String processCardRequest(@LoggedIn Optional<UserAccount> userAccount, RedirectAttributes redirectAttributes) {
 
 		UserAccount user = userAccount.orElseThrow(
-			() -> new IllegalStateException("Benutzer nicht eingeloggt.")
+				() -> new IllegalStateException("Benutzer nicht eingeloggt.")
 		);
 
 		String newCode = cardService.generateNewCardId();
@@ -61,7 +63,7 @@ public class CardController {
 			cardService.startNewCardRequest(user, newCode);
 
 			redirectAttributes.addFlashAttribute("successMessage",
-				"Ihre Anfrage für eine neue Karte wurde gestellt (Neue ID: " + newCode + "). Sie muss noch vom Administrator genehmigt werden."
+					"Ihre Anfrage für eine neue Karte wurde gestellt (Neue ID: " + newCode + "). Sie muss noch vom Administrator genehmigt werden."
 			);
 
 		} catch (IllegalStateException e) {
