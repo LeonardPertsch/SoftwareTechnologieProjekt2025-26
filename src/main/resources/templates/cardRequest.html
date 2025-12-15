@@ -95,9 +95,10 @@
     </div>
 </div>
 
+<h1 th:text="#{profile.headline}">Profile</h1>
 <div class="request-container">
     <div class="card">
-        <h1>Chipkarten-Anfrage</h1>
+        <h2>Chipkarten-Anfrage</h2>
 
         <!-- Success Message -->
         <div th:if="${successMessage}" class="alert alert-success" role="alert">
@@ -135,9 +136,9 @@
                 Wenn Sie Ihre Chipkarte verloren haben oder eine neue benötigen, können Sie hier einen Tausch beantragen.
                 Nach Genehmigung durch einen Administrator wird Ihre alte Karte ungültig und die neue Karte aktiviert.
             </p>
-            <form method="post" th:action="@{/card/request}">
-                <button type="submit" class="ui button blue" style="margin-top: 10px;">
-                    <i class="fa-solid fa-plus"></i> Neue Chipkarte beantragen
+            <form method="post" th:action="@{/card/request}" style="display: inline;">
+                <button type="submit" class="ui user btn">
+                    Neue Chipkarte beantragen
                 </button>
             </form>
         </div>
