@@ -1,8 +1,9 @@
-package canteen.user.admin;
+package canteen.user;
 
 import canteen.menu.Dish;
 import canteen.statistics.StatisticsService;
 import canteen.user.UserRepository;
+import canteen.user.admin.AdminController;
 import canteen.user.admin.RegistrationLetter.LetterForm;
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
