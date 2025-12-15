@@ -131,7 +131,16 @@ public class MenuForm {
 	 * @param entry {@link MenuEntry} which's values are used to set the menu form data
 	 */
 	public void fromEntry(MenuEntry entry) {
-		Dish dish = entry.getDish();
+		fromDish(entry.getDish(), entry.getDate());
+	}
+
+	/**
+	 * Sets the form's values of empty fields to the values of a given {@link Dish} and serve date
+	 *
+	 * @param dish {@link Dish} which's values are used to set the menu form data
+	 * @param serveDate {@link LocalDate} on which the dish should be served
+	 */
+	public void fromDish(Dish dish, LocalDate serveDate) {
 		if(name == null || name.isEmpty()) {
 			name = dish.getName();
 		}
@@ -142,8 +151,8 @@ public class MenuForm {
 			price = new BigDecimal(dish.getPrice().getNumber().doubleValueExact())
 				.setScale(2, RoundingMode.HALF_EVEN);
 		}
-		if(serveDate == null) {
-			serveDate = entry.getDate();
+		if(this.serveDate == null) {
+			this.serveDate = serveDate;
 		}
 		if(allergens == null || allergens.isEmpty()) {
 			allergens = dish.getAllergens()

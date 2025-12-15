@@ -1,13 +1,17 @@
 package canteen.menu;
 
 import canteen.orders.MenuOrderManagement;
+import canteen.orders.OrderRequestRepository;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.salespointframework.time.BusinessTime;
+import org.springframework.data.util.Streamable;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,6 +20,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -24,6 +29,8 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
+	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
+	HttpServletRequest request = mock(HttpServletRequest.class);
 
 	MenuController controller = new MenuController(menuManagement, orderManagement);
 
@@ -97,8 +104,10 @@ class MenuControllerTest {
 		MenuForm form = new MenuForm("n", "d", BigDecimal.ONE,
 			LocalDate.now(), Dish.DishClassification.NOT_VEGETARIAN);
 
+		when(menuManagement.findAllDishes()).thenReturn(Streamable.empty());
+
 		Model model = new ConcurrentModel();
-		var result = controller.createDish(new Week(LocalDate.now()), null, model, form);
+		var result = controller.createDish(new Week(LocalDate.now()), new MenuController.DishSearch(""), null, model, form, request);
 
 		assertThat(result).isEqualTo("menuForm");
 		assertThat(model.getAttribute("menuForm")).isEqualTo(form);
@@ -114,7 +123,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), null, new MenuController.DishSearch(""), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("redirect:/menu");
 		verify(menuManagement).saveDish(any());
@@ -128,10 +137,11 @@ class MenuControllerTest {
 
 		BindingResult binding = mock(BindingResult.class);
 		when(binding.hasErrors()).thenReturn(true);
+		when(menuManagement.findAllDishes()).thenReturn(Streamable.empty());
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), form, binding, "create");
+			null, null, model, new Week(LocalDate.now()), null, new MenuController.DishSearch(""), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("menuForm");
 	}

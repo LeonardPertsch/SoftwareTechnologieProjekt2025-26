@@ -3,6 +3,7 @@ package canteen.menu;
 import canteen.time.Day;
 import canteen.time.Week;
 import jakarta.transaction.Transactional;
+import org.salespointframework.catalog.Product;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
@@ -274,6 +275,10 @@ public class MenuManagement {
 	 */
 	public Streamable<Dish> findDishByName(String name, Sort sort){
 		return dishRepository.findByName(name);
+	}
+
+	public Optional<Dish> findDishById(Product.ProductIdentifier id){
+		return dishRepository.findById(id);
 	}
 
 	/**

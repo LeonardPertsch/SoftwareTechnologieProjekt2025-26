@@ -1,5 +1,8 @@
+/* CSS RESET */
+
 :root{
-    --white: #f0f0f0;
+    --white: white;
+    --near-white: #f0f0f0;
     --light-gray: #cfcfcf;
     --light-light-gray: #e7e7e7;
     --gray: #afafaf;
@@ -30,7 +33,7 @@ body {
 	width:90%;
     /*min-width:800px;*/
 	font:1vmax/1.7vmax Helvetica, Arial, sans-serif;
-	background: var(--white);
+	background: var(--near-white);
 
 }
 
@@ -38,7 +41,6 @@ input.invalid-field {
     border-color:var(--red) !important;
     background:var(--light-red) !important;
 }
-
 
 h1 {
 	font-size:3vmax;
@@ -76,7 +78,7 @@ table {
 
 table th {
     background:var(--accent);
-    color:var(--white);
+    color:var(--near-white);
     border-radius:0.5vmax;
     padding:0.5vmax;
 }
@@ -88,12 +90,9 @@ table td {
     vertical-align:top;
 }
 
-
-
 .card-wide {
     max-width: 1100px !important;
 }
-
 
 .customer-table {
     width: 100%;
@@ -103,7 +102,7 @@ table td {
 
 .customer-table thead th {
     background: var(--accent);
-    color: var(--white);
+    color: var(--near-white);
 }
 .customer-table th,
 .customer-table td {
@@ -120,7 +119,6 @@ table td {
     background: transparent;
     padding: 0.7vmax;
 }
-
 
 .customer-table thead th:first-child {
     border-top-left-radius: 0.7vmax;
@@ -158,7 +156,6 @@ table td {
     margin-top: 2vmax;
 }
 
-
 .admin-flex .card {
     flex: 0 0 auto;
 }
@@ -176,20 +173,46 @@ table td {
     font-weight: bold;
 }
 
-
-
-
-
-
-
-
 .float-right {
     float:right !important;
 }
 
+.inline-block{
+    display: inline-block !important;
+}
+
+.relative{
+    position:relative !important;
+}
+
 .right{
-    position: absolute;
-    right:0;
+    position: absolute !important;
+    right:0 !important;
+}
+
+.left{
+    position: absolute !important;
+    left:0 !important;
+}
+
+.top{
+    position: absolute !important;
+    top:0 !important;
+}
+
+.bottom{
+    position: absolute !important;
+    bottom:0 !important;
+}
+
+.vert-center{
+    position: absolute !important;
+    top:50% !important;
+}
+
+.horiz-center{
+    position: absolute !important;
+    left:50% !important;
 }
 
 .no-margin {
@@ -206,13 +229,35 @@ table td {
     padding:0 !important;
 }
 
+.horizontal-items{
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+}
+
+.equal-length{
+    flex: 1 !important;
+    margin: 0 2vmax !important;
+}
+
+.hide-overflow{
+    overflow: hidden !important;
+}
+
+.scroll-list{
+    margin-top: 8px;
+    overflow-y: auto !important;
+    border-radius: 0.5vmax;
+    height: 60vh;
+}
+
 .button{
     display:inline-flex;
     box-sizing:border-box;
     align-items:center;
     justify-content: center;
     background:var(--accent);
-    color:var(--white);
+    color:var(--near-white);
     padding:0 0.2vmax;
     margin:0.25vmax;
     border:0.25vmax solid transparent;
@@ -370,6 +415,42 @@ table td {
     line-height:1.5vw;
 }
 
+.dish-card{
+    display:flex;
+    flex-direction:row;
+    margin-bottom:1vmax;
+    padding: 8px;
+    position: relative;
+    background:var(--light-gray);
+    font-size:0.9vmax;
+    line-height:1.0vmax;
+    border-radius:0.5vmax;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dish-select{
+    float: left;
+}
+
+.dish-content{
+    position: relative;
+    margin: 8px 8px 8px 8px;
+    padding-top: 32px;
+    width: 100%;
+    height: 32px;
+}
+
+.dish-sel-desc{
+    font-size:1.0vw;
+    line-height:1.2vw;
+    text-overflow: ellipsis;
+    text-align:left;
+    word-break: break-word;
+    overflow: hidden;
+    width: 100%;
+    height: 32px;
+}
+
 .legend{
     padding-top: 2vh;
     padding-bottom: 2vh;
@@ -395,7 +476,8 @@ table td {
     margin: 40px auto;
     max-width: 400px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    background: #ffffff;
+    background: var(--white);
+    position: relative;
 }
 
 .late_order_display {
@@ -422,79 +504,75 @@ table td {
     margin: auto;
 
 }
+
 .statusbar .user-info {
     white-space: nowrap;
     min-width: 0;
 }
-            .statusbar > * {
-                flex: 0 0 auto;
-            }
 
-            .statusbar .menu-left:not(:last-of-type) {
-                margin-right: 0;
-            }
+.statusbar > * {
+    flex: 0 0 auto;
+}
 
+.statusbar .menu-left:not(:last-of-type) {
+    margin-right: 0;
+}
 
-            .statusbar .menu-left:last-of-type {
-                margin-right: auto;
-            }
-            .statusbar .menu-left.disabled{
-                pointer-events:none;
-                cursor:default;
-                opacity:0.7;
-                background:#eee;
-                color:#666;
-                border-color:#ccc;
-            }
-            .statusbar a.btn {
-                display: inline-block;
-                border: 1px solid darkgrey;
-                margin-top: 0;
-                border-radius: 6px;
-                padding: 3px 8px;
-                text-decoration: none;
-                color: var(--accent);
-                background: var(--white);
+.statusbar .menu-left:last-of-type {
+    margin-right: auto;
+}
 
+.statusbar .menu-left.disabled{
+    pointer-events:none;
+    cursor:default;
+    opacity:0.7;
+    background:#eee;
+    color:#666;
+    border-color:#ccc;
+}
+.statusbar a.btn {
+    display: inline-block;
+    border: 1px solid darkgrey;
+    margin-top: 0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--near-white);
 
-                font-family: inherit;
+    font-family: inherit;
 
-                font-weight: 900;
-                font-size: 18px;
+    font-weight: 900;
+    font-size: 18px;
 
-                box-shadow: 0.1em 0.1em;
-                cursor: pointer;
+    box-shadow: 0.1em 0.1em;
+    cursor: pointer;
+}
 
-            }
+.statusbar .admin-wrapper {
+    display: contents;
+}
 
+a.btn:hover{
+    transform: translate(-0.05em, -0.05em);
+    box-shadow: 0.15em 0.15em;
+}
+a.btn:active {
+    transform: translate(0.05em, 0.05em);
+    box-shadow: 0.05em 0.05em;
+}
 
-
-            .statusbar .admin-wrapper { display: contents; }
-
-
-            a.btn:hover{
-
-                transform: translate(-0.05em, -0.05em);
-                box-shadow: 0.15em 0.15em;
-            }
-            a.btn:active {
-                transform: translate(0.05em, 0.05em);
-                box-shadow: 0.05em 0.05em;
-            }
-
-
-
-            a.btn.disabled {
-                pointer-events:none;
-                cursor:default;
-                opacity:0.7;
-                background:#eee;
-                color:var(--accent);
-                border-color:#ccc;
-                transform: translate(0.05em, 0.05em);
-                box-shadow: 0.05em 0.05em;
-            }
-            /*Experimental Logout*/
+a.btn.disabled {
+    pointer-events:none;
+    cursor:default;
+    opacity:0.7;
+    background:#eee;
+    color:var(--accent);
+    border-color:#ccc;
+    transform: translate(0.05em, 0.05em);
+    box-shadow: 0.05em 0.05em;
+}
+/*Experimental Logout*/
 
 .row {
     display: flex;
@@ -502,6 +580,7 @@ table td {
     align-items: center;
     text-align: center;
 }
+
 .statusbar .lBtn {
     display: inline-flex;
     align-items: center;
@@ -529,21 +608,21 @@ table td {
     align-items: center;
     justify-content: center;
 }
+
 .statusbar .lBtn .sign svg { width: 17px; }
 .statusbar .lBtn .sign svg path { fill: #fff; }
 
 .statusbar .lBtn .text {
     position: absolute;
     font-family: inherit;
-    right: 0%;
-    width: 0%;
+    right: 0;
+    width: 0;
     opacity: 0;
     color: #fff;
     font-size: 1.2em;
     font-weight: 550;
     transition: opacity .3s, width .3s, padding-right .3s;
 }
-
 
 .statusbar .lBtn:hover {
     width: 110px;
@@ -562,21 +641,10 @@ table td {
     padding-left: 10px;
 }
 
-
 .statusbar .lBtn:active {
     transform: translate(0.05em, 0.05em);
     box-shadow: 0.05em 0.05em var(--dark-red);
 }
-
-
-
-
-
-
-
-
-
-
 
 .ui.user.btn {
     margin-top:15px;
@@ -594,7 +662,6 @@ table td {
     color:white;
 }
 
-
 .ui.user.btn:hover {
     transform: translate(-0.05em, -0.05em);
     box-shadow: 0.15em 0.15em var(--dark-accent);
@@ -604,7 +671,6 @@ table td {
     box-shadow: 0.05em 0.05em var(--dark-accent);
 }
 
-
 /* für 40x und 5xx text images*/
 .ascii{
     white-space: pre;
@@ -613,8 +679,6 @@ table td {
     font-size: clamp(8px, 1.2vw, 12px);
 }
 
-
-
 .input {
     max-width: 400px;
     height: 40px;
@@ -622,6 +686,7 @@ table td {
     border-radius: .5rem;
     padding: 0 1rem;
     border: 2px solid transparent;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     font-size: 1rem;
 
     transition: border-color .3s cubic-bezier(.25,.01,.25,1) 0s, color .3s
@@ -645,10 +710,6 @@ table td {
 .input-group:hover .label, .input:focus {
     color: #05060fc2;
 }
-
-
-
-
 
 .error {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -717,7 +778,6 @@ table td {
 
 }
 
-
 .error__icon path {
     fill: white;
 }
@@ -759,14 +819,3 @@ table td {
     background: white   ;
     box-shadow: 0.05em 0.05em #000000;
 }
-
-
-
-
-
-
-
-
-
-
-
