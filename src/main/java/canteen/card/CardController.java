@@ -37,7 +37,7 @@ public class CardController {
 		model.addAttribute("hasActiveCard", hasActiveCard);
 
 		if (!hasActiveCard) {
-			model.addAttribute("cardError", "Sie besitzen keine aktive Karte zum Tauschen. Bitte registrieren Sie zuerst eine Karte.");
+			model.addAttribute("cardError", "Sie besitzen keine aktive Karte. Bitte registrieren Sie zuerst eine Karte.");
 		} else {
 			model.addAttribute("currentCardId", activeCardId.get());
 		}
