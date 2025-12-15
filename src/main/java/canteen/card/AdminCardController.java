@@ -22,12 +22,13 @@ import java.util.UUID;
 public class AdminCardController {
 
 	private final CardService cardService;
-	private final UserAccountManagement userAccountManagement;
+	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
 	private final NewCardRequestRepository newCardRequestRepository;
 
+	// Aktualisierter Konstruktor mit allen Abhängigkeiten
 	public AdminCardController(
 		CardService cardService,
-		UserAccountManagement userAccountManagement,
+		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
 		NewCardRequestRepository newCardRequestRepository
 	) {
 		this.cardService = cardService;
@@ -46,13 +47,7 @@ public class AdminCardController {
 		model.addAttribute("requests", pendingRequests);
 		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
 
-		// 🛑 KORREKTUR des View-Namens, um die Tests zu erfüllen:
-		// Wenn admin.html als Layout-Template verwendet wird, aber die Content-View
-		// als admin/card/requests liegen soll, muss der korrekte View-Pfad zurückgegeben werden.
-		// Wenn alle Admin-Views durch eine Layout-Struktur über das "admin" Template
-		// gerendert werden, muss der return-Wert den Pfad der eigentlichen View-Datei sein.
-		// Basierend auf Ihren Test-Erwartungen:
-		return "admin/card/requests"; // <--- HIER KORRIGIERT!
+		return "admin"; // Verwendet das bestehende admin.html Template
 	}
 
 	/**
@@ -115,11 +110,10 @@ public class AdminCardController {
 			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler beim Erstellen der Testanfrage: " + e.getMessage()
+				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
 			);
 		}
 
-		// 🛑 VERVOLLSTÄNDIGT: Die Methode braucht eine return-Anweisung
 		return "redirect:/admin/card/requests";
 	}
 }
