@@ -1,5 +1,6 @@
 package canteen.user;
 
+import canteen.menu.MenuManagement;
 import canteen.time.Day;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
@@ -33,7 +34,9 @@ public class KitchenStaffControllerTest {
 
 	UserManagement userManagement = mock(UserManagement.class);
 
-	KitchenStaffController controller = new KitchenStaffController(orderManagement, userManagement);
+	MenuManagement menuManagement = mock(MenuManagement.class);
+
+	KitchenStaffController controller = new KitchenStaffController(orderManagement, userManagement, menuManagement);
 
 	@Test
 	void showOrdersForCurrentWeekShowsOrders(){
