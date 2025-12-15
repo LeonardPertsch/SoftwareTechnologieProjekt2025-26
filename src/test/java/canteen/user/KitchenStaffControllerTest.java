@@ -52,13 +52,19 @@ class KitchenStaffControllerTest {
 	@InjectMocks
 	KitchenStaffController controller;
 
+	@Mock
+	MenuManagement menuManagement;
+
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
-		// Controller constructor injection manual setup
-		controller = new KitchenStaffController(orderManagement, userManagement);
 
-		// Mock UserManagement to return our mocked UserRepository
+		controller = new KitchenStaffController(
+			orderManagement,
+			userManagement,
+			menuManagement
+		);
+
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 	}
 
