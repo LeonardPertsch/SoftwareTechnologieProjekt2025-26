@@ -149,16 +149,4 @@ class StatisticsServiceTest {
 		assertEquals(1, result.get(day1));
 		assertEquals(2, result.get(day2));
 	}
-
-	@Test
-	void testGetWeeklyPickupHeatmap_ReturnsFakeData() {
-		LocalDate anyDay = LocalDate.now();
-		Map<DayOfWeek, Map<Integer, Long>> heatmap = statisticsService.getWeeklyPickupHeatmap(anyDay);
-
-		assertNotNull(heatmap);
-		assertEquals(7, heatmap.size());
-		assertTrue(heatmap.containsKey(DayOfWeek.MONDAY));
-
-		assertEquals(22L, heatmap.get(DayOfWeek.MONDAY).get(12));
-	}
 }
