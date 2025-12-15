@@ -642,6 +642,7 @@ table td {
     background: #EF665B;
     border-radius: 6px;
     box-shadow: 0 0 5px -3px #111;
+    border-left: 4px solid #e7483a;
 }
 
 .error__icon {
