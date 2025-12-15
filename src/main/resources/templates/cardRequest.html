@@ -121,33 +121,27 @@
         <!-- Pending Request Info -->
         <div th:if="${hasPendingRequest}" class="alert alert-warning">
             <i class="fa-solid fa-clock"></i>
-            <span>Sie haben bereits eine ausstehende Chipkarten-Anfrage. Bitte warten Sie auf die Genehmigung durch einen Administrator.</span>
+            <span th:text="#{admin.request.card.pending}">Sie haben bereits eine ausstehende Chipkarten-Anfrage. Bitte warten Sie auf die Genehmigung durch einen Administrator.</span>
         </div>
 
         <!-- Current Card Info -->
         <div th:if="${hasActiveCard}" class="card-info-box">
-            <strong>Ihre aktuelle Chipkarten-ID:</strong><br>
+            <strong th:text="#{admin.request.card.current}">Ihre aktuelle Chipkarten-ID:</strong><br>
             <code th:text="${currentCardId}">1234567890</code>
         </div>
 
         <!-- Request Form -->
         <div th:if="${hasActiveCard and not hasPendingRequest}">
-            <p style="margin: 15px 0;">
-                Wenn Sie Ihre Chipkarte verloren haben oder eine neue benötigen, können Sie hier einen Tausch beantragen.
-                Nach Genehmigung durch einen Administrator wird Ihre alte Karte ungültig und die neue Karte aktiviert.
+            <p style="margin: 15px 0;" th:text="#{admin.request.card.requestform}">
+                Beantragen Sie hier Ihre neue Chipkarte. Haben Sie dann Geduld, der Administrator muss Ihre neue Chipkarte noch genehmigen.
             </p>
             <form method="post" th:action="@{/card/request}" style="display: inline;">
-                <button type="submit" class="ui user btn">
+                <button type="submit" class="ui user btn" th:text="#{admin.request.card.requestform.button}">
                     Neue Chipkarte beantragen
                 </button>
             </form>
         </div>
 
-        <!-- No Active Card Warning -->
-        <div th:if="${not hasActiveCard}" class="alert alert-danger">
-            <i class="fa-solid fa-exclamation-triangle"></i>
-            Sie haben keine aktive Chipkarte registriert. Bitte registrieren Sie zuerst eine Karte, bevor Sie einen Tausch beantragen können.
-        </div>
     </div>
 </div>
 
