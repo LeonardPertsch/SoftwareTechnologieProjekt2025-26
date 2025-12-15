@@ -1,15 +1,20 @@
 package canteen.menu;
 
 import canteen.orders.MenuOrderManagement;
-import canteen.orders.OrderRequestRepository;
+import canteen.time.TimeManagement;
 import canteen.time.Week;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.salespointframework.time.BusinessTime;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -19,9 +24,16 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
-	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
 
-	MenuController controller = new MenuController(menuManagement, orderManagement, orderRequestRepository);
+	MenuController controller = new MenuController(menuManagement, orderManagement);
+
+	BusinessTime businessTime = mock(BusinessTime.class);
+	TimeManagement timeManagement = new TimeManagement(businessTime);
+
+	@BeforeEach
+	void setUp() {
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+	}
 
 	@Test
 	void getMenuRedirectsToCurrentWeek() {
@@ -46,7 +58,7 @@ class MenuControllerTest {
 	@Test
 	void menuInvalidWeekStringRedirects() {
 		Model model = new ConcurrentModel();
-		var result = controller.menu(new Week(LocalDate.now()), "invalid", model, Optional.empty());
+		var result = controller.menu("invalid", model, Optional.empty());
 		assertThat(result).isEqualTo("redirect:/menu");
 	}
 
@@ -56,7 +68,7 @@ class MenuControllerTest {
 		when(menuManagement.entryList(any())).thenReturn(new ArrayList<>());
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu(new Week(10, 2025), "2025_10", model, Optional.empty());
+		var result = controller.menu("2025_10", model, Optional.empty());
 
 		assertThat(result).isEqualTo("menu");
 		assertThat(model.getAttribute("week")).isInstanceOf(Week.class);
@@ -65,22 +77,19 @@ class MenuControllerTest {
 
 	@Test
 	void menuNextRedirects() {
-		Week w = new Week((byte) 10, 2025);
 
 		Model model = new ConcurrentModel();
-		var result = controller.menu(w, "2025_10_next", model, Optional.empty());
+		var result = controller.menu("2025_10_next", model, Optional.empty());
 
-		assertThat(result).startsWith("redirect:/menu/");
+		assertThat(result).startsWith("redirect:/menu");
 	}
 
 	@Test
 	void menuPrevRedirects() {
-		Week w = new Week((byte) 10, 2025);
-
 		Model model = new ConcurrentModel();
-		var result = controller.menu(w, "2025_10_prev", model, Optional.empty());
+		var result = controller.menu("2025_10_prev", model, Optional.empty());
 
-		assertThat(result).startsWith("redirect:/menu/");
+		assertThat(result).startsWith("redirect:/menu");
 	}
 
 	@Test
@@ -126,8 +135,4 @@ class MenuControllerTest {
 
 		assertThat(result).isEqualTo("menuForm");
 	}
-
-
-
-
 }

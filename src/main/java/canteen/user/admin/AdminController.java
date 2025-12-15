@@ -33,6 +33,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
@@ -128,6 +129,9 @@ public class AdminController {
 		model.addAttribute("mode", mode);
 		model.addAttribute("view", "statistics");
 
+		String dateRangeDisplay = formatDateRangeForStatistics(date, mode);
+		model.addAttribute("dateRangeDisplay", dateRangeDisplay);
+
 		var codes = registrationRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
 		model.addAttribute("codes", codes);
 
@@ -178,6 +182,12 @@ public class AdminController {
 
 		Map<LocalDate, Long> externalCount = statisticsService.getCumulativeUserCountByRole(start, end, "EXTERNAL");
 		model.addAttribute("externalCount", externalCount);
+
+		// Pickup Heatmap
+		model.addAttribute("pickupHeatmapTotal", statisticsService.getWeeklyPickupHeatmap(date));
+		model.addAttribute("pickupHeatmapStudents", statisticsService.getWeeklyPickupHeatmapByRole(date, "STUDENT"));
+		model.addAttribute("pickupHeatmapEmployees", statisticsService.getWeeklyPickupHeatmapByRole(date, "EMPLOYEE"));
+		model.addAttribute("pickupHeatmapExternal", statisticsService.getWeeklyPickupHeatmapByRole(date, "EXTERNAL"));
 
 		return "admin";
 	}
@@ -249,6 +259,28 @@ public class AdminController {
 			.contentType(MediaType.TEXT_PLAIN)
 			.body(resource);
 	}
+
+	/**
+	 * Formats the date range for display in the statistics view header.
+	 * @param date the reference date within the desired week or month
+	 * @param mode the view mode - either "week" or "month"
+	 * @return a formatted string, e.g., "14.12.2000 - 20.12.2000" for week mode
+	 *         or "Dezember 2025" for month mode
+	 */
+	public static String formatDateRangeForStatistics(LocalDate date, String mode) {
+		DateTimeFormatter dayFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+		DateTimeFormatter monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy");
+
+		if ("month".equals(mode)) {
+			return date.format(monthFormatter);
+		} else {
+			LocalDate monday = date.with(DayOfWeek.MONDAY);
+			LocalDate sunday = date.with(DayOfWeek.SUNDAY);
+			return monday.format(dayFormatter) + " - " + sunday.format(dayFormatter);
+		}
+	}
+
+
 
 	/**
 	 * Redirects to the registration letter form and generates a new code.

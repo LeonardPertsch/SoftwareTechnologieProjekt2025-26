@@ -1,12 +1,6 @@
 package canteen.orders;
 
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-
 import canteen.time.TimeManagement;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
@@ -21,33 +15,45 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.ByteArrayResource;
-import java.io.IOException;
-import java.io.ByteArrayOutputStream;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
-import java.time.format.DateTimeFormatter;
-
 /**
  * Controls the program flow of the order system
  */
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
-	private final TimeManagement timeManagement;
 	private final UserManagement userManagement;
 
-	OrderController(MenuOrderManagement orderManagement, TimeManagement timeManagement, UserManagement userManagement) {
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
 		this.orderManagement = orderManagement;
-		this.timeManagement = timeManagement;
 		this.userManagement = userManagement;
+	}
+
+	/**
+	 * Enables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/subscribe")
+	public String subscribe(@LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(orderManagement::subscribe);
+
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Disables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/unsubscribe")
+	public String unsubscribe(@LoggedIn Optional<UserAccount> userAccount){
+		userAccount.ifPresent(orderManagement::unsubscribe);
+
+		return "redirect:/menu";
 	}
 
 	/**
@@ -63,7 +69,7 @@ public class OrderController {
 		userAccount.ifPresent(account -> {
 			MenuOrder menuOrder = new MenuOrder(account, entry);
 			try {
-				if(timeManagement.inOrderDeadline(entry.getDate())) {
+				if(TimeManagement.inOrderDeadline(entry.getDate())) {
 					orderManagement.save(menuOrder);
 				}
 			}catch(IllegalArgumentException ignored){}
@@ -82,7 +88,7 @@ public class OrderController {
 	@PostMapping("/order_cancel/{entry}")
 	public String cancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(timeManagement.inOrderDeadline(entry.getDate())) {
+			if(TimeManagement.inOrderDeadline(entry.getDate())) {
 				MenuOrder menuOrder = orderManagement.getOpenOrder(account.getId(), entry);
 				if (menuOrder != null) {
 					try {
@@ -108,7 +114,7 @@ public class OrderController {
 		userAccount.ifPresent(account -> {
 			var user = userManagement.findUser(account).orElseThrow();
 
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 				orderManagement.createRequest(user, entry);
 			}
 		});
@@ -126,7 +132,7 @@ public class OrderController {
 	@PostMapping("/order/cancel/request/{entry}")
 	public String requestCancelOrder(@PathVariable MenuEntry entry, @LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(account -> {
-			if(!timeManagement.inOrderDeadline(entry.getDate())) {
+			if(!TimeManagement.inOrderDeadline(entry.getDate())) {
 
 				var user = userManagement.findUser(account).orElseThrow();
 
@@ -152,7 +158,7 @@ public class OrderController {
 		model.addAttribute("view", "requests");
 
 		var orderRequests = orderManagement.findPendingRequests();
-		model.addAttribute("orderRequests", orderRequests); // Attributname für Klarheit geändert
+		model.addAttribute("orderRequests", orderRequests);
 
 		var cancelRequests = orderManagement.findPendingCancelRequests();
 		model.addAttribute("cancelRequests", cancelRequests);
@@ -160,6 +166,13 @@ public class OrderController {
 		return "admin";
 	}
 
+	/**
+	 * Shows all requests of a given user
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param userAccount {@link UserAccount} for whom all requests should be shown
+	 * @return a {@link String} containing the view name
+	 */
 	@PreAuthorize("isAuthenticated()")
 	@GetMapping("/my-requests")
 	public String showUserRequests(Model model, @LoggedIn Optional<UserAccount> userAccount){
@@ -191,7 +204,7 @@ public class OrderController {
 	}
 
 	/**
-	 * NEU: Approves a cancel order request and redirects back to the order requests page.
+	 * Approves a cancel order request and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to approve
 	 * @return a {@link String} containing the redirect path
@@ -216,160 +229,8 @@ public class OrderController {
 		return "redirect:/admin/requests";
 	}
 
-	// TODO: move kitchen staff functions somewhere else. At the moment they would create a cyclic dependency in KitchenStaffController
-
-	public record OrderRow(LocalDate serveDate, String dishName, long count) { }
-
-
 	/**
-	 * Exports the order for the current week (Monday to Friday) as a pdf
-	 * <p>
-	 * The generated PDF follows this structure:
-	 *  <ul>
-	 *  <li>Header: "Weissbach-Küche"</li>
-	 *  <li>Title: "Bestellübersicht"</li>
-	 *  <li>Date range: Monday to Friday of the current week</li>
-	 *  <li>Order list: Grouped by date, showing dish name and order count</li>
-	 *  <li>Footer: Creation date</li>
-	 * @return a {@link ResponseEntity} containing the PDF as a downloadable resource
-	 * @throws IOException if an error occurs during PDF generation or writing
-	 */
-	@GetMapping("/kitchenstaff/vieworders/export")
-	public ResponseEntity<Resource> exportOrdersForCurrentWeek() throws IOException {
-		LocalDate today = LocalDate.now();
-		LocalDate monday = today.with(DayOfWeek.MONDAY);
-		LocalDate friday = today.with(DayOfWeek.FRIDAY);
-
-		List<OrderRow> orders = orderManagement.getRepository().findAll().stream()
-			.filter(order -> order.getServeDate() != null)
-			.filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
-			.collect(Collectors.groupingBy(
-				MenuOrder::getServeDate,
-				Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
-			)).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
-				.map(dishEntry -> new OrderRow(
-					dateEntry.getKey(),
-					dishEntry.getKey().getName(),
-					dishEntry.getValue()
-				))
-			)
-			.sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
-
-		// ab hier pdf
-		PDDocument document = new PDDocument();
-		PDPage page = new PDPage();
-		document.addPage(page);
-		PDPageContentStream contentStream = new PDPageContentStream(document, page);
-
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-		float yPosition = 750;
-
-		// Header
-		contentStream.beginText();
-		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 14);
-		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Weissbach-Küche");
-		contentStream.endText();
-		yPosition -= 30;
-
-		// Titel
-		contentStream.beginText();
-		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 12);
-		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Bestellübersicht");
-		contentStream.endText();
-		yPosition -= 30;
-
-		// Zeitraum
-		contentStream.beginText();
-		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
-		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Zeitraum: " + monday.format(formatter) + " - " + friday.format(formatter));
-		contentStream.endText();
-		yPosition -= 30;
-
-		// Trennlinie
-		contentStream.moveTo(50, yPosition);
-		contentStream.lineTo(550, yPosition);
-		contentStream.stroke();
-		yPosition -= 20;
-
-		// Bestellungen
-		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-
-		if (orders.isEmpty()) {
-			contentStream.beginText();
-			contentStream.newLineAtOffset(50, yPosition);
-			contentStream.showText("Keine Bestellungen für diese Woche vorhanden.");
-			contentStream.endText();
-		} else {
-			LocalDate currentDate = null;
-
-			for (OrderRow order : orders) {
-				// neue Seite wenn benötigt
-				if (yPosition < 50) {
-					contentStream.close();
-					page = new PDPage();
-					document.addPage(page);
-					contentStream = new PDPageContentStream(document, page);
-					contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-					yPosition = 750;
-				}
-
-				// Datum
-				if (currentDate == null || !currentDate.equals(order.serveDate())) {
-					currentDate = order.serveDate();
-					yPosition -= 10;
-
-					contentStream.beginText();
-					contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 10);
-					contentStream.newLineAtOffset(50, yPosition);
-					contentStream.showText(currentDate.format(formatter));
-					contentStream.endText();
-					yPosition -= 15;
-
-					contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-				}
-
-				// Bestellzeile
-				contentStream.beginText();
-				contentStream.newLineAtOffset(70, yPosition);
-				String line = String.format("%s: %d Mal", order.dishName(), order.count());
-				contentStream.showText(line);
-				contentStream.endText();
-				yPosition -= 15;
-			}
-		}
-
-		// Footer
-		yPosition = 50;
-		contentStream.beginText();
-		contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 9);
-		contentStream.newLineAtOffset(50, yPosition);
-		contentStream.showText("Erstellt am: " + LocalDate.now().format(formatter));
-		contentStream.endText();
-
-		contentStream.close();
-
-		ByteArrayOutputStream baos = new ByteArrayOutputStream();
-		document.save(baos);
-		document.close();
-
-		ByteArrayResource pdf = new ByteArrayResource(baos.toByteArray());
-
-		String filename = "Bestellübersicht_KW_" + monday.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ".pdf";
-
-		return ResponseEntity.ok()
-			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
-			.contentType(MediaType.APPLICATION_PDF)
-			.body(pdf);
-	}
-
-
-
-
-	/**
-	 * NEU: Rejects a cancel order request (UC0103) and redirects back to the order requests page.
+	 * Rejects a cancel order request (UC0103) and redirects back to the order requests page.
 	 *
 	 * @param id the ID of the {@link CancelOrderRequest} to reject
 	 * @return a {@link String} containing the redirect path

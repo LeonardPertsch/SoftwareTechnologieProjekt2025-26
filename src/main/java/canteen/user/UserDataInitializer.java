@@ -32,16 +32,19 @@ public class UserDataInitializer implements DataInitializer {
 
 		var password = "123";
 
+		// Create regular user Alice
+		var aliceForm = new RegistrationForm("0123456789", "Alice", "alice@gmail.com", password, password);
+		aliceForm.setCardPassword("bbbbbb");
+		userManagement.createUser(aliceForm);
 
-		List.of(
-				new RegistrationForm("0123456789","Alice", "alice@gmail.com", password)
-		).forEach(userManagement::createUser);
+		// Create admin user
+		var adminForm = new RegistrationForm("9876543210", "Admin User", "admin@weissbachkueche.de", password, password);
 
-		userManagement.createAdmin(
-				new RegistrationForm("0000000000", "Admin User", "admin@weissbachkueche.de", password)
-		);
-		userManagement.createStaff(
-			new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@weissbachkueche.de", password)
-		);
+		userManagement.createAdmin(adminForm);
+
+		// Create kitchen staff
+		var staffForm = new RegistrationForm("1111111111", "Kitchen Staff", "kitchen.staff@weissbachkueche.de", password, password);
+
+		userManagement.createStaff(staffForm);
 	}
 }

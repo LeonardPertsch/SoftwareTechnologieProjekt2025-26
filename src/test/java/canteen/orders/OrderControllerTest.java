@@ -21,10 +21,9 @@ class OrderControllerTest {
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 
 	BusinessTime businessTime = mock(BusinessTime.class);
-	TimeManagement timeManagement = new TimeManagement(businessTime);
 	UserManagement userManagement = mock(UserManagement.class);
 
-	OrderController controller = new OrderController(orderManagement, timeManagement, userManagement);
+	OrderController controller = new OrderController(orderManagement, userManagement);
 
 	@BeforeEach
 	void setup() {

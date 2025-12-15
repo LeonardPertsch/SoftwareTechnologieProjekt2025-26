@@ -16,7 +16,6 @@
         }
         .error.warning {
             background: #f45c66;
-            width: 1150px;
             max-width: 90%;
             margin: 30px auto 20px;
             box-shadow: 0 1px 5px #642529;
@@ -120,7 +119,7 @@
 <div class="statusbar">
     <a class="btn menu-left" href="/menu" th:text="#{nav.menu}">Menu</a>
     <a class="btn menu-left disabled" href="/" th:text="#{nav.home}">Home</a>
-    <div th:if="${#authorization.expression('isAuthenticated()')}">
+    <div sec:authorize="isAuthenticated()">
         <span>Logged in as <strong th:text="${#authentication.name}">username</strong></span>
         <div class="admin-wrapper" sec:authorize="hasRole('ADMIN')">
             <a class="btn" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
@@ -137,7 +136,7 @@
             <div class="text" th:text="#{nav.logout}">Logout</div>
         </a>
     </div>
-    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+    <div sec:authorize="not isAuthenticated()">
         <span th:text="#{nav.notLoggedIn}">Not logged in</span>
         <a class="btn" th:href="@{/login}" th:text="#{login.login}">Login</a>
         <a class="btn" th:href="@{/register}" th:text="#{login.register}">Register</a>
