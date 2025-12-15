@@ -1,0 +1,24 @@
+KÜCHENPERSONAL-Anleitung
+==================
+
+FUNKTIONALITÄT
+--------------
+-Erreichbar über "Küchenarbeiter"
+
+ANMELDUNG
+.........
+-Email: kitchen.staff@weissbachkueche.de
+-Passwort: 123
+
+BESTELLUNG-ÜBERSICHT
+....................
+- Übersicht über alle Bestellungen der Woche und deren Anzahl
+- Exportierung über export-Button als PDF
+
+TERMINAL
+........
+- Datum ist auf heutiges Datum voreingestellt (aber editierbar)
+- CardID eines existierenden Nutzers eingeben
+- wenn Bestellung vorhanden angezeigt und bei heutigem Datum kann der Button "ausgeben" das Essen ausgeben
+- wenn Bestellung nicht vorhanden und heutiges Datum kann ein Gericht über die Nachbestellungsbuttons bestellt werden, wird danach als bestellt angezeigt
+

@@ -28,4 +28,5 @@ BESTELLUNG
 - Abo-Bestellung bestellt automatisch das 1. Essen des Tages für den nächsten Zeitraum
 - Bestellung nur direkt möglich, wenn das Bestelldatum 2 Wochen in der Zukunft, direktes Abbestellen möglich in dem Szenario
 - Wenn Bestelldatum innerhalb nächster 2 Wochen, dann Anfrage-Button und Admin bekommt Anfrage, Abbestellung erfolgt auch über Anfrage
+- Anfragen unter "Meine Anfragen" ersichtlich
 
