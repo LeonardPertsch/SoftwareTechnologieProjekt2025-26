@@ -1191,6 +1191,19 @@ Finally, he presses "Submit" to send the information.
 - He is presented with a table of all registered users, listing their name, email, card ID and role.
 |===
 
+[[AT0031]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0031>>
+|Use Case      |<<UC0031>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The user presses "profile" in the navigation bar. 
+
+|{Result}     a|
+- The user is prsesnted with a view of his name, email, his password (hidden for security reasons) and his group classification
+- There is also an edit button if the user want to change any of his data <<F0032>>
+|===
+
 [[AT0032]]
 [cols="1h, 4"]
 |===
@@ -1205,7 +1218,25 @@ He confirms the new password and submits.
 
 |{Result}     a|
 - The user's data is changed in the system
+- The user is directed back to the profile
 - The user must use the new password for authentication from now on.
+|===
+
+[[AT0033]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0033>>
+|Use Case      |<<UC0032>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The authenticated user presses "Profile" in the navigation bar and clicks "ändern" next to the data he wants to change:
+
+- _Email:_ test@mail.com is changed to newtest@mail.com
+- The user confirms the change
+
+|{Result}     a|
+- The user's data is changed in the system
+- The user is automatically logged out 
+- The user is redirected to the login screen and informed via banner about the successful email change
 |===
 
 [[AT0100]]
@@ -1436,10 +1467,11 @@ The "export" button is pressed.
 |ID            |<<AT0300>>
 |Use Case      |<<UC0300>>
 |{Pre}        a|An authenticated user is using the system.
-|{Event}      a|The user enters his profile and clicks on a button "Request new card" to request a new chip card.
+|{Event}      a|The user enters his profile and clicks on a button "Chipkarten-Anfrage" to request a new chip card.
 
 |{Result}     a|
-- A request is sent to the admin.
+- The user is first shown a confirm screen with his current ID and an information about the process for the apply
+- If the user does press "Apply for a new chip card", he is shown a banner with the new card id and the information, that there is a pending card request
 |===
 
 [[AT0310]]
@@ -1448,8 +1480,9 @@ The "export" button is pressed.
 |ID            |<<AT0310>>
 |Use Case      |<<UC0310>>
 |{Pre}        a|An admin is using the system and there are users who have sent requests for a new chip card.
-|{Event}      a|The admin enters the "Issue chipcard" page from the admin panel and is presented with a table of all the users who have sent a request for a new chip card.
-He can choose for each user individually to reject or accept the request. The latter opens a form with fields for the user's name, their old card ID and the new card ID. All fields are filled automatically and the new card ID is checked to be unique. The admin can then click a button to confirm the changes.
+|{Event}      a|The admin enters the "Chip card requests" page from the admin panel and is presented with a table of all the users who have sent a request for a new chip card.
+He can choose for each user individually to reject or accept the request. 
+He presses accept for an incoming request.
 
 |{Result}     a|
 - The old chip card and card ID of the user are invalidated
