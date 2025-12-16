@@ -22,13 +22,13 @@ import java.util.UUID;
 public class AdminCardController {
 
 	private final CardService cardService;
-	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
+	private final UserAccountManagement userAccountManagement;
 	private final NewCardRequestRepository newCardRequestRepository;
 
-	// Aktualisierter Konstruktor mit allen Abhängigkeiten
+
 	public AdminCardController(
 		CardService cardService,
-		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
+		UserAccountManagement userAccountManagement,
 		NewCardRequestRepository newCardRequestRepository
 	) {
 		this.cardService = cardService;
@@ -45,9 +45,9 @@ public class AdminCardController {
 		List<NewCardRequest> pendingRequests = cardService.findPendingRequests();
 
 		model.addAttribute("requests", pendingRequests);
-		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
+		model.addAttribute("view", "card requests");
 
-		return "admin"; // Verwendet das bestehende admin.html Template
+		return "admin";
 	}
 
 	/**
@@ -78,6 +78,40 @@ public class AdminCardController {
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
 				"Fehler bei der Genehmigung: " + e.getMessage()
+			);
+		}
+
+		return "redirect:/admin/card/requests";
+	}
+	/**
+	 * Declines a card request and deletes it from the database
+	 */
+	@PostMapping("/reject")
+	public String rejectRequest(@RequestParam("requestId") String requestIdString,
+								RedirectAttributes redirectAttributes) {
+		try {
+			UUID requestId = UUID.fromString(requestIdString);
+
+			Optional<NewCardRequest> requestOpt = newCardRequestRepository.findById(NewCardRequest.NewCardRequestId.of(requestId));
+
+			if (requestOpt.isEmpty()) {
+				redirectAttributes.addFlashAttribute("errorMessage",
+					"Anfrage nicht gefunden."
+				);
+			} else {
+				newCardRequestRepository.delete(requestOpt.get());
+				redirectAttributes.addFlashAttribute("successMessage",
+					"Anfrage erfolgreich abgelehnt und gelöscht."
+				);
+			}
+
+		} catch (IllegalArgumentException e) {
+			redirectAttributes.addFlashAttribute("errorMessage",
+				"Ungültige Anfrage-ID: " + e.getMessage()
+			);
+		} catch (Exception e) {
+			redirectAttributes.addFlashAttribute("errorMessage",
+				"Fehler beim Ablehnen der Anfrage: " + e.getMessage()
 			);
 		}
 

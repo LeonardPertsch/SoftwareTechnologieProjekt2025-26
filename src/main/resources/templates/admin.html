@@ -322,10 +322,16 @@
                                     <form method="post" th:action="@{/admin/card/approve}">
 
                                         <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
-
-
                                         <button type="submit" class="button btn-green">
-                                            <i class="fa-solid fa-check"></i> Genehmigen
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" th:action="@{/admin/card/reject}">
+
+                                        <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
+
+                                        <button type="submit" class="button btn-red">
+                                            <i class="fa-solid fa-x"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -337,6 +343,8 @@
             </th:block>
         </div>
     </div>
+
+    <!-- Order-Requests -->
     <div th:if="${view == 'requests'}">
         <div class="card card-wide">
             <h2 style="margin-bottom: 20px;" th:text="#{admin.request.headline}">Pending Order Requests (Bestellen)</h2>
