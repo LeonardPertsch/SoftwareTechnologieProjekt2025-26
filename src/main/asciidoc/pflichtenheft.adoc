@@ -982,7 +982,7 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 **Profile**
 [[profile_image]]
 image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
-* User is able to edit own user data inclusive the password
+* User is able to edit own user data including the password
 
 image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
 * User is able to request a new chip card
@@ -991,6 +991,7 @@ image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title=
 [[admin_image]]
 image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of Admin panel view", align=center]
 * 4 links to the individual admin features
+
 image::./images/Admin_dashboard.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin panel view", align=center]
 image::./images/ManageRequests_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
 
