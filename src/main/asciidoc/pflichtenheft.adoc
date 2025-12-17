@@ -960,9 +960,9 @@ The homepage provides users with information about the company. Using the naviga
 [[menu_image]]
 image::./images/Menu_unauth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
 image::./images/Menu_auth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
-image::./images/Menu_admin_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
+image::./images/Menu_admin_order.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
 
-The menu allows the admin to publish new meals for a week and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
+The menu allows the admin to publish new meals for a week, reuse existing menu entries and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
 
 [options="header"]
 [cols="1, 3, 3"]
@@ -979,11 +979,21 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 
 * Create button: creates a new menu entry
 |===
+**Profile**
+[[profile_image]]
+image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
+* User is able to edit own user data including the password
+
+image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
+* User is able to request a new chip card
 
 **Admin Page**
 [[admin_image]]
-image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of admin panel view", align=center]
-image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
+image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of Admin panel view", align=center]
+* 4 links to the individual admin features
+
+image::./images/Admin_dashboard.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin panel view", align=center]
+image::./images/ManageRequests_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
 
 * List of (cancel) order requests users have send
 * Buttons to Accept/Reject a request
@@ -992,11 +1002,13 @@ image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "V
 
 * View users: List of existing users, button to enter "Issue-Registration-Letter"-Form
 
-image::./images/RegLetter_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
+image::./images/RegLetterCreate.png[Admin, 50%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
 
-* Issue-Registration-Letter: Has button to download a pdf with the filled in user data
 
-image::./images/RegLetterFilled_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
+* Issue-Registration-Letter: Has button to  a pdf with the filled in user data
+
+
+image::./images/RegLetterFilled.png[Admin, 50%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
 
 * A pdf with specific user data that is locked for editing after download
 
@@ -1005,6 +1017,7 @@ The admin can access this part of the site from the navigation bar to view users
 **Statistics**
 [[statistics_image]]
 image::./images/wireframe_statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "View statistics", align=center]
+image::./images/statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "statistics example", align=center]
 
 * Charts (if Javascript is activated in browser) and tables to show the latest business data
 * Buttons to export the tables as csv and the charts as image
@@ -1018,12 +1031,19 @@ Statistics include:
 * Overview of when certain groups usually get their food
 
 **Chip card**
+
 [[chipcard_image]]
-image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+image::./images/Profile_user_request_card.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Request chip card", align=center]
+* User can request new chip card over the profile
+
+image::./images/Admin_chipcard_issue.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+
 
 * List of all the requests users have send
-* form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
+* form for the admin to see an individual users email, request time and new card id (automatically filled in and checked to be unique)
 * button for the admin to confirm the id change and invalidate the old card
+
+-> in the final version, this build was simplified; admin only sees a table with email, new card ID and request time and can decide there to accept or decline, no additional view required
 
 **Staff Page**
 [[staff_image]]
@@ -1179,10 +1199,10 @@ Finally, he presses "Submit" to send the information.
 - An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
 |===
 
-[[AT0030]]
+[[AT0029]]
 [cols="1h, 4"]
 |===
-|ID            |<<AT0030>>
+|ID            |<<AT0029>>
 |Use Case      |<<UC0030>>
 |{Pre}        a|An admin is using the system.
 |{Event}      a|The admin presses "Manage users" in the Admin panel. 
@@ -1191,17 +1211,29 @@ Finally, he presses "Submit" to send the information.
 - He is presented with a table of all registered users, listing their name, email, card ID and role.
 |===
 
-[[AT0031]]
+[[AT0030]]
 [cols="1h, 4"]
 |===
-|ID            |<<AT0031>>
+|ID            |<<AT0030>>
 |Use Case      |<<UC0031>>
 |{Pre}        a|An authenticated user is using the system.
 |{Event}      a|The user presses "profile" in the navigation bar. 
 
 |{Result}     a|
-- The user is prsesnted with a view of his name, email, his password (hidden for security reasons) and his group classification
+- The user is presented with a view of his name, email, his password (hidden for security reasons) and his group classification
 - There is also an edit button if the user want to change any of his data <<F0032>>
+|===
+
+[[AT0031]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0031>>
+|Use Case      |<<UC0031>>
+|{Pre}        a|An unauthenticated user is using the system.
+|{Event}      a|The user tries to acces the URL "/UserData"
+
+|{Result}     a|
+- The user is redirected to the Login page
 |===
 
 [[AT0032]]

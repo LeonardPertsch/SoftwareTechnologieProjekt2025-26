@@ -224,6 +224,15 @@ Spring Data JPA
 image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
 === Design Class diagrams of the packages
 
+==== Welcome
+image::models/design/class_diagram_welcome.svg[alt="Class diagram for welcome package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|WelcomeController| Shows homepage
+|===
+
 ==== Time
 image::models/design/class_diagram_time.svg[alt="Class diagram for time package in UML", width=900]
 
@@ -261,6 +270,7 @@ image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.ad
 |LetterForm | contains the data contained in the registration letter
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
 |KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
+|CardRequestController | Resposible for showing requests for a new RFID card
 |===
 ==== Menu
 image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
@@ -303,13 +313,28 @@ image::models/design/class_diagram_orders.svg[alt="Class diagram for order packa
 |===
 
 ==== Statistics
-image::models/design/class_diagram_statistics.svg[alt="Class diagram for order package in UML", width=900]
+image::models/design/class_diagram_statistics.svg[alt="Class diagram for statistics package in UML", width=900]
 
 [options="header"]
 |===
 |Class/Enumeration |Description
 |WeekRange |Helper class representing the range from start to end of a week
 |StatisticsService |Creates the different statistics (e.g. food receive time heatmap, revenue, user count, ...)
+|===
+
+==== Card
+image::models/design/class_diagram_card.svg[alt="Class diagram for card package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|AdminCardController | Controlls admin related card request functionality (approving and rejecting requests)
+|CardController | Controlls processing of card request
+|CardService | Manages NewCardRequest objects
+|NewCardRequest | Represents a request from a user to receive a new RFID card
+|NewCardRequestId | Unique identifier for storing NewCardRequest objects in the repository
+|CardRequestStatus | current status of a card request (Pending, Approved, Rejected or Processed)
+|NewCardRequestRepository | stores NewCardRequest objects
 |===
 
 === Traceability between Analysis- and Design Model
