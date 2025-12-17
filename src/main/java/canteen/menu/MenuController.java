@@ -357,30 +357,30 @@ public class MenuController {
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dishSearch, dayIndex, model, menuForm, request);
-			}else{
-				return editDish(dishSearch, entry, model, menuForm, request);
 			}
+			return editDish(dishSearch, entry, model, menuForm, request);
 		}
 
 		model.addAttribute("selectedDishId", null);
 		model.addAttribute("dishSearch", new DishSearch(""));
 
-		if(entry == null) {
-			if(action.equals("create")) {
-				Dish dish;
-				if(selectedDish != null) {
-					selectedDish.fromForm(menuForm);
-					dish = selectedDish;
-				}else{
-					dish = menuForm.toDish();
-				}
-				menuManagement.saveDish(dish);
-				Day day = new Day(menuForm.getServeDate());
-				menuManagement.saveEntry(new MenuEntry(dish, day));
-
-				model.addAttribute("week", day.getWeek());
+		if(entry == null && action.equals("create")) {
+			Dish dish;
+			if(selectedDish != null) {
+				selectedDish.fromForm(menuForm);
+				dish = selectedDish;
+			}else{
+				dish = menuForm.toDish();
 			}
-		}else if(action.equals("save")) {
+			menuManagement.saveDish(dish);
+			Day day = new Day(menuForm.getServeDate());
+			menuManagement.saveEntry(new MenuEntry(dish, day));
+
+			model.addAttribute("week", day.getWeek());
+			return "redirect:/menu";
+		}
+
+		if(action.equals("save")) {
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
 				entry.setDish(selectedDish);
@@ -389,7 +389,10 @@ public class MenuController {
 				entry.getDish().fromForm(menuForm);
 			}
 			menuManagement.saveDish(entry.getDish());
-		}else if(action.equals("to_new")) {
+			return "redirect:/menu";
+		}
+
+		if(action.equals("to_new")) {
 			Dish dish = menuForm.toDish();
 			menuManagement.saveDish(dish);
 
