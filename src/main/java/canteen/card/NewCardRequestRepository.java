@@ -10,9 +10,9 @@ import java.util.Optional;
 
 public interface NewCardRequestRepository extends SalespointRepository<NewCardRequest, NewCardRequest.NewCardRequestId> {
 
-	List<NewCardRequest> findByStatus(RequestStatus status);
+	List<NewCardRequest> findByStatus(CardRequestStatus status);
 
-	Optional<NewCardRequest> findByRequestingUserAndStatus(UserAccount requestingUser, RequestStatus status);
+	Optional<NewCardRequest> findByRequestingUserAndStatus(UserAccount requestingUser, CardRequestStatus status);
 
 	/**
 	 * Custom Query: Ermöglicht das Finden eines Requests über die einfache Long-Datenbank-ID,

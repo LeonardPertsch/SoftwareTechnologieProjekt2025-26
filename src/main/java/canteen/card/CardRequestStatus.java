@@ -1,6 +1,6 @@
 package canteen.card;
 
-public enum RequestStatus {
+public enum CardRequestStatus {
 	PENDING,
 	APPROVED,
 	REJECTED,

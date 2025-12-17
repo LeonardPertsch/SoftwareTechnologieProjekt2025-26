@@ -49,7 +49,7 @@ class CardServiceTest {
 	@Test
 	void startNewCardRequest_SuccessfullyCreatesRequest() {
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
-		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, RequestStatus.PENDING))
+		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.empty());
 		when(userRepository.findByCardID(NEW_CARD_ID)).thenReturn(Optional.empty());
 
@@ -60,14 +60,14 @@ class CardServiceTest {
 
 		assertNotNull(createdRequest);
 		assertEquals(NEW_CARD_ID, createdRequest.getNewCodeIdentifier());
-		assertEquals(RequestStatus.PENDING, createdRequest.getStatus());
+		assertEquals(CardRequestStatus.PENDING, createdRequest.getStatus());
 		verify(requestRepository, times(1)).save(any(NewCardRequest.class));
 	}
 
 	@Test
 	void startNewCardRequest_ThrowsExceptionIfPendingRequestExists() {
 		NewCardRequest existingRequest = new NewCardRequest(mockUserAccount, NEW_CARD_ID);
-		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, RequestStatus.PENDING))
+		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.of(existingRequest));
 
 		assertThrows(IllegalStateException.class,
@@ -82,7 +82,7 @@ class CardServiceTest {
 		User existingUserWithCode = new User(mock(UserAccount.class), "Existing", NEW_CARD_ID);
 
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
-		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, RequestStatus.PENDING))
+		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.empty());
 		when(userRepository.findByCardID(NEW_CARD_ID))
 			.thenReturn(Optional.of(existingUserWithCode));
@@ -114,7 +114,7 @@ class CardServiceTest {
 		verify(userRepository, times(1)).save(testUserWithCard);
 
 		verify(requestToProcess, times(1))
-			.setStatus(RequestStatus.PROCESSED);
+			.setStatus(CardRequestStatus.PROCESSED);
 		verify(requestRepository, times(1)).save(requestToProcess);
 	}
 

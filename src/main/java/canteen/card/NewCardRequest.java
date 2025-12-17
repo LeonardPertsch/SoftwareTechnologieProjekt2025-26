@@ -29,7 +29,7 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 
 	@Enumerated(EnumType.STRING)
 	@NotNull
-	private RequestStatus status;
+	private CardRequestStatus status;
 
 	@NotNull
 	@Column(unique = true)
@@ -43,7 +43,7 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 		this.id = NewCardRequestId.of(UUID.randomUUID());
 		this.requestingUser = requestingUser;
 		this.newCodeIdentifier = newCodeIdentifier;
-		this.status = RequestStatus.PENDING;
+		this.status = CardRequestStatus.PENDING;
 		this.requestedAt = LocalDateTime.now();
 	}
 
@@ -63,11 +63,11 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 		return requestingUser;
 	}
 
-	public RequestStatus getStatus() {
+	public CardRequestStatus getStatus() {
 		return status;
 	}
 
-	public void setStatus(RequestStatus status) {
+	public void setStatus(CardRequestStatus status) {
 		this.status = status;
 	}
 

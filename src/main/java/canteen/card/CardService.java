@@ -26,7 +26,7 @@ public class CardService {
 	public NewCardRequest startNewCardRequest(UserAccount requestingUser, String newCodeIdentifier) {
 
 		Optional<NewCardRequest> existingRequest = requestRepository
-			.findByRequestingUserAndStatus(requestingUser, RequestStatus.PENDING);
+			.findByRequestingUserAndStatus(requestingUser, CardRequestStatus.PENDING);
 
 		if (existingRequest.isPresent()) {
 			throw new IllegalStateException("Sie haben bereits eine offene Kartenanfrage.");
@@ -47,7 +47,7 @@ public class CardService {
 		NewCardRequest request = requestRepository.findByLongId(requestId)
 			.orElseThrow(() -> new IllegalArgumentException("Anfrage nicht gefunden."));
 
-		if (request.getStatus() != RequestStatus.PENDING) {
+		if (request.getStatus() != CardRequestStatus.PENDING) {
 			throw new IllegalStateException("Anfrage ist nicht im PENDING-Status.");
 		}
 
@@ -64,12 +64,12 @@ public class CardService {
 
 		userManagement.getUserRepository().save(requestingUser);
 
-		request.setStatus(RequestStatus.PROCESSED);
+		request.setStatus(CardRequestStatus.PROCESSED);
 		requestRepository.save(request);
 	}
 
 	public List<NewCardRequest> findPendingRequests() {
-		return requestRepository.findByStatus(RequestStatus.PENDING);
+		return requestRepository.findByStatus(CardRequestStatus.PENDING);
 	}
 
 	public Optional<String> findActiveCardId(UserAccount user) {
@@ -89,7 +89,7 @@ public class CardService {
 		NewCardRequest request = requestRepository.findById(requestId)
 				.orElseThrow(() -> new IllegalArgumentException("Anfrage nicht gefunden."));
 
-		if (request.getStatus() != RequestStatus.PENDING) {
+		if (request.getStatus() != CardRequestStatus.PENDING) {
 			throw new IllegalStateException("Anfrage ist nicht im PENDING-Status.");
 		}
 
@@ -104,7 +104,7 @@ public class CardService {
 		requestingUser.setCardID(newCode);
 		userManagement.getUserRepository().save(requestingUser);
 
-		request.setStatus(RequestStatus.PROCESSED);
+		request.setStatus(CardRequestStatus.PROCESSED);
 		requestRepository.save(request);
 		requestRepository.delete(request);
 	}

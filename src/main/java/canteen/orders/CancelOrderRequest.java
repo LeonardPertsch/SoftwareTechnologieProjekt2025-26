@@ -26,7 +26,7 @@ public class CancelOrderRequest {
 	private MenuOrder orderToCancel; // Die Bestellung, die storniert werden soll
 
 	@Enumerated(EnumType.STRING) // KORREKTE VERWENDUNG
-	private OrderRequest.RequestStatus requestStatus; // Nutzt den bestehenden Status
+	private OrderRequestStatus requestStatus; // Nutzt den bestehenden Status
 
 	@CreatedDate
 	private LocalDateTime createdDate;
@@ -37,16 +37,16 @@ public class CancelOrderRequest {
 	public CancelOrderRequest(User user, MenuOrder orderToCancel) {
 		this.user = user;
 		this.orderToCancel = orderToCancel;
-		this.requestStatus = OrderRequest.RequestStatus.PENDING;
+		this.requestStatus = OrderRequestStatus.PENDING;
 		this.createdDate = LocalDateTime.now();
 	}
 
 	// Getters and Setters
-	public OrderRequest.RequestStatus getRequestStatus() {
+	public OrderRequestStatus getRequestStatus() {
 		return requestStatus;
 	}
 
-	public void setStatus(OrderRequest.RequestStatus requestStatus) {
+	public void setStatus(OrderRequestStatus requestStatus) {
 		this.requestStatus = requestStatus;
 	}
 

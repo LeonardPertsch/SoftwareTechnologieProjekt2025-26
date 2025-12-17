@@ -6,7 +6,6 @@ import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
-import canteen.orders.OrderRequest.RequestStatus;
 import canteen.user.User;
 import canteen.user.UserManagement;
 import org.javamoney.moneta.Money;
@@ -215,13 +214,13 @@ class OrderManagementTest {
 	@Test
 	void createCancelRequest_shouldResetStatusToPending_whenExistingRequestFound() {
 		CancelOrderRequest existingRequest = new CancelOrderRequest(testUser, testOrder);
-		existingRequest.setStatus(RequestStatus.REJECTED);
+		existingRequest.setStatus(OrderRequestStatus.REJECTED);
 
 		when(cancelOrderRequestRepository.findByUserAndOrderToCancel(testUser, testOrder)).thenReturn(Optional.of(existingRequest));
 
 		menuOrderManagement.createCancelRequest(testUser, testOrder);
 
-		assertThat(existingRequest.getRequestStatus()).isEqualTo(RequestStatus.PENDING);
+		assertThat(existingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.PENDING);
 		verify(cancelOrderRequestRepository, times(1)).save(existingRequest);
 	}
 
@@ -234,7 +233,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.approveCancelRequest(requestId);
 
-		assertThat(pendingRequest.getRequestStatus()).isEqualTo(RequestStatus.APPROVED);
+		assertThat(pendingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.APPROVED);
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
 
 		verify(cancelOrderRequestRepository, times(1)).delete(pendingRequest);
@@ -259,7 +258,7 @@ class OrderManagementTest {
 	void approveCancelRequest_shouldDoNothing_whenAlreadyApproved() {
 		Long requestId = 1L;
 		CancelOrderRequest approvedRequest = new CancelOrderRequest(testUser, testOrder);
-		approvedRequest.setStatus(RequestStatus.APPROVED);
+		approvedRequest.setStatus(OrderRequestStatus.APPROVED);
 		when(cancelOrderRequestRepository.findById(requestId)).thenReturn(Optional.of(approvedRequest));
 
 		menuOrderManagement.approveCancelRequest(requestId);
@@ -279,7 +278,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.rejectCancelRequest(requestId);
 
-		assertThat(pendingRequest.getRequestStatus()).isEqualTo(RequestStatus.REJECTED);
+		assertThat(pendingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.REJECTED);
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
 	}
 

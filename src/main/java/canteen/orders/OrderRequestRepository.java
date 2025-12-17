@@ -3,7 +3,6 @@ package canteen.orders;
 import canteen.user.User;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
-import canteen.orders.OrderRequest.RequestStatus;
 import java.util.Optional;
 import java.time.LocalDate;
 
@@ -13,12 +12,12 @@ import java.time.LocalDate;
 public interface OrderRequestRepository extends CrudRepository<OrderRequest, Long>{
 	/**
 	 * Returns a {@link Streamable} of all {@link OrderRequest} objects in the {@link OrderRequestRepository} with a
-	 * certain {@link RequestStatus}.
+	 * certain {@link OrderRequestStatus}.
 	 *
-	 * @param requestStatus {@link RequestStatus} for which all order requests should be returned
-	 * @return {@link Streamable} of all {@link OrderRequest} objects with the given {@link RequestStatus}
+	 * @param requestStatus {@link OrderRequestStatus} for which all order requests should be returned
+	 * @return {@link Streamable} of all {@link OrderRequest} objects with the given {@link OrderRequestStatus}
 	 */
-	Streamable<OrderRequest> findAllByRequestStatus(RequestStatus requestStatus);
+	Streamable<OrderRequest> findAllByRequestStatus(OrderRequestStatus requestStatus);
 
 	/**
 	 * Returns an {@link Optional} of {@link OrderRequest} in the {@link OrderRequestRepository} from a certain
