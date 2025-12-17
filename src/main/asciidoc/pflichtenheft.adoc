@@ -941,8 +941,6 @@ In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des
 Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
-=== Overview: Dialog Map
-image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
 
 === Dialog Description
 Für jeden Dialog:

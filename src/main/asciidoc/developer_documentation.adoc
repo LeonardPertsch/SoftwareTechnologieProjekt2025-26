@@ -216,8 +216,11 @@ Spring Data JPA
 |JUnit 5 & Mockito|Testing|Used for unit and integration testing.Used in: MenuControllerTest, UserManagementTest (using mock(), when(), @Test).
 |AssertJ|Testing|Fluent assertion library for more readable tests.Used in: assertThat(...) in all test classe
 
-
 |===
+
+=== Overview: Dialog Map
+image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
+
 
 == Building block view
 === Package-Diagramm
