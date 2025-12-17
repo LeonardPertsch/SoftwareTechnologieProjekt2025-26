@@ -266,6 +266,7 @@
             </div>
         </div>
 
+        <!--Card Requests -->
         <div class="card">
             <h2 th:text="#{admin.userview.registration.headline}">Registration Codes</h2>
             <div class="registration-section">
@@ -322,10 +323,16 @@
                                     <form method="post" th:action="@{/admin/card/approve}">
 
                                         <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
-
-
                                         <button type="submit" class="button btn-green">
-                                            <i class="fa-solid fa-check"></i> Genehmigen
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" th:action="@{/admin/card/reject}">
+
+                                        <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
+
+                                        <button type="submit" class="button btn-red">
+                                            <i class="fa-solid fa-x"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -337,6 +344,8 @@
             </th:block>
         </div>
     </div>
+
+    <!-- Order-Requests -->
     <div th:if="${view == 'requests'}">
         <div class="card card-wide">
             <h2 style="margin-bottom: 20px;" th:text="#{admin.request.headline}">Pending Order Requests (Bestellen)</h2>
@@ -344,7 +353,7 @@
 
             <th:block th:if="${orderRequests == null || orderRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
+                    <p th:text="#{admin.request.descriptionempty}">No pending order requests at the moment.</p>
                 </div>
             </th:block>
 
@@ -396,7 +405,7 @@
 
             <th:block th:if="${cancelRequests == null || cancelRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
+                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests at the moment.</p>
                 </div>
             </th:block>
 

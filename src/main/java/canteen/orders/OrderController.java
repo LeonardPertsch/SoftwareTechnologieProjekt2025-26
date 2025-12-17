@@ -73,7 +73,9 @@ public class OrderController {
 				MenuOrder menuOrder = new MenuOrder(account, entry);
 				try {
 					orderManagement.save(menuOrder);
-				} catch (IllegalArgumentException ignored) {}
+				} catch (IllegalArgumentException ignored) {
+					// Intentionally ignored: Duplicate orders are silently rejected
+				}
 			}
 		});
 		return "redirect:/menu";
