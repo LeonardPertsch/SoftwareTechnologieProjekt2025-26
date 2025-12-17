@@ -1052,11 +1052,20 @@ image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Te
 
 * Form to enter card ID - shows the placed order for the day, if ordered
 
+image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title= "Late order", align=center]
+
+* Late order if no dish was ordered
+
 image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "View orders", align=center]
 
 * List of dishes for the week and how many orders were placed for them
 
+image::./images/Bestellübersicht_KW_2025-12-15-1.png[Staff, 50%, 50%, pdfwidth=50%, title= "Exported order overview", align=center]
+
+* The staff can export the orders
+
 The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
+
 
 == Data Model
 
