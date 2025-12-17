@@ -352,7 +352,7 @@
 
             <th:block th:if="${orderRequests == null || orderRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
+                    <p th:text="#{admin.request.descriptionempty}">No pending order requests at the moment.</p>
                 </div>
             </th:block>
 
@@ -404,7 +404,7 @@
 
             <th:block th:if="${cancelRequests == null || cancelRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
+                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests at the moment.</p>
                 </div>
             </th:block>
 
