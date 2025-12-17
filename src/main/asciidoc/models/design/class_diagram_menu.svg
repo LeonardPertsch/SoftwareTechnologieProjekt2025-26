@@ -1328,6 +1328,13 @@
     ><line x1="-1075.421" x2="-1075.6997" y1="186.4243" style="fill:none; clip-path:url(#clipPath2);" y2="264.0555"
       /><line x1="-1075.421" x2="-1069.4583" y1="186.4243" style="stroke-linecap:square; clip-path:url(#clipPath2); fill:none; stroke-dasharray:none;" y2="196.8381"
       /><line x1="-1075.421" x2="-1081.4583" y1="186.4243" style="stroke-linecap:square; clip-path:url(#clipPath2); fill:none; stroke-dasharray:none;" y2="196.795"
+      /><line x1="-1053.5969" x2="-1053.9083" y1="264.0555" style="stroke-linecap:square; clip-path:url(#clipPath2); fill:none; stroke-dasharray:none;" y2="186.4243"
+    /></g
+    ><g transform="matrix(1.3333,0,0,1.3333,2082.7464,508.9149)" style="fill:white; text-rendering:optimizeLegibility; font-weight:bold; font-family:sans-serif; stroke:white;"
+    ><circle r="5" style="clip-path:url(#clipPath2); stroke:none;" cx="-1053.617" cy="259.0555"
+      /><circle style="fill:none; clip-path:url(#clipPath2); stroke:black;" r="5" cx="-1053.617" cy="259.0555"
+      /><line x1="-1053.617" x2="-1053.617" y1="254.0555" style="clip-path:url(#clipPath2); fill:none; stroke:black;" y2="264.0555"
+      /><line x1="-1058.617" x2="-1048.617" y1="259.0555" style="clip-path:url(#clipPath2); fill:none; stroke:black;" y2="259.0555"
     /></g
     ><g transform="matrix(1.3333,0,0,1.3333,2082.7464,508.9149)" style="fill:rgb(204,255,204); text-rendering:geometricPrecision; font-family:sans-serif; shape-rendering:crispEdges; stroke:rgb(204,255,204); font-weight:bold; stroke-width:2;"
     ><rect x="-1133.9821" y="-14.9433" width="357" style="clip-path:url(#clipPath2); stroke:none;" height="72.2812"
