@@ -16,15 +16,13 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-import canteen.orders.OrderRequest.RequestStatus;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static canteen.orders.OrderRequest.RequestStatus.APPROVED;
-import static canteen.orders.OrderRequest.RequestStatus.PENDING;
-import static canteen.orders.OrderRequest.RequestStatus.REJECTED;
+import static canteen.orders.OrderRequestStatus.APPROVED;
+import static canteen.orders.OrderRequestStatus.PENDING;
+import static canteen.orders.OrderRequestStatus.REJECTED;
 
 @Service
 @Transactional
@@ -256,7 +254,7 @@ public class MenuOrderManagement {
 				request.getUser().getUserAccount().getId().equals(userIdentifier) &&
 					request.getDish().equals(menuEntry.getDish())&&
 					request.getServeDate().equals(menuEntry.getDate())&&
-					request.getRequestStatus()== RequestStatus.PENDING);
+					request.getRequestStatus()== OrderRequestStatus.PENDING);
 	}
 
 	/**
@@ -276,7 +274,7 @@ public class MenuOrderManagement {
 				cancelRequest.getUser().getUserAccount().getId().equals(userIdentifier) &&
 				cancelRequest.getOrderToCancel().getDish().equals(menuEntry.getDish())&&
 				cancelRequest.getOrderToCancel().getServeDate().equals(menuEntry.getDate())&&
-				cancelRequest.getRequestStatus()== RequestStatus.PENDING);
+				cancelRequest.getRequestStatus()== OrderRequestStatus.PENDING);
 	}
 
 	/**

@@ -19,8 +19,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.awt.*;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.List;
 
 /**
  * Controls the program flow of the menu system
@@ -296,7 +298,8 @@ public class MenuController {
 		@PathVariable MenuEntry entry,
 		Model model,
 		MenuForm menuForm,
-		HttpServletRequest request) {
+		HttpServletRequest request
+	) {
 		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
 
 		if(prefilledForm != null){

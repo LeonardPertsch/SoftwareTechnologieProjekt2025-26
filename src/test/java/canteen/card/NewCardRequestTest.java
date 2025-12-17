@@ -40,7 +40,7 @@ class NewCardRequestTest {
 			"Der anfragende Benutzer sollte korrekt gesetzt sein.");
 		assertEquals(TEST_CARD_IDENTIFIER, request.getNewCodeIdentifier(),
 			"Der neue Code-Identifier sollte korrekt gesetzt sein.");
-		assertEquals(RequestStatus.PENDING, request.getStatus(),
+		assertEquals(CardRequestStatus.PENDING, request.getStatus(),
 			"Der Initialstatus sollte PENDING sein.");
 
 		// HINWEIS: Die Prüfung von requestedAt ist entfernt, da der Getter fehlt.
@@ -56,13 +56,13 @@ class NewCardRequestTest {
 	@Test
 	void newCardRequest_StatusCanBeUpdated() {
 		// Status von PENDING auf PROCESSED ändern
-		request.setStatus(RequestStatus.PROCESSED);
-		assertEquals(RequestStatus.PROCESSED, request.getStatus(),
+		request.setStatus(CardRequestStatus.PROCESSED);
+		assertEquals(CardRequestStatus.PROCESSED, request.getStatus(),
 			"Der Status sollte auf PROCESSED aktualisiert werden.");
 
 		// Status auf REJECTED ändern
-		request.setStatus(RequestStatus.REJECTED);
-		assertEquals(RequestStatus.REJECTED, request.getStatus(),
+		request.setStatus(CardRequestStatus.REJECTED);
+		assertEquals(CardRequestStatus.REJECTED, request.getStatus(),
 			"Der Status sollte auf REJECTED aktualisiert werden.");
 	}
 

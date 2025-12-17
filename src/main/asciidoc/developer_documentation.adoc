@@ -138,6 +138,14 @@ The following table shows the previous defined quality demands and solution appr
 * *Integrity* Prevent unauthorized modification of past orders or menu plans. This is realized with Spring Security method security (e.g., @PreAuthorize("hasRole('ADMIN')") for menu editing). Users cannot modify orders after the deadline passes.
 * *Accountability* Traceability of critical actions. Every meal dispensed is logged with the User ID and Timestamp. Every manual override of a deadline by an administrator is recorded in the system logs.
 * *Authentication* Secure login via username/password for the web portal, and token-based authentication via the unique 10-digit code on the RFID chip for the dispensing terminals.
+|Functional Suitability a|
+* *Funktionale Vollständigkeit* Abdeckung aller Kernprozesse wie Speiseplanerstellung, Vorbestellung (Abo/Einzel), RFID-gestützte Ausgabe und Abrechnung. Alle im Lastenheft definierten Anforderungen (z.B. die 14-Tage-Regel) werden vollständig abgebildet.
+* *Funktionale Korrektheit* Sicherstellung korrekter Berechnungen bei der Bestandsführung und Kontostandsaktualisierung. Validierung durch automatisierte Unit-Tests, um sicherzustellen, dass nur bestellte Mahlzeiten ausgegeben werden.
+* *Funktionale Angemessenheit* Bereitstellung zielgerichteter Funktionen für verschiedene Rollen (z.B. Filter für Allergene für Gäste, Inventarlisten für Küchenpersonal), ohne den Nutzer mit unnötigen Funktionen zu überlasten.
+|Performance a|
+* *Zeitverhalten (Latency)* Die Antwortzeit am Ausgabeterminal beim Scannen eines RFID-Chips liegt unter 500ms, um Warteschlangen zu vermeiden. Datenbankabfragen für den Speiseplan werden durch Indizierung optimiert.
+* *Ressourcennutzung* Effiziente Speichernutzung durch Implementierung von Caching-Mechanismen (z.B. Hibernate 2nd Level Cache) für häufig abgerufene Daten wie Menüpläne, um die Datenbanklast zu minimieren.
+* *Kapazität (Throughput)* Das System ist darauf ausgelegt, Stoßzeiten (z.B. Mittagszeit mit hoher Gleichzeitigkeitsrate) durch Connection-Pooling (HikariCP) und optimierte Server-Konfigurationen ohne Performance-Einbußen zu bewältigen.
 |===
 
 === Software Architecture
@@ -208,13 +216,25 @@ Spring Data JPA
 |JUnit 5 & Mockito|Testing|Used for unit and integration testing.Used in: MenuControllerTest, UserManagementTest (using mock(), when(), @Test).
 |AssertJ|Testing|Fluent assertion library for more readable tests.Used in: assertThat(...) in all test classe
 
-
 |===
+
+=== Overview: Dialog Map
+image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
+
 
 == Building block view
 === Package-Diagramm
 image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
 === Design Class diagrams of the packages
+
+==== Welcome
+image::models/design/class_diagram_welcome.svg[alt="Class diagram for welcome package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|WelcomeController| Shows homepage
+|===
 
 ==== Time
 image::models/design/class_diagram_time.svg[alt="Class diagram for time package in UML", width=900]
@@ -253,6 +273,7 @@ image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.ad
 |LetterForm | contains the data contained in the registration letter
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
 |KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
+|CardRequestController | Resposible for showing requests for a new RFID card
 |===
 ==== Menu
 image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
@@ -295,13 +316,28 @@ image::models/design/class_diagram_orders.svg[alt="Class diagram for order packa
 |===
 
 ==== Statistics
-image::models/design/class_diagram_statistics.svg[alt="Class diagram for order package in UML", width=900]
+image::models/design/class_diagram_statistics.svg[alt="Class diagram for statistics package in UML", width=900]
 
 [options="header"]
 |===
 |Class/Enumeration |Description
 |WeekRange |Helper class representing the range from start to end of a week
 |StatisticsService |Creates the different statistics (e.g. food receive time heatmap, revenue, user count, ...)
+|===
+
+==== Card
+image::models/design/class_diagram_card.svg[alt="Class diagram for card package in UML", width=900]
+
+[options="header"]
+|===
+|Class/Enumeration |Description
+|AdminCardController | Controlls admin related card request functionality (approving and rejecting requests)
+|CardController | Controlls processing of card request
+|CardService | Manages NewCardRequest objects
+|NewCardRequest | Represents a request from a user to receive a new RFID card
+|NewCardRequestId | Unique identifier for storing NewCardRequest objects in the repository
+|CardRequestStatus | current status of a card request (Pending, Approved, Rejected or Processed)
+|NewCardRequestRepository | stores NewCardRequest objects
 |===
 
 === Traceability between Analysis- and Design Model

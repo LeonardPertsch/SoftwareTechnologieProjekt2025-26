@@ -28,7 +28,7 @@ public class OrderRequest {
 	private LocalDate serveDate;
 
 	@Enumerated(EnumType.STRING)
-	private RequestStatus requestStatus;
+	private OrderRequestStatus requestStatus;
 
 	@CreatedDate
 	private LocalDateTime createdDate;
@@ -46,22 +46,22 @@ public class OrderRequest {
 		this.user = user;
 		this.dish = dish;
 		this.serveDate = serveDate;
-		this.requestStatus = RequestStatus.PENDING;
+		this.requestStatus = OrderRequestStatus.PENDING;
 		this.createdDate = LocalDateTime.now();
 	}
 
 	/**
-	 * @return the {@link RequestStatus} of the OrderRequest.
+	 * @return the {@link OrderRequestStatus} of the OrderRequest.
 	 * Possible values: <br/>
 	 * PENDING (waiting for action from admin) <br/>
 	 * APPROVED (request approved by admin) <br/>
 	 * REJECTED (request rejected by admin) <br/>
 	 */
-	public RequestStatus getRequestStatus() {
+	public OrderRequestStatus getRequestStatus() {
 		return requestStatus;
 	}
 
-	public void setStatus(RequestStatus requestStatus){this.requestStatus = requestStatus;}
+	public void setStatus(OrderRequestStatus requestStatus){this.requestStatus = requestStatus;}
 	public void setDish(Dish dish) {this.dish = dish;}
 
 	public User getUser() {return user;}
@@ -69,7 +69,4 @@ public class OrderRequest {
 	public LocalDate getServeDate() {return serveDate;}
 	public Long  getId() {return id;}
 	public LocalDateTime getCreatedDate() {return createdDate;}
-
-	//ENUM
-	public enum RequestStatus {PENDING, APPROVED, REJECTED}
 }

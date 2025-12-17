@@ -37,7 +37,7 @@ public class AdminCardController {
 	}
 
 	/**
-	 * Zeigt die Liste aller ausstehenden (PENDING) Chipkarten-Anfragen an.
+	 * Shows a list of all pending {@link NewCardRequest} objects
 	 */
 	@GetMapping("/requests")
 	public String showPendingRequests(Model model) {
@@ -51,7 +51,11 @@ public class AdminCardController {
 	}
 
 	/**
-	 * Verarbeitet die Genehmigung und den Tausch des Chipkarten-Codes.
+	 * Handles approving a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param adminAccount {@link UserAccount} of the logged-in admin
+	 * @param redirectAttributes used for storing error or success messages
 	 */
 	@PostMapping("/approve")
 	public String approveRequest(@RequestParam("requestId") String requestIdString,
@@ -84,7 +88,10 @@ public class AdminCardController {
 		return "redirect:/admin/card/requests";
 	}
 	/**
-	 * Declines a card request and deletes it from the database
+	 * Handles rejecting a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param redirectAttributes used for storing error or success messages
 	 */
 	@PostMapping("/reject")
 	public String rejectRequest(@RequestParam("requestId") String requestIdString,
@@ -112,39 +119,6 @@ public class AdminCardController {
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
 				"Fehler beim Ablehnen der Anfrage: " + e.getMessage()
-			);
-		}
-
-		return "redirect:/admin/card/requests";
-	}
-
-	/**
-	 * TEMPORÄR: Erstellt einen NewCardRequest zum Testen der Admin-Funktionalität.
-	 * MUSS NACH ERFOLGREICHEM TEST ENTFERNT WERDEN!
-	 */
-	@GetMapping("/test-create-request")
-	public String createTestRequest(RedirectAttributes redirectAttributes) {
-		// Wir verwenden userAccountManagement, um den UserAccount zu finden,
-		// da dies die unter der Haube verwendete Methode ist.
-		UserAccount testUserAccount = userAccountManagement.findByUsername("admin@weissbachkueche.de")
-			.orElseThrow(() -> new IllegalStateException("Test-User (admin@weissbachkueche.de) nicht gefunden!"));
-
-		try {
-			// 1. Hole den neuen, eindeutigen Code vom Service
-			String uniqueNewCode = cardService.generateNewCardId();
-
-			// 2. Erstelle das Request-Objekt (muss den UserAccount übergeben)
-			NewCardRequest testRequest = new NewCardRequest(testUserAccount, uniqueNewCode);
-
-			// 3. Speichere es in der DB
-			newCardRequestRepository.save(testRequest);
-
-			redirectAttributes.addFlashAttribute("successMessage",
-				"Test-Anfrage für " + testUserAccount.getEmail() + " mit neuem Code " + uniqueNewCode + " erfolgreich erstellt."
-			);
-		} catch (Exception e) {
-			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
 			);
 		}
 

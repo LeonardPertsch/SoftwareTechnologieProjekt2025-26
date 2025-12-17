@@ -30,6 +30,13 @@ public class CardRequestController {
 		this.userRepository = userRepository;
 	}
 
+	/**
+	 * Shows view of card and if there is a request
+	 *
+	 * @param userAccount logged-in user
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping
 	public String showMyRequests(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 
