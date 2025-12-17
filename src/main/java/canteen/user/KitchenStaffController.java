@@ -245,54 +245,81 @@ public class KitchenStaffController {
             @RequestParam(required = false) String date,
             Model model) {
 
-        if (cardID != null && date != null) {
-            try {
-                LocalDate searchDate = LocalDate.parse(date);
-                Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+		model.addAttribute("searchCardID", cardID);
+		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
 
-                if (userOptional.isEmpty()) {
-                    model.addAttribute("searchError", "Invalid CardID");
-                    model.addAttribute("searchCardID", cardID);
-                    model.addAttribute("searchDate", date);
-                    return "searchorder";
-                }
+		if (cardID == null || date == null) {
+			return "searchorder";
+		}
 
-                Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
+		try {
+			var entries = menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted()).toList();
 
-                if (specificOrder.isPresent()) {
-                    MenuOrder order = specificOrder.get();
-                    model.addAttribute("specificOrder", order);
-                    model.addAttribute("orderUser", userOptional.get());
-                } else {
-                    model.addAttribute("searchError", "Keine Bestellung gefunden.");
-                    if (searchDate.equals(LocalDate.now())){
-                        //Late order
-                        try {
-                            ArrayList<MenuEntry> todaysMenu = new ArrayList<>();
-                            for(MenuEntry entry : menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted())){
-                                todaysMenu.add(entry);
-                            }
-                            if (todaysMenu.isEmpty()){
-                                todaysMenu = null;
-                            }
-                            model.addAttribute("todaysMenuList", todaysMenu);
-                            model.addAttribute("cardID", cardID);
-                        } catch (Exception e) {
-                            // Ignore errors in late order menu retrieval, because kitchenstaffcontrollertest was failing due to the error handling
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
-            }
-        }
+			if (entries.isEmpty()) {
+				model.addAttribute("todaysMenuList", null);
+			} else {
+				model.addAttribute("todaysMenuList", entries);
+				model.addAttribute("cardID", cardID);
+			}
+		} catch (Exception e) {
+			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
+		}
 
-        model.addAttribute("searchCardID", cardID);
-        model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
+		return "searchorder";
+	}
 
-        return "searchorder";
-    }
+	private void performSearchProcess(String cardID, String dateStr, Model model) {
+		LocalDate searchDate = LocalDate.parse(dateStr);
+		Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID);
 
+
+		if (userOptional.isEmpty()) {
+			model.addAttribute("searchError", "Invalid CardID");
+			return;
+		}
+
+
+		Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID, searchDate);
+
+		if (specificOrder.isPresent()) {
+			model.addAttribute("specificOrder", specificOrder.get());
+			model.addAttribute("orderUser", userOptional.get());
+		} else {
+			handleMissingOrder(model, searchDate, cardID);
+		}
+	}
+		private void handleMissingOrder (Model model, LocalDate searchDate, String cardID) {
+			model.addAttribute("searchError", "Keine Bestellung gefunden.");
+
+			if (searchDate.equals(LocalDate.now())) {
+				try {
+					var entries = menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted()).toList();
+
+					if (entries.isEmpty()) {
+						model.addAttribute("todaysMenuList", null);
+					} else {
+						model.addAttribute("todaysMenuList", entries);
+						model.addAttribute("cardID", cardID);
+					}
+				} catch (Exception e) {
+				}
+			}
+		}
+
+	private void processOrderPayment(String orderId, Model model) {
+		MenuOrder order = orderManagement.getOrderManagement()
+			.get(MenuOrder.OrderIdentifier.of(orderId))
+			.orElseThrow();
+
+		if (order.isOpen()) {
+			order.setPaymentMethod(Cash.CASH);
+			orderManagement.getOrderManagement().payOrder(order);
+			order.markAsReceived();
+			orderManagement.getOrderManagement().completeOrder(order);
+
+			model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
+		}
+	}
     @PostMapping("/searchorder")
     public String lateOrder(
             @RequestParam String cardID,
