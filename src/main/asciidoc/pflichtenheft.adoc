@@ -979,6 +979,13 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 
 * Create button: creates a new menu entry
 |===
+**Profile**
+[[profile_image]]
+image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
+* User is able to edit own user data inclusive the password
+
+image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
+* User is able to request a new chip card
 
 **Admin Page**
 [[admin_image]]
@@ -1009,6 +1016,7 @@ The admin can access this part of the site from the navigation bar to view users
 **Statistics**
 [[statistics_image]]
 image::./images/wireframe_statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "View statistics", align=center]
+image::./images/statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "statistics example", align=center]
 
 * Charts (if Javascript is activated in browser) and tables to show the latest business data
 * Buttons to export the tables as csv and the charts as image
