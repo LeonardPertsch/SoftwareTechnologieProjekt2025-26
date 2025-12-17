@@ -138,6 +138,14 @@ The following table shows the previous defined quality demands and solution appr
 * *Integrity* Prevent unauthorized modification of past orders or menu plans. This is realized with Spring Security method security (e.g., @PreAuthorize("hasRole('ADMIN')") for menu editing). Users cannot modify orders after the deadline passes.
 * *Accountability* Traceability of critical actions. Every meal dispensed is logged with the User ID and Timestamp. Every manual override of a deadline by an administrator is recorded in the system logs.
 * *Authentication* Secure login via username/password for the web portal, and token-based authentication via the unique 10-digit code on the RFID chip for the dispensing terminals.
+|Functional Suitability a|
+* *Funktionale Vollständigkeit* Abdeckung aller Kernprozesse wie Speiseplanerstellung, Vorbestellung (Abo/Einzel), RFID-gestützte Ausgabe und Abrechnung. Alle im Lastenheft definierten Anforderungen (z.B. die 14-Tage-Regel) werden vollständig abgebildet.
+* *Funktionale Korrektheit* Sicherstellung korrekter Berechnungen bei der Bestandsführung und Kontostandsaktualisierung. Validierung durch automatisierte Unit-Tests, um sicherzustellen, dass nur bestellte Mahlzeiten ausgegeben werden.
+* *Funktionale Angemessenheit* Bereitstellung zielgerichteter Funktionen für verschiedene Rollen (z.B. Filter für Allergene für Gäste, Inventarlisten für Küchenpersonal), ohne den Nutzer mit unnötigen Funktionen zu überlasten.
+|Performance a|
+* *Zeitverhalten (Latency)* Die Antwortzeit am Ausgabeterminal beim Scannen eines RFID-Chips liegt unter 500ms, um Warteschlangen zu vermeiden. Datenbankabfragen für den Speiseplan werden durch Indizierung optimiert.
+* *Ressourcennutzung* Effiziente Speichernutzung durch Implementierung von Caching-Mechanismen (z.B. Hibernate 2nd Level Cache) für häufig abgerufene Daten wie Menüpläne, um die Datenbanklast zu minimieren.
+* *Kapazität (Throughput)* Das System ist darauf ausgelegt, Stoßzeiten (z.B. Mittagszeit mit hoher Gleichzeitigkeitsrate) durch Connection-Pooling (HikariCP) und optimierte Server-Konfigurationen ohne Performance-Einbußen zu bewältigen.
 |===
 
 === Software Architecture
