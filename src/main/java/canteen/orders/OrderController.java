@@ -98,7 +98,9 @@ public class OrderController {
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {}
+					} catch (IllegalArgumentException ignored) {
+						// Intentionally ignored
+					}
 				}
 			}
 		});
