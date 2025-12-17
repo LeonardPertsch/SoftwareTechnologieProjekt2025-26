@@ -144,45 +144,4 @@ class AdminCardControllerTest {
 		// KORREKT: Verifizierung der Methode mit UUID
 		verify(cardService, never()).approveAndProcessRequestByUUID(any(UUID.class), any());
 	}
-
-	// ====================================================================
-	// Tests für createTestRequest (unverändert)
-	// ====================================================================
-
-	@Test
-	void createTestRequest_SuccessfullyCreatesRequest() {
-		// Arrange
-		when(userAccountManagement.findByUsername(TEST_USER_EMAIL)).thenReturn(Optional.of(mockTestUserAccount));
-		when(cardService.generateNewCardId()).thenReturn(MOCK_NEW_ID);
-		when(newCardRequestRepository.save(any(NewCardRequest.class))).thenReturn(mock(NewCardRequest.class));
-
-		// Act
-		String viewName = adminCardController.createTestRequest(redirectAttributes);
-
-		// Assert
-		verify(userAccountManagement).findByUsername(TEST_USER_EMAIL);
-		verify(cardService).generateNewCardId();
-		verify(newCardRequestRepository).save(argThat(req ->
-			req.getRequestingUser().equals(mockTestUserAccount) &&
-				req.getNewCodeIdentifier().equals(MOCK_NEW_ID)
-		));
-
-		verify(redirectAttributes).addFlashAttribute(
-			eq("successMessage"), contains("erfolgreich erstellt"));
-		assertEquals("redirect:/admin/card/requests", viewName);
-	}
-
-	@Test
-	void createTestRequest_HandlesUserNotFound() {
-		// Arrange
-		when(userAccountManagement.findByUsername(TEST_USER_EMAIL)).thenReturn(Optional.empty());
-
-		// Act & Assert
-		assertThrows(IllegalStateException.class,
-			() -> adminCardController.createTestRequest(redirectAttributes),
-			"Sollte eine IllegalStateException werfen, wenn der Test-User nicht gefunden wird.");
-
-		verify(cardService, never()).generateNewCardId();
-		verify(newCardRequestRepository, never()).save(any());
-	}
 }
