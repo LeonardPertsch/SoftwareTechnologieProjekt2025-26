@@ -296,8 +296,7 @@ public class MenuController {
 		@PathVariable MenuEntry entry,
 		Model model,
 		MenuForm menuForm,
-		HttpServletRequest request)
-	{
+		HttpServletRequest request) {
 		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
 
 		if(prefilledForm != null){
