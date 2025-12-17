@@ -960,9 +960,9 @@ The homepage provides users with information about the company. Using the naviga
 [[menu_image]]
 image::./images/Menu_unauth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
 image::./images/Menu_auth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
-image::./images/Menu_admin_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
+image::./images/Menu_admin_order.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
 
-The menu allows the admin to publish new meals for a week and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
+The menu allows the admin to publish new meals for a week, reuse existing menu entries and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
 
 [options="header"]
 [cols="1, 3, 3"]
