@@ -19,8 +19,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.awt.*;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.List;
 
 /**
  * Controls the program flow of the menu system
@@ -355,54 +357,68 @@ public class MenuController {
 	){
 		Dish selectedDish = menuManagement.findDishById(selectedDishId).orElse(null);
 
-		if(bindingResult.hasErrors()) {
-			if(entry == null) {
-				return createDish(currentWeek, dishSearch, dayIndex, model, menuForm, request);
-			}else{
-				return editDish(dishSearch, entry, model, menuForm, request);
-			}
+		if(bindingResult.hasErrors()){
+			return handleValidationErrors(entry, currentWeek, dishSearch, dayIndex, model, menuForm, request);
 		}
 
 		model.addAttribute("selectedDishId", null);
 		model.addAttribute("dishSearch", new DishSearch(""));
 
-		if(entry == null) {
-			if(action.equals("create")) {
-				Dish dish;
-				if(selectedDish != null) {
-					selectedDish.fromForm(menuForm);
-					dish = selectedDish;
-				}else{
-					dish = menuForm.toDish();
-				}
-				menuManagement.saveDish(dish);
-				Day day = new Day(menuForm.getServeDate());
-				menuManagement.saveEntry(new MenuEntry(dish, day));
-
-				model.addAttribute("week", day.getWeek());
+		if(entry == null && action.equals("create")){
+			handleCreateDish(menuForm, selectedDish, model);
+		}else if(entry != null){
+			if(action.equals("save")){
+				handleSaveDish(selectedDish, entry, menuForm);
+			} else if(action.equals("to_new")){
+				handleToNew(menuForm, entry);
 			}
-		}else if(action.equals("save")) {
-			if(selectedDish != null) {
-				selectedDish.fromForm(menuForm);
-				entry.setDish(selectedDish);
-				menuManagement.saveEntry(entry);
-			}else {
-				entry.getDish().fromForm(menuForm);
-			}
-			menuManagement.saveDish(entry.getDish());
-		}else if(action.equals("to_new")) {
-			Dish dish = menuForm.toDish();
-			menuManagement.saveDish(dish);
-
-			Day day = new Day(menuForm.getServeDate());
-			entry.setDish(dish);
-			entry.setServeDay(day);
-			menuManagement.saveEntry(entry);
 		}
 
 		return "redirect:/menu";
 	}
 
+	private String handleValidationErrors(MenuEntry entry, Week currentWeek, DishSearch dishSearch, String dayIndex, Model model, MenuForm menuForm, HttpServletRequest request){
+		if(entry == null) {
+			return createDish(currentWeek, dishSearch, dayIndex, model, menuForm, request);
+		}else{
+			return editDish(dishSearch, entry, model, menuForm, request);
+		}
+	}
+
+	private void handleCreateDish(MenuForm menuForm, Dish selectedDish, Model model){
+		Dish dish;
+		if(selectedDish != null) {
+			selectedDish.fromForm(menuForm);
+			dish = selectedDish;
+		}else{
+			dish = menuForm.toDish();
+		}
+		menuManagement.saveDish(dish);
+		Day day = new Day(menuForm.getServeDate());
+		menuManagement.saveEntry(new MenuEntry(dish, day));
+
+		model.addAttribute("week", day.getWeek());
+	}
+
+	private void handleSaveDish(Dish selectedDish, MenuEntry entry, MenuForm menuForm){
+		if(selectedDish != null) {
+			selectedDish.fromForm(menuForm);
+			entry.setDish(selectedDish);
+			menuManagement.saveEntry(entry);
+		}else {
+			entry.getDish().fromForm(menuForm);
+		}
+		menuManagement.saveDish(entry.getDish());
+	}
+	private void handleToNew(MenuForm menuForm, MenuEntry entry) {
+		Dish dish = menuForm.toDish();
+		menuManagement.saveDish(dish);
+
+		Day day = new Day(menuForm.getServeDate());
+		entry.setDish(dish);
+		entry.setServeDay(day);
+		menuManagement.saveEntry(entry);
+	}
 	/**
 	 * sets the currently selected dish
 	 */
