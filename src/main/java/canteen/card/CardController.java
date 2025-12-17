@@ -23,6 +23,13 @@ public class CardController {
 		this.cardService = cardService;
 	}
 
+	/**
+	 * Handles starting card request
+	 *
+	 * @param userAccount {@link UserAccount} of logged-in user
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the redirect path
+	 */
 	@GetMapping("/request")
 	public String cardRequestForm(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 
@@ -32,7 +39,7 @@ public class CardController {
 
 		Optional<String> activeCardId = cardService.findActiveCardId(user);
 
-		// WICHTIG: hasActiveCard muss IMMER gesetzt werden!
+		// important: hasActiveCard must always be set!
 		boolean hasActiveCard = activeCardId.isPresent() && activeCardId.get() != null;
 		model.addAttribute("hasActiveCard", hasActiveCard);
 
@@ -50,6 +57,13 @@ public class CardController {
 		return "cardRequest";
 	}
 
+	/**
+	 * Handles processing card request
+	 *
+	 * @param userAccount {@link UserAccount} of logged-in user
+	 * @param redirectAttributes used for storing error or success messages
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PostMapping("/request")
 	public String processCardRequest(@LoggedIn Optional<UserAccount> userAccount, RedirectAttributes redirectAttributes) {
 

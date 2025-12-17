@@ -17,6 +17,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.Objects;
 
+/**
+ * represents a request from a user to get a new RFID card with a new card id
+ */
 @Entity
 public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequest.NewCardRequestId> {
 
@@ -57,7 +60,7 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 	@Override
 	public NewCardRequestId getId() { return id; }
 
-	// --- ERFORDERLICHE GETTER UND SETTER FÜR SERVICE UND CONTROLLER ---
+	// --- getters and setters ---
 
 	public UserAccount getRequestingUser() {
 		return requestingUser;

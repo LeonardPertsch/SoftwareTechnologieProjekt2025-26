@@ -37,7 +37,7 @@ public class AdminCardController {
 	}
 
 	/**
-	 * Zeigt die Liste aller ausstehenden (PENDING) Chipkarten-Anfragen an.
+	 * Shows a list of all pending {@link NewCardRequest} objects
 	 */
 	@GetMapping("/requests")
 	public String showPendingRequests(Model model) {
@@ -51,7 +51,11 @@ public class AdminCardController {
 	}
 
 	/**
-	 * Verarbeitet die Genehmigung und den Tausch des Chipkarten-Codes.
+	 * Handles approving a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param adminAccount {@link UserAccount} of the logged-in admin
+	 * @param redirectAttributes used for storing error or success messages
 	 */
 	@PostMapping("/approve")
 	public String approveRequest(@RequestParam("requestId") String requestIdString,
@@ -84,7 +88,10 @@ public class AdminCardController {
 		return "redirect:/admin/card/requests";
 	}
 	/**
-	 * Declines a card request and deletes it from the database
+	 * Handles rejecting a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param redirectAttributes used for storing error or success messages
 	 */
 	@PostMapping("/reject")
 	public String rejectRequest(@RequestParam("requestId") String requestIdString,

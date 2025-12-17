@@ -23,6 +23,13 @@ public class CardService {
 		this.userManagement = userManagement;
 	}
 
+	/**
+	 * creates a new {@link NewCardRequest}
+	 *
+	 * @param requestingUser {@link UserAccount} of requesting user
+	 * @param newCodeIdentifier identifier for new {@link NewCardRequest} in String form
+	 * @return new {@link NewCardRequest} object
+	 */
 	public NewCardRequest startNewCardRequest(UserAccount requestingUser, String newCodeIdentifier) {
 
 		Optional<NewCardRequest> existingRequest = requestRepository
@@ -41,6 +48,12 @@ public class CardService {
 		return requestRepository.save(newRequest);
 	}
 
+	/**
+	 * approves a {@link NewCardRequest}
+	 *
+	 * @param requestId id of request to be approved
+	 * @param admin {@link UserAccount} of admin
+	 */
 	@Transactional
 	public void approveAndProcessRequest(Long requestId, UserAccount admin) {
 
@@ -68,19 +81,35 @@ public class CardService {
 		requestRepository.save(request);
 	}
 
+	/**
+	 * @return list of all {@link NewCardRequest} objects with pending status
+	 */
 	public List<NewCardRequest> findPendingRequests() {
 		return requestRepository.findByStatus(CardRequestStatus.PENDING);
 	}
 
+	/**
+	 * @return current card id of the given {@link UserAccount}
+	 */
 	public Optional<String> findActiveCardId(UserAccount user) {
 		return userManagement.findUser(user)
 			.map(User::getCardID);
 	}
 
+	/**
+	 * @return a randomly generated 10 digit card id in String form
+	 */
 	public String generateNewCardId() {
 		String uuid = UUID.randomUUID().toString().replace("-", "");
 		return uuid.substring(0, 10).replaceAll("[^0-9]", "1");
 	}
+
+	/**
+	 * approves a {@link NewCardRequest}
+	 *
+	 * @param requestUUID id of request to be approved as a {@link UUID}
+	 * @param admin {@link UserAccount} of admin
+	 */
 	@Transactional
 	public void approveAndProcessRequestByUUID(UUID requestUUID, UserAccount admin) {
 
