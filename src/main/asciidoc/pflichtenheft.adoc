@@ -1025,6 +1025,8 @@ image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= 
 * form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
 * button for the admin to confirm the id change and invalidate the old card
 
+-> in the final version, this build was simplified; admin only sees a table with email, new card ID and request time and can decide there to accept or decline, no additional view required
+
 **Staff Page**
 [[staff_image]]
 image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
