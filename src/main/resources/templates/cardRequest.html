@@ -119,7 +119,7 @@
         </div>
 
         <!-- Pending Request Info -->
-        <div th:if="${hasPendingRequest}" class="alert alert-warning">
+        <div th:if="${hasPendingRequest and successMessage == null}" class="alert alert-warning">
             <i class="fa-solid fa-clock"></i>
             <span th:text="#{admin.request.card.pending}">Sie haben bereits eine ausstehende Chipkarten-Anfrage. Bitte warten Sie auf die Genehmigung durch einen Administrator.</span>
         </div>
@@ -131,7 +131,7 @@
         </div>
 
         <!-- Request Form -->
-        <div th:if="${hasActiveCard and not hasPendingRequest}">
+        <div th:if="${hasActiveCard && !hasPendingRequest}">
             <p style="margin: 15px 0;" th:text="#{admin.request.card.requestform}">
                 Beantragen Sie hier Ihre neue Chipkarte. Haben Sie dann Geduld, der Administrator muss Ihre neue Chipkarte noch genehmigen.
             </p>
