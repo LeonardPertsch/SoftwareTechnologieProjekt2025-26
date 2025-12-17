@@ -1025,6 +1025,8 @@ image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= 
 * form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
 * button for the admin to confirm the id change and invalidate the old card
 
+-> in the final version, this build was simplified; admin only sees a table with email, new card ID and request time and can decide there to accept or decline, no additional view required
+
 **Staff Page**
 [[staff_image]]
 image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
@@ -1179,10 +1181,10 @@ Finally, he presses "Submit" to send the information.
 - An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
 |===
 
-[[AT0030]]
+[[AT0029]]
 [cols="1h, 4"]
 |===
-|ID            |<<AT0030>>
+|ID            |<<AT0029>>
 |Use Case      |<<UC0030>>
 |{Pre}        a|An admin is using the system.
 |{Event}      a|The admin presses "Manage users" in the Admin panel. 
@@ -1191,17 +1193,29 @@ Finally, he presses "Submit" to send the information.
 - He is presented with a table of all registered users, listing their name, email, card ID and role.
 |===
 
-[[AT0031]]
+[[AT0030]]
 [cols="1h, 4"]
 |===
-|ID            |<<AT0031>>
+|ID            |<<AT0030>>
 |Use Case      |<<UC0031>>
 |{Pre}        a|An authenticated user is using the system.
 |{Event}      a|The user presses "profile" in the navigation bar. 
 
 |{Result}     a|
-- The user is prsesnted with a view of his name, email, his password (hidden for security reasons) and his group classification
+- The user is presented with a view of his name, email, his password (hidden for security reasons) and his group classification
 - There is also an edit button if the user want to change any of his data <<F0032>>
+|===
+
+[[AT0031]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0031>>
+|Use Case      |<<UC0031>>
+|{Pre}        a|An unauthenticated user is using the system.
+|{Event}      a|The user tries to acces the URL "/UserData"
+
+|{Result}     a|
+- The user is redirected to the Login page
 |===
 
 [[AT0032]]
