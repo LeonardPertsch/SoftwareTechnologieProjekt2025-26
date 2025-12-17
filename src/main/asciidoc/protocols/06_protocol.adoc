@@ -16,9 +16,9 @@ __Teilnehmer:__
 
 - Christoph Baitis (Kunde)
 - Fahri
-- Maria
+- Maria (Protokoll)
 - Gordian
-- Iain (Protokoll)
+- Iain
 - Leonard (Protokoll)
 
 == Bemerkungen
@@ -64,7 +64,8 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|#42    |First-Time Login & Profile Setup     |in progress      | not true to the task
+|#76  |Edit / Cancel Order  |done |
 |===
 
 
@@ -83,5 +84,6 @@ Dokumenten.
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|…     |…     |…            |…                |…
+|#160     |make a more specific role allocation for user     |specific roles should be "Student / Employee / External"            |Leonard                |in progress
+|#161 | printable letter for registration| |Maria | in progress
 |===

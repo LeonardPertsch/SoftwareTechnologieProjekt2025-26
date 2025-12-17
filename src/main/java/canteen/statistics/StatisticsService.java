@@ -242,24 +242,26 @@ public class StatisticsService {
 			Map<Integer, Long> hours = new LinkedHashMap<>();
 
 			for (int h = 0; h < 24; h++) {
-				long value = 0;
-
-				if (h >= 11 && h <= 13) {
-					value = switch (day) {
-						case MONDAY -> 10 + h;
-						case TUESDAY -> 20 + h * 2;
-						case WEDNESDAY -> 30 + h * 3;
-						case THURSDAY -> 25 + h * 2;
-						case FRIDAY -> 15 + h;
-						default -> 0;
-					};
-				}
-
+				boolean isPeakHour = h >= 11 && h <= 13;
+				long value = isPeakHour ? getPeakHourValue(day, h) : 0;
 				hours.put(h, value);
 			}
+
 			heatmap.put(day, hours);
 		}
 
 		return heatmap;
+	}
+
+	/*Helper method for the generateFakeHeatmap so sonarqube doenst complain about complexity */
+	private long getPeakHourValue(DayOfWeek day, int hour) {
+		return switch (day) {
+			case MONDAY -> 10 + hour;
+			case TUESDAY -> 20 + hour * 2;
+			case WEDNESDAY -> 30 + hour * 3;
+			case THURSDAY -> 25 + hour * 2;
+			case FRIDAY -> 15 + hour;
+			default -> 0;
+		};
 	}
 }

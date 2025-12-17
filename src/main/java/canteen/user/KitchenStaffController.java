@@ -231,68 +231,98 @@ public class KitchenStaffController {
                 .body(pdf);
     }
 
-    /**
-     * Searches for a specific order by card ID and date.
-     *
-     * @param cardID the card ID to search for
-     * @param date the date to search for
-     * @param model {@link Model} storing the current view's data
-     * @return a {@link String} containing the view name
-     */
-    @GetMapping("/searchorder")
-    public String searchOrderByCardID(
-            @RequestParam(required = false) String cardID,
-            @RequestParam(required = false) String date,
-            Model model) {
+	/**
+	 * Searches for a specific order by card ID and date.
+	 *
+	 * @param cardID the card ID to search for
+	 * @param date the date to search for
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/searchorder")
+	public String searchOrderByCardID(
+		@RequestParam(required = false) String cardID,
+		@RequestParam(required = false) String date,
+		Model model) {
 
-        if (cardID != null && date != null) {
-            try {
-                LocalDate searchDate = LocalDate.parse(date);
-                Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID.trim());
+		// Set default values for view
+		model.addAttribute("searchCardID", cardID);
+		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
 
-                if (userOptional.isEmpty()) {
-                    model.addAttribute("searchError", "Invalid CardID");
-                    model.addAttribute("searchCardID", cardID);
-                    model.addAttribute("searchDate", date);
-                    return "searchorder";
-                }
+		// Early return if required params are missing
+		if (cardID == null || date == null) {
+			return "searchorder";
+		}
 
-                Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID.trim(), searchDate);
+		try {
+			LocalDate searchDate = LocalDate.parse(date);
+			processOrderSearch(cardID.trim(), searchDate, model);
+		} catch (Exception e) {
+			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
+		}
 
-                if (specificOrder.isPresent()) {
-                    MenuOrder order = specificOrder.get();
-                    model.addAttribute("specificOrder", order);
-                    model.addAttribute("orderUser", userOptional.get());
-                } else {
-                    model.addAttribute("searchError", "Keine Bestellung gefunden.");
-                    if (searchDate.equals(LocalDate.now())){
-                        //Late order
-                        try {
-                            ArrayList<MenuEntry> todaysMenu = new ArrayList<>();
-                            for(MenuEntry entry : menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted())){
-                                todaysMenu.add(entry);
-                            }
-                            if (todaysMenu.isEmpty()){
-                                todaysMenu = null;
-                            }
-                            model.addAttribute("todaysMenuList", todaysMenu);
-                            model.addAttribute("cardID", cardID);
-                        } catch (Exception e) {
-                            // Ignore errors in late order menu retrieval, because kitchenstaffcontrollertest was failing due to the error handling
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
-            }
-        }
+		return "searchorder";
+	}
 
-        model.addAttribute("searchCardID", cardID);
-        model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
+	/**
+	 * Processes the order search logic.
+	 */
+	private void processOrderSearch(String cardID, LocalDate searchDate, Model model) {
+		Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID);
 
-        return "searchorder";
-    }
+		if (userOptional.isEmpty()) {
+			model.addAttribute("searchError", "Invalid CardID");
+			return;
+		}
 
+		Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID, searchDate);
+
+		if (specificOrder.isPresent()) {
+			handleFoundOrder(specificOrder.get(), userOptional.get(), model);
+		} else {
+			handleMissingOrder(cardID, searchDate, model);
+		}
+	}
+
+	/**
+	 * Handles the case when an order is found.
+	 */
+	private void handleFoundOrder(MenuOrder order, User user, Model model) {
+		model.addAttribute("specificOrder", order);
+		model.addAttribute("orderUser", user);
+	}
+
+	/**
+	 * Handles the case when no order is found.
+	 */
+	private void handleMissingOrder(String cardID, LocalDate searchDate, Model model) {
+		model.addAttribute("searchError", "Keine Bestellung gefunden.");
+
+		if (!searchDate.equals(LocalDate.now())) {
+			return;
+		}
+
+		// Late order - provide today's menu
+		addTodaysMenuForLateOrder(cardID, model);
+	}
+
+	/**
+	 * Adds today's menu to the model for late orders.
+	 */
+	private void addTodaysMenuForLateOrder(String cardID, Model model) {
+		try {
+			Iterable<MenuEntry> entries = menuManagement.findEntryByDate(LocalDate.now(), Sort.unsorted());
+			ArrayList<MenuEntry> todaysMenu = new ArrayList<>();
+			entries.forEach(todaysMenu::add);
+
+			if (!todaysMenu.isEmpty()) {
+				model.addAttribute("todaysMenuList", todaysMenu);
+				model.addAttribute("cardID", cardID);
+			}
+		} catch (Exception e) {
+			// Ignore errors in late order menu retrieval
+		}
+	}
     @PostMapping("/searchorder")
     public String lateOrder(
             @RequestParam String cardID,

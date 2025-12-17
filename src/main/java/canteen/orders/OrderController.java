@@ -73,7 +73,9 @@ public class OrderController {
 				MenuOrder menuOrder = new MenuOrder(account, entry);
 				try {
 					orderManagement.save(menuOrder);
-				} catch (IllegalArgumentException ignored) {}
+				} catch (IllegalArgumentException ignored) {
+					// Intentionally ignored: Duplicate orders are silently rejected
+				}
 			}
 		});
 		return "redirect:/menu";
@@ -96,7 +98,9 @@ public class OrderController {
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {}
+					} catch (IllegalArgumentException ignored) {
+						// Intentionally ignored
+					}
 				}
 			}
 		});
@@ -184,7 +188,7 @@ public class OrderController {
 		}
 
 		User user = userManagement.findUser(userAccount.get())
-			.orElseThrow(() -> new IllegalArgumentException("User not found!"));
+				.orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
 		var myRequests = orderManagement.findRequestsByUser(user);
 		model.addAttribute("requests", myRequests);

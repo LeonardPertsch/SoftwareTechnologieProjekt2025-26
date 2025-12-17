@@ -8,7 +8,7 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.2     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
+|1.0     | In Arbeit   | 31.10.2025          | Autor, swt25w29    | Bearbeitete Version
 |===
 
 == Purpose of this Document
@@ -941,8 +941,6 @@ In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des
 Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
-=== Overview: Dialog Map
-image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
 
 === Dialog Description
 Für jeden Dialog:
@@ -960,9 +958,9 @@ The homepage provides users with information about the company. Using the naviga
 [[menu_image]]
 image::./images/Menu_unauth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an unauthorized user", align=center]
 image::./images/Menu_auth_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Menu view for an authorized user", align=center]
-image::./images/Menu_admin_prototype.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
+image::./images/Menu_admin_order.png[Menu, 50%, 25%, pdfwidth=25%, title= "Create menu form", align=center]
 
-The menu allows the admin to publish new meals for a week and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
+The menu allows the admin to publish new meals for a week, reuse existing menu entries and edit existing entries. Users can view the published menus and, if authenticated and the order deadline hasn't passed yet, order a dish. If the deadline for ordering has passed, authenticated users can request the admin to order for them or change an existing order.
 
 [options="header"]
 [cols="1, 3, 3"]
@@ -979,11 +977,21 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 
 * Create button: creates a new menu entry
 |===
+**Profile**
+[[profile_image]]
+image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
+* User is able to edit own user data including the password
+
+image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
+* User is able to request a new chip card
 
 **Admin Page**
 [[admin_image]]
-image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of admin panel view", align=center]
-image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
+image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of Admin panel view", align=center]
+* 4 links to the individual admin features
+
+image::./images/Admin_dashboard.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin panel view", align=center]
+image::./images/ManageRequests_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
 
 * List of (cancel) order requests users have send
 * Buttons to Accept/Reject a request
@@ -992,11 +1000,13 @@ image::./images/ViewUsers_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "V
 
 * View users: List of existing users, button to enter "Issue-Registration-Letter"-Form
 
-image::./images/RegLetter_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
+image::./images/RegLetterCreate.png[Admin, 50%, 25%, pdfwidth=25%, title= "Create code/ Issue registration letter", align=center]
 
-* Issue-Registration-Letter: Has button to download a pdf with the filled in user data
 
-image::./images/RegLetterFilled_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
+* Issue-Registration-Letter: Has button to  a pdf with the filled in user data
+
+
+image::./images/RegLetterFilled.png[Admin, 50%, 25%, pdfwidth=25%, title= "Registration letter example", align=center]
 
 * A pdf with specific user data that is locked for editing after download
 
@@ -1005,6 +1015,7 @@ The admin can access this part of the site from the navigation bar to view users
 **Statistics**
 [[statistics_image]]
 image::./images/wireframe_statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "View statistics", align=center]
+image::./images/statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "statistics example", align=center]
 
 * Charts (if Javascript is activated in browser) and tables to show the latest business data
 * Buttons to export the tables as csv and the charts as image
@@ -1018,12 +1029,19 @@ Statistics include:
 * Overview of when certain groups usually get their food
 
 **Chip card**
+
 [[chipcard_image]]
-image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+image::./images/Profile_user_request_card.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Request chip card", align=center]
+* User can request new chip card over the profile
+
+image::./images/Admin_chipcard_issue.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+
 
 * List of all the requests users have send
-* form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
+* form for the admin to see an individual users email, request time and new card id (automatically filled in and checked to be unique)
 * button for the admin to confirm the id change and invalidate the old card
+
+-> in the final version, this build was simplified; admin only sees a table with email, new card ID and request time and can decide there to accept or decline, no additional view required
 
 **Staff Page**
 [[staff_image]]
@@ -1032,11 +1050,20 @@ image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Te
 
 * Form to enter card ID - shows the placed order for the day, if ordered
 
+image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title= "Late order", align=center]
+
+* Late order if no dish was ordered
+
 image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "View orders", align=center]
 
 * List of dishes for the week and how many orders were placed for them
 
+image::./images/Bestellübersicht_KW_2025-12-15-1.png[Staff, 50%, 50%, pdfwidth=50%, title= "Exported order overview", align=center]
+
+* The staff can export the orders
+
 The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
+
 
 == Data Model
 
@@ -1179,6 +1206,43 @@ Finally, he presses "Submit" to send the information.
 - An error message is shown to inform the user about the problem (Please enter the right CardID) -> another user with the same credentials already exists.
 |===
 
+[[AT0029]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0029>>
+|Use Case      |<<UC0030>>
+|{Pre}        a|An admin is using the system.
+|{Event}      a|The admin presses "Manage users" in the Admin panel. 
+
+|{Result}     a|
+- He is presented with a table of all registered users, listing their name, email, card ID and role.
+|===
+
+[[AT0030]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0030>>
+|Use Case      |<<UC0031>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The user presses "profile" in the navigation bar. 
+
+|{Result}     a|
+- The user is presented with a view of his name, email, his password (hidden for security reasons) and his group classification
+- There is also an edit button if the user want to change any of his data <<F0032>>
+|===
+
+[[AT0031]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0031>>
+|Use Case      |<<UC0031>>
+|{Pre}        a|An unauthenticated user is using the system.
+|{Event}      a|The user tries to acces the URL "/UserData"
+
+|{Result}     a|
+- The user is redirected to the Login page
+|===
+
 [[AT0032]]
 [cols="1h, 4"]
 |===
@@ -1193,7 +1257,25 @@ He confirms the new password and submits.
 
 |{Result}     a|
 - The user's data is changed in the system
+- The user is directed back to the profile
 - The user must use the new password for authentication from now on.
+|===
+
+[[AT0033]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0033>>
+|Use Case      |<<UC0032>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The authenticated user presses "Profile" in the navigation bar and clicks "ändern" next to the data he wants to change:
+
+- _Email:_ test@mail.com is changed to newtest@mail.com
+- The user confirms the change
+
+|{Result}     a|
+- The user's data is changed in the system
+- The user is automatically logged out 
+- The user is redirected to the login screen and informed via banner about the successful email change
 |===
 
 [[AT0100]]
@@ -1230,11 +1312,11 @@ He confirms the new password and submits.
 |Use Case      |<<UC0102>>
 |{Pre}        a|Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
 |{Event}      a|
+Before the admin accepts, the button changes to "Pending" and the user can see their current requests and the details on the "My requests" page accessible from the navigation bar.
 The admin sees the request in an order request tab and accepts the request
 
 |{Result}     a|
 - The System registers the new order for the user
-- If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |===
 
 [[AT0103]]
@@ -1416,6 +1498,34 @@ The "export" button is pressed.
 - The edited menu is not posted for the entered week
 - The admin is shown a corresponding error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
 - The old menu stays visible for users for the time being
+|===
+
+[[AT0300]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0300>>
+|Use Case      |<<UC0300>>
+|{Pre}        a|An authenticated user is using the system.
+|{Event}      a|The user enters his profile and clicks on a button "Chipkarten-Anfrage" to request a new chip card.
+
+|{Result}     a|
+- The user is first shown a confirm screen with his current ID and an information about the process for the apply
+- If the user does press "Apply for a new chip card", he is shown a banner with the new card id and the information, that there is a pending card request
+|===
+
+[[AT0310]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0310>>
+|Use Case      |<<UC0310>>
+|{Pre}        a|An admin is using the system and there are users who have sent requests for a new chip card.
+|{Event}      a|The admin enters the "Chip card requests" page from the admin panel and is presented with a table of all the users who have sent a request for a new chip card.
+He can choose for each user individually to reject or accept the request. 
+He presses accept for an incoming request.
+
+|{Result}     a|
+- The old chip card and card ID of the user are invalidated
+- The user is assigned a new unique card ID
 |===
 
 [[AT0400]]
@@ -1602,59 +1712,6 @@ Open issues get noted directly inside the requirement specification. When the re
 |Use-Case
 |Issue
 |Sub-Issues
-
-|#63
-|<<UC0210>>, <<UC0100>>
-|Set Order Deadline
-a| 
-- #64 Check Order Deadline
-- #65 Test Deadline passed
-
-|#74
-|<<UC0210>> 
-|Modify/Cancel Order
-a| 
-- #77 Manage button availability (no longer visible after deadline)
-- #78 Send order change request
-- Change/Cancel user order
-- #79 Tests
-
-|#80
-|<<UC0110>> 
-|Subscription Order 
-a| 
-- #81 Create Subscription
-- #82 Register for subscription
-- #83 Subscription chooses meal automatically
-- #84 Tests
-
-|#85
-|<<UC0120>> 
-|Counter System
-a|
-- #86 View for counter employee
-- #87 Scan RFID
-- #88 Get user's order
-- #90 Confirm issued order
-- #91 Send issued message to server
-- #94 Late order
-- #89, 92, 93, 95 Tests
-
-|#99
-|<<UC0030>>, <<UC0140>>, <<UC0141>>, <<UC0400>>
-|Site administration
-a| 
-- Statistics view for administration
-- View orders
-- Export orders
-- View customer data
-
-|#100
-|<<UC0300>>, <<UC0310>>
-|Chip card
-a| 
-- Request new chip card
-- Send chip card
 
 |===
 

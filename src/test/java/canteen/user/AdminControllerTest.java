@@ -189,7 +189,7 @@ class AdminControllerTest {
 			mockMvc.perform(post("/admin/registration-letter-download")
 				.flashAttr("letterForm", form));
 		} catch (Exception e) {
-
+			// Intentionally ignored
 		}
 	}
 

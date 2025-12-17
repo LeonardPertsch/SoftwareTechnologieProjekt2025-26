@@ -16,9 +16,9 @@ __Teilnehmer:__
 
 - Christoph Baitis (Kunde)
 - Fahri
-- Maria
+- Maria (Protokoll)
 - Gordian
-- Iain (Protokoll)
+- Iain
 - Leonard (Protokoll)
 
 == Bemerkungen
@@ -116,7 +116,8 @@ UC300, 310, 103, 110, 111, 130, 140, 141 (Export), 400
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|#160     |specific roles for User       |done      |can only be assigned after registration
+|#161|printable letter for registration|done |
 |===
 
 
@@ -139,5 +140,5 @@ UC300, 310, 103, 110, 111, 130, 140, 141 (Export), 400
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|…     |…     |…            |…                |…
+|#162     |temporary password and registration code for login    |the user is supposed to login with a temporary password and the assigned registration code           |Leonard Pertsch                |ready
 |===
