@@ -1273,11 +1273,11 @@ He confirms the new password and submits.
 |Use Case      |<<UC0102>>
 |{Pre}        a|Authenticated user presses the request order button that replaces the order button after the ordering deadline for the desired dish.
 |{Event}      a|
+Before the admin accepts, the button changes to "Pending" and the user can see their current requests and the details on the "My requests" page accessible from the navigation bar.
 The admin sees the request in an order request tab and accepts the request
 
 |{Result}     a|
 - The System registers the new order for the user
-- If there is already a dish ordered for this day the original order gets cancelled and replaced by the new one.
 |===
 
 [[AT0103]]
