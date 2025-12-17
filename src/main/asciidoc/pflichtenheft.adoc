@@ -983,6 +983,7 @@ The menu allows the admin to publish new meals for a week and edit existing entr
 **Admin Page**
 [[admin_image]]
 image::./images/Wireframe_admin.png[Admin, 50%, 25%, pdfwidth=25%, title= "Wireframe of Admin panel view", align=center]
+* 4 links to the individual admin features
 image::./images/Admin_dashboard.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin panel view", align=center]
 image::./images/ManageRequests_prototype.png[Admin, 50%, 25%, pdfwidth=25%, title= "Manage requests", align=center]
 
@@ -1026,11 +1027,11 @@ Statistics include:
 image::./images/Profile_user_request_card.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Request chip card", align=center]
 * User can request new chip card over the profile
 
-image::./images/wireframe_chipcard.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
+image::./images/Admin_chipcard_issue.png[Chipcard, 50%, 50%, pdfwidth=50%, title= "Issue chip card", align=center]
 
 
 * List of all the requests users have send
-* form for the admin to see an individual users name, old card id (automatically filled in) and new card id (automatically filled in and checked to be unique)
+* form for the admin to see an individual users email, request time and new card id (automatically filled in and checked to be unique)
 * button for the admin to confirm the id change and invalidate the old card
 
 -> in the final version, this build was simplified; admin only sees a table with email, new card ID and request time and can decide there to accept or decline, no additional view required
