@@ -28,7 +28,7 @@ import java.util.List;
  * Controls the program flow of the menu system
  */
 @Controller
-@SessionAttributes({"week", "selectedDishId", "dishSearch"})
+@SessionAttributes({"week", "selectedDishID", "dishSearch"})
 public class MenuController {
 	private final MenuManagement menuManagement;
 
@@ -57,9 +57,9 @@ public class MenuController {
 		return new Week(LocalDate.now());
 	}
 
-	@ModelAttribute("selectedDishId")
-	public Product.ProductIdentifier createSelectedDishId() {
-		return null;
+	@ModelAttribute("selectedDishID")
+	public Optional<Product.ProductIdentifier> createSelectedDishID() {
+		return Optional.empty();
 	}
 
 	@ModelAttribute("dishSearch")
@@ -277,6 +277,7 @@ public class MenuController {
 			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
 			dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase()))
 		);
+		model.addAttribute("selectedDishID", Optional.empty());
 
 		return "menuForm";
 	}
@@ -316,10 +317,7 @@ public class MenuController {
 			return dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
 				dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase());
 		}));
-
-		if(model.getAttribute("selectedDishId") == null) {
-			model.addAttribute("selectedDishId", entry.getDish().getId());
-		}
+		model.addAttribute("selectedDishID", Optional.of(entry.getDish().getId()));
 
 		return "menuForm";
 	}
@@ -348,14 +346,14 @@ public class MenuController {
 		@PathVariable(required = false) String dayIndex,
 		Model model,
 		@ModelAttribute("week") Week currentWeek,
-		@ModelAttribute("selectedDishId") Product.ProductIdentifier selectedDishId,
+		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
 		@ModelAttribute("dishSearch") DishSearch dishSearch,
 		@Valid @ModelAttribute("menuForm") MenuForm menuForm,
 		BindingResult bindingResult,
 		@RequestParam(value="action") String action,
 		HttpServletRequest request
 	){
-		Dish selectedDish = menuManagement.findDishById(selectedDishId).orElse(null);
+		Dish selectedDish = selectedDishId.flatMap(menuManagement::findDishById).orElse(null);
 
 		if(bindingResult.hasErrors()) {
 			if(entry == null) {
@@ -364,7 +362,7 @@ public class MenuController {
 			return editDish(dishSearch, entry, model, menuForm, request);
 		}
 
-		model.addAttribute("selectedDishId", null);
+		model.addAttribute("selectedDishID", Optional.empty());
 		model.addAttribute("dishSearch", new DishSearch(""));
 
 		if(entry == null && action.equals("create")) {
@@ -408,7 +406,6 @@ public class MenuController {
 	@PostMapping({"/menu/create/set_dish/{dish}", "/menu/create/{dayIndex}/set_dish/{dish}", "/menu/edit/{entry}/set_dish/{dish}"})
 	public String setDish(
 		@ModelAttribute("week") Week currentWeek,
-		@ModelAttribute("selectedDish") Dish selectedDish,
 		@PathVariable(required = false) MenuEntry entry,
 		@PathVariable(required = false) String dayIndex,
 		@PathVariable Dish dish,
@@ -435,7 +432,7 @@ public class MenuController {
 
 		menuForm.fromDish(dish, serveDate);
 
-		model.addAttribute("selectedDishId", dish.getId());
+		model.addAttribute("selectedDishID", Optional.of(dish.getId()));
 
 		redirectAttributes.addFlashAttribute("menuForm", menuForm);
 
@@ -464,8 +461,6 @@ public class MenuController {
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create/search_dish", "/menu/create/*/search_dish", "/menu/edit/*/search_dish"})
 	public String searchDish(
-		@ModelAttribute("week") Week currentWeek,
-		@ModelAttribute("selectedDish") Dish selectedDish,
 		@ModelAttribute("dishSearch") DishSearch search,
 		@RequestParam(value="action") String action,
 		Model model,

@@ -123,7 +123,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), null, new MenuController.DishSearch(""), form, binding, "create", request);
+			null, null, model, new Week(LocalDate.now()), Optional.empty(), new MenuController.DishSearch(""), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("redirect:/menu");
 		verify(menuManagement).saveDish(any());
@@ -141,7 +141,7 @@ class MenuControllerTest {
 
 		Model model = new ConcurrentModel();
 		var result = controller.dishCreated(
-			null, null, model, new Week(LocalDate.now()), null, new MenuController.DishSearch(""), form, binding, "create", request);
+			null, null, model, new Week(LocalDate.now()), Optional.empty(), new MenuController.DishSearch(""), form, binding, "create", request);
 
 		assertThat(result).isEqualTo("menuForm");
 	}
