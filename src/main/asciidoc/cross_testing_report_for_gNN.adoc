@@ -33,6 +33,7 @@ image::images/crosstesting_card_overview_layout.png[]
 * Bei Adminübersicht: Konten -> Kunde ohne Brief erstellen: Die Abkürzung in "FH - Mitarbeiter" bei der Dropdown-Auswahl ist verwirrend -> stattdessen entweder Abkürzung ausschreiben oder weglassen.
 
 * Bei Adminübersicht -> Neues Gericht: Allergene in Textform einzugeben ist anstrengender und fehleranfällig, stattdessen z.B. Checkbox-Liste mit festen Allergenen für ein Gericht anlegen.
+* Bei Adminübersicht -> Nachbestellung hat kein aussagekräftiges Feedback und führt dazu, dass ungewollt mehrere Gerichte nachbestellt werden können, stattdessen z.B. das nachbestellte Gericht im "Checkcard-Window" anzeigen
 
 == Verbesserungsvorschläge
 * Was kann noch weiter verbessert werden?
