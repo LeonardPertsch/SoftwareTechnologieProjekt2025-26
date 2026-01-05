@@ -107,7 +107,7 @@ class MenuControllerTest {
 		when(menuManagement.findAllDishes()).thenReturn(Streamable.empty());
 
 		Model model = new ConcurrentModel();
-		var result = controller.createDish(new Week(LocalDate.now()), new MenuController.DishSearch(""), null, model, form, request);
+		var result = controller.createDish(new Week(LocalDate.now()), new MenuController.DishSearch(""), Optional.empty(), null, model, form, request);
 
 		assertThat(result).isEqualTo("menuForm");
 		assertThat(model.getAttribute("menuForm")).isEqualTo(form);
