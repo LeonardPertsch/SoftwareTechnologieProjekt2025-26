@@ -16,7 +16,10 @@ Die Anwendung stellt ein einheitliches Verwaltungssystem für Catering-Firmen zu
 | /delivery/checkcard | - | Wenn man die Kartennummer eines Nutzers eingibt der am heutigen Tag keine Bestellung hat, sodass man in die Nachbestellungsansicht gelangt, ist es möglich beliebig viele Nachbestellungen für diesen Nutzer zu erstellen, anstatt nur eine am Tag | -
 | /dishes/ | Gerichtsname (XSS) | Mangelnde Input-Sanitization: Es ist möglich, HTML- oder Script-Tags (z.B. <script>alert('Hacked')</script>) in das Namensfeld einzugeben. Diese werden ungefiltert in die Datenbank übernommen. | Der Script-Tag wird als Klartext gespeichert und in der Ansicht gerendert.
 | /dishes/ | Gerichtsname (Länge) | Überlauf-Fehler (String Length): Bei der Eingabe einer extrem langen Zeichenkette (Hunderte von Zeichen) stürzt das System ab, anstatt die Eingabe zu begrenzen. | Internal Server Error (Status 500) - Die Anwendung fängt den Datenbankfehler nicht benutzerfreundlich ab.
-| /dishes/ | Pflichtfelder (Leere Eingabe) | Mangelnde Validierung: Werden Pflichtfelder (Name, Preis) bei der Erstellung eines Gerichts leer gelassen, erfolgt keine Validierung im Frontend oder Backend-Controller. | Internal Server Error (Status 500) - Blue Label Error Page wird angezeigt.
+| /dishes | Pflichtfelder (Leere Eingabe) | Mangelnde Validierung: Diese Felder akzeptieren reine Leerzeichen (" ") als gültige Eingabe. | Das Profil wird ohne echten Namen gespeichert, was zu Problemen in der Nutzerübersicht führt.
+| /profile/edit | Vorname / Nachname | Mangelnde Validierung: Werden Pflichtfelder (Name, Preis) bei der Erstellung eines Gerichts leer gelassen, erfolgt keine Validierung im Frontend oder Backend-Controller. | Internal Server Error (Status 500) - Blue Label Error Page wird angezeigt.
+| /profile/edit | Allergene | Semantischer Fehler: Das Feld für Allergene akzeptiert numerische Werte (Zahlen) anstatt nur Text oder vordefinierte Kategorien. | Inkonsistente Daten in der Speiseplan-Ansicht.
+| /dishes | Gerichtsname (Layout) | Design-Bug: Bei der Eingabe eines sehr langen Namens (z. B. 200 "A"s) bricht der Text nicht um, sondern verschiebt das gesamte Layout der Seite nach rechts. | Das User-Interface (UI) wird instabil und unbenutzbar (Horizontal Scrolling).
 |===
 
 == Sonstiges
