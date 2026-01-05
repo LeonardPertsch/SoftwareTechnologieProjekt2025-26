@@ -48,3 +48,8 @@ image::images/crosstesting_card_overview_layout.png[]
 
 == Verbesserungsvorschläge
 * Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann und die Links nicht benutzen kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
+
+== Lob
+* Nachbestellung: Ihr verwendet bei der Nachbestellung einen Pool an noch vorhandenen Gerichten, welches sehr praxisnah und nützlich für einen Überblick ist.
+* Optik: Eure Anwendung ist sehr catchy und die Optik ist definitiv ein Alleinstellungsmerkmal.
+* HTTP-Fehlerseite: Ihr habt eine Fehlerseite im Style eurer Application und wir konnten kaum solche HTTP-Fehlerseiten hervorrufen, was optimal für eine flüssiglaufende Workflow ist.
