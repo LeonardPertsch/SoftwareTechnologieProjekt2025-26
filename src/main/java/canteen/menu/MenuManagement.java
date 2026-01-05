@@ -213,7 +213,7 @@ public class MenuManagement {
 	 */
 	public void removeDish(Dish dish) {
 		if(dish != null) {
-			for(MenuEntry entry : entryRepository.findByDish(dish, Sort.by(Sort.DEFAULT_DIRECTION))) {
+			for(MenuEntry entry : entryRepository.findByDish(dish, Sort.unsorted())) {
 				removeEntry(entry);
 			}
 

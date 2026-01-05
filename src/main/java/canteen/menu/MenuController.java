@@ -12,6 +12,7 @@ import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -242,6 +243,7 @@ public class MenuController {
 	public String createDish(
 		@ModelAttribute("week") Week currentWeek,
 		@ModelAttribute("dishSearch") DishSearch dishSearch,
+		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
 		@PathVariable(required = false) String dayIndex,
 		Model model,
 		MenuForm menuForm,
@@ -277,7 +279,7 @@ public class MenuController {
 			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
 			dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase()))
 		);
-		model.addAttribute("selectedDishID", Optional.empty());
+		model.addAttribute("selectedDish", selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
 
 		return "menuForm";
 	}
@@ -296,6 +298,7 @@ public class MenuController {
 	@GetMapping("/menu/edit/{entry}")
 	public String editDish(
 		@ModelAttribute("dishSearch") DishSearch dishSearch,
+		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
 		@PathVariable MenuEntry entry,
 		Model model,
 		MenuForm menuForm,
@@ -309,15 +312,21 @@ public class MenuController {
 
 		menuForm.fromEntry(entry);
 
+		if(selectedDishId.equals(Optional.empty())){
+			selectedDishId = Optional.of(entry.getDish().getId());
+		}
+
 		model.addAttribute("request", request);
 		model.addAttribute("menuForm", menuForm);
 		model.addAttribute("editing", true);
 		model.addAttribute("entryId", entry.getId());
-		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish -> {
-			return dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
-				dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase());
-		}));
-		model.addAttribute("selectedDishID", Optional.of(entry.getDish().getId()));
+		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish ->
+			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
+				dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase())
+		).toList());
+		model.addAttribute("selectedDishID", selectedDishId);
+		model.addAttribute("selectedDish", selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
+		model.addAttribute("editingDish", entry.getDish());
 
 		return "menuForm";
 	}
@@ -355,28 +364,40 @@ public class MenuController {
 	){
 		Dish selectedDish = selectedDishId.flatMap(menuManagement::findDishById).orElse(null);
 
-		if(bindingResult.hasErrors()) {
+		if(
+			selectedDish != null &&
+			!action.equals("to_new") &&
+			!menuManagement.findEntryByDate(menuForm.getServeDate(), Sort.unsorted()).filter(
+				e -> e.getDish().equals(selectedDish) && !e.equals(entry)
+			).isEmpty()
+		){
+			bindingResult.reject("menu.form.error.entryWithSameDishExists");
+		}
+
+		if(!action.equals("cancel") && bindingResult.hasErrors()) {
 			if(entry == null) {
-				return createDish(currentWeek, dishSearch, dayIndex, model, menuForm, request);
+				return createDish(currentWeek, dishSearch, selectedDishId, dayIndex, model, menuForm, request);
 			}
-			return editDish(dishSearch, entry, model, menuForm, request);
+			return editDish(dishSearch, selectedDishId, entry, model, menuForm, request);
 		}
 
 		model.addAttribute("selectedDishID", Optional.empty());
 		model.addAttribute("dishSearch", new DishSearch(""));
 
 		if(entry == null && action.equals("create")) {
-			Dish dish = selectedDish != null ? selectedDish : menuForm.toDish();
+			Dish dish;
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
+				dish = selectedDish;
+			}else{
+				dish = menuForm.toDish();
 			}
+
 			menuManagement.saveDish(dish);
 			Day day = new Day(menuForm.getServeDate());
 			menuManagement.saveEntry(new MenuEntry(dish, day));
 			model.addAttribute("week", day.getWeek());
-		}
-
-		if(action.equals("save")) {
+		} else if(action.equals("save")) {
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
 				entry.setDish(selectedDish);
@@ -385,9 +406,7 @@ public class MenuController {
 				entry.getDish().fromForm(menuForm);
 			}
 			menuManagement.saveDish(entry.getDish());
-		}
-
-		if(action.equals("to_new")) {
+		} else if(action.equals("to_new")) {
 			Dish dish = menuForm.toDish();
 			menuManagement.saveDish(dish);
 			Day day = new Day(menuForm.getServeDate());
@@ -411,30 +430,35 @@ public class MenuController {
 		@PathVariable Dish dish,
 		Model model,
 		MenuForm menuForm,
+		@RequestParam(value="action") String action,
 		HttpServletRequest request,
 		RedirectAttributes redirectAttributes
 	){
-		LocalDate serveDate = LocalDate.now();
+		if(action.equals("clear")) {
+			model.addAttribute("selectedDishID", Optional.empty());
+		} else if(action.equals("select")) {
+			LocalDate serveDate = LocalDate.now();
 
-		if(entry != null) {
-			serveDate = entry.getDate();
-		} else if (dayIndex != null && !dayIndex.isEmpty()) {
-			int day = 0;
+			if (entry != null) {
+				serveDate = entry.getDate();
+			} else if (dayIndex != null && !dayIndex.isEmpty()) {
+				int day = 0;
 
-			try {
-				day = Integer.parseInt(dayIndex);
-			} catch (NumberFormatException e) {
-				return "redirect:/menu";
+				try {
+					day = Integer.parseInt(dayIndex);
+				} catch (NumberFormatException e) {
+					return "redirect:/menu";
+				}
+
+				serveDate = currentWeek.getDate().plusDays(day - 1L);
 			}
 
-			serveDate = currentWeek.getDate().plusDays(day - 1L);
+			menuForm.fromDish(dish, serveDate);
+
+			model.addAttribute("selectedDishID", Optional.of(dish.getId()));
+
+			redirectAttributes.addFlashAttribute("menuForm", menuForm);
 		}
-
-		menuForm.fromDish(dish, serveDate);
-
-		model.addAttribute("selectedDishID", Optional.of(dish.getId()));
-
-		redirectAttributes.addFlashAttribute("menuForm", menuForm);
 
 		return "redirect:" + request.getRequestURI().substring(0, request.getRequestURI().lastIndexOf("/set_dish"));
 	}
@@ -482,10 +506,36 @@ public class MenuController {
 	 * entry's id that needs to be deleted
 	 * @return a {@link String} containing the redirect path
 	 */
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/menu/delete/{entry}")
-	public String deleteDish(@PathVariable MenuEntry entry){
+	public String deleteEntry(@PathVariable MenuEntry entry){
 		menuManagement.removeEntry(entry);
 		return "redirect:/menu";
+	}
+
+	/**
+	 * Removes a {@link Dish}
+	 * Can only be called for users with the role ADMIN.
+	 *
+	 * @param dish {@link Product.ProductIdentifier} path variable storing a string representation of the
+	 * dish's id that needs to be deleted
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping({"/menu/create/delete_dish/{dish}", "/menu/create/*/delete_dish/{dish}", "/menu/edit/*/delete_dish/{dish}"})
+	public String deleteDish(
+		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
+		@PathVariable Dish dish,
+		Model model,
+		HttpServletRequest request
+	){
+		if(selectedDishId.isPresent() && dish.getId().equals(selectedDishId.get())) {
+			model.addAttribute("selectedDishID", Optional.empty());
+		}
+
+		menuManagement.removeDish(dish);
+
+		return "redirect:" + request.getRequestURI().substring(0, request.getRequestURI().lastIndexOf("/delete_dish"));
 	}
 
 	/**
