@@ -37,6 +37,7 @@ image::images/crosstesting_card_overview_layout.png[]
 
 * Bei Adminübersicht -> Neues Gericht: Allergene in Textform einzugeben ist anstrengender und fehleranfällig, stattdessen z.B. Checkbox-Liste mit festen Allergenen für ein Gericht anlegen.
 * Bei Adminübersicht -> Nachbestellung: besitzt kein aussagekräftiges Feedback und führt dazu, dass ungewollt mehrere Gerichte nachbestellt werden können, stattdessen z.B. das nachbestellte Gericht im "Checkcard-Window" anzeigen.
+* Bei Adminübersicht -> Kartenverwaltung: die Kartennummer wird händisch eingegeben, welches unnötig Zeit beansprucht, stattdessen die Kartennummer vorgenerieren, da der Nutzer keine Vorteile an einer speziellen Kartennummer hat.
 * Bei Speiseplan-Übersicht -> Kalenderwoche: Datum zu den jeweiligen Tagen oder im Wochentitel hinzufügen
 
 
