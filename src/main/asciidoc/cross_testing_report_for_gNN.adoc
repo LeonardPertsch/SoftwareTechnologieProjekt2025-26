@@ -16,7 +16,7 @@ Die Anwendung stellt ein einheitliches Verwaltungssystem für Catering-Firmen zu
 | /delivery/checkcard | - | Wenn man die Kartennummer eines Nutzers eingibt der am heutigen Tag keine Bestellung hat, sodass man in die Nachbestellungsansicht gelangt, ist es möglich beliebig viele Nachbestellungen für diesen Nutzer zu erstellen, anstatt nur eine am Tag | -
 | /dishes/ | Gerichtsname (XSS) | Mangelnde Input-Sanitization: Es ist möglich, HTML- oder Script-Tags (z.B. <script>alert('Hacked')</script>) in das Namensfeld einzugeben. Diese werden ungefiltert in die Datenbank übernommen. | Der Script-Tag wird als Klartext gespeichert und in der Ansicht gerendert.
 | /dishes/ | Gerichtsname (Länge) | Überlauf-Fehler (String Length): Bei der Eingabe einer extrem langen Zeichenkette (Hunderte von Zeichen) stürzt das System ab, anstatt die Eingabe zu begrenzen. | Internal Server Error (Status 500) - Die Anwendung fängt den Datenbankfehler nicht benutzerfreundlich ab.
-| /dishes | Pflichtfelder (Leere Eingabe) | Mangelnde Validierung: Diese Felder akzeptieren reine Leerzeichen (" ") als gültige Eingabe. | Das Profil wird ohne echten Namen gespeichert, was zu Problemen in der Nutzerübersicht führt.
+| /profile/edit | Pflichtfelder (Leere Eingabe) | Mangelnde Validierung: Diese Felder akzeptieren reine Leerzeichen (" ") als gültige Eingabe. | Das Profil wird ohne echten Namen gespeichert, was zu Problemen in der Nutzerübersicht führt.
 | /profile/edit | Vorname / Nachname | Mangelnde Validierung: Werden Pflichtfelder (Name, Preis) bei der Erstellung eines Gerichts leer gelassen, erfolgt keine Validierung im Frontend oder Backend-Controller. | Internal Server Error (Status 500) - Blue Label Error Page wird angezeigt.
 | /profile/edit | Allergene | Semantischer Fehler: Das Feld für Allergene akzeptiert numerische Werte (Zahlen) anstatt nur Text oder vordefinierte Kategorien. | Inkonsistente Daten in der Speiseplan-Ansicht.
 | /dishes | Gerichtsname (Layout) | Design-Bug: Bei der Eingabe eines sehr langen Namens (z. B. 200 "A"s) bricht der Text nicht um, sondern verschiebt das gesamte Layout der Seite nach rechts. | Das User-Interface (UI) wird instabil und unbenutzbar (Horizontal Scrolling).
@@ -28,12 +28,15 @@ Die Optik im Stil von alten Windows-Systemen ist ungewohnt, ist aber an den meis
 
 * Das "Erstellt mit 98.css"-Fenster unteren rechten Ecke versperrt an einigen Stellen die Sicht (z.B. im Speiseplan), wenn möglich entfernen.
 * Ein optionaler Punkt: Mit Add-ons wie "Nightreader" (der  einen automatischen Nachtmodus implementiert) sehen alle Buttons aus, als wären sie ausgegraut und nicht interaktiv, vielleicht hat 98.css eine Option dafür, die das ändern kann.
+*Responsivität bei langen Texten: Während das Design grundsätzlich sehr robust ist, bricht das Layout bei extrem langen Texteingaben (z.B. bei Gerichtsnamen ohne Leerzeichen) auf der rechten Seite aus. Eine automatische Textkürzung (Ellipsis) oder ein Zeilenumbruch würde die visuelle Konsistenz wahren.
 
 Insgesamt sind wir aber sehr angetan von dem Frontend-Design, sowie der 98.css-Bibliothek und hatten Spaß daran, die Application im Retro-Style zu erkunden.
 
 === Fehlende Features
 * Wenn ein Kunde ein Gericht über die Speiseplan-Ansicht bestellt, ist es praktisch, wenn dieser das Gericht über die gleiche Übersicht wieder abbestellen kann. Am einfachsten wäre es, wenn der Button unter einem Gericht sich zu einem Abbestell-Button verwandelt, sobald dieses Gericht bestellt wird.
 * Wenn ein Benutzer falsche Eingaben tätigt, werden diese bisher nur im Terminal als solches ausgegeben. Eventuell je einen kleinen Errortext als Feedback für den Nutzer ersichtlich in der Application anzeigen. Zusätzlich könnte man direkt im Frontend Fehler vermeiden, indem Eingabefelder restriktiert sind, sodass z.B. keine negativen Zahlen beim Preis oder nur 10 stellige Kartennummern akzeptiert werden.
+
+*Spezifische Fehlermeldungen im Frontend: Aktuell führen fehlerhafte Eingaben (wie zu lange Texte oder leere Pflichtfelder) oft direkt zu einer allgemeinen "Internal Server Error"-Seite. Es wäre benutzerfreundlicher, wenn das System dem User direkt am Eingabefeld anzeigt, was falsch ist (z. B. "Maximal 50 Zeichen erlaubt" veya "Feld darf nicht nur Leerzeichen enthalten").
 
 * Wenn der Admin für einen Benutzer nachträglich ein Gericht bestellen möchte, bekommt er eine Liste aller registrierten Benutzer, die er durchsuchen muss. Besser wäre ein zusätzliches Suchfeld für den Namen des Benutzers und die Möglichkeit durch Ankreuzen, dasselbe Gericht für mehrere Benutzer zu bestellen. Das verhindert das unnötig wiederholte Nachschlagen, wenn mehrere Benutzer das gleiche Gericht am selbigen Tag nachbestellen wollen.
 
@@ -57,9 +60,24 @@ image::images/crosstesting_card_overview_layout.png[]
 == Verbesserungsvorschläge
 * Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann und die Links nicht benutzen kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
 
+*Sicherheitsaspekt (XSS): Die Anwendung sollte alle Benutzereingaben bereinigen (Sanitization), um Cross-Site Scripting zu verhindern, auch wenn die Skripte aktuell nur als Text angezeigt werden.
+
+*Fehlerbehandlung (UX): Statt einer "Blue Label Error Page" (Status 500) sollte die Anwendung konkrete Fehlermeldungen im Formular anzeigen (z.B. "Name darf nicht leer sein" oder "Eingabe zu lang").
+
+*Datenbank-Integrität: Es sollten Längenbeschränkungen für Textfelder implementiert werden, die mit den Datenbank-Einschränkungen übereinstimmen, um Serverabstürze zu vermeiden.
+
+*Implementierung von String-Trimmen und Not-Blank-Validierung: Es sollte sichergestellt werden, dass Pflichtfelder wie Vor- und Nachname nicht nur aus Leerzeichen bestehen können. Eine Validierung (z.B. @NotBlank in Spring) würde verhindern, dass "leere" Profile erstellt werden.
+
+*Datentyp-Beschränkung für Allergene: Das Feld für Allergene sollte so eingeschränkt werden, dass es nur sinnvolle Texteingaben oder eine Auswahl aus einer vordefinierten Liste akzeptiert, anstatt rein numerische Werte zuzulassen.
+
+*UI-Stabilität durch CSS-Regeln: Um das Layout bei extrem langen Texteingaben (z.B. sehr langen Gerichtsnamen) zu schützen, sollten CSS-Eigenschaften wie word-wrap: break-word oder overflow-wrap: anywhere verwendet werden. Dies verhindert das horizontale Verschieben der gesamten Seite.
+
+*Frontend-Input-Validation (HTML5): Zusätzlich zur Backend-Validierung könnten HTML-Attribute wie maxlength="50" für Namen oder required für Pflichtfelder direkt im Browser Fehler verhindern, bevor das Formular abgeschickt wird.
+
 == Lob
 * Nachbestellung: Ihr verwendet bei der Nachbestellung einen Pool an noch vorhandenen Gerichten, welches sehr praxisnah und nützlich für einen Überblick ist.
 * Optik: Eure Anwendung ist sehr catchy und die Optik ist definitiv ein Alleinstellungsmerkmal (außerdem ist eure UI sehr robust, sei es skalierung, zoom oder ein anderer Browser es funktioniert).
 * Text-Inhalte: Ihr habt insgesamt eure Texte und Beschriftungen kurz und präzise gewählt, was passend zur Nutzerintention ist und der Übersichtlichkeit der Website zuspielt.
 * HTTP-Fehlerseite: Ihr habt eine Fehlerseite im Style eurer Application und wir konnten kaum solche HTTP-Fehlerseiten hervorrufen, was optimal für eine flüssiglaufende Workflow ist. Insgesamt ist die Application also robust.
 * Kontoverwaltung: Wir sind große Fans eurer Kontoverwaltung, da so viele Optionen bestehen neue Nutzer hinzuzufügen (abseits von Registrierungsbriefen). Hinweis: Öffnet man alle Dropdowns und beginnt zu scrollen überlappt es den "Abmelde-Button".
+*Konsistente Fehler-Ästhetik: Auch wenn wir einige Status-500-Fehler hervorrufen konnten, ist die "Bluelabel Error Page" optisch perfekt in das 98.css-Thema integriert. Dies zeigt eine sehr liebevolle Detailarbeit beim Error-Handling-Design.
