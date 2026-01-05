@@ -44,4 +44,4 @@ image::images/crosstesting_card_overview_layout.png[]
 
 
 == Verbesserungsvorschläge
-* Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
+* Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann und die Links nicht benutzen kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
