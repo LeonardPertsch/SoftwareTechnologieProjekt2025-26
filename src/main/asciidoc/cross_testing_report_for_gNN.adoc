@@ -23,6 +23,7 @@ Die Optik im Stil von alten Windows-Systemen ist ungewohnt, ist aber an den meis
 
 === Fehlende Features
 * Wenn ein Kunde ein Gericht über die Speiseplan-Ansicht bestellt, ist es praktisch, wenn dieser das Gericht über die gleiche Übersicht wieder abbestellen kann. Am einfachsten wäre es, wenn der Button unter einem Gericht sich zu einem Abbestell-Button verwandelt, sobald dieses Gericht bestellt wird.
+* Wenn ein Benutzer falsche Eingaben tätigt, werden diese bisher nur im Terminal als solches ausgegeben. Eventuell je einen kleinen Errortext als Feedback für den Nutzer ersichtlich in der Application anzeigen. Zusätzlich könnte man direkt im Frontend Fehler vermeiden, indem Eingabefelder restriktiert sind, sodass z.B. keine negativen Zahlen beim Preis oder nur 10 stellige Kartennummern akzeptiert werden.
 
 === Interaktion mit der Anwendung (Usability)
 Die Interaktion ist so gut wie überall reibungslos; es gibt ein paar Verbesserungsvorschläge:
@@ -33,7 +34,9 @@ image::images/crosstesting_card_overview_layout.png[]
 * Bei Adminübersicht: Konten -> Kunde ohne Brief erstellen: Die Abkürzung in "FH - Mitarbeiter" bei der Dropdown-Auswahl ist verwirrend -> stattdessen entweder Abkürzung ausschreiben oder weglassen.
 
 * Bei Adminübersicht -> Neues Gericht: Allergene in Textform einzugeben ist anstrengender und fehleranfällig, stattdessen z.B. Checkbox-Liste mit festen Allergenen für ein Gericht anlegen.
-* Bei Adminübersicht -> Nachbestellung hat kein aussagekräftiges Feedback und führt dazu, dass ungewollt mehrere Gerichte nachbestellt werden können, stattdessen z.B. das nachbestellte Gericht im "Checkcard-Window" anzeigen
+* Bei Adminübersicht -> Nachbestellung: besitzt kein aussagekräftiges Feedback und führt dazu, dass ungewollt mehrere Gerichte nachbestellt werden können, stattdessen z.B. das nachbestellte Gericht im "Checkcard-Window" anzeigen.
+* Bei Speiseplan-Übersicht -> Kalenderwoche: Datum zu den jeweiligen Tagen oder im Wochentitel hinzufügen
+
 
 == Verbesserungsvorschläge
 * Was kann noch weiter verbessert werden?
