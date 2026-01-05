@@ -1,10 +1,10 @@
 = Cross-Testing Feedback
 
-__Durchführende Gruppe:__
-__Anwendung von Gruppe:__
+__Durchführende Gruppe:__ swt25w29
+__Anwendung von Gruppe:__ swt25w19
 
 == Getestetes System
-Welche Aufgabe/Problemstellung löst die Anwendung.
+Die Anwendung stellt ein einheitliches Verwaltungssystem für Catering-Firmen zur Verfügung. Über dieses System können sowohl alle Accounts von Admins, Kunden und Mitarbeitern, Karten, Gerichte und Speisepläne eines Unternehmens verwaltet als auch Bestellungen und Abbestellungen von Kunden durchgeführt werden. Zusätzlich bietet die Software ein automatisches Abbuchungssystem für Mitarbeiter und eine Übersicht mit Statistiken an. Die Kunden haben zudem die Möglichkeit einer Abobestellung.
 
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
@@ -15,9 +15,24 @@ Welche Aufgabe/Problemstellung löst die Anwendung.
 |===
 
 == Sonstiges
-* Optik der Anwendung
-* Fehlende Features
-* Interaktion mit der Anwendung (Usability)
+=== Optik der Anwendung
+Die Optik im Stil von alten Windows-Systemen ist ungewohnt, ist aber an den meisten Stellen der Anwendung gut eingesetzt. Es gibt jedoch ein paar negative Punkte:
+
+* Das "Erstellt mit 98.css"-Fenster unteren rechten Ecke versperrt an einigen Stellen die Sicht (z.B. im Speiseplan), wenn möglich entfernen.
+* Ein optionaler Punkt: Mit Add-ons wie "Nightreader" (der  einen automatischen Nachtmodus implementiert) sehen alle Buttons aus, als wären sie ausgegraut und nicht interaktiv, vielleicht hat 98.css eine Option dafür, die das ändern kann.
+
+=== Fehlende Features
+* Wenn ein Kunde ein Gericht über die Speiseplan-Ansicht bestellt, ist es praktisch, wenn dieser das Gericht über die gleiche Übersicht wieder abbestellen kann. Am einfachsten wäre es, wenn der Button unter einem Gericht sich zu einem Abbestell-Button verwandelt, sobald dieses Gericht bestellt wird.
+
+=== Interaktion mit der Anwendung (Usability)
+Die Interaktion ist so gut wie überall reibungslos; es gibt ein paar Verbesserungsvorschläge:
+
+* Bei Adminübersicht: Konten -> Kundenkarten-Fenster: Buttons sind nicht einheitlich beschriftet und nicht sinnvoll angeordnet. Layout - Vorschlag:
+
+image::images/crosstesting_card_overview_layout.png[]
+* Bei Adminübersicht: Konten -> Kunde ohne Brief erstellen: Die Abkürzung in "FH - Mitarbeiter" bei der Dropdown-Auswahl ist verwirrend -> stattdessen entweder Abkürzung ausschreiben oder weglassen.
+
+* Bei Adminübersicht -> Neues Gericht: Allergene in Textform einzugeben ist anstrengender und fehleranfällig, stattdessen z.B. Checkbox-Liste mit festen Allergenen für ein Gericht anlegen.
 
 == Verbesserungsvorschläge
 * Was kann noch weiter verbessert werden?
