@@ -46,6 +46,8 @@ image::images/crosstesting_card_overview_layout.png[]
 
 * Button zum Speiseplan Löschen hat mit deutscher Sprache "Delete" als Text -> deutsche Übersetzung hinzufügen
 
+* Bei Kartenverwaltung: die Funktion des "ändern"-Buttons neben verlorenen Karten ist nicht ersichtlich (was ändert der Button?) -> evtl. Beschreibung hinzufügen oder Buttonbeschriftung spezifischer machen
+
 == Verbesserungsvorschläge
 * Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann und die Links nicht benutzen kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
 
