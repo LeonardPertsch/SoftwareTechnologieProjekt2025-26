@@ -53,7 +53,7 @@ image::images/crosstesting_card_overview_layout.png[]
 
 == Lob
 * Nachbestellung: Ihr verwendet bei der Nachbestellung einen Pool an noch vorhandenen Gerichten, welches sehr praxisnah und nützlich für einen Überblick ist.
-* Optik: Eure Anwendung ist sehr catchy und die Optik ist definitiv ein Alleinstellungsmerkmal.
+* Optik: Eure Anwendung ist sehr catchy und die Optik ist definitiv ein Alleinstellungsmerkmal (außerdem ist eure UI sehr robust, sei es skalierung, zoom oder ein anderer Browser es funktioniert).
 * Text-Inhalte: Ihr habt insgesamt eure Texte und Beschriftungen kurz und präzise gewählt, was passend zur Nutzerintention ist und der Übersichtlichkeit der Website zuspielt.
 * HTTP-Fehlerseite: Ihr habt eine Fehlerseite im Style eurer Application und wir konnten kaum solche HTTP-Fehlerseiten hervorrufen, was optimal für eine flüssiglaufende Workflow ist. Insgesamt ist die Application also robust.
 * Kontoverwaltung: Wir sind große Fans eurer Kontoverwaltung, da so viele Optionen bestehen neue Nutzer hinzuzufügen (abseits von Registrierungsbriefen). Hinweis: Öffnet man alle Dropdowns und beginnt zu scrollen überlappt es den "Abmelde-Button".
