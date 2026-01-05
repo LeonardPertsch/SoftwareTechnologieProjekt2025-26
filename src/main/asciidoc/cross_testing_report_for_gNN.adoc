@@ -11,7 +11,9 @@ Die Anwendung stellt ein einheitliches Verwaltungssystem für Catering-Firmen zu
 [options="header"]
 |===
 |Pfad |Parameter |Beschreibung |Rückgabe
-| … | … | … | …
+| /dishes/ | - | Wenn man bei einem beliebigen Gericht auf bearbeiten geht, ist es möglich einen negativen Preis einzugeben und zu speichern (bei der Erstellung eines Gerichts ist dies nicht möglich) | -
+| /menu/ | 2/2026 (oder andere Woche wo ein Speiseplan existiert) | Wenn man als Chef den Speiseplan löscht, den man gerade anschaut, wird man zur Startseite umgeleitet und es ist nicht mehr möglich über den Speiseplan-Button in der Navigationsleiste in die Speiseplanansicht zu gelangen, stattdessen wird man zur Startseite geleitet. Man kommt nur noch in die Speiseplanansicht, indem man einen neuen Speiseplan über den "Gerichte"-Ansicht erstellt. Wenn man einen Speiseplan in der Woche erstellt, in der der alte Speiseplan gelöscht wurde, kommt man mit der Navigationsleiste wieder in die Speiseplanansicht. | -
+| /delivery/checkcard | - | Wenn man die Kartennummer eines Nutzers eingibt der am heutigen Tag keine Bestellung hat, sodass man in die Nachbestellungsansicht gelangt, ist es möglich beliebig viele Nachbestellungen für diesen Nutzer zu erstellen, anstatt nur eine am Tag | -
 |===
 
 == Sonstiges
@@ -40,6 +42,7 @@ image::images/crosstesting_card_overview_layout.png[]
 * Bei Adminübersicht -> Kartenverwaltung: die Kartennummer wird händisch eingegeben, welches unnötig Zeit beansprucht, stattdessen die Kartennummer vorgenerieren, da der Nutzer keine Vorteile an einer speziellen Kartennummer hat.
 * Bei Speiseplan-Übersicht -> Kalenderwoche: Datum zu den jeweiligen Tagen oder im Wochentitel hinzufügen
 
+* Button zum Speiseplan Löschen hat mit deutscher Sprache "Delete" als Text -> deutsche Übersetzung hinzufügen
 
 == Verbesserungsvorschläge
 * Was kann noch weiter verbessert werden?
