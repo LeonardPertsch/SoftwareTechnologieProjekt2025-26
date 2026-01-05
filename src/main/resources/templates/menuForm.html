@@ -267,7 +267,7 @@
                                     <i class="fa-solid fa-caret-left"></i>
                                 </button>
                             </form>
-                            <form class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{${request.getRequestURI()} + '/delete_dish/' + ${dish.getId()}}">
+                            <form th:if="${!dish.equals(editingDish)}" class="ui form" role="form" method="post" th:object="${menuForm}" th:action="@{${request.getRequestURI()} + '/delete_dish/' + ${dish.getId()}}">
                                 <button type="submit" class="button btn-red">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>

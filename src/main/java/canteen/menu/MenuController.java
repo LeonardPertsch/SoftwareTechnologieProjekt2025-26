@@ -384,6 +384,15 @@ public class MenuController {
 		model.addAttribute("selectedDishID", Optional.empty());
 		model.addAttribute("dishSearch", new DishSearch(""));
 
+		createDish(entry, selectedDish, menuForm, model, action);
+
+		return "redirect:/menu";
+	}
+
+	/**
+	 * handles dish creation to reduce complexity of dishCreated method
+	 */
+	private void createDish(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
 		if(entry == null && action.equals("create")) {
 			Dish dish;
 			if(selectedDish != null) {
@@ -414,8 +423,6 @@ public class MenuController {
 			entry.setServeDay(day);
 			menuManagement.saveEntry(entry);
 		}
-
-		return "redirect:/menu";
 	}
 
 	/**
