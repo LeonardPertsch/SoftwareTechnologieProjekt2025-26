@@ -21,6 +21,8 @@ Die Optik im Stil von alten Windows-Systemen ist ungewohnt, ist aber an den meis
 * Das "Erstellt mit 98.css"-Fenster unteren rechten Ecke versperrt an einigen Stellen die Sicht (z.B. im Speiseplan), wenn möglich entfernen.
 * Ein optionaler Punkt: Mit Add-ons wie "Nightreader" (der  einen automatischen Nachtmodus implementiert) sehen alle Buttons aus, als wären sie ausgegraut und nicht interaktiv, vielleicht hat 98.css eine Option dafür, die das ändern kann.
 
+Insgesamt sind wir aber sehr angetan von dem Frontend-Design, sowie der 98.css-Bibliothek und hatten Spaß daran, die Application im Retro-Style zu erkunden.
+
 === Fehlende Features
 * Wenn ein Kunde ein Gericht über die Speiseplan-Ansicht bestellt, ist es praktisch, wenn dieser das Gericht über die gleiche Übersicht wieder abbestellen kann. Am einfachsten wäre es, wenn der Button unter einem Gericht sich zu einem Abbestell-Button verwandelt, sobald dieses Gericht bestellt wird.
 * Wenn ein Benutzer falsche Eingaben tätigt, werden diese bisher nur im Terminal als solches ausgegeben. Eventuell je einen kleinen Errortext als Feedback für den Nutzer ersichtlich in der Application anzeigen. Zusätzlich könnte man direkt im Frontend Fehler vermeiden, indem Eingabefelder restriktiert sind, sodass z.B. keine negativen Zahlen beim Preis oder nur 10 stellige Kartennummern akzeptiert werden.
@@ -42,4 +44,4 @@ image::images/crosstesting_card_overview_layout.png[]
 
 
 == Verbesserungsvorschläge
-* Was kann noch weiter verbessert werden?
+* Bei Adminübersicht -> Erstellung Registrierungsbrief: dort muss nicht unbedingt der Zwischenschritt mit dem Downloadbutton sein, da der Administrator den Brief und das Token nicht bearbeiten kann, eventuell den Download direkt starten mit dem Button "Brief erstellen" (/showLetter ist trotzdem ein schönes Feature)
