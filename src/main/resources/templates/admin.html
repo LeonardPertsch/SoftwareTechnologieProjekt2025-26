@@ -470,10 +470,10 @@
                 </div>
                 <div class="revenue-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})}"> < </a>
 
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})}"> > </a>
                 </div>
 
             </div>
@@ -535,9 +535,9 @@
                 </div>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
                 </div>
             </div>
 
@@ -662,9 +662,9 @@
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
                 </div>
             </div>
             <div class="card card-wide">
