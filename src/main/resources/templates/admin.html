@@ -658,8 +658,17 @@
             <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
                 th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
-
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
+                <div class="revenue-center-group">
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')} + '#groupstats-card'"
+                       th:classappend="${mode == 'month'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.month}"
+                       class="ui user btn">Month</a>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')} + '#groupstats-card'"
+                       th:classappend="${mode == 'week'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.week}"
+                       class="ui user btn">Week</a>
+                </div>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
                        th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
