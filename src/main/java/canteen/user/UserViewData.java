@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import org.salespointframework.useraccount.UserAccountManagement;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -27,15 +28,17 @@ import java.util.Optional;
 public class UserViewData {
 	private final UserRepository userRepository;
 	private final UserManagement userManagement;
+	private final UserAccountManagement userAccountManagement;
 
 	/**
 	 * Creates a new UserViewData with a given {@link UserRepository}.
 	 *
 	 * @param userRepository {@link UserRepository} that contains all {@link User} objects. Must not be {@literal  null}
 	 */
-	public UserViewData(UserRepository userRepository, UserManagement userManagement) {
-		Assert.notNull(userRepository,"userRepository must not be null!");
+	public UserViewData(UserRepository userRepository, UserManagement userManagement, UserAccountManagement userAccountManagement) {
 
+		Assert.notNull(userRepository,"userRepository must not be null!");
+		this.userAccountManagement = userAccountManagement;
 		this.userRepository = userRepository;
 		this.userManagement = userManagement;
 	}
@@ -123,6 +126,13 @@ public class UserViewData {
 
 			// Check if email (username) has changed
 			boolean emailChanged = !account.get().getUsername().equals(form.getEmail());
+
+			if (emailChanged && userAccountManagement.findByUsername(form.getEmail()).isPresent()) {
+				result.rejectValue("email", "userdata.email.alreadyExists");
+				model.addAttribute("editing", true);
+				model.addAttribute("showRoleInfoIcon", false);
+				return "userdata";
+			}
 
 			user.setName(form.getUsername());
 			account.get().setUsername(form.getEmail());
