@@ -75,9 +75,12 @@
 		 * @return the created {@link User} object
 		 */
 		public User createUser(RegistrationForm form) {
-
 			var password = Password.UnencryptedPassword.of(form.getPassword());
-			var userAccount = userAccountManagement.create(form.getEmail(), password, USER_ROLE);
+
+			// Bestimme die Rolle aus dem Formular
+			Role selectedRole = Role.of(form.getRole());
+
+			var userAccount = userAccountManagement.create(form.getEmail(), password, selectedRole);
 
 			registrationCodeRepository.deleteByCode(form.getCardID());
 			return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));

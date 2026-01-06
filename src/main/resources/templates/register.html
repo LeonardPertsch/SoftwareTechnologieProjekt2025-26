@@ -19,7 +19,7 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    input {
+    input, select {
         width: 100%;
         padding: 6px 8px;
         margin-top: 4px;
@@ -51,6 +51,18 @@
         text-decoration: none;
         color: black;
         text-align: center;
+    }
+
+    .input-group {
+        margin-bottom: 12px;
+    }
+
+    .label {
+        display: block;
+        margin-bottom: .3rem;
+        font-size: .9rem;
+        font-weight: bold;
+        color: #05060f99;
     }
 
 </style>
@@ -118,7 +130,18 @@
             <div class="input-group">
                 <label class="label" for="cardPassword" th:text="#{register.cardPassword}">Card Password</label>
                 <input autocomplete="off" id="cardPassword" class="input" type="password"
-                       th:field="*{cardPassword}" th:errorclass="invalid-field" required="required">
+                       th:field="*{cardPassword}" th:errorclass="invalid-field" required="required" maxlength="6">
+            </div>
+
+            <!-- Rolle/Status -->
+            <div class="input-group">
+                <label class="label" for="role" th:text="#{register.role}">Status</label>
+                <select id="role" class="input" th:field="*{role}" required="required">
+                    <option value="USER"  disabled selected th:text="#{profile.role.user}">Benutzer</option>
+                    <option value="STUDENT" th:text="#{profile.role.student}">Student</option>
+                    <option value="EMPLOYEE" th:text="#{profile.role.employee}">Mitarbeiter</option>
+                    <option value="EXTERNAL" th:text="#{profile.role.external}">Extern</option>
+                </select>
             </div>
 
             <!-- Passwort (für Login) -->

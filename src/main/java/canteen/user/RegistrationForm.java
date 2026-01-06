@@ -16,9 +16,12 @@ public class RegistrationForm {
 	@NotEmpty
 	private String password, passwordCheck;
 
-
 	@NotEmpty
 	private String cardPassword;
+
+	@NotEmpty
+	private String role = "USER"; // Standardwert: USER
+
 	public RegistrationForm() {
 
 	}
@@ -37,6 +40,7 @@ public class RegistrationForm {
 		this.email = email;
 		this.password = password;
 		this.cardID = cardID;
+		this.role = "USER";
 	}
 
 	/**
@@ -55,6 +59,7 @@ public class RegistrationForm {
 		this.password = password;
 		this.cardID = cardID;
 		this.passwordCheck = passwordCheck;
+		this.role = "USER";
 	}
 
 	/**
@@ -108,5 +113,13 @@ public class RegistrationForm {
 
 	public void setCardPassword(String cardPassword) {
 		this.cardPassword = cardPassword;
+	}
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
 	}
 }
