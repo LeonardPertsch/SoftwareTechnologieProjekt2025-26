@@ -128,7 +128,7 @@
                        th:field="*{password}"
                        th:errorclass="invalid-field"
                        th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
-                       required="required">
+                       required="required" maxlength="15" pattern="^\S+$" title="Das Passwort darf keine Leerzeichen enthalten">
             </div>
 
             <!-- Passwort bestätigen -->
@@ -138,7 +138,7 @@
                        th:field="*{passwordCheck}"
                        th:errorclass="invalid-field"
                        th:classappend="${#fields.hasErrors('passwordMatching')} ? ' invalid-field' : ''"
-                       required="required">
+                       required="required" maxlength="15" pattern="^\S+$" title="Das Passwort darf keine Leerzeichen enthalten">
             </div>
 
             <!-- Error Banner -->
