@@ -55,6 +55,9 @@ public class Day {
 		return week;
 	}
 
+	/**
+	 * @return day of the week (starting at 1 (Monday) and going to 7(Sunday))
+	 */
 	public byte getWeekDay() {
 		return weekDay;
 	}
