@@ -15,6 +15,7 @@ __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
 - Fahri
 - Maria (Protokoll)
 - Gordian

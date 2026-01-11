@@ -15,6 +15,7 @@ __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
 - Fahri
 - Maria (Protokoll)
 - Gordian
@@ -78,12 +79,4 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 - 2 High Maintainability problems auf Sonarqube (Medium Maintainability problems müssen auch behandelt werden)
 
 == Planung des nächsten Sprints
-*Issue referenziert die Issue ID von GitHub*
-
-// See http://asciidoctor.org/docs/user-manual/=tables
-[option="headers"]
-|===
-|Issue |Titel |Beschreibung |Verantwortlicher |Status
-
-|===
-- wird nachgereicht
+- Crosstesting
