@@ -110,7 +110,7 @@
                 <i class="fa-solid fa-check"></i>
             </button>
         </form>
-        <form sec:authorize="hasRole('ADMIN')" th:if="${!editing}" class="ui form" method="get" th:action="@{/menu/edit}">
+        <form sec:authorize="hasRole('ADMIN')" th:if="${!editing} and ${canEdit[4]}" class="ui form" method="get" th:action="@{/menu/edit}">
             <button type="submit" class="ui button btn-yellow">
                 <i class="fa-solid fa-pencil"></i>
             </button>
@@ -156,12 +156,12 @@
             th:with="entry=${row < menu.get(column).getValue().size()} ? ${menu.get(column).getValue().get(row)} : null"
             th:class="${entry != null} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} ? 'green-highlight' : ''">
             <div th:if="${entry != null}" class="menu-entry">
-                <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
+                <form sec:authorize="hasRole('ADMIN')" th:if="${editing} and ${canEdit[column]}" class="ui form" method="post" th:action="@{/menu/delete/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-delete">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </form>
-                <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
+                <form sec:authorize="hasRole('ADMIN')" th:if="${editing} and ${canEdit[column]}" class="ui form" method="get" th:action="@{/menu/edit/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-edit">
                         <i class="fa-solid fa-pencil"></i>
                     </button>
