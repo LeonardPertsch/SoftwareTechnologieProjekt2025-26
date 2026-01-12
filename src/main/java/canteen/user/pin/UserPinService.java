@@ -1,6 +1,7 @@
 package canteen.user.pin;
 
 import canteen.user.User;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,15 @@ public class UserPinService {
 						  PinGenerator pinGenerator) {
 		this.userPinRepository = userPinRepository;
 		this.pinGenerator = pinGenerator;
+	}
+
+	@Scheduled(cron = "0 0 0 1 * *") // refresh every 1st of the month, 00:00
+	@Transactional
+	public void refreshAllPins() {
+		userPinRepository.findAll().forEach(pin -> {
+			pin.rotate(pinGenerator.generate());
+			userPinRepository.save(pin);
+		});
 	}
 
 	@Transactional
