@@ -1,5 +1,7 @@
 	package canteen.user;
 
+	import canteen.user.pin.UserPin;
+	import canteen.user.pin.UserPinService;
 	import jakarta.validation.Valid;
 	import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
 	import jakarta.transaction.Transactional;
@@ -32,6 +34,7 @@
 
 		private final UserAccountManagement userAccountManagement;
 		private final UserRepository userRepository;
+		private final UserPinService userPinService;
 		private final RegistrationCodeRepository registrationCodeRepository;
 
 		private final PasswordEncoder passwordEncoder;
@@ -47,12 +50,14 @@
 			UserRepository userRepository,
 			UserAccountManagement userAccountManagement,
 			RegistrationCodeRepository registrationCodeRepository,
+			UserPinService userPinService,
 			PasswordEncoder passwordEncoder
 		) {
 			this.userAccountManagement = userAccountManagement;
 			this.userRepository = userRepository;
 			this.registrationCodeRepository = registrationCodeRepository;
 			this.passwordEncoder = passwordEncoder;
+			this.userPinService = userPinService;
 
 		}
 
@@ -83,7 +88,14 @@
 			var userAccount = userAccountManagement.create(form.getEmail(), password, selectedRole);
 
 			registrationCodeRepository.deleteByCode(form.getCardID());
-			return userRepository.save(new User(userAccount, form.getName(), form.getCardID()));
+
+			User user = new User(userAccount, form.getName(), form.getCardID());
+			user = userRepository.save(user);
+
+			UserPin userPin = userPinService.createForUser(user);
+			user.assignPin(userPin);
+
+			return user;
 		}
 
 		/**
