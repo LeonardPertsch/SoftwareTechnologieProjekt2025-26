@@ -71,5 +71,6 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|#174     |Bestellung mit PIN       |ready      |Spontaner Wunsch des Kundens
+|#175 | Bearbeitung des Crosstesting Feedbacks | ready | Dieses Issue beinhaltet die komplette Abarbeitung (vorher Evaluierung was relevant für unsere Aufgabenstellung) des Crosstesting Feedbacks der Gruppe 19
 |===
