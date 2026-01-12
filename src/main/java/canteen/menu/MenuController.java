@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.awt.*;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.List;
@@ -128,6 +129,7 @@ public class MenuController {
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
 		boolean[] canRequest = new boolean[days.length];
 		boolean[] canOrder = new boolean[days.length];
+		boolean[] canEdit = new boolean[days.length];
 
 		int rowCount = 0;
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
@@ -140,6 +142,8 @@ public class MenuController {
 				!TimeManagement.inOrderDeadline(day.getDate());
 
 			canOrder[i] = TimeManagement.inOrderDeadline(day.getDate());
+
+			canEdit[i] = !day.getDate().isBefore(TimeManagement.getCurrentDate());
 
 			rowCount = Math.max(rowCount, menu.get(i).getValue().size());
 		}
@@ -175,6 +179,7 @@ public class MenuController {
 		model.addAttribute("requestedEntries", requestedEntries);
 		model.addAttribute("canOrder", canOrder);
 		model.addAttribute("canRequest", canRequest);
+		model.addAttribute("canEdit", canEdit);
 
 		return "menu";
 	}
@@ -249,24 +254,16 @@ public class MenuController {
 		MenuForm menuForm,
 		HttpServletRequest request
 	){
-		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
+		LocalDate date = createEntryServeDate(currentWeek, dayIndex);
 
-		if(prefilledForm != null){
-			menuForm = prefilledForm;
+		if(date == null){
+			return "redirect:/menu";
 		}
 
-		LocalDate date;
-		int day = 0;
-		if(dayIndex != null && !dayIndex.isEmpty()) {
-			try {
-				day = Integer.parseInt(dayIndex);
-			} catch (NumberFormatException e) {
-				return "redirect:/menu";
-			}
-
-			date = new Day(day, currentWeek).getDate();
-		}else{
-			date = LocalDate.now();
+		if(selectedDishId.isPresent()){
+			selectedDishId.flatMap(menuManagement::findDishById).ifPresent(
+				selectedDish -> menuForm.fromDish(selectedDish, date)
+			);
 		}
 
 		menuForm.setServeDate(date);
@@ -274,14 +271,49 @@ public class MenuController {
 		model.addAttribute("request", request);
 		model.addAttribute("menuForm", menuForm);
 		model.addAttribute("editing", false);
-		model.addAttribute("dayIndex", day <= 0 ? "" : "/" + day);
+		model.addAttribute("dayIndex",
+			(dayIndex == null || dayIndex.isEmpty()) ? "" : "/" + date.getDayOfWeek().getValue());
 		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish ->
 			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
 			dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase()))
 		);
-		model.addAttribute("selectedDish", selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
+		model.addAttribute("selectedDish",
+			selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
 
 		return "menuForm";
+	}
+
+	/**
+	 * returns the initial serve date when creating a new entry
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param dayIndex index of the week day as a String ("1" is monday, "5" is friday)
+	 * @return the serve date as a {@link LocalDate}. Returns {@literal null} if the dayIndex String couldn't be parsed
+	 */
+	private LocalDate createEntryServeDate(Week currentWeek, String dayIndex){
+		LocalDate date;
+		int day = 0;
+		if(dayIndex != null && !dayIndex.isEmpty()) {
+			try {
+				day = Integer.parseInt(dayIndex);
+			} catch (NumberFormatException e) {
+				return null;
+			}
+
+			date = new Day(day, currentWeek).getDate();
+		}else {
+			if (currentWeek.getDate().isBefore(TimeManagement.getCurrentDate())) {
+				if (new Day(TimeManagement.getCurrentDate()).getWeekDay() > 5) {
+					date = new Week(TimeManagement.getCurrentDate()).getDate().plusWeeks(1);
+				} else {
+					date = TimeManagement.getCurrentDate();
+				}
+			} else {
+				date = currentWeek.getDate();
+			}
+		}
+
+		return date;
 	}
 
 	/**
@@ -304,10 +336,10 @@ public class MenuController {
 		MenuForm menuForm,
 		HttpServletRequest request
 	) {
-		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
-
-		if(prefilledForm != null){
-			menuForm = prefilledForm;
+		if(selectedDishId.isPresent()){
+			selectedDishId.flatMap(menuManagement::findDishById).ifPresent(
+				selectedDish -> menuForm.fromDish(selectedDish, entry.getDate())
+			);
 		}
 
 		menuForm.fromEntry(entry);
@@ -374,6 +406,15 @@ public class MenuController {
 			bindingResult.reject("menu.form.error.entryWithSameDishExists");
 		}
 
+		if(
+			menuForm.getServeDate() != null &&
+			(menuForm.getServeDate().isBefore(TimeManagement.getCurrentDate()) ||
+			menuForm.getServeDate().getDayOfWeek().equals(DayOfWeek.SATURDAY) ||
+			menuForm.getServeDate().getDayOfWeek().equals(DayOfWeek.SUNDAY))
+		){
+			bindingResult.rejectValue("serveDate", "menu.form.date", "menu.form.date.invalid");
+		}
+
 		if(!action.equals("cancel") && bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dishSearch, selectedDishId, dayIndex, model, menuForm, request);
@@ -429,7 +470,11 @@ public class MenuController {
 	 * sets the currently selected dish
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
-	@PostMapping({"/menu/create/set_dish/{dish}", "/menu/create/{dayIndex}/set_dish/{dish}", "/menu/edit/{entry}/set_dish/{dish}"})
+	@PostMapping({
+		"/menu/create/set_dish/{dish}",
+		"/menu/create/{dayIndex}/set_dish/{dish}",
+		"/menu/edit/{entry}/set_dish/{dish}"
+	})
 	public String setDish(
 		@ModelAttribute("week") Week currentWeek,
 		@PathVariable(required = false) MenuEntry entry,
@@ -529,7 +574,11 @@ public class MenuController {
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
-	@PostMapping({"/menu/create/delete_dish/{dish}", "/menu/create/*/delete_dish/{dish}", "/menu/edit/*/delete_dish/{dish}"})
+	@PostMapping({
+		"/menu/create/delete_dish/{dish}",
+		"/menu/create/*/delete_dish/{dish}",
+		"/menu/edit/*/delete_dish/{dish}"
+	})
 	public String deleteDish(
 		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
 		@PathVariable Dish dish,

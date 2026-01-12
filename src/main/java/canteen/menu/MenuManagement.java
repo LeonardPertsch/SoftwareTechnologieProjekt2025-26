@@ -63,7 +63,11 @@ public class MenuManagement {
 	 */
 	public void saveEntry(MenuEntry entry) {
 		if(entry == null) {
-			throw new NullPointerException("Failed to save menu entry. entry must not be null!");
+			throw new NullPointerException("entry must not be null!");
+		}
+
+		if(entry.getServeDay().getWeekDay() > 5){
+			throw new IllegalArgumentException("entry serve date must not be not be on Saturday or Sunday");
 		}
 
 		entryRepository.save(entry);
