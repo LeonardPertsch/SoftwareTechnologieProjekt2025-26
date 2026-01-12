@@ -76,6 +76,7 @@ public class Application {
 						"/css/**",
 						"/menu/**",
 						"/menu",
+						"/images/**",
 						"/fonts/**",
 						"/webjars/**"
 					).permitAll()
