@@ -535,7 +535,7 @@ User clicks on "Menu" in the navigation bar.
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. When the menu is posted, the system automatically orders the first dish for each day of the new menu for every user that has an active subscription order
 |Extensions                 |-
-|Functional Requirements    |<<F0210>>
+|Functional Requirements    |<<F0210>>, <<F0211>>
 |===
 
 [cols="1h, 3"]
@@ -560,7 +560,7 @@ User clicks on "Menu" in the navigation bar.
 6. If a dish got removed, every order for that dish gets cancelled and if a subscription is active the first dish of that day gets automatically ordered instead 
 
 |Extensions                 |-
-|Functional Requirements    |<<F0210>>, <<F0220>>
+|Functional Requirements    |<<F0210>>, <<F0220>>, <<F0211>>
 |===
 
 [cols="1h, 3"]
@@ -742,7 +742,6 @@ a|
 Users with the role "ADMIN" shall be able to post a new menu, after entering the following information:
 
  * Description
- * Image (optional)
  * Allergic components
  * Is the dish vegetarian or vegan?
 
@@ -825,6 +824,12 @@ The system shall provide an authenticated user the option to order a dish at the
 |Export orders
 a|
 The system shall provide an admin the functionality to export a machine readable list of all orders for a certain month containing the users’s name, group, for which day the order is and what dish has been ordered
+
+|[[F0211]]<<F0211>>
+|v0.1
+|Image for Dish
+a|
+The system shall provide an admin the functionality to upload an image to the associated dish while creating or editing the dish.
 
 |[[F0400]]<<F0400>>
 |v0.2
