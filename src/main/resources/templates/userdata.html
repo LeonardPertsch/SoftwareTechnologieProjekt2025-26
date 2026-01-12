@@ -191,8 +191,21 @@
         <!-- EMAIL -->
         <div class="input-group">
             <label class="label" for="mail" th:text="#{profile.email}">E-Mail (Login)</label>
-            <input autocomplete="off" id="mail" class="input" type="email"
+            <input autocomplete="off" id="mail"
+                   th:class="${#fields.hasErrors('email')} ? 'input invalid-field' : 'input'"
+                   type="email"
                    th:field="*{email}" required="required">
+        </div>
+
+        <!-- Error Banner für Email -->
+        <div class="error" th:if="${#fields.hasErrors('email')}" style="width: 100%; max-width: 370px; margin-bottom: 12px;">
+            <div class="error__icon"></div>
+            <div class="error__title" style="flex:1;">
+                <strong th:text="#{profile.email.error}">E-Mail bereits vergeben</strong>
+                <div style="margin-top:8px;" th:errors="*{email}">
+                    Diese E-Mail-Adresse wird bereits von einem anderen Benutzer verwendet. Benutzen Sie bitte eine andere E-Mail.
+                </div>
+            </div>
         </div>
 
         <!-- PASSWORD (readonly in form) -->

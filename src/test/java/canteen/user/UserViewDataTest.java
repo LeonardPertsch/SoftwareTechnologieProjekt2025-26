@@ -8,7 +8,7 @@ import org.springframework.ui.Model;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Optional;
-
+import org.salespointframework.useraccount.UserAccountManagement;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
@@ -26,7 +26,8 @@ class UserViewDataTest {
 	void redirectsToLoginIfNoUserLoggedIn() {
 		UserRepository repo = mock(UserRepository.class);
 		UserManagement management = mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserAccountManagement accountManagement = mock(UserAccountManagement.class);
+		UserViewData controller = new UserViewData(repo, management, accountManagement);
 
 		Model model = new ConcurrentModel();
 		var result = controller.ud(Optional.empty(), model);
@@ -38,7 +39,8 @@ class UserViewDataTest {
 	void throwsExceptionIfUserNotFoundInRepository() {
 		UserRepository repo = mock(UserRepository.class);
 		UserManagement management = mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserAccountManagement accountManagement = mock(UserAccountManagement.class);
+		UserViewData controller = new UserViewData(repo, management, accountManagement);
 
 		UserAccount account = mock(UserAccount.class);
 		when(repo.findByUserAccount(account)).thenReturn(Optional.empty());
@@ -64,7 +66,8 @@ class UserViewDataTest {
 	void returnsUdViewWhenLoggedInUserExists() {
 		UserRepository repo = mock(UserRepository.class);
 		UserManagement management = mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserAccountManagement accountManagement = mock(UserAccountManagement.class);
+		UserViewData controller = new UserViewData(repo, management, accountManagement);
 
 		UserAccount account = mock(UserAccount.class);
 		User user = mock(User.class);
@@ -90,7 +93,8 @@ class UserViewDataTest {
 	void redirectsToLoginWhenEmailIsChanged() throws Exception {
 		UserRepository repo = mock(UserRepository.class);
 		UserManagement management = mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserAccountManagement accountManagement = mock(UserAccountManagement.class);
+		UserViewData controller = new UserViewData(repo, management, accountManagement);
 
 		UserAccount account = mock(UserAccount.class);
 		User user = mock(User.class);
@@ -102,6 +106,7 @@ class UserViewDataTest {
 		when(account.getUsername()).thenReturn("alt@test.de");
 		when(repo.findByUserAccount(account)).thenReturn(Optional.of(user));
 		when(request.getSession()).thenReturn(mock(jakarta.servlet.http.HttpSession.class));
+		when(accountManagement.findByUsername("neu@test.de")).thenReturn(Optional.empty());
 
 		// Act
 		String result = controller.udEditApply(form, Optional.of(account), mock(org.springframework.validation.Errors.class), new ConcurrentModel(), request, response);

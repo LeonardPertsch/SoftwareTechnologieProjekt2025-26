@@ -95,6 +95,69 @@ public class StatisticsService {
 		return completeRevenueMap;
 	}
 
+
+	public Map<Dish, Long> getDishCountsForPeriod(LocalDate start, LocalDate end) {
+		return menuOrderRepository.findByServeDateBetween(start, end)
+			.stream()
+			.collect(Collectors.groupingBy(
+				MenuOrder::getDish,
+				Collectors.counting()
+			));
+	}
+
+	public Map<Dish, Long> getDishCountsForPeriodByRole(LocalDate start, LocalDate end, String roleName) {
+		return menuOrderRepository.findByServeDateBetween(start, end)
+			.stream()
+			.filter(order -> {
+				var userId = order.getUserAccountIdentifier();
+				var user = userRepository.findByUserAccountId(userId);
+
+				if (user == null) {
+					return false;
+				}
+
+				return user.getUserAccount().getRoles()
+					.stream()
+					.anyMatch(role -> role.getName().equals(roleName));
+			})
+			.collect(Collectors.groupingBy(
+				MenuOrder::getDish,
+				Collectors.counting()
+			));
+	}
+
+	public Map<DayOfWeek, Map<Integer, Long>> getPickupHeatmapForPeriod(LocalDate start, LocalDate end) {
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		return buildHeatmap(
+			menuOrderRepository.findAll(),
+			start,
+			end
+		);
+	}
+
+	public Map<DayOfWeek, Map<Integer, Long>> getPickupHeatmapForPeriodByRole(
+		LocalDate start,
+		LocalDate end,
+		String roleName
+	) {
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		Iterable<MenuOrder> filteredOrders = menuOrderRepository.findAll().stream()
+			.filter(order -> {
+				var user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+				return user != null && user.getUserAccount().getRoles().stream()
+					.anyMatch(r -> r.getName().equals(roleName));
+			})
+			.toList();
+
+		return buildHeatmap(filteredOrders, start, end);
+	}
+
 	public Map<Dish, Long> getDishCountsPerWeek(LocalDate dayInWeek) {
 
 		WeekRange range = getWeekRange(dayInWeek);

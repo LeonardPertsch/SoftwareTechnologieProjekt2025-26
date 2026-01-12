@@ -99,13 +99,13 @@ class AdminControllerTest {
 		LocalDate testDate = LocalDate.of(2025, 12, 15);
 
 		when(statisticsService.getRevenuePerDay(any(), any())).thenReturn(Map.of());
-		when(statisticsService.getDishCountsPerWeek(any())).thenReturn(Map.of());
-		when(statisticsService.getDishCountsPerWeekByRole(any(), anyString())).thenReturn(Map.of());
+		when(statisticsService.getDishCountsForPeriod(any(), any())).thenReturn(Map.of());
+		when(statisticsService.getDishCountsForPeriodByRole(any(), any(), anyString())).thenReturn(Map.of());
 		when(statisticsService.getUserRegistrationsPerDay(any(), any())).thenReturn(Map.of());
 		when(statisticsService.getCumulativeUserCount(any(), any())).thenReturn(Map.of());
 		when(statisticsService.getCumulativeUserCountByRole(any(), any(), anyString())).thenReturn(Map.of());
-		when(statisticsService.getWeeklyPickupHeatmap(any())).thenReturn(Map.of());
-		when(statisticsService.getWeeklyPickupHeatmapByRole(any(), anyString())).thenReturn(Map.of());
+		when(statisticsService.getPickupHeatmapForPeriod(any(), any())).thenReturn(Map.of());
+		when(statisticsService.getPickupHeatmapForPeriodByRole(any(), any(), anyString())).thenReturn(Map.of());
 
 		mockMvc.perform(get("/admin/statistics")
 				.param("date", testDate.toString())
