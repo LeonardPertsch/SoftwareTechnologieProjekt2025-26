@@ -72,7 +72,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|#162     |the user is supposed to login with a temporary password and the assigned registration code       |done      |…
 |===
 
 
