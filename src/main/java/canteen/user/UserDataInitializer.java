@@ -35,6 +35,7 @@ public class UserDataInitializer implements DataInitializer {
 		// Create regular user Alice
 		var aliceForm = new RegistrationForm("0123456789", "Alice", "alice@gmail.com", password, password);
 		aliceForm.setCardPassword("bbbbbb");
+		aliceForm.setRole("STUDENT");
 		userManagement.createUser(aliceForm);
 
 		// Create admin user
