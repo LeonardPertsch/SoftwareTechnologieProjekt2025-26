@@ -1,5 +1,7 @@
 package canteen.menu;
 
+import canteen.orders.Subscription;
+import canteen.orders.SubscriptionRepository;
 import canteen.time.Day;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
@@ -35,6 +37,7 @@ public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final MenuOrderManagement menuOrderManagement;
+	private final SubscriptionRepository subscriptionRepository;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
@@ -42,7 +45,7 @@ public class MenuController {
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu
 	 * including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, SubscriptionRepository subscriptionRepository) {
 		if(menuManagement == null) {
 			throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		}
@@ -52,6 +55,7 @@ public class MenuController {
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
+		this.subscriptionRepository = subscriptionRepository;
 	}
 
 	@ModelAttribute("week")
@@ -163,9 +167,14 @@ public class MenuController {
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
 			model.addAttribute("isSubscribed", menuOrderManagement.isSubscribed(userAccount.get()));
+
+			Subscription subscription = subscriptionRepository.findByUserAccount(account).orElse(null);
+			model.addAttribute("vegetarian",
+				subscription != null && subscription.isVegetarian());
 		}else{
 			model.addAttribute("needsProfileCompletion", false);
 			model.addAttribute("isSubscribed", false);
+			model.addAttribute("vegetarian", false);
 		}
 
 		model.addAttribute("week", currentWeek);

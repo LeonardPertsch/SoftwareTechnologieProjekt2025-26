@@ -6,12 +6,14 @@ import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
 import canteen.user.User;
 import canteen.user.UserManagement;
+import jakarta.validation.Valid;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -22,12 +24,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
 	private final UserManagement userManagement;
-	private final TimeManagement timeManagement;
 
-	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement, TimeManagement timeManagement) {
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;
-		this.timeManagement = timeManagement;
 	}
 
 	/**
@@ -38,7 +38,9 @@ public class OrderController {
 	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/subscribe")
-	public String subscribe(@LoggedIn Optional<UserAccount> userAccount){
+	public String subscribe(
+		@LoggedIn Optional<UserAccount> userAccount
+	) {
 		userAccount.ifPresent(orderManagement::subscribe);
 
 		return "redirect:/menu";
@@ -54,6 +56,24 @@ public class OrderController {
 	@PostMapping("/unsubscribe")
 	public String unsubscribe(@LoggedIn Optional<UserAccount> userAccount){
 		userAccount.ifPresent(orderManagement::unsubscribe);
+
+		return "redirect:/menu";
+	}
+
+	/**
+	 * Disables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/set-vegetarian/{vegetarianString}")
+	public String setVegetarianSubscription(
+		@PathVariable String vegetarianString,
+		@LoggedIn Optional<UserAccount> userAccount
+	){
+		boolean vegetarian = vegetarianString.equals("true");
+		userAccount.ifPresent(account -> orderManagement.vegetarianSubscription(account, vegetarian));
 
 		return "redirect:/menu";
 	}
