@@ -126,15 +126,21 @@ public class MenuController {
 		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
-			if(subStrings[2].equals("next")) {
-				currentWeek.increment();
-
-				model.addAttribute("postError", "");
-			}else if(subStrings[2].equals("prev")) {
-				currentWeek.decrement();
-
-				model.addAttribute("postError", "");
+			switch (subStrings[2]) {
+				case "next" -> {
+					currentWeek.increment();
+				}
+				case "prev" -> {
+					currentWeek.decrement();
+				}
+				case "now" -> {
+					Week now = new Week(TimeManagement.getCurrentDate());
+					currentWeek.setYear(now.getYear());
+					currentWeek.setCalendarWeek(now.getCalendarWeek());
+				}
 			}
+
+			model.addAttribute("postError", "");
 
 			return "redirect:/menu";
 		}

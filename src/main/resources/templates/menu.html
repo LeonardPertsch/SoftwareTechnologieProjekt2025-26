@@ -56,7 +56,7 @@
     </div>
 
     <div class="error warning" th:if="${editing} and !${#authorization.expression('hasRole(''ADMIN'')')}"
-         style="background: #f39c12; border-left: 4px solid #e67e22;">
+         style="margin: 0; background: #f39c12; border-left: 4px solid #e67e22;">
         <div class="error__icon" style="background-color: white;">
         </div>
         <div class="error__title" style="flex:1;">
@@ -79,7 +79,7 @@
         </div>
     </div>
 
-    <div style="margin: 0;" class="error warning" th:if="${needsProfileCompletion}">
+    <div class="error warning" style="margin: 0;" th:if="${needsProfileCompletion}">
         <div class="error__icon"></div>
         <div class="error__title" style="flex:1;">
             <strong>Profil vervollständigen</strong>
@@ -106,18 +106,23 @@
                 <i class="fa-solid fa-caret-right"></i>
             </button>
         </form>
+        <form style="width: 100%;" class="ui form" method="get" th:action="@{/menu/{year}_{week}_now(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+            <button type="submit" class="ui button" style="width: calc(100% - 0.25vmax); margin-right: 0;">
+                <span th:text="#{menu.currentWeek}">Current Week</span>
+            </button>
+        </form>
         <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
-            <button type="submit" class="ui button btn-green">
+            <button type="submit" class="ui button btn-green" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-plus"></i>
             </button>
         </form>
         <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
-            <button type="submit" class="ui button btn-green">
+            <button type="submit" class="ui button btn-green" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-check"></i>
             </button>
         </form>
         <form sec:authorize="hasRole('ADMIN')" th:if="${!editing} and ${canEdit[4]}" class="ui form" method="get" th:action="@{/menu/edit}">
-            <button type="submit" class="ui button btn-yellow">
+            <button type="submit" class="ui button btn-yellow" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-pencil"></i>
             </button>
         </form>
