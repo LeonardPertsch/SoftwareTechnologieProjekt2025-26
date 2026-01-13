@@ -112,17 +112,28 @@ public class MenuManagement {
 	 * it uneditable until it is put into editing mode again with {@link #editMenu(Week)}.
 	 *
 	 * @param week {@link Week} in which the menu should be posted. Must not be {@literal  null}
+	 *
+	 * @return String error code when there are less than two dishes or no vegetarian/vegan dishes on a day
+	 * or empty string when no error occurred
 	 */
-	public void postMenu(Week week){
+	public String postMenu(Week week){
 		if(week == null) {
 			throw new NullPointerException("Failed to post menu. week must not be null!");
 		}
 
 		boolean empty = true;
 		for(int i = 1; i <= 5; i++) {
-			if(!findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
+			var entries = findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date"));
+			if(!entries.isEmpty()){
+				if(entries.stream().count() < 2){
+					return "menu.post.error.atLeastTwoDishes";
+				}
+
+				if(entries.filter(entry -> entry.getDish().isVegetarian()).isEmpty()){
+					return "menu.post.error.vegetarianNeeded";
+				}
+
 				empty = false;
-				break;
 			}
 		}
 
@@ -138,6 +149,8 @@ public class MenuManagement {
 				entry -> entry.getServeDay().getWeek().equals(week)
 			).toList()
 		));
+
+		return "";
 	}
 
 	/**

@@ -47,46 +47,52 @@
 
 <h1 th:text="#{menu.title}">Menu</h1>
 
-
-<div class="error warning" th:if="${editing} and !${#authorization.expression('hasRole(''ADMIN'')')}"
-     style="background: #f39c12; border-left: 4px solid #e67e22;">
-    <div class="error__icon" style="background-color: white;">
+<div style="display: flex; flex-direction: row; justify-content: center; gap: 1vmax; margin-bottom: 1vmax;">
+    <div style="margin: 0;" class="error warning" th:if="${postError != null} and !${postError.isEmpty()}">
+        <div class="error__icon"></div>
+        <div class="error__title">
+            <p th:text="#{${postError}}"></p>
+        </div>
     </div>
-    <div class="error__title" style="flex:1;">
-        <strong th:text="#{menu.clue.isBeingEdited}">Menü wird gerade bearbeitet</strong>
-        <div style="margin-top:8px;" th:text="#{menu.clue.isBeingEdited.content}">
-            Das Menü für diese Woche wird gerade aktualisiert. Bitte haben Sie einen Moment Geduld.
+
+    <div class="error warning" th:if="${editing} and !${#authorization.expression('hasRole(''ADMIN'')')}"
+         style="background: #f39c12; border-left: 4px solid #e67e22;">
+        <div class="error__icon" style="background-color: white;">
+        </div>
+        <div class="error__title" style="flex:1;">
+            <strong th:text="#{menu.clue.isBeingEdited}">Menü wird gerade bearbeitet</strong>
+            <div style="margin-top:8px;" th:text="#{menu.clue.isBeingEdited.content}">
+                Das Menü für diese Woche wird gerade aktualisiert. Bitte haben Sie einen Moment Geduld.
+            </div>
+        </div>
+    </div>
+
+    <div class="error warning" th:if="${editing} and ${#authorization.expression('hasRole(''ADMIN'')')}"
+         style="margin: 0; background: #b734db; border-left: 4px solid #9f29b9;">
+        <div class="error__icon" style="background-color: white;">
+        </div>
+        <div class="error__title" style="flex:1;">
+            <strong th:text="#{menu.clue.editing}">Bearbeitungsmodus aktiv</strong>
+            <div style="margin-top:8px;" th:text="#{menu.clue.editing.content}">
+                Sie befinden sich im Bearbeitungsmodus. Das Menü ist für andere Benutzer nicht sichtbar.
+            </div>
+        </div>
+    </div>
+
+    <div style="margin: 0;" class="error warning" th:if="${needsProfileCompletion}">
+        <div class="error__icon"></div>
+        <div class="error__title" style="flex:1;">
+            <strong>Profil vervollständigen</strong>
+            <div style="margin-top:8px;">
+                Bitte wählen Sie Ihren Status (Student, Mitarbeiter:in oder Extern), um sich vollständig anzumelden.
+            </div>
+            <a class="error-btn"
+               th:href="@{/UserData/edit(fromBanner=true)}">
+                Zum Profil
+            </a>
         </div>
     </div>
 </div>
-
-<!-- das hier ist optional, können das also auch weghauen wenn es euch nicht gefällt-->
-<div class="error warning" th:if="${editing} and ${#authorization.expression('hasRole(''ADMIN'')')}"
-     style="background: #b734db; border-left: 4px solid #9f29b9;">
-    <div class="error__icon" style="background-color: white;">
-    </div>
-    <div class="error__title" style="flex:1;">
-        <strong th:text="#{menu.clue.editing}">Bearbeitungsmodus aktiv</strong>
-        <div style="margin-top:8px;" th:text="#{menu.clue.editing.content}">
-            Sie befinden sich im Bearbeitungsmodus. Das Menü ist für andere Benutzer nicht sichtbar.
-        </div>
-    </div>
-</div>
-
-<div class="error warning" th:if="${needsProfileCompletion}">
-    <div class="error__icon"></div>
-    <div class="error__title" style="flex:1;">
-        <strong>Profil vervollständigen</strong>
-        <div style="margin-top:8px;">
-            Bitte wählen Sie Ihren Status (Student, Mitarbeiter:in oder Extern), um sich vollständig anzumelden.
-        </div>
-        <a class="error-btn"
-           th:href="@{/UserData/edit(fromBanner=true)}">
-            Zum Profil
-        </a>
-    </div>
-</div>
-
 
 <div style="display: flex;">
     <div style="width: 20%; display: flex; align-items: flex-end">

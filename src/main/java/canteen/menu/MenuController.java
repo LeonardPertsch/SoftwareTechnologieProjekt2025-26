@@ -32,7 +32,7 @@ import java.util.List;
  * Controls the program flow of the menu system
  */
 @Controller
-@SessionAttributes({"week", "selectedDishID", "dishSearch"})
+@SessionAttributes({"week", "selectedDishID", "dishSearch", "postError"})
 public class MenuController {
 	private final MenuManagement menuManagement;
 
@@ -71,6 +71,11 @@ public class MenuController {
 	@ModelAttribute("dishSearch")
 	public DishSearch createDishSearch() {
 		return new DishSearch("");
+	}
+
+	@ModelAttribute("postError")
+	public String createPostError() {
+		return "";
 	}
 
 	/**
@@ -123,8 +128,12 @@ public class MenuController {
 		if(subStrings.length == 3) {
 			if(subStrings[2].equals("next")) {
 				currentWeek.increment();
+
+				model.addAttribute("postError", "");
 			}else if(subStrings[2].equals("prev")) {
 				currentWeek.decrement();
+
+				model.addAttribute("postError", "");
 			}
 
 			return "redirect:/menu";
@@ -443,7 +452,11 @@ public class MenuController {
 	 * handles dish creation to reduce complexity of dishCreated method
 	 */
 	private void createDish(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
-		if(entry == null && action.equals("create")) {
+		if(entry == null) {
+			if(!action.equals("create")){
+				return;
+			}
+
 			Dish dish;
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
@@ -611,8 +624,16 @@ public class MenuController {
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/post")
-	public String postMenu(@ModelAttribute("week") Week currentWeek){
-		menuManagement.postMenu(currentWeek);
+	public String postMenu(Model model, @ModelAttribute("week") Week currentWeek, BindingResult bindingResult){
+		String result = menuManagement.postMenu(currentWeek);
+
+		if(!result.isEmpty()){
+			bindingResult.reject(result);
+			model.addAttribute("postError", result);
+		}else{
+			model.addAttribute("postError", "");
+		}
+
 		return "redirect:/menu";
 	}
 
