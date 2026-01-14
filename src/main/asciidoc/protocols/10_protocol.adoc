@@ -43,7 +43,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 
 === Tutorengespräch
 - GitHub-Projekt ist gut aufgeräumt aber mittlerweile wieder veraltet
-- Widerholung der 3 Testarten (Unittest, Integrationtest, Componenttest) -> uns fehlen Unittests und Componenttests
+- Wiederholung der 3 Testarten (Unittest, Integrationtest, Componenttest) -> uns fehlen Unittests und Componenttests
 
 
 
@@ -70,7 +70,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 // See http://asciidoctor.org/docs/user-manual/=tables
 [option="headers"]
 |===
-|Issue |Aufgabe |Status |Bemerkung
-|#174     |Bestellung mit PIN       |ready      |Spontaner Wunsch des Kundens
-|#175 | Bearbeitung des Crosstesting Feedbacks | ready | Dieses Issue beinhaltet die komplette Abarbeitung (vorher Evaluierung was relevant für unsere Aufgabenstellung) des Crosstesting Feedbacks der Gruppe 19
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#174     |Bestellung mit PIN     |Spontaner Wunsch des Kunden |Iain |ready
+|#175 | Bearbeitung des Crosstesting Feedbacks | Dieses Issue beinhaltet die komplette Abarbeitung (vorher Evaluierung was relevant für unsere Aufgabenstellung) des Crosstesting Feedbacks der Gruppe 19| Leonard & Gordian| ready
 |===
