@@ -46,14 +46,9 @@ public class UserPin {
 		this.usesThisMonth = 0;
 	}
 
-	public void use(String enteredPin) {
-		Assert.notNull(enteredPin, "PIN must not be null");
+	public void use() {
 
 		resetCounterIfNewMonth();
-
-		if(!Objects.equals(this.pin, enteredPin)) {
-			throw new IllegalArgumentException("Invalid PIN");
-		}
 
 		if(usesThisMonth >= MAX_USES_PER_MONTH) {
 			throw new IllegalStateException("PIN usage limit reached for this month");
