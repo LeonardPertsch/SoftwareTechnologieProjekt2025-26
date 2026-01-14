@@ -43,6 +43,14 @@ public class KitchenStaffController {
     private final UserManagement userManagement;
     private final MenuManagement menuManagement;
 
+
+	/**
+	 * Creates a new KitchenStaffController with the specified management services.
+	 *
+	 * @param orderManagement {@link MenuOrderManagement} for managing orders
+	 * @param userManagement {@link UserManagement} for managing users
+	 * @param menuManagement {@link MenuManagement} for managing menu entries
+	 */
     public KitchenStaffController(MenuOrderManagement orderManagement, UserManagement userManagement, MenuManagement menuManagement) {
         this.orderManagement = orderManagement;
         this.userManagement = userManagement;
@@ -61,6 +69,13 @@ public class KitchenStaffController {
         return "kitchenstaff";
     }
 
+	/**
+	 * Represents a row in the order overview containing date, dish name, and count.
+	 *
+	 * @param serveDate The date the dish will be served
+	 * @param dishName The name of the dish
+	 * @param count The number of orders for this dish on this date
+	 */
     public record OrderRow(LocalDate serveDate, String dishName, long count) { }
 
     /**
@@ -100,6 +115,12 @@ public class KitchenStaffController {
         return "kitchenstaff";
     }
 
+	/**
+	 * Exports the current week's orders as a PDF document.
+	 *
+	 * @return {@link ResponseEntity} containing the PDF as a downloadable resource
+	 * @throws IOException if PDF generation fails
+	 */
     @GetMapping("/vieworders/export")
     public ResponseEntity<Resource> exportOrdersForCurrentWeek() throws IOException {
         LocalDate today = LocalDate.now();
@@ -265,7 +286,11 @@ public class KitchenStaffController {
 	}
 
 	/**
-	 * Processes the order search logic.
+	 * Processes the order search logic for a specific card ID and date.
+	 *
+	 * @param cardID The card ID to search for
+	 * @param searchDate The date to search for
+	 * @param model {@link Model} storing the current view's data
 	 */
 	private void processOrderSearch(String cardID, LocalDate searchDate, Model model) {
 		Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID);
@@ -285,7 +310,11 @@ public class KitchenStaffController {
 	}
 
 	/**
-	 * Handles the case when an order is found.
+	 * Handles the case when an order is found during search.
+	 *
+	 * @param order The found {@link MenuOrder}
+	 * @param user The {@link User} who placed the order
+	 * @param model {@link Model} storing the current view's data
 	 */
 	private void handleFoundOrder(MenuOrder order, User user, Model model) {
 		model.addAttribute("specificOrder", order);
@@ -293,7 +322,11 @@ public class KitchenStaffController {
 	}
 
 	/**
-	 * Handles the case when no order is found.
+	 * Handles the case when no order is found during search.
+	 *
+	 * @param cardID The card ID that was searched for
+	 * @param searchDate The date that was searched for
+	 * @param model {@link Model} storing the current view's data
 	 */
 	private void handleMissingOrder(String cardID, LocalDate searchDate, Model model) {
 		model.addAttribute("searchError", "Keine Bestellung gefunden.");
@@ -307,7 +340,10 @@ public class KitchenStaffController {
 	}
 
 	/**
-	 * Adds today's menu to the model for late orders.
+	 * Adds today's menu to the model for processing late orders.
+	 *
+	 * @param cardID The card ID for the late order
+	 * @param model {@link Model} storing the current view's data
 	 */
 	private void addTodaysMenuForLateOrder(String cardID, Model model) {
 		try {
@@ -323,6 +359,15 @@ public class KitchenStaffController {
 			// Ignore errors in late order menu retrieval
 		}
 	}
+
+
+	/**
+	 * Processes a late order submission from the kitchen staff.
+	 *
+	 * @param cardID The card ID of the user placing the late order
+	 * @param entryID The menu entry identifier for the dish being ordered
+	 * @return a {@link String} containing the redirect path
+	 */
     @PostMapping("/searchorder")
     public String lateOrder(
             @RequestParam String cardID,
@@ -364,6 +409,17 @@ public class KitchenStaffController {
                 .filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
     }
 
+
+
+	/**
+	 * Completes an order by marking it as paid and received.
+	 *
+	 * @param orderId The order identifier
+	 * @param cardID The card ID for redirect purposes
+	 * @param date The date for redirect purposes
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the redirect path
+	 */
     @PreAuthorize("hasRole('KITCHEN_STAFF')")
     @PostMapping("/completeorder/{orderId}")
     public String completeOrder(
