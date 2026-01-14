@@ -119,15 +119,13 @@ public class Application {
 		 */
 		@Bean
 		public RoleHierarchy roleHierarchy() {
-			RoleHierarchyImpl hierarchy = new RoleHierarchyImpl();
-			hierarchy.setHierarchy(
-			"""
-			ROLE_STUDENT > ROLE_USER
-			ROLE_EMPLOYEE > ROLE_USER
-			ROLE_EXTERNAL > ROLE_USER
-			"""
+			return RoleHierarchyImpl.fromHierarchy(
+				"""
+				ROLE_STUDENT > ROLE_USER
+				ROLE_EMPLOYEE > ROLE_USER
+				ROLE_EXTERNAL > ROLE_USER
+				"""
 			);
-			return hierarchy;
 		}
 
 	}
