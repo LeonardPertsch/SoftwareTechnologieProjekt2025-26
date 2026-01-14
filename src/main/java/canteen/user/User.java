@@ -85,6 +85,7 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 	public void assignPin(UserPin userPin) {
 		Assert.notNull(userPin, "UserPin must not be null");
 		this.userPin = userPin;
+		userPin.setUser(this);
 	}
 
 	public Optional<UserPin> getUserPin() {

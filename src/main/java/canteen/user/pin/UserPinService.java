@@ -1,49 +1,34 @@
 package canteen.user.pin;
 
 import canteen.user.User;
-import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class UserPinService {
 
+	private static final int PIN_LENGTH = 5;
 	private final UserPinRepository userPinRepository;
-	private final PinGenerator pinGenerator;
 
-	public UserPinService(UserPinRepository userPinRepository,
-						  PinGenerator pinGenerator) {
+	public UserPinService(UserPinRepository userPinRepository) {
 		this.userPinRepository = userPinRepository;
-		this.pinGenerator = pinGenerator;
 	}
 
-	@Scheduled(cron = "0 0 0 1 * *") // refresh every 1st of the month, 00:00
-	@Transactional
-	public void refreshAllPins() {
-		userPinRepository.findAll().forEach(pin -> {
-			pin.rotate(pinGenerator.generate());
-			userPinRepository.save(pin);
-		});
-	}
-
-	@Transactional
-	public void rotatePinIfNeeded(UserPin userPin) {
-		if (!userPin.isValidForCurrentMonth()) {
-			userPin.rotate(pinGenerator.generate());
-			userPinRepository.save(userPin);
-		}
-	}
-
-	@Transactional
-	public void usePin(UserPin userPin, String enteredPin) {
-		rotatePinIfNeeded(userPin);
-		userPin.use(enteredPin);
-	}
-
-	@Transactional
 	public UserPin createForUser(User user) {
-		String pin = pinGenerator.generate();
-		UserPin userPin = new UserPin(user, pin);
-		return userPinRepository.save(userPin);
+		for (int i = 0; i < 10; i++) {
+			try {
+				return userPinRepository.save(new UserPin(user, generatePin()));
+			} catch (DataIntegrityViolationException ignored) {}
+		}
+		throw new IllegalStateException("Could not generate unique PIN");
+	}
+
+	private String generatePin() {
+		int max = (int) Math.pow(10, PIN_LENGTH);
+		int number = ThreadLocalRandom.current().nextInt(max);
+
+		return String.format("%0" + PIN_LENGTH + "d", number);
 	}
 }
