@@ -30,11 +30,12 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 
 === Kundengespräch
 - PIN soll sich nicht ändern (jeder User hat eine fixe PIN)
-- Mindestanzahl an Gerichten nicht vorausgesetzt (steht nicht im Pflichtenheft)
+- Mindestanzahl an Gerichten nicht vorausgesetzt (steht nicht im Pflichtenheft, siehe Tutorengespräch)
 
 === Tutorengespräch
 - Sonarqube wenn möglich noch mehr Issues entfernen
 - genauere Abgabekriterien auf Foliensatz
+- insgesamt 2 Gerichte Pro Tag + ein vegetarisches Gericht pro Tag als Anforderungen dürfen ins Pflichtenheft
 
 
 == Retrospektive des letzten Sprints
