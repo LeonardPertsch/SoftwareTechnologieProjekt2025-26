@@ -272,6 +272,12 @@
             <div>********</div>
         </div>
 
+        <div class="field">
+            <div class="k">PIN</div>
+            <div th:if="${pin != null}" th:text="${pin}">12345</div>
+            <div th:if="${pin == null}" th:text="#{profile.nopin}">Keine PIN vergeben</div>
+        </div>
+
         <!-- ROLES -->
         <div class="field">
             <div class="k" th:text="#{profile.role}">Status</div>
