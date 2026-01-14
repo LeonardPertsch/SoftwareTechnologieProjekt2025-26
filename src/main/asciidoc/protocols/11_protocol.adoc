@@ -36,7 +36,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 - Sonarqube wenn möglich noch mehr Issues entfernen
 - genauere Abgabekriterien auf Foliensatz
 - insgesamt 2 Gerichte Pro Tag + ein vegetarisches Gericht pro Tag als Anforderungen dürfen ins Pflichtenheft
-
+- Time recording tabelle letzte Zeile (Durchschnitt) noch hinzufügen
 
 == Retrospektive des letzten Sprints
 [option="headers"]
