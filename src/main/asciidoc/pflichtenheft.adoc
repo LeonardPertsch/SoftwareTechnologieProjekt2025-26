@@ -434,8 +434,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Description                |An authenticated user can receive the dish he has ordered for that day
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food he has ordered
-|Precondition(s)           a|- The user has ordered a dish for that day 
-- The canteen is open
+|Precondition(s)           a|- The user has ordered a dish for that day
 |Essential Steps           a|
 1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
@@ -452,8 +451,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Description                |An authenticated user can order a dish directly at the terminal on the day it is handed out
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated user wants to receive food when he has no order for that day
-|Precondition(s)           a|- The user has no order for that day 
-- The canteen is open
+|Precondition(s)           a|- The user has no order for that day
 |Essential Steps           a|
 1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has no order for that day.
