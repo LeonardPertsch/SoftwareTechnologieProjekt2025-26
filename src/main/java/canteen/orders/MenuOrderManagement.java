@@ -24,6 +24,10 @@ import static canteen.orders.OrderRequestStatus.APPROVED;
 import static canteen.orders.OrderRequestStatus.PENDING;
 import static canteen.orders.OrderRequestStatus.REJECTED;
 
+/**
+ * Service for managing menu orders, order requests, cancel requests, and subscriptions.
+ * Handles creation, approval, and processing of orders and related requests.
+ */
 @Service
 @Transactional
 public class MenuOrderManagement {
@@ -36,6 +40,17 @@ public class MenuOrderManagement {
 	private final UserManagement userManagement;
 	private final MenuManagement menuManagement;
 
+	/**
+	 * Constructs a MenuOrderManagement with the required dependencies.
+	 *
+	 * @param orderRepository repository for menu orders
+	 * @param orderManagement SalesPoint order management
+	 * @param orderRequestRepository repository for order requests
+	 * @param cancelOrderRequestRepository repository for cancel order requests
+	 * @param subscriptionRepository repository for subscriptions
+	 * @param userManagement user management service
+	 * @param menuManagement menu management service
+	 */
 	public MenuOrderManagement(
 		MenuOrderRepository orderRepository,
 		OrderManagement<MenuOrder> orderManagement,
@@ -524,10 +539,20 @@ public class MenuOrderManagement {
 		return cancelOrderRequestRepository.findAllByRequestStatus(PENDING);
 	}
 
+	/**
+	 * Returns the menu order repository.
+	 *
+	 * @return the order repository
+	 */
 	public MenuOrderRepository getRepository() {
 		return orderRepository;
 	}
 
+	/**
+	 * Returns the SalesPoint order management.
+	 *
+	 * @return the order management
+	 */
 	public OrderManagement<MenuOrder> getOrderManagement() {
 		return orderManagement;
 	}

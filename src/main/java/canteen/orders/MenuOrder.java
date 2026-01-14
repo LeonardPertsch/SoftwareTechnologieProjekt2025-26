@@ -30,8 +30,8 @@ public class MenuOrder extends Order {
 	private LocalDateTime receivedAt;
 
 	/**
-	 * The constructor without args is deprecated in salespoint.
-	 * Instead, a user account must be given as argument.
+	 * Default constructor for JPA.
+	 * Deprecated in SalesPoint - use constructor with UserAccount instead.
 	 */
 	@Deprecated
 	public MenuOrder() {}
@@ -53,10 +53,21 @@ public class MenuOrder extends Order {
 		this.serveDate = order.getDate();
 	}
 
+	/**
+	 * Sets the menu entry for this order.
+	 *
+	 * @param order the menu entry containing the dish to be ordered
+	 */
 	public void setOrder(MenuEntry order) {
 		this.dish = order.getDish();
 	}
 
+
+	/**
+	 * Returns the dish that was ordered.
+	 *
+	 * @return the ordered dish
+	 */
 	public Dish getDish() {
 		return dish;
 	}
@@ -68,10 +79,19 @@ public class MenuOrder extends Order {
 		return serveDate;
 	}
 
+
+	/**
+	 * Returns the timestamp when the order was received/picked up.
+	 *
+	 * @return the received timestamp, or null if not yet received
+	 */
 	public LocalDateTime getReceivedAt() {
 		return receivedAt;
 	}
 
+	/**
+	 * Marks this order as received by setting the current timestamp.
+	 */
 	public void markAsReceived() {
 		this.receivedAt = LocalDateTime.now();
 	}

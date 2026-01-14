@@ -33,6 +33,9 @@ public class OrderRequest {
 	@CreatedDate
 	private LocalDateTime createdDate;
 
+	/**
+	 * Default constructor for JPA.
+	 */
 	public OrderRequest() {}
 
 	/**
@@ -61,12 +64,52 @@ public class OrderRequest {
 		return requestStatus;
 	}
 
+	/**
+	 * Sets the status of this order request.
+	 *
+	 * @param requestStatus the new request status
+	 */
 	public void setStatus(OrderRequestStatus requestStatus){this.requestStatus = requestStatus;}
+
+	/**
+	 * Sets the dish for this order request.
+	 *
+	 * @param dish the dish to be ordered
+	 */
 	public void setDish(Dish dish) {this.dish = dish;}
 
+	/**
+	 * Returns the user who created this request.
+	 *
+	 * @return the requesting user
+	 */
 	public User getUser() {return user;}
+
+	/**
+	 * Returns the dish that was requested.
+	 *
+	 * @return the requested dish
+	 */
 	public Dish getDish() {return dish;}
+
+	/**
+	 * Returns the date on which the dish should be served.
+	 *
+	 * @return the serving date
+	 */
 	public LocalDate getServeDate() {return serveDate;}
+
+	/**
+	 * Returns the unique identifier of this request.
+	 *
+	 * @return the request ID
+	 */
 	public Long  getId() {return id;}
+
+	/**
+	 * Returns the timestamp when this request was created.
+	 *
+	 * @return the creation timestamp
+	 */
 	public LocalDateTime getCreatedDate() {return createdDate;}
 }

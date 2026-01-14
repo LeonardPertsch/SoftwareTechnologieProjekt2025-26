@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Controls the program flow of the order system
+ * Controls the program flow of the order system.
+ * Handles ordering, cancelling, requesting, and managing orders.
  */
 @Controller
 public class OrderController {
@@ -24,6 +25,13 @@ public class OrderController {
 	private final UserManagement userManagement;
 	private final TimeManagement timeManagement;
 
+	/**
+	 * Constructs an OrderController with the required dependencies.
+	 *
+	 * @param orderManagement menu order management service
+	 * @param userManagement user management service
+	 * @param timeManagement time management service
+	 */
 	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement, TimeManagement timeManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;
