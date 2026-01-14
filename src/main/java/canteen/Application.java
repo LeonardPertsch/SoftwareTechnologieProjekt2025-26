@@ -48,6 +48,12 @@ public class Application {
 	@Configuration
 	static class ApplicationWebConfiguration implements WebMvcConfigurer {
 
+		/**
+		 * Registers view controllers for direct view mapping without controller logic.
+		 * Maps the login route to the login view.
+		 *
+		 * @param registry the {@link ViewControllerRegistry} to add view controllers to
+		 */
 		@Override
 		public void addViewControllers(ViewControllerRegistry registry) {
 			registry.addViewController(LOGIN_ROUTE).setViewName("login");
@@ -57,6 +63,16 @@ public class Application {
 	@Configuration
 	static class WebSecurityConfiguration {
 
+
+		/**
+		 * Configures the security filter chain for the application.
+		 * Sets up HTTP security including frame options, CSRF protection, authorization rules,
+		 * form login configuration, and logout handling.
+		 *
+		 * @param http the {@link HttpSecurity} to configure
+		 * @return the configured {@link SecurityFilterChain}
+		 * @throws Exception if an error occurs during configuration
+		 */
 		@Bean
 		SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
 
@@ -94,6 +110,13 @@ public class Application {
 				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 				.build();
 		}
+
+		/**
+		 * Defines the role hierarchy for the application.
+		 * Establishes that STUDENT, EMPLOYEE, and EXTERNAL roles all inherit from USER role.
+		 *
+		 * @return the configured {@link RoleHierarchy}
+		 */
 		@Bean
 		public RoleHierarchy roleHierarchy() {
 			RoleHierarchyImpl hierarchy = new RoleHierarchyImpl();
