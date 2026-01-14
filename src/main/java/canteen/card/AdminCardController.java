@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Controller for managing card requests in the admin area.
+ * Handles approval and rejection of new card requests.
+ */
 @Controller
 @RequestMapping("/admin/card")
 @PreAuthorize("hasRole('ROLE_ADMIN')")
@@ -25,7 +29,13 @@ public class AdminCardController {
 	private final UserAccountManagement userAccountManagement;
 	private final NewCardRequestRepository newCardRequestRepository;
 
-
+	/**
+	 * Constructs an AdminCardController with the required dependencies.
+	 *
+	 * @param cardService the service for card-related operations
+	 * @param userAccountManagement the user account management service
+	 * @param newCardRequestRepository the repository for card requests
+	 */
 	public AdminCardController(
 		CardService cardService,
 		UserAccountManagement userAccountManagement,

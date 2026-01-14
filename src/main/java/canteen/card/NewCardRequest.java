@@ -42,6 +42,12 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 
 	protected NewCardRequest() {}
 
+	/**
+	 * Constructs a new card request with pending status.
+	 *
+	 * @param requestingUser the user account requesting a new card
+	 * @param newCodeIdentifier the new card identifier to be assigned
+	 */
 	public NewCardRequest(UserAccount requestingUser, String newCodeIdentifier) {
 		this.id = NewCardRequestId.of(UUID.randomUUID());
 		this.requestingUser = requestingUser;
@@ -49,36 +55,73 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 		this.status = CardRequestStatus.PENDING;
 		this.requestedAt = LocalDateTime.now();
 	}
-
+	/**
+	 * Returns the timestamp when the request was created.
+	 *
+	 * @return the request creation timestamp
+	 */
 	public LocalDateTime getRequestedAt() {
 		return requestedAt;
 	}
+
+	/**
+	 * Returns a numeric representation of the request ID.
+	 *
+	 * @return a numeric ID derived from the UUID
+	 */
 	public Long getNumericId() {
 		return this.id.toUUID().getMostSignificantBits() & Long.MAX_VALUE;
 	}
 
+
+	/**
+	 * Returns the unique identifier of this request.
+	 *
+	 * @return the request ID
+	 */
 	@Override
 	public NewCardRequestId getId() { return id; }
 
-	// --- getters and setters ---
-
+	/**
+	 * Returns the user account that requested the new card.
+	 *
+	 * @return the requesting user account
+	 */
 	public UserAccount getRequestingUser() {
 		return requestingUser;
 	}
 
+	/**
+	 * Returns the current status of the card request.
+	 *
+	 * @return the request status
+	 */
 	public CardRequestStatus getStatus() {
 		return status;
 	}
 
+	/**
+	 * Sets the status of the card request.
+	 *
+	 * @param status the new status
+	 */
 	public void setStatus(CardRequestStatus status) {
 		this.status = status;
 	}
 
+	/**
+	 * Returns the new card identifier for this request.
+	 *
+	 * @return the new card code identifier
+	 */
 	public String getNewCodeIdentifier() {
 		return newCodeIdentifier;
 	}
-	// -------------------------------------------------------------------
 
+	/**
+	 * Identifier for a {@link NewCardRequest}.
+	 * Uses a UUID as the underlying identifier.
+	 */
 	public static class NewCardRequestId implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 1L;
@@ -93,10 +136,22 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 			this.id = id;
 		}
 
+		/**
+		 * Creates a new request ID from the given UUID.
+		 *
+		 * @param id the UUID to use as identifier
+		 * @return a new NewCardRequestId instance
+		 */
 		public static NewCardRequestId of(UUID id) {
 			return new NewCardRequestId(id);
 		}
 
+
+		/**
+		 * Converts this identifier to a UUID.
+		 *
+		 * @return the underlying UUID
+		 */
 		public UUID toUUID() { return id; }
 
 		@Override
