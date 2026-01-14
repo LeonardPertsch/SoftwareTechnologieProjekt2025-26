@@ -28,6 +28,11 @@ public class MenuDataInitializer implements DataInitializer {
 
 	private final MenuManagement menuManagement;
 
+	/**
+	 * Constructs a MenuDataInitializer with the required menu management.
+	 *
+	 * @param menuManagement the menu management service for initializing menu data
+	 */
 	MenuDataInitializer(MenuManagement menuManagement) {
 
 		Assert.notNull(menuManagement, "MenuManagement must not be null!");

@@ -96,12 +96,23 @@ public class MenuManagement {
 	 */
 	public static class EntryDeletedEvent {
 
+		/**
+		 * Constructs an EntryDeletedEvent for the given menu entry.
+		 *
+		 * @param entry the menu entry that was deleted
+		 */
+
 		public EntryDeletedEvent(MenuEntry entry) {
 			this.entry = entry;
 		}
 
 		private final MenuEntry entry;
 
+		/**
+		 * Returns the deleted menu entry.
+		 *
+		 * @return the menu entry that was deleted
+		 */
 		public MenuEntry getEntry() {
 			return entry;
 		}
@@ -146,6 +157,12 @@ public class MenuManagement {
 	 */
 	public static class MenuPostEvent {
 
+		/**
+		 * Constructs a MenuPostEvent for the given week and entries.
+		 *
+		 * @param weekStart the start date of the week for which the menu was posted
+		 * @param entries the list of menu entries that were posted
+		 */
 		public MenuPostEvent(LocalDate weekStart, List<MenuEntry> entries) {
 			this.weekStart = weekStart;
 			this.entries = entries;
@@ -158,6 +175,11 @@ public class MenuManagement {
 			return weekStart;
 		}
 
+		/**
+		 * Returns the list of menu entries that were posted.
+		 *
+		 * @return list of posted menu entries
+		 */
 		public List<MenuEntry> getEntries() {
 			return entries;
 		}
@@ -192,6 +214,11 @@ public class MenuManagement {
 		return menuStatuses.getOrDefault(week, MenuStatus.EMPTY);
 	}
 
+	/**
+	 * Returns the map of all menu statuses by week.
+	 *
+	 * @return HashMap mapping weeks to their menu status
+	 */
 	public HashMap<Week, MenuStatus> getMenuStatuses() {
 		return menuStatuses;
 	}
@@ -281,6 +308,12 @@ public class MenuManagement {
 		return dishRepository.findByName(name);
 	}
 
+	/**
+	 * Returns an Optional containing the dish with the given identifier.
+	 *
+	 * @param id the product identifier to search for
+	 * @return an Optional containing the dish if found, empty otherwise
+	 */
 	public Optional<Dish> findDishById(Product.ProductIdentifier id){
 		return dishRepository.findById(id);
 	}

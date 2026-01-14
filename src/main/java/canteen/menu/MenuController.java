@@ -54,16 +54,33 @@ public class MenuController {
 		this.menuOrderManagement = menuOrderManagement;
 	}
 
+	/**
+	 * Creates a new Week model attribute initialized with the current date.
+	 *
+	 * @return a new Week object for the current date
+	 */
 	@ModelAttribute("week")
 	public Week createWeek() {
 		return new Week(LocalDate.now());
 	}
 
+
+	/**
+	 * Creates an empty Optional for the selected dish ID model attribute.
+	 *
+	 * @return an empty Optional for the selected dish ID
+	 */
 	@ModelAttribute("selectedDishID")
 	public Optional<Product.ProductIdentifier> createSelectedDishID() {
 		return Optional.empty();
 	}
 
+
+	/**
+	 * Creates a new DishSearch model attribute with an empty query.
+	 *
+	 * @return a new DishSearch object with empty search query
+	 */
 	@ModelAttribute("dishSearch")
 	public DishSearch createDishSearch() {
 		return new DishSearch("");
@@ -515,17 +532,35 @@ public class MenuController {
 		return "redirect:" + request.getRequestURI().substring(0, request.getRequestURI().lastIndexOf("/set_dish"));
 	}
 
+	/**
+	 * Helper class for storing dish search queries.
+	 */
 	public static class DishSearch{
 		private String query;
 
+		/**
+		 * Constructs a DishSearch with the given query string.
+		 *
+		 * @param query the search query string
+		 */
 		public DishSearch(String query){
 			this.query = query;
 		}
 
+		/**
+		 * Returns the current search query.
+		 *
+		 * @return the search query string
+		 */
 		public String getQuery(){
 			return query;
 		}
 
+		/**
+		 * Sets the search query.
+		 *
+		 * @param query the search query string to set
+		 */
 		public void setQuery(String query){
 			this.query = query;
 		}
