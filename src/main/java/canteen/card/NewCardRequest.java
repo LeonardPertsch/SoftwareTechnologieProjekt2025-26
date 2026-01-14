@@ -156,8 +156,12 @@ public class NewCardRequest implements AggregateRoot<NewCardRequest, NewCardRequ
 
 		@Override
 		public boolean equals(Object o) {
-			if (this == o) return true;
-			if (o == null || getClass() != o.getClass()) return false;
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()){
+				return false;
+			}
 			NewCardRequestId that = (NewCardRequestId) o;
 			return Objects.equals(id, that.id);
 		}

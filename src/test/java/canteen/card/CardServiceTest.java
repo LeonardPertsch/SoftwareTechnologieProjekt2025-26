@@ -38,12 +38,12 @@ class CardServiceTest {
 	private CardService cardService;
 
 	private User testUserWithCard;
-	private final String ACTIVE_CARD_ID = "1111111111";
-	private final String NEW_CARD_ID = "2222222222";
+	private final String activeCardId = "1111111111";
+	private final String newCardId = "2222222222";
 
 	@BeforeEach
 	void setUp() {
-		testUserWithCard = new User(mockUserAccount, "Max Mustermann", ACTIVE_CARD_ID);
+		testUserWithCard = new User(mockUserAccount, "Max Mustermann", activeCardId);
 	}
 
 	@Test
@@ -51,27 +51,27 @@ class CardServiceTest {
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.empty());
-		when(userRepository.findByCardID(NEW_CARD_ID)).thenReturn(Optional.empty());
+		when(userRepository.findByCardID(newCardId)).thenReturn(Optional.empty());
 
-		NewCardRequest newRequest = new NewCardRequest(mockUserAccount, NEW_CARD_ID);
+		NewCardRequest newRequest = new NewCardRequest(mockUserAccount, newCardId);
 		when(requestRepository.save(any(NewCardRequest.class))).thenReturn(newRequest);
 
-		NewCardRequest createdRequest = cardService.startNewCardRequest(mockUserAccount, NEW_CARD_ID);
+		NewCardRequest createdRequest = cardService.startNewCardRequest(mockUserAccount, newCardId);
 
 		assertNotNull(createdRequest);
-		assertEquals(NEW_CARD_ID, createdRequest.getNewCodeIdentifier());
+		assertEquals(newCardId, createdRequest.getNewCodeIdentifier());
 		assertEquals(CardRequestStatus.PENDING, createdRequest.getStatus());
 		verify(requestRepository, times(1)).save(any(NewCardRequest.class));
 	}
 
 	@Test
 	void startNewCardRequest_ThrowsExceptionIfPendingRequestExists() {
-		NewCardRequest existingRequest = new NewCardRequest(mockUserAccount, NEW_CARD_ID);
+		NewCardRequest existingRequest = new NewCardRequest(mockUserAccount, newCardId);
 		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.of(existingRequest));
 
 		assertThrows(IllegalStateException.class,
-			() -> cardService.startNewCardRequest(mockUserAccount, NEW_CARD_ID));
+			() -> cardService.startNewCardRequest(mockUserAccount, newCardId));
 
 		verify(userRepository, never()).findByCardID(any());
 		verify(requestRepository, never()).save(any());
@@ -79,16 +79,16 @@ class CardServiceTest {
 
 	@Test
 	void startNewCardRequest_ThrowsExceptionIfNewCodeIsAlreadyActive() {
-		User existingUserWithCode = new User(mock(UserAccount.class), "Existing", NEW_CARD_ID);
+		User existingUserWithCode = new User(mock(UserAccount.class), "Existing", newCardId);
 
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 		when(requestRepository.findByRequestingUserAndStatus(mockUserAccount, CardRequestStatus.PENDING))
 			.thenReturn(Optional.empty());
-		when(userRepository.findByCardID(NEW_CARD_ID))
+		when(userRepository.findByCardID(newCardId))
 			.thenReturn(Optional.of(existingUserWithCode));
 
 		assertThrows(IllegalArgumentException.class,
-			() -> cardService.startNewCardRequest(mockUserAccount, NEW_CARD_ID));
+			() -> cardService.startNewCardRequest(mockUserAccount, newCardId));
 
 		verify(requestRepository, never()).save(any());
 	}
@@ -98,7 +98,7 @@ class CardServiceTest {
 		Long requestId = 1L;
 
 		NewCardRequest requestToProcess =
-			spy(new NewCardRequest(mockUserAccount, NEW_CARD_ID));
+			spy(new NewCardRequest(mockUserAccount, newCardId));
 
 		when(requestRepository.findByLongId(requestId))
 			.thenReturn(Optional.of(requestToProcess));
@@ -106,11 +106,11 @@ class CardServiceTest {
 			.thenReturn(Optional.of(testUserWithCard));
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 
-		assertEquals(ACTIVE_CARD_ID, testUserWithCard.getCardID());
+		assertEquals(activeCardId, testUserWithCard.getCardID());
 
 		cardService.approveAndProcessRequest(requestId, mockAdminAccount);
 
-		assertEquals(NEW_CARD_ID, testUserWithCard.getCardID());
+		assertEquals(newCardId, testUserWithCard.getCardID());
 		verify(userRepository, times(1)).save(testUserWithCard);
 
 		verify(requestToProcess, times(1))
@@ -136,7 +136,7 @@ class CardServiceTest {
 			cardService.findActiveCardId(mockUserAccount);
 
 		assertTrue(result.isPresent());
-		assertEquals(ACTIVE_CARD_ID, result.get());
+		assertEquals(activeCardId, result.get());
 		verify(userManagement, times(1))
 			.findUser(mockUserAccount);
 	}

@@ -32,8 +32,8 @@ class NewCardRequestRepositoryTest {
 	private UserAccount userRejected;
 	private NewCardRequest pendingRequest;
 	private NewCardRequest processedRequest;
-	private final String PENDING_CODE = "PENDING123";
-	private final String PROCESSED_CODE = "PROCESSED456";
+	private final String pendingCode = "PENDING123";
+	private final String processedCode = "PROCESSED456";
 
 	@BeforeEach
 	void setUp() {
@@ -57,11 +57,11 @@ class NewCardRequestRepositoryTest {
 		// 2. Erstellen und Speichern der NewCardRequest Entitäten
 
 		// PENDING Request
-		pendingRequest = new NewCardRequest(userPending, PENDING_CODE);
+		pendingRequest = new NewCardRequest(userPending, pendingCode);
 		newCardRequestRepository.save(pendingRequest);
 
 		// PROCESSED Request
-		processedRequest = new NewCardRequest(userProcessed, PROCESSED_CODE);
+		processedRequest = new NewCardRequest(userProcessed, processedCode);
 		processedRequest.setStatus(CardRequestStatus.PROCESSED);
 		newCardRequestRepository.save(processedRequest);
 
