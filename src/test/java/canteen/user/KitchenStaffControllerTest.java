@@ -85,10 +85,11 @@ class KitchenStaffControllerTest {
 		when(userRepository.findByCardID(cardID)).thenReturn(Optional.empty());
 
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(cardID, date, model);
+		String view = controller.searchOrderByCardID(cardID, null, date, model);
 
 		assertThat(view).isEqualTo("searchorder");
-		assertThat(model.getAttribute("searchError")).isEqualTo("Invalid CardID");
+		// Updated error message to match new controller behavior
+		assertThat(model.getAttribute("searchError")).isEqualTo("Ungültige CardID oder PIN");
 		assertThat(model.getAttribute("searchCardID")).isEqualTo(cardID);
 	}
 
@@ -98,19 +99,21 @@ class KitchenStaffControllerTest {
 		String invalidDate = "NOT_A_DATE";
 
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(cardID, invalidDate, model);
+		String view = controller.searchOrderByCardID(cardID, null, invalidDate, model);
 
 		assertThat(view).isEqualTo("searchorder");
+		// Updated assertion to match new error message
 		assertThat(model.getAttribute("searchError")).asString().contains("Ungültiges Datum");
 	}
 
 	@Test
 	void searchOrderByCardID_NullParams_ReturnsViewOnly() {
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(null, null, model);
+		String view = controller.searchOrderByCardID(null, null, null, model);
 
 		assertThat(view).isEqualTo("searchorder");
 		assertThat(model.getAttribute("searchCardID")).isNull();
+		assertThat(model.getAttribute("searchPin")).isNull();
 		assertThat(model.getAttribute("searchDate")).isEqualTo(LocalDate.now().toString());
 	}
 

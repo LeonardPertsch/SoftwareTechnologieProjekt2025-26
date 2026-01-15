@@ -4,6 +4,7 @@ import canteen.menu.MenuEntry;
 import canteen.menu.MenuManagement;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
+import canteen.user.pin.UserPin;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -18,6 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -263,26 +265,60 @@ public class KitchenStaffController {
 	@GetMapping("/searchorder")
 	public String searchOrderByCardID(
 		@RequestParam(required = false) String cardID,
+		@RequestParam(required = false) String pin,
 		@RequestParam(required = false) String date,
 		Model model) {
 
 		// Set default values for view
 		model.addAttribute("searchCardID", cardID);
+		model.addAttribute("searchPin", pin);
 		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
 
 		// Early return if required params are missing
-		if (cardID == null || date == null) {
+		if (cardID == null || (date == null && pin == null)) {
 			return "searchorder";
 		}
 
 		try {
 			LocalDate searchDate = LocalDate.parse(date);
-			processOrderSearch(cardID.trim(), searchDate, model);
+
+			Optional<User> userOptional = resolveUser(cardID, pin);
+
+			if(userOptional.isEmpty()) {
+				model.addAttribute("searchError", "Ungültige CardID oder PIN");
+				return "searchorder";
+			}
+
+			User user = userOptional.get();
+
+			if (pin != null && !pin.isBlank()) {
+				Optional<UserPin> userPin = user.getUserPin();
+
+				if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
+					model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
+					return "searchorder";
+				}
+			}
+
+			processOrderSearch(user, searchDate, model);
+
 		} catch (Exception e) {
 			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
 		}
 
 		return "searchorder";
+	}
+
+	private Optional<User> resolveUser(String cardID, String pin) {
+
+		if(pin != null && !pin.isBlank()) {
+			return userManagement.getUserRepository().findByUserPin_Pin(pin.trim());
+		}
+		if(cardID != null && !cardID.isBlank()) {
+			return userManagement.getUserRepository().findByCardID(cardID.trim());
+		}
+
+		return Optional.empty();
 	}
 
 	/**
@@ -292,20 +328,14 @@ public class KitchenStaffController {
 	 * @param searchDate The date to search for
 	 * @param model {@link Model} storing the current view's data
 	 */
-	private void processOrderSearch(String cardID, LocalDate searchDate, Model model) {
-		Optional<User> userOptional = userManagement.getUserRepository().findByCardID(cardID);
+	private void processOrderSearch(User user, LocalDate searchDate, Model model) {
 
-		if (userOptional.isEmpty()) {
-			model.addAttribute("searchError", "Invalid CardID");
-			return;
-		}
-
-		Optional<MenuOrder> specificOrder = findOrderByCardIDAndDate(cardID, searchDate);
+		Optional<MenuOrder> specificOrder = findOrderByUserAndDate(user, searchDate);
 
 		if (specificOrder.isPresent()) {
-			handleFoundOrder(specificOrder.get(), userOptional.get(), model);
+			handleFoundOrder(specificOrder.get(), user, model);
 		} else {
-			handleMissingOrder(cardID, searchDate, model);
+			handleMissingOrder(user.getCardID(), searchDate, model);
 		}
 	}
 
@@ -409,6 +439,15 @@ public class KitchenStaffController {
                 .filter(order -> order.getServeDate() != null && order.getServeDate().isEqual(date)).findFirst();
     }
 
+	private Optional<MenuOrder> findOrderByUserAndDate(User user, LocalDate date) {
+		return orderManagement.getRepository()
+			.findByUserAccountIdentifier(user.getUserAccount().getId())
+			.stream()
+			.filter(order -> order.getServeDate() != null)
+			.filter(order -> order.getServeDate().isEqual(date))
+			.findFirst();
+	}
+
 
 
 	/**
@@ -421,6 +460,7 @@ public class KitchenStaffController {
 	 * @return a {@link String} containing the redirect path
 	 */
     @PreAuthorize("hasRole('KITCHEN_STAFF')")
+	@Transactional
     @PostMapping("/completeorder/{orderId}")
     public String completeOrder(
             @PathVariable String orderId,
@@ -440,12 +480,14 @@ public class KitchenStaffController {
 
                 orderManagement.getOrderManagement().completeOrder(order);
 
-                model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
+				userManagement.getUserRepository().findByCardID(cardID).flatMap(User::getUserPin).ifPresent(UserPin::use);
+
+				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
             }
-        } catch (Exception e) {
+		} catch (Exception e) {
             model.addAttribute("searchError", "Fehler beim Abschließen der Bestellung: ");
         }
 
-        return searchOrderByCardID(cardID, date, model);
+		return "redirect:/kitchenstaff/searchorder?cardID=%s&date=%s".formatted(cardID, date);
     }
 }
