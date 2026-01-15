@@ -37,7 +37,20 @@ public interface MenuOrderRepository extends CrudRepository<MenuOrder, Order.Ord
 	 */
 	Streamable<MenuOrder> findByServeDate(LocalDate serveDate);
 
+	/**
+	 * Returns a {@link Streamable} of all {@link MenuOrder} objects for a certain {@link UserAccount.UserAccountIdentifier}.
+	 *
+	 * @param identifier the user account identifier to filter by
+	 * @return a streamable of all orders for the given user
+	 */
 	Streamable<MenuOrder> findByUserAccountIdentifier(UserAccount.UserAccountIdentifier identifier);
 
+	/**
+	 * Returns a {@link Streamable} of all {@link MenuOrder} objects with serve dates in a given range.
+	 *
+	 * @param start the start date of the range (inclusive)
+	 * @param end the end date of the range (inclusive)
+	 * @return a streamable of all orders within the date range
+	 */
 	Streamable<MenuOrder> findByServeDateBetween(LocalDate start, LocalDate end);
 }

@@ -68,6 +68,14 @@ public class UserViewData {
 		return "userdata";
 	}
 
+	/**
+	 * Shows the user data edit form.
+	 *
+	 * @param account {@link Optional} of type {@link UserAccount} containing the currently logged-in user's account
+	 * @param fromBanner Whether the edit was triggered from a banner notification
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping("/UserData/edit")
 	String udEdit(@LoggedIn Optional<UserAccount> account,
 				  @RequestParam(required = false, defaultValue = "false") Boolean fromBanner,
@@ -104,6 +112,18 @@ public class UserViewData {
 		return "userdata";
 	}
 
+
+	/**
+	 * Applies changes to user data from the edit form.
+	 *
+	 * @param form {@link EditUserDataForm} containing the updated user data
+	 * @param account {@link Optional} of type {@link UserAccount} containing the currently logged-in user's account
+	 * @param result {@link Errors} containing validation errors
+	 * @param model {@link Model} storing the current view's data
+	 * @param request {@link HttpServletRequest} for handling session invalidation
+	 * @param response {@link HttpServletResponse} for handling HTTP response
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PostMapping("/UserData")
 	String udEditApply(
 		@Valid EditUserDataForm form,

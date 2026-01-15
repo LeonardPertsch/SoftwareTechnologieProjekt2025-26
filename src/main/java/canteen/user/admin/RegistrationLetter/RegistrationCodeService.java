@@ -46,6 +46,12 @@ public class RegistrationCodeService {
 		return registrationCodeRepository.save(registrationCode);
 	}
 
+	/**
+	 * Generates a random password consisting of uppercase and lowercase letters.
+	 *
+	 * @param length The desired length of the password
+	 * @return A randomly generated password string
+	 */
 	private String generateRandomPassword(int length) {
 		String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 		StringBuilder password = new StringBuilder();

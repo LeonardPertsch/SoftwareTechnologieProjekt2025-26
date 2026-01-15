@@ -6,25 +6,30 @@ import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
 import canteen.user.User;
 import canteen.user.UserManagement;
-import jakarta.validation.Valid;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Controls the program flow of the order system
+ * Controls the program flow of the order system.
+ * Handles ordering, cancelling, requesting, and managing orders.
  */
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
 	private final UserManagement userManagement;
 
+	/**
+	 * Constructs an OrderController with the required dependencies.
+	 *
+	 * @param orderManagement menu order management service
+	 * @param userManagement user management service
+	 */
 	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;

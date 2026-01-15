@@ -70,6 +70,11 @@ public class Dish extends Product {
 	@Deprecated
 	public Dish() {}
 
+	/**
+	 * Returns the description of the dish.
+	 *
+	 * @return the dish description
+	 */
 	public String getDescription() {
 		return description;
 	}
@@ -86,24 +91,52 @@ public class Dish extends Product {
 
 		return customFormat.format(getPrice());
 	}
-
+	/**
+	 * Returns the list of allergens contained in the dish.
+	 *
+	 * @return list of allergens
+	 */
 	public List<Allergens> getAllergens() {
 		return allergens;
 	}
 
+
+	/**
+	 * Sets the allergens for this dish.
+	 *
+	 * @param allergens list of allergens to set
+	 */
 	public void setAllergens(List<Allergens> allergens) {
 		this.allergens.clear();
 		this.allergens.addAll(allergens);
 	}
 
+
+	/**
+	 * Returns the classification of the dish.
+	 *
+	 * @return the dish classification (vegetarian, vegan, or not vegetarian)
+	 */
 	public DishClassification getClassification() {
 		return classification;
 	}
 
+
+	/**
+	 * Checks if the dish is vegetarian or vegan.
+	 *
+	 * @return true if the dish is vegetarian or vegan, false otherwise
+	 */
 	public boolean isVegetarian(){
 		return classification == DishClassification.VEGETARIAN || classification == DishClassification.VEGAN;
 	}
 
+
+	/**
+	 * Checks if the dish is vegan.
+	 *
+	 * @return true if the dish is vegan, false otherwise
+	 */
 	public boolean isVegan(){
 		return classification == DishClassification.VEGAN;
 	}

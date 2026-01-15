@@ -76,43 +76,98 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 		this.registrationDate = LocalDate.now();
 	}
 
+
+	/**
+	 * Default constructor for JPA. Should not be used directly.
+	 */
 	public User(){
 		// Leerer Konstruktor für JPA
 	}
 
+
+	/**
+	 * Returns the user's name.
+	 *
+	 * @return The name string
+	 */
 	public String getName() {
 		return name;
 	}
 
+	/**
+	 * Sets the user's name.
+	 *
+	 * @param name The name to set
+	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
+
+	/**
+	 * Returns the unique identifier of this user.
+	 *
+	 * @return The {@link UserIdentifier}
+	 */
 	public UserIdentifier getId() {
 		return id;
 	}
 
+	/**
+	 * Returns the user account associated with this user.
+	 *
+	 * @return The {@link UserAccount}
+	 */
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
 
+
+	/**
+	 * Sets the user account for this user.
+	 *
+	 * @param userAccount The {@link UserAccount} to set
+	 */
 	public void setUserAccount(UserAccount userAccount) {
 		this.userAccount = userAccount;
 	}
 
+
+
+	/**
+	 * Returns the card ID of this user.
+	 *
+	 * @return The card ID string
+	 */
 	public String getCardID() {
 		return cardID;
 	}
 
+
+	/**
+	 * Sets the card ID for this user.
+	 *
+	 * @param cardID The card ID to set. Must not be {@literal null}
+	 */
 	public void setCardID(String cardID) {
 		Assert.notNull(cardID, "cardID must not be null!");
 		this.cardID = cardID;
 	}
 
+	/**
+	 * Returns the registration date of this user.
+	 *
+	 * @return The registration date as {@link LocalDate}
+	 */
 	public LocalDate getRegistrationDate() {
 		return registrationDate;
 	}
 
+	/**
+	 * Sets the registration date for this user.
+	 *
+	 * @param registrationDate The registration date to set
+	 */
 	public void setRegistrationDate(LocalDate registrationDate) {
 		this.registrationDate = registrationDate;
 	}

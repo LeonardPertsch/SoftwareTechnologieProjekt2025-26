@@ -12,6 +12,10 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Optional;
 
+/**
+ * Controller for handling user card requests.
+ * Allows users to view and submit requests for new cards.
+ */
 @Controller
 @RequestMapping("/card")
 @PreAuthorize("hasAnyRole('STUDENT', 'EMPLOYEE', 'EXTERNAL', 'USER')")
@@ -19,6 +23,11 @@ public class CardController {
 
 	private final CardService cardService;
 
+	/**
+	 * Constructs a CardController with the required card service.
+	 *
+	 * @param cardService the service for card-related operations
+	 */
 	public CardController(CardService cardService) {
 		this.cardService = cardService;
 	}

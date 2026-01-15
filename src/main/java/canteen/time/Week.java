@@ -88,10 +88,20 @@ public class Week {
 		return toString().hashCode();
 	}
 
+	/**
+	 * Returns the week-based year of this week.
+	 *
+	 * @return The year
+	 */
 	public int getYear(){
 		return year;
 	}
 
+	/**
+	 * Sets the week-based year of this week.
+	 *
+	 * @param year The year to set
+	 */
 	public void setYear(int year) {
 		this.year = year;
 	}
@@ -103,10 +113,20 @@ public class Week {
 		return Integer.valueOf(year).toString();
 	}
 
+	/**
+	 * Returns the calendar week number of this week.
+	 *
+	 * @return The calendar week number
+	 */
 	public byte getCalendarWeek(){
 		return calendarWeek;
 	}
 
+	/**
+	 * Sets the calendar week number of this week.
+	 *
+	 * @param calendarWeek The calendar week to set
+	 */
 	public void setCalendarWeek(byte calendarWeek) {
 		this.calendarWeek = calendarWeek;
 	}

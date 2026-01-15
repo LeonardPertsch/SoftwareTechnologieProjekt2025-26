@@ -1,11 +1,11 @@
 package canteen.orders;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import org.salespointframework.useraccount.UserAccount;
 
 /**
- * Represents an active order subscription for a specific user
+ * Represents a subscription for automatic menu ordering.
+ * When active, automatically orders the first available dish each day.
  */
 @Entity
 public class Subscription {
@@ -18,9 +18,12 @@ public class Subscription {
 	private boolean vegetarian;
 	private boolean active;
 
-	public Subscription() {}
 	/**
+	 * Default constructor for JPA.
+	 */
+	public Subscription() {}
 
+	/**
 	 * Creates a new {@link Subscription}
 	 *
 	 * @param userAccount {@link UserAccount} that created the request
@@ -32,26 +35,56 @@ public class Subscription {
 		this.active = active;
 	}
 
+	/**
+	 * Returns the unique identifier of this subscription.
+	 *
+	 * @return the subscription ID
+	 */
 	public long getId() {
 		return id;
 	}
 
+	/**
+	 * Returns the user account associated with this subscription.
+	 *
+	 * @return the subscribed user account
+	 */
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
 
+	/**
+	 * Returns if the subscription only orders vegetarian dishes or not.
+	 *
+	 * @return if the subscription only orders vegetarian dishes or not
+	 */
 	public boolean isVegetarian() {
 		return vegetarian;
 	}
 
+	/**
+	 * Sets if the subscription only orders vegetarian dishes or not.
+	 *
+	 * @param vegetarian determines if the subscription only orders vegetarian dishes or not
+	 */
 	public void setVegetarian(boolean vegetarian) {
 		this.vegetarian = vegetarian;
 	}
 
+	/**
+	 * Returns if the subscription is active or not.
+	 *
+	 * @return if the subscription is active or not
+	 */
 	public boolean isActive() {
 		return active;
 	}
 
+	/**
+	 * Returns if the subscription is active or not.
+	 *
+	 *@param active determines if the subscription is active or not
+	 */
 	public void setActive(boolean active) {
 		this.active = active;
 	}

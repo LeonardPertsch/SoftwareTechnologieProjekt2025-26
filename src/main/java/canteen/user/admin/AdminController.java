@@ -205,6 +205,12 @@ public class AdminController {
 		return "admin";
 	}
 
+	/**
+	 * Exports dish count statistics for a specific week as a CSV file.
+	 *
+	 * @param date Any date within the desired week (defaults to current date if null)
+	 * @return {@link ResponseEntity} containing the CSV file as a downloadable resource
+	 */
 	@GetMapping("/statistics/export-dish-counts")
 	public ResponseEntity<Resource> exportDishCounts(
 		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
@@ -234,6 +240,12 @@ public class AdminController {
 			.body(resource);
 	}
 
+	/**
+	 * Exports dish count statistics broken down by user category (student, employee, external) as a CSV file.
+	 *
+	 * @param date Any date within the desired week (defaults to current date if null)
+	 * @return {@link ResponseEntity} containing the CSV file as a downloadable resource
+	 */
 	@GetMapping("/statistics/export-dish-counts-by-category")
 	public ResponseEntity<Resource> exportDishCountsByCategory(
 		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date

@@ -35,23 +35,23 @@ class CardControllerTest {
 	@InjectMocks
 	private CardController cardController;
 
-	private final String MOCK_CARD_ID = "1234567890";
-	private final String GENERATED_NEW_ID = "9999999999";
+	private final String mockCardId = "1234567890";
+	private final String generatedNewId = "9999999999";
 
 	@Test
 	void cardRequestForm_UserHasActiveCardAndNoPendingRequest() {
 		when(cardService.findActiveCardId(mockUserAccount))
-			.thenReturn(Optional.of(MOCK_CARD_ID));
+			.thenReturn(Optional.of(mockCardId));
 		when(cardService.findPendingRequests())
 			.thenReturn(Collections.emptyList());
 
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+
 		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
-			.addAttribute("currentCardId", MOCK_CARD_ID);
+			.addAttribute("currentCardId", mockCardId);
 		verify(model, times(1))
 			.addAttribute("hasPendingRequest", false);
 	}
@@ -66,7 +66,7 @@ class CardControllerTest {
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+
 		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
 			.addAttribute(eq("cardError"), anyString());
@@ -77,10 +77,10 @@ class CardControllerTest {
 	@Test
 	void cardRequestForm_UserHasPendingRequest() {
 		when(cardService.findActiveCardId(mockUserAccount))
-			.thenReturn(Optional.of(MOCK_CARD_ID));
+			.thenReturn(Optional.of(mockCardId));
 
 		NewCardRequest pendingRequest =
-			new NewCardRequest(mockUserAccount, GENERATED_NEW_ID);
+			new NewCardRequest(mockUserAccount, generatedNewId);
 		List<NewCardRequest> requests = List.of(pendingRequest);
 
 		when(cardService.findPendingRequests())
@@ -89,10 +89,10 @@ class CardControllerTest {
 		String viewName =
 			cardController.cardRequestForm(Optional.of(mockUserAccount), model);
 
-		// KORRIGIERT: Erwartet nun "cardRequest" statt "card/request"
+
 		assertEquals("cardRequest", viewName);
 		verify(model, times(1))
-			.addAttribute("currentCardId", MOCK_CARD_ID);
+			.addAttribute("currentCardId", mockCardId);
 		verify(model, times(1))
 			.addAttribute("hasPendingRequest", true);
 	}
@@ -107,9 +107,9 @@ class CardControllerTest {
 	@Test
 	void processCardRequest_SuccessfullyStartsRequest() {
 		when(cardService.generateNewCardId())
-			.thenReturn(GENERATED_NEW_ID);
+			.thenReturn(generatedNewId);
 		when(cardService.startNewCardRequest(
-			eq(mockUserAccount), eq(GENERATED_NEW_ID)))
+			eq(mockUserAccount), eq(generatedNewId)))
 			.thenReturn(mock(NewCardRequest.class));
 
 		String viewName =
@@ -119,10 +119,10 @@ class CardControllerTest {
 		assertEquals("redirect:/card/request", viewName);
 		verify(cardService, times(1)).generateNewCardId();
 		verify(cardService, times(1))
-			.startNewCardRequest(mockUserAccount, GENERATED_NEW_ID);
+			.startNewCardRequest(mockUserAccount, generatedNewId);
 		verify(redirectAttributes, times(1))
 			.addFlashAttribute(
-				eq("successMessage"), contains(GENERATED_NEW_ID));
+				eq("successMessage"), contains(generatedNewId));
 	}
 
 	@Test
@@ -131,10 +131,10 @@ class CardControllerTest {
 			"Sie haben bereits eine offene Kartenanfrage.";
 
 		when(cardService.generateNewCardId())
-			.thenReturn(GENERATED_NEW_ID);
+			.thenReturn(generatedNewId);
 		doThrow(new IllegalStateException(exceptionMessage))
 			.when(cardService)
-			.startNewCardRequest(mockUserAccount, GENERATED_NEW_ID);
+			.startNewCardRequest(mockUserAccount, generatedNewId);
 
 		String viewName =
 			cardController.processCardRequest(
