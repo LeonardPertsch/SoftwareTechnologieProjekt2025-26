@@ -19,6 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -268,6 +269,16 @@ public class KitchenStaffController {
 			}
 
 			User user = userOptional.get();
+
+			if (pin != null && !pin.isBlank()) {
+				Optional<UserPin> userPin = user.getUserPin();
+
+				if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
+					model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
+					return "searchorder";
+				}
+			}
+
 			processOrderSearch(user, searchDate, model);
 
 		} catch (Exception e) {
@@ -393,6 +404,7 @@ public class KitchenStaffController {
 	}
 
     @PreAuthorize("hasRole('KITCHEN_STAFF')")
+	@Transactional
     @PostMapping("/completeorder/{orderId}")
     public String completeOrder(
             @PathVariable String orderId,
@@ -416,7 +428,7 @@ public class KitchenStaffController {
 
 				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
             }
-        } catch (Exception e) {
+		} catch (Exception e) {
             model.addAttribute("searchError", "Fehler beim Abschließen der Bestellung: ");
         }
 

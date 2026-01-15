@@ -115,13 +115,6 @@
             </div>
         </form>
 
-            <!-- Error display -->
-            <div th:if="${searchError != null}" class="error" style="margin-top: 1rem;">
-                <div class="error__icon"></div>
-                <div class="error__title" th:text="${searchError}">Fehler</div>
-            </div>
-        </form>
-
         <div th:if="${specificOrder != null}" style="margin-top: 20px;">
 
             <form th:if="${specificOrder.isOpen() and specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}"
