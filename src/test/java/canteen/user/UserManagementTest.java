@@ -2,6 +2,7 @@ package canteen.user;
 
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
+import canteen.user.pin.UserPin;
 import canteen.user.pin.UserPinService;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.Password;
@@ -31,6 +32,8 @@ public class UserManagementTest {
 		UserAccountManagement uam = mock(UserAccountManagement.class);
 
 		UserPinService userPinService = mock(UserPinService.class);
+		UserPin pin = mock(UserPin.class);
+		when(userPinService.createForUser(any())).thenReturn(pin);
 
 		PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
 

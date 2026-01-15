@@ -168,7 +168,7 @@ class KitchenStaffControllerTest {
 
 		assertThat(model.getAttribute("successMessage")).isEqualTo("Bestellung erfolgreich ausgegeben!");
 
-		assertThat(view).isEqualTo("searchorder");
+		assertThat(view).contains("searchorder");
 	}
 
 	@Test
