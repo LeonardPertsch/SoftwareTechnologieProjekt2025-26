@@ -1,5 +1,7 @@
 package canteen.menu;
 
+import canteen.orders.Subscription;
+import canteen.orders.SubscriptionRepository;
 import canteen.time.Day;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
@@ -30,11 +32,12 @@ import java.util.List;
  * Controls the program flow of the menu system
  */
 @Controller
-@SessionAttributes({"week", "selectedDishID", "dishSearch"})
+@SessionAttributes({"week", "selectedDishID", "dishSearch", "postError"})
 public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final MenuOrderManagement menuOrderManagement;
+	private final SubscriptionRepository subscriptionRepository;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
@@ -42,7 +45,7 @@ public class MenuController {
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu
 	 * including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, SubscriptionRepository subscriptionRepository) {
 		if(menuManagement == null) {
 			throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		}
@@ -52,6 +55,7 @@ public class MenuController {
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
+		this.subscriptionRepository = subscriptionRepository;
 	}
 
 	/**
@@ -84,6 +88,11 @@ public class MenuController {
 	@ModelAttribute("dishSearch")
 	public DishSearch createDishSearch() {
 		return new DishSearch("");
+	}
+
+	@ModelAttribute("postError")
+	public String createPostError() {
+		return "";
 	}
 
 	/**
@@ -134,11 +143,21 @@ public class MenuController {
 		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
-			if(subStrings[2].equals("next")) {
-				currentWeek.increment();
-			}else if(subStrings[2].equals("prev")) {
-				currentWeek.decrement();
+			switch (subStrings[2]) {
+				case "next" -> {
+					currentWeek.increment();
+				}
+				case "prev" -> {
+					currentWeek.decrement();
+				}
+				case "now" -> {
+					Week now = new Week(TimeManagement.getCurrentDate());
+					currentWeek.setYear(now.getYear());
+					currentWeek.setCalendarWeek(now.getCalendarWeek());
+				}
 			}
+
+			model.addAttribute("postError", "");
 
 			return "redirect:/menu";
 		}
@@ -180,9 +199,14 @@ public class MenuController {
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
 			model.addAttribute("isSubscribed", menuOrderManagement.isSubscribed(userAccount.get()));
+
+			Subscription subscription = subscriptionRepository.findByUserAccount(account).orElse(null);
+			model.addAttribute("vegetarian",
+				subscription != null && subscription.isVegetarian());
 		}else{
 			model.addAttribute("needsProfileCompletion", false);
 			model.addAttribute("isSubscribed", false);
+			model.addAttribute("vegetarian", false);
 		}
 
 		model.addAttribute("week", currentWeek);
@@ -451,7 +475,11 @@ public class MenuController {
 	 * handles dish creation to reduce complexity of dishCreated method
 	 */
 	private void createDish(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
-		if(entry == null && action.equals("create")) {
+		if(entry == null) {
+			if(!action.equals("create")){
+				return;
+			}
+
 			Dish dish;
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
@@ -637,8 +665,16 @@ public class MenuController {
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/post")
-	public String postMenu(@ModelAttribute("week") Week currentWeek){
-		menuManagement.postMenu(currentWeek);
+	public String postMenu(Model model, @ModelAttribute("week") Week currentWeek, BindingResult bindingResult){
+		String result = menuManagement.postMenu(currentWeek);
+
+		if(!result.isEmpty()){
+			bindingResult.reject(result);
+			model.addAttribute("postError", result);
+		}else{
+			model.addAttribute("postError", "");
+		}
+
 		return "redirect:/menu";
 	}
 

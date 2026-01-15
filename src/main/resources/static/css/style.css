@@ -6,6 +6,7 @@
     --light-gray: #cfcfcf;
     --light-light-gray: #e7e7e7;
     --gray: #afafaf;
+    --dark-gray: #7a7a7a;
     --light-accent: #76abf3;
     --accent: cornflowerblue;
     --dark-accent: #3d6093;
@@ -333,6 +334,20 @@ table td {
 .btn-yellow:active {
     background: var(--dark-yellow);
     border-color:var(--yellow);
+}
+
+.btn-gray {
+    background:var(--gray);
+    text-shadow: 0 0 5px var(--dark-gray);
+}
+
+.btn-gray:hover {
+    background:var(--dark-gray);
+}
+
+.btn-gray:active {
+    background: var(--dark-gray);
+    border-color:var(--gray);
 }
 
 .menu-entry{

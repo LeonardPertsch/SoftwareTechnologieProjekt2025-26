@@ -15,6 +15,8 @@ public class Subscription {
 
 	@ManyToOne
 	private UserAccount userAccount;
+	private boolean vegetarian;
+	private boolean active;
 
 	/**
 	 * Default constructor for JPA.
@@ -25,9 +27,12 @@ public class Subscription {
 	 * Creates a new {@link Subscription}
 	 *
 	 * @param userAccount {@link UserAccount} that created the request
+	 * @param vegetarian decides if the subscription should only order vegetarian dishes or not
 	 */
-	public Subscription(UserAccount userAccount) {
+	public Subscription(UserAccount userAccount, boolean vegetarian, boolean active) {
 		this.userAccount = userAccount;
+		this.vegetarian = vegetarian;
+		this.active = active;
 	}
 
 	/**
@@ -46,5 +51,41 @@ public class Subscription {
 	 */
 	public UserAccount getUserAccount() {
 		return userAccount;
+	}
+
+	/**
+	 * Returns if the subscription only orders vegetarian dishes or not.
+	 *
+	 * @return if the subscription only orders vegetarian dishes or not
+	 */
+	public boolean isVegetarian() {
+		return vegetarian;
+	}
+
+	/**
+	 * Sets if the subscription only orders vegetarian dishes or not.
+	 *
+	 * @param vegetarian determines if the subscription only orders vegetarian dishes or not
+	 */
+	public void setVegetarian(boolean vegetarian) {
+		this.vegetarian = vegetarian;
+	}
+
+	/**
+	 * Returns if the subscription is active or not.
+	 *
+	 * @return if the subscription is active or not
+	 */
+	public boolean isActive() {
+		return active;
+	}
+
+	/**
+	 * Returns if the subscription is active or not.
+	 *
+	 *@param active determines if the subscription is active or not
+	 */
+	public void setActive(boolean active) {
+		this.active = active;
 	}
 }

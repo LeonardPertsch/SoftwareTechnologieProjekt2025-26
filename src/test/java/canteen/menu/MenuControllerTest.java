@@ -2,6 +2,7 @@ package canteen.menu;
 
 import canteen.orders.MenuOrderManagement;
 import canteen.orders.OrderRequestRepository;
+import canteen.orders.SubscriptionRepository;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,10 +30,10 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
-	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
+	SubscriptionRepository subscriptionRepository = mock(SubscriptionRepository.class);
 	HttpServletRequest request = mock(HttpServletRequest.class);
 
-	MenuController controller = new MenuController(menuManagement, orderManagement);
+	MenuController controller = new MenuController(menuManagement, orderManagement, subscriptionRepository);
 
 	BusinessTime businessTime = mock(BusinessTime.class);
 	TimeManagement timeManagement = new TimeManagement(businessTime);

@@ -75,7 +75,8 @@ public class MenuDataInitializer implements DataInitializer {
 				new MenuEntry(spaghettiDish, new Day(3, week)),
 				new MenuEntry(spaghettiDish, new Day(4, week)),
 				new MenuEntry(dish4, new Day(4, week)),
-				new MenuEntry(spaghettiDish, new Day(5, week))
+				new MenuEntry(spaghettiDish, new Day(5, week)),
+				new MenuEntry(dish3, new Day(5, week))
 			).forEach(menuManagement::saveEntry);
 
 			menuManagement.postMenu(week);

@@ -47,49 +47,55 @@
 
 <h1 th:text="#{menu.title}">Menu</h1>
 
-
-<div class="error warning" th:if="${editing} and !${#authorization.expression('hasRole(''ADMIN'')')}"
-     style="background: #f39c12; border-left: 4px solid #e67e22;">
-    <div class="error__icon" style="background-color: white;">
+<div style="display: flex; flex-direction: row; justify-content: center; gap: 1vmax; margin-bottom: 1vmax;">
+    <div style="margin: 0;" class="error warning" th:if="${postError != null} and !${postError.isEmpty()}">
+        <div class="error__icon"></div>
+        <div class="error__title">
+            <p th:text="#{${postError}}"></p>
+        </div>
     </div>
-    <div class="error__title" style="flex:1;">
-        <strong th:text="#{menu.clue.isBeingEdited}">Menü wird gerade bearbeitet</strong>
-        <div style="margin-top:8px;" th:text="#{menu.clue.isBeingEdited.content}">
-            Das Menü für diese Woche wird gerade aktualisiert. Bitte haben Sie einen Moment Geduld.
+
+    <div class="error warning" th:if="${editing} and !${#authorization.expression('hasRole(''ADMIN'')')}"
+         style="margin: 0; background: #f39c12; border-left: 4px solid #e67e22;">
+        <div class="error__icon" style="background-color: white;">
+        </div>
+        <div class="error__title" style="flex:1;">
+            <strong th:text="#{menu.clue.isBeingEdited}">Menü wird gerade bearbeitet</strong>
+            <div style="margin-top:8px;" th:text="#{menu.clue.isBeingEdited.content}">
+                Das Menü für diese Woche wird gerade aktualisiert. Bitte haben Sie einen Moment Geduld.
+            </div>
+        </div>
+    </div>
+
+    <div class="error warning" th:if="${editing} and ${#authorization.expression('hasRole(''ADMIN'')')}"
+         style="margin: 0; background: #b734db; border-left: 4px solid #9f29b9;">
+        <div class="error__icon" style="background-color: white;">
+        </div>
+        <div class="error__title" style="flex:1;">
+            <strong th:text="#{menu.clue.editing}">Bearbeitungsmodus aktiv</strong>
+            <div style="margin-top:8px;" th:text="#{menu.clue.editing.content}">
+                Sie befinden sich im Bearbeitungsmodus. Das Menü ist für andere Benutzer nicht sichtbar.
+            </div>
+        </div>
+    </div>
+
+    <div class="error warning" style="margin: 0;" th:if="${needsProfileCompletion}">
+        <div class="error__icon"></div>
+        <div class="error__title" style="flex:1;">
+            <strong>Profil vervollständigen</strong>
+            <div style="margin-top:8px;">
+                Bitte wählen Sie Ihren Status (Student, Mitarbeiter:in oder Extern), um sich vollständig anzumelden.
+            </div>
+            <a class="error-btn"
+               th:href="@{/UserData/edit(fromBanner=true)}">
+                Zum Profil
+            </a>
         </div>
     </div>
 </div>
-
-<!-- das hier ist optional, können das also auch weghauen wenn es euch nicht gefällt-->
-<div class="error warning" th:if="${editing} and ${#authorization.expression('hasRole(''ADMIN'')')}"
-     style="background: #b734db; border-left: 4px solid #9f29b9;">
-    <div class="error__icon" style="background-color: white;">
-    </div>
-    <div class="error__title" style="flex:1;">
-        <strong th:text="#{menu.clue.editing}">Bearbeitungsmodus aktiv</strong>
-        <div style="margin-top:8px;" th:text="#{menu.clue.editing.content}">
-            Sie befinden sich im Bearbeitungsmodus. Das Menü ist für andere Benutzer nicht sichtbar.
-        </div>
-    </div>
-</div>
-
-<div class="error warning" th:if="${needsProfileCompletion}">
-    <div class="error__icon"></div>
-    <div class="error__title" style="flex:1;">
-        <strong>Profil vervollständigen</strong>
-        <div style="margin-top:8px;">
-            Bitte wählen Sie Ihren Status (Student, Mitarbeiter:in oder Extern), um sich vollständig anzumelden.
-        </div>
-        <a class="error-btn"
-           th:href="@{/UserData/edit(fromBanner=true)}">
-            Zum Profil
-        </a>
-    </div>
-</div>
-
 
 <div style="display: flex;">
-    <div style="width: 20%; display: flex;">
+    <div style="width: 20%; display: flex; align-items: flex-end">
         <form class="ui form" method="get" th:action="@{/menu/{year}_{week}_prev(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
             <button type="submit" class="ui button">
                 <i class="fa-solid fa-caret-left"></i>
@@ -100,18 +106,23 @@
                 <i class="fa-solid fa-caret-right"></i>
             </button>
         </form>
+        <form style="width: 100%;" class="ui form" method="get" th:action="@{/menu/{year}_{week}_now(year=${week.getYearString()},week=${week.getCalendarWeekString()})}">
+            <button type="submit" class="ui button" style="width: calc(100% - 0.25vmax); margin-right: 0;">
+                <span th:text="#{menu.currentWeek}">Current Week</span>
+            </button>
+        </form>
         <form sec:authorize="hasRole('ADMIN')" class="ui form" method="get" th:action="@{/menu/create}">
-            <button type="submit" class="ui button btn-green">
+            <button type="submit" class="ui button btn-green" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-plus"></i>
             </button>
         </form>
         <form sec:authorize="hasRole('ADMIN')" th:if="${editing}" class="ui form" method="get" th:action="@{/menu/post}">
-            <button type="submit" class="ui button btn-green">
+            <button type="submit" class="ui button btn-green" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-check"></i>
             </button>
         </form>
         <form sec:authorize="hasRole('ADMIN')" th:if="${!editing} and ${canEdit[4]}" class="ui form" method="get" th:action="@{/menu/edit}">
-            <button type="submit" class="ui button btn-yellow">
+            <button type="submit" class="ui button btn-yellow" style="margin-right: 0; margin-left: 0.5vmax;">
                 <i class="fa-solid fa-pencil"></i>
             </button>
         </form>
@@ -121,24 +132,38 @@
         <p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)}, ${today})}"></p>
     </div>
 
-    <div style="width: 20%; display: flex;">
-        <div style="display: flex; align-items: center; justify-content: center">
+    <div style="width: calc(20% - 0.25vmax); display: flex; margin-right: 0.25vmax; flex-direction: column;">
+        <div style="height: 1.7vmax; display: flex; align-items: center; justify-content: center">
             <h3 th:text="#{menu.subscription}">subscription</h3>
         </div>
 
-        <form th:if="${!isSubscribed}" class="ui form" style="margin-left: auto; width: 50%;" method="post" th:action="@{/subscribe}">
-            <button style="width: calc(100% - 0.5vmax);" type="submit" class="ui button btn-green">
-                <span th:text="#{menu.activate}">activate</span>
-                <i style="margin-left: 0.25vmax;" class="fa-solid fa-check"></i>
-            </button>
-        </form>
+        <div style="display: flex; width: 100%; align-items: flex-start; justify-content: center">
+            <form style="width:50%;" th:if="${!isSubscribed}" class="ui form" method="post" th:action="@{/subscribe}">
+                <button style="width:calc(100% - 0.25vmax); margin-left: 0" type="submit" class="ui button btn-green">
+                    <span th:text="#{menu.activate}">activate</span>
+                    <i style="margin-left: 0.25vmax;" class="fa-solid fa-check"></i>
+                </button>
+            </form>
 
-        <form th:if="${isSubscribed}" class="ui form" style="margin-left: auto; width: 50%;" method="post" th:action="@{/unsubscribe}">
-            <button style="width: calc(100% - 0.5vmax);" type="submit" class="ui button btn-red">
-                <span th:text="#{menu.deactivate}">deactivate</span>
-                <i style="margin-left: 0.25vmax;" class="fa-solid fa-xmark"></i>
-            </button>
-        </form>
+            <form style="width:50%;" th:if="${isSubscribed}" class="ui form" method="post" th:action="@{/unsubscribe}">
+                <button style="width:calc(100% - 0.25vmax); margin-left: 0" type="submit" class="ui button btn-red">
+                    <span th:text="#{menu.deactivate}">deactivate</span>
+                    <i style="margin-left: 0.25vmax;" class="fa-solid fa-xmark"></i>
+                </button>
+            </form>
+
+            <form style="width:50%;" th:if="${!vegetarian}" class="ui form" method="post" th:action="@{'/set-vegetarian/true'}">
+                <button style="width:calc(100% - 0.25vmax); margin-right: 0" type="submit" class="ui button btn-gray">
+                    <span th:text="#{menu.form.vegetarian}">vegetarian</span>
+                </button>
+            </form>
+
+            <form style="width:50%;" th:if="${vegetarian}" class="ui form" method="post" th:action="@{'/set-vegetarian/false'}">
+                <button style="width:calc(100% - 0.25vmax); margin-right: 0" type="submit" class="ui button btn-green">
+                    <span th:text="#{menu.form.vegetarian}">vegetarian</span>
+                </button>
+            </form>
+        </div>
     </div>
 </div>
 <table class="ui celled table">
