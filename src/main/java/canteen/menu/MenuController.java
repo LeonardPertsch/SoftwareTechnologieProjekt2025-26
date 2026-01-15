@@ -421,6 +421,7 @@ public class MenuController {
 	 * to the {@link MenuForm}
 	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been
 	 * submitted to determine if a new entry needs to be created or an exiting entry edited
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -468,15 +469,23 @@ public class MenuController {
 		model.addAttribute("selectedDishID", Optional.empty());
 		model.addAttribute("dishSearch", new DishSearch(""));
 
-		createDish(entry, selectedDish, menuForm, model, action);
+		createEntry(entry, selectedDish, menuForm, model, action);
 
 		return "redirect:/menu";
 	}
 
 	/**
-	 * handles dish creation to reduce complexity of dishCreated method
+	 * handles entry creation/modification to reduce complexity of dishCreated method
+	 *
+	 * @param entry {@link MenuEntry} that gets modified. Can be {@literal null} if a new entry should be created.
+	 * @param selectedDish currently selected {@link Dish} in the entry editing/creation view.
+	 * Can be {@literal null} if a no dish is selected.
+	 * @param menuForm {@link MenuForm} containing the dish/entry creation info entered by the admin
+	 * @param model {@link Model} storing the current view's data
+	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been
+	 * submitted to determine if a new entry needs to be created or an exiting entry edited
 	 */
-	private void createDish(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
+	private void createEntry(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
 		if(entry == null) {
 			if(!action.equals("create")){
 				return;
@@ -515,6 +524,19 @@ public class MenuController {
 
 	/**
 	 * sets the currently selected dish
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param entry optional {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of
+	 * the menu entry's id when an existing entry is edited
+	 * @param dayIndex optional {@link String} path variable storing a string representation of the index of the day
+	 * in the current week when a dish should be created (1 = Monday, 5 = Friday)
+	 * @param dish {@link Dish} that got selected
+	 * @param model {@link Model} storing the current view's data
+	 * @param menuForm the {@link MenuForm} containing the data to create or edit an entry
+	 * @param action {@link String} specifying with which action ("select", "clear") the form has been
+	 * submitted to determine if a dish has been selected or if the selection has been cleared
+	 *
+	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({
@@ -597,7 +619,14 @@ public class MenuController {
 	}
 
 	/**
-	 * handles dish search
+	 * handles searching for a dish in the menu entry creation/editing view
+	 *
+	 * @param search {@link DishSearch} containing the search query
+	 * @param action {@link String} specifying with which action ("clear") the form has been
+	 * submitted to determine if the search should be cleared or kept (any other action other than "clear")
+	 * @param model {@link Model} storing the current view's data
+	 *
+	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create/search_dish", "/menu/create/*/search_dish", "/menu/edit/*/search_dish"})
@@ -621,6 +650,7 @@ public class MenuController {
 	 *
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
 	 * entry's id that needs to be deleted
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -634,8 +664,11 @@ public class MenuController {
 	 * Removes a {@link Dish}
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param dish {@link Product.ProductIdentifier} path variable storing a string representation of the
-	 * dish's id that needs to be deleted
+	 * @param selectedDishId {@link Optional} of {@link org.salespointframework.catalog.Product.ProductIdentifier}
+	 * containing the currently selected dish's identifier or empty if no dish is selected
+	 * @param dish {@link Dish} that needs to be deleted
+	 * @param model {@link Model} storing the current view's data
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -663,6 +696,10 @@ public class MenuController {
 	 * Posts the current week's menu so it isn't in editing mode and can be seen by non Admin users.
 	 * Can only be called for users with the role ADMIN.
 	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param bindingResult {@link BindingResult} containing potential errors when posting the menu
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -683,6 +720,8 @@ public class MenuController {
 	/**
 	 * Sets the current week's menu into editing mode so it can be edited and not be seen by non Admin users.
 	 * Can only be called for users with the role ADMIN.
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
 	 *
 	 * @return a {@link String} containing the redirect path
 	 */
