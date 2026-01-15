@@ -15,7 +15,7 @@ import java.util.Objects;
 )
 public class UserPin {
 
-	private static final int MAX_USES_PER_MONTH = 0;
+	private static final int MAX_USES_PER_MONTH = 3;
 	private static final int PIN_LENGTH = 5;
 
 	@Id
