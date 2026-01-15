@@ -69,20 +69,16 @@ public class UserManagement {
 		return userAccountManagement.findByUsername(email).isPresent();
 	}
 
+	/**
+	 * Checks if a password matches the stored password of a user account.
+	 *
+	 * @param userAccount The {@link UserAccount} to check
+	 * @param rawPassword The plaintext password to verify
+	 * @return true if the password matches, false otherwise
+	 */
 	public boolean isPasswordCorrect(UserAccount userAccount, String rawPassword) {
 		return passwordEncoder.matches(rawPassword, String.valueOf(userAccount.getPassword()));
 	}
-
-		/**
-		 * Checks if a password matches the stored password of a user account.
-		 *
-		 * @param userAccount The {@link UserAccount} to check
-		 * @param rawPassword The plaintext password to verify
-		 * @return true if the password matches, false otherwise
-		 */
-		public boolean isPasswordCorrect(UserAccount userAccount, String rawPassword) {
-			return passwordEncoder.matches(rawPassword, String.valueOf(userAccount.getPassword()));
-		}
 
 	/**
 	 * Creates a new {@link User} with the USER role from a {@link RegistrationForm}.
@@ -148,48 +144,36 @@ public class UserManagement {
 		return userRepository.findByUserAccount(userAccount);
 	}
 
+	/**
+	 * Changes the password of a user account.
+	 *
+	 * @param form {@link ChangePasswordForm} containing the new password
+	 * @param account {@link Optional} containing the {@link UserAccount} whose password should be changed
+	 */
+
 	public void changeUserPassword(@Valid ChangePasswordForm form, @LoggedIn Optional<UserAccount> account) {
 		if(account.isPresent()) {
 			var newPassword = Password.UnencryptedPassword.of(form.getNewPassword());
 			userAccountManagement.changePassword(account.get(), newPassword);
 		}
-		/**
-		 * Changes the password of a user account.
-		 *
-		 * @param form {@link ChangePasswordForm} containing the new password
-		 * @param account {@link Optional} containing the {@link UserAccount} whose password should be changed
-		 */
-		public void changeUserPassword(@Valid ChangePasswordForm form, @LoggedIn Optional<UserAccount> account) {
-			if(account.isPresent()) {
-				var newPassword = Password.UnencryptedPassword.of(form.getNewPassword());
-				userAccountManagement.changePassword(account.get(), newPassword);
-			}
 
 	}
 
+	/**
+	 * Saves changes to a user account.
+	 *
+	 * @param userAccount The {@link UserAccount} to save
+	 */
 	public void saveUserAccount(UserAccount userAccount) {
 		userAccountManagement.save(userAccount);
 	}
-		/**
-		 * Saves changes to a user account.
-		 *
-		 * @param userAccount The {@link UserAccount} to save
-		 */
-		public void saveUserAccount(UserAccount userAccount) {
-			userAccountManagement.save(userAccount);
-		}
 
+	/**
+	 * Returns the user repository.
+	 *
+	 * @return The {@link UserRepository}
+	 */
 	public UserRepository getUserRepository() {
 		return userRepository;
 	}
 }
-
-		/**
-		 * Returns the user repository.
-		 *
-		 * @return The {@link UserRepository}
-		 */
-		public UserRepository getUserRepository() {
-			return userRepository;
-		}
-	}
