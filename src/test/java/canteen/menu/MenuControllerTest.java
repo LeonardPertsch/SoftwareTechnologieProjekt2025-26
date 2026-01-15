@@ -47,8 +47,7 @@ class MenuControllerTest {
 	void getMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
 
-		Model model = new ConcurrentModel();
-		var result = controller.menu(week, model);
+		var result = controller.menu(week);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
@@ -57,8 +56,7 @@ class MenuControllerTest {
 	void postMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
 
-		Model model = new ConcurrentModel();
-		var result = controller.enterMenu(week, model);
+		var result = controller.enterMenu(week);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}

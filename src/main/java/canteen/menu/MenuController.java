@@ -98,22 +98,24 @@ public class MenuController {
 	/**
 	 * Redirects the user to the current week's menu when arriving at the /menu url.
 	 *
-	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek currently selected {@link Week} selected in menu. Stored per session
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu")
-	String menu(@ModelAttribute("week") Week currentWeek, Model model){
+	String menu(@ModelAttribute("week") Week currentWeek){
 		return "redirect:/menu/" + currentWeek.toString();
 	}
 
 	/**
 	 * Redirects the user to the current week's menu when arriving at the /menu url.
 	 *
-	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek currently selected {@link Week} selected in menu. Stored per session
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/menu")
-	String enterMenu(@ModelAttribute("week") Week currentWeek, Model model){
+	String enterMenu(@ModelAttribute("week") Week currentWeek){
 		return "redirect:/menu/" + currentWeek.toString();
 	}
 
