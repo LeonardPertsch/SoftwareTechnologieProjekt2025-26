@@ -65,6 +65,8 @@ public class UserViewData {
 		model.addAttribute("user", user);
 
 		user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+		int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+		model.addAttribute("pinRemainingUses", remainingUses);
 
 		model.addAttribute("editing", false);
 		model.addAttribute("showRoleInfoIcon", false);
@@ -167,6 +169,10 @@ public class UserViewData {
 					// If logout fails, continue normally
 				}
 			}
+
+			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+			model.addAttribute("pinRemainingUses", remainingUses);
 		}
 
 		model.addAttribute("editing", false);

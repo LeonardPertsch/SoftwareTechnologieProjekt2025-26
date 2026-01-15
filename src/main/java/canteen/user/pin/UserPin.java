@@ -66,7 +66,7 @@ public class UserPin {
 		}
 	}
 
-	public int remainingUses() {
+	public int getRemainingUses() {
 		resetCounterIfNewMonth();
 		return MAX_USES_PER_MONTH - usesThisMonth;
 	}
