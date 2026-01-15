@@ -136,8 +136,8 @@ public class MenuManagement {
 		for(int i = 1; i <= 5; i++) {
 			var entries = findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date"));
 			if(!entries.isEmpty()){
-				if(entries.stream().count() < 2){
-					return "menu.post.error.atLeastTwoDishes";
+				if(entries.stream().count() < 2 || entries.stream().count() > 4){
+					return "menu.post.error.invalidEntryAmount";
 				}
 
 				if(entries.filter(entry -> entry.getDish().isVegetarian()).isEmpty()){

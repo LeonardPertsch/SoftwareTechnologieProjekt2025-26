@@ -151,7 +151,27 @@ class MenuManagementTest {
 
 		String result = management.postMenu(week);
 
-		assertThat(result).isEqualTo("menu.post.error.atLeastTwoDishes");
+		assertThat(result).isEqualTo("menu.post.error.invalidEntryAmount");
+		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
+	}
+
+	@Test
+	void postMenuDoesntPostWhenTooManyEntries() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		when(dish.isVegetarian()).thenReturn(true);
+
+		// return five entries per day which is more than the maximum of four
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry, entry, entry, entry, entry));
+
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		String result = management.postMenu(week);
+
+		assertThat(result).isEqualTo("menu.post.error.invalidEntryAmount");
 		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
 	}
 
