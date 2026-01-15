@@ -79,21 +79,40 @@
 <div class="search-container" th:classappend="${searchError != null and todaysMenuList != null} ? 'has-late-order' : ''">
     <div class="card">
         <form th:action="@{/kitchenstaff/searchorder}" method="get">
-            <div class="input-group">
-                <label class="label" for="cardID">CardID:</label>
-                <input class="input" type="text" id="cardID" name="cardID" maxlength="10" pattern="\d{10}" th:value="${searchCardID != null ? searchCardID : ''}" required/>
-            </div>
 
             <div class="input-group">
                 <label class="label" for="date">Datum:</label>
                 <input class="input" type="date" id="date" name="date" th:value="${searchDate}" required/>
             </div>
 
-            <div th:if="${searchError != null}" class="error">
+            <!-- Flex container for CardID + PIN -->
+            <div class="search-container" style="
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        ">
+
+                <!-- CardID row -->
+                <div class="input-group" style="display: flex; flex-direction: column; flex: 1 1 200px; min-width: 150px;">
+                    <label class="label" for="cardID">CardID:</label>
+                    <input class="input" type="text" id="cardID" name="cardID" />
+                    <button type="submit" class="ui user btn">Suchen mit CardID</button>
+                </div>
+
+                <!-- PIN row -->
+                <div class="input-group" style="display: flex; flex-direction: column; flex: 1 1 200px; min-width: 150px;">
+                    <label class="label" for="pin">PIN:</label>
+                    <input class="input" type="text" id="pin" name="pin" maxlength="5" pattern="\d{5}" />
+                    <button type="submit" class="ui user btn">Suchen mit PIN</button>
+                </div>
+
+            </div>
+
+            <!-- Error display -->
+            <div th:if="${searchError != null}" class="error" style="margin-top: 1rem;">
                 <div class="error__icon"></div>
                 <div class="error__title" th:text="${searchError}">Fehler</div>
             </div>
-            <button type="submit" class="ui user btn">Suchen</button>
         </form>
 
         <div th:if="${specificOrder != null}" style="margin-top: 20px;">

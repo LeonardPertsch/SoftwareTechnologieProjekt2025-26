@@ -1,9 +1,7 @@
 package canteen.user;
 
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToOne;
+import canteen.user.pin.UserPin;
+import jakarta.persistence.*;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
@@ -12,6 +10,7 @@ import org.springframework.util.Assert;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -28,6 +27,9 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 	private String name;
 	private String cardID;
 	private LocalDate registrationDate;
+
+	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	private UserPin userPin;
 
 	/**
 	 * Creates a user from the given parameters without a card id.
@@ -82,6 +84,16 @@ public class User extends AbstractAggregateRoot<User.UserIdentifier> {
 	 */
 	public User(){
 		// Leerer Konstruktor für JPA
+	}
+
+	public void assignPin(UserPin userPin) {
+		Assert.notNull(userPin, "UserPin must not be null");
+		this.userPin = userPin;
+		userPin.setUser(this);
+	}
+
+	public Optional<UserPin> getUserPin() {
+		return Optional.ofNullable(userPin);
 	}
 
 

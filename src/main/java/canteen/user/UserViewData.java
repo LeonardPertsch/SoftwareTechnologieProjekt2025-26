@@ -1,5 +1,7 @@
 package canteen.user;
 
+import canteen.user.pin.UserPin;
+import canteen.user.pin.UserPinRepository;
 import jakarta.servlet.ServletException;
 import jakarta.validation.Valid;
 import org.salespointframework.useraccount.Role;
@@ -61,6 +63,10 @@ public class UserViewData {
 		var user = userRepository.findByUserAccount(account.get())
 			.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 		model.addAttribute("user", user);
+
+		user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+		int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+		model.addAttribute("pinRemainingUses", remainingUses);
 
 		model.addAttribute("editing", false);
 		model.addAttribute("showRoleInfoIcon", false);
@@ -183,6 +189,10 @@ public class UserViewData {
 					// If logout fails, continue normally
 				}
 			}
+
+			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+			model.addAttribute("pinRemainingUses", remainingUses);
 		}
 
 		model.addAttribute("editing", false);
