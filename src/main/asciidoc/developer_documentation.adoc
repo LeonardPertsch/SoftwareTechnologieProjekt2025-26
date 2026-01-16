@@ -137,15 +137,15 @@ The following table shows the previous defined quality demands and solution appr
 * *Confidentiality* Ensure that customer data (dietary restrictions, account balance) is only accessible by the user and authorized administrators. This is realized using Spring Security and Thymeleaf (using sec:authorize tags to hide admin links).
 * *Integrity* Prevent unauthorized modification of past orders or menu plans. This is realized with Spring Security method security (e.g., @PreAuthorize("hasRole('ADMIN')") for menu editing). Users cannot modify orders after the deadline passes.
 * *Accountability* Traceability of critical actions. Every meal dispensed is logged with the User ID and Timestamp. Every manual override of a deadline by an administrator is recorded in the system logs.
-* *Authentication* Secure login via username/password for the web portal, and token-based authentication via the unique 10-digit code on the RFID chip for the dispensing terminals.
+* *Authentication* Secure login via username/password for the web portal, and token-based authentication via the unique 10-digit code on the RFID chip for the dispensing terminals. Additionally, users can authenticate themselves at the terminal using a 5-digit PIN with limited monthly uses (3 per month) as an alternative to RFID cards.
 |Functional Suitability a|
-* *Funktionale Vollständigkeit* Abdeckung aller Kernprozesse wie Speiseplanerstellung, Vorbestellung (Abo/Einzel), RFID-gestützte Ausgabe und Abrechnung. Alle im Lastenheft definierten Anforderungen (z.B. die 14-Tage-Regel) werden vollständig abgebildet.
-* *Funktionale Korrektheit* Sicherstellung korrekter Berechnungen bei der Bestandsführung und Kontostandsaktualisierung. Validierung durch automatisierte Unit-Tests, um sicherzustellen, dass nur bestellte Mahlzeiten ausgegeben werden.
-* *Funktionale Angemessenheit* Bereitstellung zielgerichteter Funktionen für verschiedene Rollen (z.B. Filter für Allergene für Gäste, Inventarlisten für Küchenpersonal), ohne den Nutzer mit unnötigen Funktionen zu überlasten.
+* *Functional Completeness* Coverage of all core processes such as meal plan creation, pre-ordering (subscription/one-time), RFID-based dispensing and billing. All requirements defined in the specification (e.g., the 14-day rule) are fully implemented.
+* *Functional Correctness* Ensuring correct calculations for inventory management and account balance updates. Validation through automated unit tests to ensure that only ordered meals are dispensed.
+* *Functional Appropriateness* Provision of targeted functions for different roles (e.g., allergen filters for guests, inventory lists for kitchen staff) without overwhelming users with unnecessary features.
 |Performance a|
-* *Zeitverhalten (Latency)* Die Antwortzeit am Ausgabeterminal beim Scannen eines RFID-Chips liegt unter 500ms, um Warteschlangen zu vermeiden. Datenbankabfragen für den Speiseplan werden durch Indizierung optimiert.
-* *Ressourcennutzung* Effiziente Speichernutzung durch Implementierung von Caching-Mechanismen (z.B. Hibernate 2nd Level Cache) für häufig abgerufene Daten wie Menüpläne, um die Datenbanklast zu minimieren.
-* *Kapazität (Throughput)* Das System ist darauf ausgelegt, Stoßzeiten (z.B. Mittagszeit mit hoher Gleichzeitigkeitsrate) durch Connection-Pooling (HikariCP) und optimierte Server-Konfigurationen ohne Performance-Einbußen zu bewältigen.
+* *Time Behavior (Latency)* Response time at the dispensing terminal when scanning an RFID chip is under 500ms to prevent queues. Database queries for the meal plan are optimized through indexing.
+* *Resource Utilization* Efficient memory usage through implementation of caching mechanisms (e.g., Hibernate 2nd Level Cache) for frequently accessed data such as meal plans to minimize database load.
+* *Capacity (Throughput)* The system is designed to handle peak times (e.g., lunch time with high concurrency rate) through connection pooling (HikariCP) and optimized server configurations without performance degradation.
 |===
 
 === Software Architecture
@@ -248,9 +248,11 @@ image::models/design/class_diagram_time.svg[alt="Class diagram for time package 
 |===
 
 ==== User
-image::models/design/class_diagram_user.svg[alt="Class diagram for user package in UML", width=900]
+image::models/design/class_diagram_user.svg[alt="Class diagram for user package in UML", width=900, title= "Class diagram for user package"]
 
-image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.admin package in UML", width=900]
+image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.admin package in UML", width=900, title= "Class diagram for user.admin package"]
+
+image::models/design/class_diagram_user_pin.svg[alt="Class diagram for user.pin package in UML", width=900, title= "Class diagram for user.pin package"]
 
 [options="header"]
 |=== 
@@ -274,9 +276,12 @@ image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.ad
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
 |KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
 |CardRequestController | Resposible for showing requests for a new RFID card
+|UserPin | Represents a user's 5-digit PIN for canteen access. Valid for a specific month with a maximum of 3 uses per month. Automatically resets usage counter when a new month starts.
+|UserPinRepository | Repository for persistently storing and retrieving UserPin objects. Provides methods to find PINs by user or PIN string.
+|UserPinService | Service for managing user PINs. Handles the creation of unique 5-digit PINs for users with automatic retry logic to ensure uniqueness.
 |===
 ==== Menu
-image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900]
+image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package in UML", width=900, title= "Class diagram for menu package"]
 
 [options="header"]
 |===
@@ -297,7 +302,7 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 |MenuDataInitializer | Creates sample Dishes and MenuEntries on program startup that can be used for testing purposes
 |===
 ==== Orders
-image::models/design/class_diagram_orders.svg[alt="Class diagram for order package in UML", width=900]
+image::models/design/class_diagram_orders.svg[alt="Class diagram for order package in UML", width=900, title= "Class diagram for orders package"]
 
 [options="header"]
 |===
@@ -316,7 +321,7 @@ image::models/design/class_diagram_orders.svg[alt="Class diagram for order packa
 |===
 
 ==== Statistics
-image::models/design/class_diagram_statistics.svg[alt="Class diagram for statistics package in UML", width=900]
+image::models/design/class_diagram_statistics.svg[alt="Class diagram for statistics package in UML", width=900, title= "Class diagram for statistics package"]
 
 [options="header"]
 |===
@@ -326,7 +331,7 @@ image::models/design/class_diagram_statistics.svg[alt="Class diagram for statist
 |===
 
 ==== Card
-image::models/design/class_diagram_card.svg[alt="Class diagram for card package in UML", width=900]
+image::models/design/class_diagram_card.svg[alt="Class diagram for card package in UML", width=900, title= "Class diagram for card package"]
 
 [options="header"]
 |===
@@ -397,6 +402,12 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Subscription          a| 
 - canteen.orders.Subscription
 - canteen.orders.SubscriptionRepository
+|PIN                    a|
+- canteen.user.pin.UserPin
+- canteen.user.pin.UserPinRepository
+|PIN Management         a|
+- canteen.user.pin.UserPinService
+- canteen.user.pin.UserPinRepository
 |===
 
 == Runtime view
@@ -407,6 +418,11 @@ image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=
 image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
 
 === Menu
-image::models/analysis/seq_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Menu", align=center]
+image::models/analysis/seq_menu_view_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Viewing Menu", align=center]
+image::models/analysis/seq_menu_create_dish.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Creating a Dish", align=center]
+image::models/analysis/seq_menu_edit_dish.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Editing a Dish", align=center]
+image::models/analysis/seq_menu_post_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Posting Menu", align=center]
+
+
 
 

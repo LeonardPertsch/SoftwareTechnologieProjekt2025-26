@@ -1,0 +1,60 @@
+= Protokoll Gruppe 29
+
+Treffen am 13.01.2026
+
+Ort:      MER/0E23/U  +
+Beginn:   13:42 Uhr +
+Ende:     14:05 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+20.01.2026, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Fahri
+- Gordian
+- Iain
+- Leonard (Protokoll)
+- Maria (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+- Sonntag 18.01.2026 23:59 Abgabe (Stand des Main Branches)
+- wenn Diagramme des Pflichtenhefts signifikant geändert werden -> Christoph als PullRequest Reviewer hinzufügen
+
+
+=== Kundengespräch
+- PIN soll sich nicht ändern (jeder User hat eine fixe PIN)
+- Mindestanzahl an Gerichten nicht vorausgesetzt (steht nicht im Pflichtenheft, siehe Tutorengespräch)
+
+=== Tutorengespräch
+- Sonarqube wenn möglich noch mehr Issues entfernen
+- genauere Abgabekriterien auf Foliensatz
+- insgesamt 2 Gerichte Pro Tag + ein vegetarisches Gericht pro Tag als Anforderungen dürfen ins Pflichtenheft
+- Time recording tabelle letzte Zeile (Durchschnitt) noch hinzufügen
+
+== Retrospektive des letzten Sprints
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#174   | Bestellung mit PIN  |in progress    |-
+|#175|Bearbeitung des Crosstesting Feedbacks|done|-
+|===
+
+
+== Aktueller Stand
+- Pflichtenheft, Development-Dokumentation, GitHub-Projekt noch unvollständig bzw. nicht aktuell
+
+== Planung des nächsten Sprints (ABGABE)
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#174     |Order with PIN   |Spontaner Wunsch des Kunden |Iain |ready
+|#179|Finishing touches on Pflichtenheft and Developer documentation|Make the documentation submission ready|-|in progress
+|===
