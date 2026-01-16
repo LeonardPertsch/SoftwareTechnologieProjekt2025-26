@@ -113,7 +113,7 @@ Administrators can view customer data, manage meal information such as dish name
 === Context Diagram
 
 .Context diagram in UML notation
-image::models/analysis/context.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::models/analysis/context.svg[alt="Context diagram of Online-Canteen in UML", width=900]
 
 
 == Solution Strategy
@@ -153,7 +153,7 @@ The following table shows the previous defined quality demands and solution appr
 Top Level view of the system.
 
 .Top Level Architecture in UML notation
-image::models/analysis/top_level_architecture.png[alt="Context diagram of Online-Canteen in UML", width=900]
+image::models/analysis/top_level_architecture.svg[alt="Context diagram of Online-Canteen in UML", width=900]
 
 === Architecture decisions
 
@@ -219,12 +219,12 @@ Spring Data JPA
 |===
 
 === Overview: Dialog Map
-image::models/analysis/dialog_landkarte.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
+image::models/analysis/dialog_landkarte.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Current Dialog Map of the Application", align=center]
 
 
 == Building block view
 === Package-Diagramm
-image::models/design/package_diagram.png[alt="Package diagram in UML", width=900]
+image::models/design/package_diagram.svg[alt="Package diagram in UML", width=900]
 === Design Class diagrams of the packages
 
 ==== Welcome
@@ -412,16 +412,16 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 
 == Runtime view
 === User
-image::models/analysis/seq_user.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
+image::models/analysis/seq_user.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the User", align=center]
 
 === Order
-image::models/analysis/seq_order.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
+image::models/analysis/seq_order.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of the Order", align=center]
 
 === Menu
-image::models/analysis/seq_menu_view_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Viewing Menu", align=center]
-image::models/analysis/seq_menu_create_dish.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Creating a Dish", align=center]
-image::models/analysis/seq_menu_edit_dish.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Editing a Dish", align=center]
-image::models/analysis/seq_menu_post_menu.png[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Posting Menu", align=center]
+image::models/analysis/seq_menu_view_menu.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Viewing Menu", align=center]
+image::models/analysis/seq_menu_create_dish.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Creating a Dish", align=center]
+image::models/analysis/seq_menu_edit_dish.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Editing a Dish", align=center]
+image::models/analysis/seq_menu_post_menu.svg[sequence diagram user, 100%, 100%, pdfwidth=100%, title= "Sequence Diagram of Posting Menu", align=center]
 
 
 
