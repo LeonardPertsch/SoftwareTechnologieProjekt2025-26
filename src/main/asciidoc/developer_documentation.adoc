@@ -6,7 +6,7 @@
 [options="header"]
 [cols="1, 3, 3"]
 |===
-|Version | Bearbeitungsdatum   | Autor 
+|Version | Bearbeitungsdatum   | Autor
 |...	| ... | ...
 |===
 
@@ -44,7 +44,7 @@ A partner has been found in  _Weißteich-Fachhochschule_, where the new system i
 An expansion to other institutions is being considered for the future.
 
 _Weißteich-Fachhochschule_ is a small technical college with currently 17 degree programs, each with
-approximately 40 students per semester. 
+approximately 40 students per semester.
 In addition, there are lecturers, other employees, and external guests at the university who are also expected to order their meals through the system.
 Customers should receive a letter with access data in the beginning, which they can use to log in for the first time. When logging in for the first time,
  customers should be able to enter their name, group assignment, and password
@@ -126,7 +126,7 @@ The following table shows the previous defined quality demands and solution appr
 |Maintainability a|
 * *Modularity* Compose the application out of discrete components (e.g., OrderManagement, UserManagement, Catalog, DispensingSystem) so that changes to one component (like the meal pricing logic) have minimal impact on others.
 * *Reusability* Ensure that core components, such as the RFIDAuthenticationService, can be reused across different modules (e.g., for user registration and for the meal dispensing terminal).
-* *Modifiabilty* Ensure that the application can be extended for future institutions (multi-tenancy support) without rewriting core logic. Configuration for deadlines (e.g., the 14-day rule) should be centralized in properties files or the database.
+* *Modifiability* Ensure that the application can be extended for future institutions (multi-tenancy support) without rewriting core logic. Configuration for deadlines (e.g., the 14-day rule) should be centralized in properties files or the database.
 |Usability a|
 * *Learnability* Ensure that the system is intuitive for users transitioning from the paper system. Labels for "Subscription" (Abo) vs. "One-time Order" must be unambiguous. Use tooltips to explain strict deadlines.
 * *User error protection / Error handling* Protect the user against invalid actions. For example, the system must disable the "Order" button for dates that are past the 14-day deadline. Invalid RFID inputs (wrong length) must be caught gracefully.
@@ -158,7 +158,7 @@ image::models/analysis/top_level_architecture.png[alt="Context diagram of Online
 === Architecture decisions
 
 ==== Design Patterns
-* Verwendete Muster
+* Used Patterns
 Spring MVC
 [options="header"]
 |===
@@ -190,10 +190,10 @@ Front Controller
 Builder
 Proxy
 
-* Persistenz
+* Persistence
 Spring Data JPA
 
-* Benutzeroberfläche
+* User Interface
 |===
 === Use of external frameworks
 
@@ -244,7 +244,7 @@ image::models/design/class_diagram_time.svg[alt="Class diagram for time package 
 |Class/Enumeration |Description
 |Week | Class representing a date with the accuracy of weeks. Contains the calendar week and the week based year
 |Day | Represents a date with the accuracy of days. Contains a Week object and a week day specifying which day of the given week is represented
-|TimeManagement | Class providing time related functionality e.g. checking if a date is inside the order deadline, using Salespoint BusinessTime 
+|TimeManagement | Class providing time related functionality e.g. checking if a date is inside the order deadline, using Salespoint BusinessTime
 |===
 
 ==== User
@@ -255,7 +255,7 @@ image::models/design/class_diagram_user_admin.svg[alt="Class diagram for user.ad
 image::models/design/class_diagram_user_pin.svg[alt="Class diagram for user.pin package in UML", width=900, title= "Class diagram for user.pin package"]
 
 [options="header"]
-|=== 
+|===
 |Class/Enumeration |Description
 |User | represents an authenticated user in the system
 |UserIdentifier | unique identifier for each user object for storing them in a repository
@@ -382,7 +382,7 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 |Menu Entry             | canteen.menu.MenuEntry (using canteen.menu.MenuEntryIdentifier)
 |Menu                   | entry pair of canteen.time.Week and canteen.menu.MenuStatus in canteen.menu.MenuManagement menuStatuses member HashMap
 |Menu Status            | canteen.menu.MenuStatus
-|Menu Management       a| 
+|Menu Management       a|
 - canteen.menu.MenuManagement
 - canteen.menu.MenuController
 - canteen.menu.MenuEntryRepository
@@ -394,12 +394,12 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.orders.OrderManagement
 - canteen.orders.OrderController
 - canteen.orders.MenuOrderRepository
-|Statistics            a| 
+|Statistics            a|
 - canteen.statistics.StatisticsService
 - canteen.user.admin.AdminController
 |Day Statistic          | canteen.statistics.StatisticsService
 |Group Statistics       | canteen.statistics.StatisticsService
-|Subscription          a| 
+|Subscription          a|
 - canteen.orders.Subscription
 - canteen.orders.SubscriptionRepository
 |PIN                    a|
