@@ -1,5 +1,6 @@
 package canteen.user;
 
+import canteen.user.pin.UserPin;
 import jakarta.servlet.ServletException;
 import jakarta.validation.Valid;
 import org.salespointframework.useraccount.Role;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import org.salespointframework.useraccount.UserAccountManagement;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -27,15 +29,17 @@ import java.util.Optional;
 public class UserViewData {
 	private final UserRepository userRepository;
 	private final UserManagement userManagement;
+	private final UserAccountManagement userAccountManagement;
 
 	/**
 	 * Creates a new UserViewData with a given {@link UserRepository}.
 	 *
 	 * @param userRepository {@link UserRepository} that contains all {@link User} objects. Must not be {@literal  null}
 	 */
-	public UserViewData(UserRepository userRepository, UserManagement userManagement) {
-		Assert.notNull(userRepository,"userRepository must not be null!");
+	public UserViewData(UserRepository userRepository, UserManagement userManagement, UserAccountManagement userAccountManagement) {
 
+		Assert.notNull(userRepository,"userRepository must not be null!");
+		this.userAccountManagement = userAccountManagement;
 		this.userRepository = userRepository;
 		this.userManagement = userManagement;
 	}
@@ -59,12 +63,24 @@ public class UserViewData {
 			.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 		model.addAttribute("user", user);
 
+		user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+		int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+		model.addAttribute("pinRemainingUses", remainingUses);
+
 		model.addAttribute("editing", false);
 		model.addAttribute("showRoleInfoIcon", false);
 
 		return "userdata";
 	}
 
+	/**
+	 * Shows the user data edit form.
+	 *
+	 * @param account {@link Optional} of type {@link UserAccount} containing the currently logged-in user's account
+	 * @param fromBanner Whether the edit was triggered from a banner notification
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping("/UserData/edit")
 	String udEdit(@LoggedIn Optional<UserAccount> account,
 				  @RequestParam(required = false, defaultValue = "false") Boolean fromBanner,
@@ -101,6 +117,18 @@ public class UserViewData {
 		return "userdata";
 	}
 
+
+	/**
+	 * Applies changes to user data from the edit form.
+	 *
+	 * @param form {@link EditUserDataForm} containing the updated user data
+	 * @param account {@link Optional} of type {@link UserAccount} containing the currently logged-in user's account
+	 * @param result {@link Errors} containing validation errors
+	 * @param model {@link Model} storing the current view's data
+	 * @param request {@link HttpServletRequest} for handling session invalidation
+	 * @param response {@link HttpServletResponse} for handling HTTP response
+	 * @return a {@link String} containing the redirect path
+	 */
 	@PostMapping("/UserData")
 	String udEditApply(
 		@Valid EditUserDataForm form,
@@ -123,6 +151,13 @@ public class UserViewData {
 
 			// Check if email (username) has changed
 			boolean emailChanged = !account.get().getUsername().equals(form.getEmail());
+
+			if (emailChanged && userAccountManagement.findByUsername(form.getEmail()).isPresent()) {
+				result.rejectValue("email", "userdata.email.alreadyExists");
+				model.addAttribute("editing", true);
+				model.addAttribute("showRoleInfoIcon", false);
+				return "userdata";
+			}
 
 			user.setName(form.getUsername());
 			account.get().setUsername(form.getEmail());
@@ -153,6 +188,10 @@ public class UserViewData {
 					// If logout fails, continue normally
 				}
 			}
+
+			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+			model.addAttribute("pinRemainingUses", remainingUses);
 		}
 
 		model.addAttribute("editing", false);

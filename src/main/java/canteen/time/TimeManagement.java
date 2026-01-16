@@ -10,11 +10,20 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.WeekFields;
 
+/**
+ * Service class for managing and querying business time in the canteen application.
+ * Provides utility methods for date calculations, week handling, and order deadline checks.
+ */
 @Service
 public class TimeManagement {
 
 	private static BusinessTime businessTime;
 
+	/**
+	 * Constructs a TimeManagement instance with the specified business time.
+	 *
+	 * @param businessTime The business time instance to use for time-related operations
+	 */
 	@Autowired
 	public TimeManagement(BusinessTime businessTime) {
 		TimeManagement.businessTime = businessTime;
@@ -76,17 +85,40 @@ public class TimeManagement {
 		return date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 	}
 
+	/**
+	 * Returns the current business time instance.
+	 *
+	 * @return The business time instance
+	 */
 	public static BusinessTime getBusinessTime() {
 		return businessTime;
 	}
 
+	/**
+	 * Returns the current date according to the business time.
+	 *
+	 * @return The current business date
+	 */
+
 	public static LocalDate getCurrentDate(){ return businessTime.getTime().toLocalDate(); }
 
+	/**
+	 * Event listener that is triggered when a business day has passed.
+	 * Logs a message to the console.
+	 *
+	 * @param event The day has passed event
+	 */
 	@EventListener
 	void on(BusinessTime.DayHasPassed event) {
 		System.out.println("day passed");
 	}
 
+	/**
+	 * Event listener that is triggered when a business month has passed.
+	 * Logs a message to the console.
+	 *
+	 * @param event The month has passed event
+	 */
 	@EventListener
 	void on(BusinessTime.MonthHasPassed event) {
 		System.out.println("month passed");

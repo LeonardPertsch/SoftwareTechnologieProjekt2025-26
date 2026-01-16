@@ -2,6 +2,8 @@ package canteen.user;
 
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
+import canteen.user.pin.UserPin;
+import canteen.user.pin.UserPinService;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
@@ -29,6 +31,10 @@ public class UserManagementTest {
 		// Account Manager
 		UserAccountManagement uam = mock(UserAccountManagement.class);
 
+		UserPinService userPinService = mock(UserPinService.class);
+		UserPin pin = mock(UserPin.class);
+		when(userPinService.createForUser(any())).thenReturn(pin);
+
 		PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
 
 		UserAccount ua = mock(UserAccount.class); // cannot Mock UserAccount,
@@ -38,7 +44,7 @@ public class UserManagementTest {
 
 		// WHEN
 		// a registration Form is committed
-		UserManagement sut = new UserManagement(userRepository, uam, registrationCodeRepository, passwordEncoder);
+		UserManagement sut = new UserManagement(userRepository, uam, registrationCodeRepository, userPinService, passwordEncoder);
 		RegistrationForm form = new RegistrationForm("0123456789","TestName", "test@example.de", "TestPassword");
 		User created = sut.createUser(form);
 

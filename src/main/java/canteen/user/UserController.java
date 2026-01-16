@@ -53,14 +53,11 @@ public class UserController {
 	) {
 		Assert.notNull(form, "Registration form must not be null!");
 
-		if(!registrationCodeRepository.existsByCode(form.getCardID())) {
-			result.rejectValue("cardID", "register.invalid.cardID");
-		}
-
 		var registrationCodeOptional = registrationCodeRepository.findByCode(form.getCardID());
+
 		if(registrationCodeOptional.isEmpty()) {
 			result.rejectValue("cardID", "register.invalid.cardID");
-		}else {
+		} else {
 			var registrationCode = registrationCodeOptional.get();
 
 			String enteredPassword = form.getCardPassword();

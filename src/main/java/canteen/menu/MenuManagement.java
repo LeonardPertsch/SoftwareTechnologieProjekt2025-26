@@ -63,7 +63,11 @@ public class MenuManagement {
 	 */
 	public void saveEntry(MenuEntry entry) {
 		if(entry == null) {
-			throw new NullPointerException("Failed to save menu entry. entry must not be null!");
+			throw new NullPointerException("entry must not be null!");
+		}
+
+		if(entry.getServeDay().getWeekDay() > 5){
+			throw new IllegalArgumentException("entry serve date must not be not be on Saturday or Sunday");
 		}
 
 		entryRepository.save(entry);
@@ -92,12 +96,23 @@ public class MenuManagement {
 	 */
 	public static class EntryDeletedEvent {
 
+		/**
+		 * Constructs an EntryDeletedEvent for the given menu entry.
+		 *
+		 * @param entry the menu entry that was deleted
+		 */
+
 		public EntryDeletedEvent(MenuEntry entry) {
 			this.entry = entry;
 		}
 
 		private final MenuEntry entry;
 
+		/**
+		 * Returns the deleted menu entry.
+		 *
+		 * @return the menu entry that was deleted
+		 */
 		public MenuEntry getEntry() {
 			return entry;
 		}
@@ -108,17 +123,28 @@ public class MenuManagement {
 	 * it uneditable until it is put into editing mode again with {@link #editMenu(Week)}.
 	 *
 	 * @param week {@link Week} in which the menu should be posted. Must not be {@literal  null}
+	 *
+	 * @return String error code when there are less than two dishes or no vegetarian/vegan dishes on a day
+	 * or empty string when no error occurred
 	 */
-	public void postMenu(Week week){
+	public String postMenu(Week week){
 		if(week == null) {
 			throw new NullPointerException("Failed to post menu. week must not be null!");
 		}
 
 		boolean empty = true;
 		for(int i = 1; i <= 5; i++) {
-			if(!findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date")).isEmpty()){
+			var entries = findEntryByDate(new Day(i, week).getDate(), Sort.by(Sort.Direction.ASC, "date"));
+			if(!entries.isEmpty()){
+				if(entries.stream().count() < 2 || entries.stream().count() > 4){
+					return "menu.post.error.invalidEntryAmount";
+				}
+
+				if(entries.filter(entry -> entry.getDish().isVegetarian()).isEmpty()){
+					return "menu.post.error.vegetarianNeeded";
+				}
+
 				empty = false;
-				break;
 			}
 		}
 
@@ -134,6 +160,8 @@ public class MenuManagement {
 				entry -> entry.getServeDay().getWeek().equals(week)
 			).toList()
 		));
+
+		return "";
 	}
 
 	/**
@@ -142,6 +170,12 @@ public class MenuManagement {
 	 */
 	public static class MenuPostEvent {
 
+		/**
+		 * Constructs a MenuPostEvent for the given week and entries.
+		 *
+		 * @param weekStart the start date of the week for which the menu was posted
+		 * @param entries the list of menu entries that were posted
+		 */
 		public MenuPostEvent(LocalDate weekStart, List<MenuEntry> entries) {
 			this.weekStart = weekStart;
 			this.entries = entries;
@@ -154,6 +188,11 @@ public class MenuManagement {
 			return weekStart;
 		}
 
+		/**
+		 * Returns the list of menu entries that were posted.
+		 *
+		 * @return list of posted menu entries
+		 */
 		public List<MenuEntry> getEntries() {
 			return entries;
 		}
@@ -188,6 +227,11 @@ public class MenuManagement {
 		return menuStatuses.getOrDefault(week, MenuStatus.EMPTY);
 	}
 
+	/**
+	 * Returns the map of all menu statuses by week.
+	 *
+	 * @return HashMap mapping weeks to their menu status
+	 */
 	public HashMap<Week, MenuStatus> getMenuStatuses() {
 		return menuStatuses;
 	}
@@ -277,6 +321,12 @@ public class MenuManagement {
 		return dishRepository.findByName(name);
 	}
 
+	/**
+	 * Returns an Optional containing the dish with the given identifier.
+	 *
+	 * @param id the product identifier to search for
+	 * @return an Optional containing the dish if found, empty otherwise
+	 */
 	public Optional<Dish> findDishById(Product.ProductIdentifier id){
 		return dishRepository.findById(id);
 	}
