@@ -276,35 +276,54 @@ public class KitchenStaffController {
 
 		// Only process if required params are present
 		if (cardID != null && (date != null || pin != null)) {
-			try {
-				LocalDate searchDate = LocalDate.parse(date);
-				Optional<User> userOptional = resolveUser(cardID, pin);
-
-				if (userOptional.isPresent()) {
-					User user = userOptional.get();
-
-					// Validate PIN usage if PIN was provided
-					boolean pinValid = true;
-					if (pin != null && !pin.isBlank()) {
-						Optional<UserPin> userPin = user.getUserPin();
-						if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
-							model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
-							pinValid = false;
-						}
-					}
-
-					if (pinValid) {
-						processOrderSearch(user, searchDate, model);
-					}
-				} else {
-					model.addAttribute("searchError", "Ungültige CardID oder PIN");
-				}
-			} catch (Exception e) {
-				model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
-			}
+			processSearch(cardID, pin, date, model);
 		}
 
 		return "searchorder";
+	}
+
+	/**
+	 * Processes the search request and updates the model with results or errors. HELPERMETHOD for searchorderByCardID
+	 */
+	private void processSearch(String cardID, String pin, String date, Model model) {
+		try {
+			LocalDate searchDate = LocalDate.parse(date);
+			Optional<User> userOptional = resolveUser(cardID, pin);
+
+			if (userOptional.isEmpty()) {
+				model.addAttribute("searchError", "Ungültige CardID oder PIN");
+				return;
+			}
+
+			User user = userOptional.get();
+
+			if (validatePinAndSetError(pin, user, model)) {
+				return;
+			}
+
+			processOrderSearch(user, searchDate, model);
+
+		} catch (Exception e) {
+			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
+		}
+	}
+
+	/**
+	 * Validates the PIN if provided and sets error message if invalid. HELPER METHOD for searchOrderByCardID
+	 *
+	 * @return true if PIN is invalid (processing should stop), false otherwise
+	 */
+	private boolean validatePinAndSetError(String pin, User user, Model model) {
+		if (pin != null && !pin.isBlank()) {
+			Optional<UserPin> userPin = user.getUserPin();
+
+			if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
+				model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private Optional<User> resolveUser(String cardID, String pin) {
