@@ -402,12 +402,16 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Trigger                    |Authenticated user wants to create a subscription order instead of manually ordering each dish.
 |Precondition(s)           a|The user has no active subscription
 |Essential Steps           a|
-1. Authenticated user presses the subscription order button.
-2. The System registers the new subscription
-3. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
-4. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
+1. Authenticated user can optionally select the vegetarian only subscription option.
+2. Authenticated user presses the subscription order button.
+3. The System registers the new subscription
+4. When the subscription has been created the system orders the first dish for each available day within the ordering deadline if there isn't already a manual order for the day.
+ When the vegetarian-only option is active the first vegetarian/vegan dish gets ordered.
+5. Every time a new menu is released the system automatically orders the first dish for every day of the newly released menu
+ When the vegetarian-only option is active the first vegetarian/vegan dish gets ordered.
+
 |Extensions                 |
-|Functional Requirements    |<<F0110>>, <<F0112>>, <<F0210>>
+|Functional Requirements    |<<F0110>>, <<F0112>>, <<F0113>>, <<F0210>>
 |===
 
 [cols="1h, 3"]
@@ -421,7 +425,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Precondition(s)           a|The user has an active subscription order that he can cancel
 |Essential Steps           a|
 1. Authenticated user presses the cancel subscription button.
-2. The System removes the subscription from the user
+2. The System removes the subscription from the user (orders already created by the previously active subscription don't get removed)
 |Extensions                 |
 |Functional Requirements    |<<F0111>>
 |===
@@ -439,8 +443,14 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1. Authenticated user scans his chip card at the terminal.
 2. The System checks if the chip card is valid and if the corresponding user has an order for that day.
 3. The user can receive the food he has ordered
+
+Alternative if the user forgot his chip card (replaces original step 1 and 2):
+
+1. the user enters his 5-digit pin in a number input
+2. The system checks if the pin is valid and if the pin hasn't already been used 3-times in the current month as well as if the corresponding user has an order for that day.
+
 |Extensions                 |-
-|Functional Requirements    |<<F0120>>, <<F0121>>
+|Functional Requirements    |<<F0120>>, <<F0121>>, <<F0122>>
 |===
 
 [cols="1h, 3"]
@@ -458,8 +468,13 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 3. If the user has no order he is able to select a dish for that day to order
 4. the order gets registered by the system
 5. The user can receive the food he has ordered
+
+Alternative if the user forgot his chip card (replaces original step 1 and 2):
+
+1. the user enters his 5-digit pin in a number input
+2. The system checks if the pin is valid and if the pin hasn't already been used 3-times in the current month as well as if the corresponding user has an order for that day.
 |Extensions                 |-
-|Functional Requirements    |<<F0121>>, <<F0130>>
+|Functional Requirements    |<<F0121>>, <<F0130>>, <<F0122>>
 |===
 
 [cols="1h, 3"]
@@ -533,7 +548,7 @@ User clicks on "Menu" in the navigation bar.
 4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
 5. When the menu is posted, the system automatically orders the first dish for each day of the new menu for every user that has an active subscription order
 |Extensions                 |-
-|Functional Requirements    |<<F0210>>, <<F0211>>
+|Functional Requirements    |<<F0210>>, <<F0211>>, <<F0212>>, <<F0213>>
 |===
 
 [cols="1h, 3"]
@@ -553,12 +568,13 @@ User clicks on "Menu" in the navigation bar.
 - Image (optional)
 - Allergic components
 - Is the dish vegetarian or vegan?
-4. The admin clicks "Done" when finished or "Cancel" when reverting changes.
-5. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
-6. If a dish got removed, every order for that dish gets cancelled and if a subscription is active the first dish of that day gets automatically ordered instead 
+4. The admin creates 2-4 entries with at least one vegetarian/vegan option for each day where food should be served (days can also have no entries e.g. for holidays)
+5. The admin clicks "Done" when finished or "Cancel" when reverting changes.
+6. Alternatively, the meal can be deleted by clicking the "Delete" - button in the overview.
+7. If a dish got removed, every order for that dish gets cancelled and if a subscription is active the first dish of that day gets automatically ordered instead 
 
 |Extensions                 |-
-|Functional Requirements    |<<F0210>>, <<F0220>>, <<F0211>>
+|Functional Requirements    |<<F0210>>, <<F0220>>, <<F0211>>, <<F0212>>, <<F0213>>
 |===
 
 [cols="1h, 3"]
@@ -646,7 +662,7 @@ following information:
 |Registration
 a|
 The system shall provide an Unregistered User the ability to register after
-accessing the navigation element named "Register". ). The customer enters their information in a data form provided. 
+accessing the navigation element named "Register". The customer enters their information in a data form provided. 
 
 
 The following information has to be provided:
@@ -714,6 +730,12 @@ The system shall provide an authenticated user the functionality to scan their c
 |Check order
 a|
 The system shall be able to check if an order was made for the present day and what the received dish shall be, after the chip card is scanned at the terminal.
+
+|[[F0122]]<<F0122>>
+|v1.0
+|Check pin
+a|
+The system shall be able to check if the 5-digit pin a user can enter when they forgot their chip card is valid and check if the user has ordered anything on the current day.
 
 |[[F0140]]<<F0140>>
 |v0.1
@@ -803,13 +825,19 @@ The system shall provide an authenticated user the functionality to sign up for 
 |v0.2
 |Cancel subscription
 a|
-The system shall provide an authenticated user the functionality to to unsubscribe from  subscription orders.
+The system shall provide an authenticated user the functionality to to unsubscribe from subscription orders.
 
 |[[F0112]]<<F0112>>
 |v0.2
 |Add order to subscription
 a|
 The system shall be able to add a newly posted dish to the orders of a user signed up for subscription orders.
+
+|[[F0113]]<<F0113>>
+|v1.0
+|vegetarian only subscription
+a|
+The system shall provide an authenticated user the option to select if their active subscription should only order vegetarian dishes or not.
 
 |[[F0130]]<<F0130>>
 |v0.2
@@ -828,6 +856,18 @@ The system shall provide an admin the functionality to export a machine readable
 |Image for Dish
 a|
 The system shall provide an admin the functionality to upload an image to the associated dish while creating or editing the dish.
+
+|[[F0212]]<<F0212>>
+|v1.0
+|one vegetarian dish needed
+a|
+The system shall prevent an admin to post a menu if there isn't at least one vegetarian or vegan dish offered on each day as long as food is served on that day.
+
+|[[F0213]]<<F0213>>
+|v1.0
+|certain amount of dishes needed
+a|
+The system shall prevent an admin to post a menu if there aren't 2-4 dishes offered on each day as long as food is served on that day.
 
 |[[F0400]]<<F0400>>
 |v0.2
@@ -1340,7 +1380,10 @@ The admin sees the request in an order request tab and accepts the request
 |===
 |ID            |<<AT0109>>
 |Use Case      |<<UC0110>>
-|{Pre}        a|Authenticated user has not registered for subscription orders.
+|{Pre}        a|
+- Authenticated user has not registered for subscription orders.
+- Authenticated user has deactivetd the vegetarian-only subscription setting.
+
 |{Event}      a|
 Authenticated user presses the subscription order button.
 
@@ -1355,7 +1398,9 @@ Authenticated user presses the subscription order button.
 |===
 |ID            |<<AT0110>>
 |Use Case      |<<UC0110>>
-|{Pre}        a|Authenticated user has registered for subscription orders.
+|{Pre}        a|
+- Authenticated user has registered for subscription orders.
+- Authenticated user has deactivetd the vegetarian-only subscription setting.
 |{Event}      a|
 A new menu is posted by the admin <<UC0210>>.
 
@@ -1376,6 +1421,36 @@ Authenticated user presses the cancel subscription button
 - The system cancels the subscription.
 |===
 
+[[AT0112]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0112>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Authenticated user has not registered for subscription orders.
+|{Event}      a|
+- Authenticated user activates the vegetarian-only subscription setting.
+- Authenticated user presses the subscription order button.
+
+|{Result}     a|
+- The System registers the new subscription
+- After registration the system orders the first vegetarian or vegan dish for each available day within the ordering deadline if there isn’t already a manual order for the day.
+|===
+
+[[AT0113]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0113>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|
+- Authenticated user has registered for subscription orders. 
+- Authenticated user has activated the vegetarian-only subscription setting.
+|{Event}      a|
+A new menu is posted by the admin <<UC0210>>.
+
+|{Result}     a|
+- The first vegetarian or vegan dish of each day is added to the orders of the user.
+|===
+
 [[AT0120]]
 [cols="1h, 4"]
 |===
@@ -1389,6 +1464,36 @@ Authenticated user presses the cancel subscription button
 |{Result}     a|
 - The user can receive the food he has ordered
 - The order is marked in th system as "COMPLETED"
+|===
+
+[[AT0121]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0121>>
+|Use Case      |<<UC0120>>
+|{Pre}        a|the user hasn't entered the pin more than 2 times this month
+|{Event}      a|
+- Authenticated user enters their 5-digit pin at the terminal.
+- The System checks if the pin is valid and if the corresponding user has an order for that day.
+
+|{Result}     a|
+- The user can receive the food he has ordered
+- The order is marked in th system as "COMPLETED"
+|===
+
+[[AT0122]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0122>>
+|Use Case      |<<UC0120>>
+|{Pre}        a|the user has entered the pin 3 or more times this month
+|{Event}      a|
+- Authenticated user enters their 5-digit pin at the terminal.
+- The System checks if the pin is valid and if the corresponding user has an order for that day.
+
+|{Result}     a|
+- The system notices that the user has already used their pin 3 times this month
+- The system prevents the user from receiving their food
 |===
 
 [[AT0130]]
@@ -1405,6 +1510,41 @@ Authenticated user presses the cancel subscription button
 |{Result}     a|
 - the order gets registered by the system with thee status "OPEN"
 - The user can receive the food he has just ordered which completes the order
+|===
+
+[[AT0131]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0131>>
+|Use Case      |<<UC0130>>
+|{Pre}        a|
+- the user hasn't entered the pin more than 2 times this month
+- Authenticated user has no placed order for the day.
+|{Event}      a|
+- Authenticated user enters their 5-digit pin at the terminal.
+- The System checks if the pin is valid and if the corresponding user has an order for that day.
+- If the user has no order he is able to select a dish for that day to order
+
+|{Result}     a|
+- the order gets registered by the system with thee status "OPEN"
+- The user can receive the food he has just ordered which completes the order
+|===
+
+[[AT0132]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0132>>
+|Use Case      |<<UC0130>>
+|{Pre}        a|
+- the user has entered the pin 3 or more times this month
+- Authenticated user has no placed order for the day.
+|{Event}      a|
+- Authenticated user enters their 5-digit pin at the terminal.
+- The System checks if the pin is valid and if the corresponding user has an order for that day.
+
+|{Result}     a|
+- The system notices that the user has already used their pin 3 times this month
+- The system prevents the user from placing a late order
 |===
 
 [[AT0140]]
@@ -1455,7 +1595,7 @@ The "export" button is pressed.
 |===
 |ID            |<<AT0209>>
 |Use Case      |<<UC0210>>
-|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
+|{Pre}        a|An admin enters the menu view and clicks on the edit button (yellow with pencil icon).
 |{Event}      a|An admin creates a new menu with 2-4 dishes for each day of the week, at least one of them vegetarian/vegan each day. The menu is posted by clicking on the green check mark.
 
 |{Result}     a|
@@ -1467,12 +1607,25 @@ The "export" button is pressed.
 |===
 |ID            |<<AT0210>>
 |Use Case      |<<UC0210>>
-|{Pre}        a|An admin enters the menu view and clicks on the "+" button.
-|{Event}      a|An admin creates a new menu with less/more than 2-4 dishes for each day of the week, and no vegetarian/vegan for each day. The admin clicks on the green check mark.
+|{Pre}        a|An admin enters the menu view and clicks on the edit button (yellow with pencil icon)
+|{Event}      a|An admin creates a new menu with 2-4 dishes for each day of the week, and no vegetarian/vegan for at least one day. The admin clicks on the green check mark.
 
 |{Result}     a|
 - The new menu is not posted for the entered week, as it is not valid
-- The admin is shown an error message (Invalid number of meals, There should exist at least one vegetarian meal option each day.)
+- The admin is shown an error message that there must be at least one vegetarian/vegan dish for each day where food is offered
+|===
+
+[[AT0213]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0213>>
+|Use Case      |<<UC0210>>
+|{Pre}        a|An admin enters the menu view and clicks on the edit button (yellow with pencil icon)
+|{Event}      a|An admin creates a new menu with one or more that 4 dishes for at least one day of the week, and one vegetarian/vegan for each day. The admin clicks on the green check mark.
+
+|{Result}     a|
+- The new menu is not posted for the entered week, as it is not valid
+- The admin is shown an error message that there must be 2-4 dishes for each day where food is offered
 |===
 
 [[AT0211]]
