@@ -274,36 +274,34 @@ public class KitchenStaffController {
 		model.addAttribute("searchPin", pin);
 		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
 
-		// Early return if required params are missing
-		if (cardID == null || (date == null && pin == null)) {
-			return "searchorder";
-		}
+		// Only process if required params are present
+		if (cardID != null && (date != null || pin != null)) {
+			try {
+				LocalDate searchDate = LocalDate.parse(date);
+				Optional<User> userOptional = resolveUser(cardID, pin);
 
-		try {
-			LocalDate searchDate = LocalDate.parse(date);
+				if (userOptional.isPresent()) {
+					User user = userOptional.get();
 
-			Optional<User> userOptional = resolveUser(cardID, pin);
+					// Validate PIN usage if PIN was provided
+					boolean pinValid = true;
+					if (pin != null && !pin.isBlank()) {
+						Optional<UserPin> userPin = user.getUserPin();
+						if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
+							model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
+							pinValid = false;
+						}
+					}
 
-			if(userOptional.isEmpty()) {
-				model.addAttribute("searchError", "Ungültige CardID oder PIN");
-				return "searchorder";
-			}
-
-			User user = userOptional.get();
-
-			if (pin != null && !pin.isBlank()) {
-				Optional<UserPin> userPin = user.getUserPin();
-
-				if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
-					model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
-					return "searchorder";
+					if (pinValid) {
+						processOrderSearch(user, searchDate, model);
+					}
+				} else {
+					model.addAttribute("searchError", "Ungültige CardID oder PIN");
 				}
+			} catch (Exception e) {
+				model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
 			}
-
-			processOrderSearch(user, searchDate, model);
-
-		} catch (Exception e) {
-			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
 		}
 
 		return "searchorder";
@@ -324,7 +322,6 @@ public class KitchenStaffController {
 	/**
 	 * Processes the order search logic for a specific card ID and date.
 	 *
-	 * @param cardID The card ID to search for
 	 * @param searchDate The date to search for
 	 * @param model {@link Model} storing the current view's data
 	 */

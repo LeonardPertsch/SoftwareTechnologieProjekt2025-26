@@ -38,7 +38,9 @@ public class UserPinService {
 		for (int i = 0; i < 10; i++) {
 			try {
 				return userPinRepository.save(new UserPin(user, generatePin()));
-			} catch (DataIntegrityViolationException ignored) {}
+			} catch (DataIntegrityViolationException ignored) {
+				//fill
+			}
 		}
 		throw new IllegalStateException("Could not generate unique PIN");
 	}

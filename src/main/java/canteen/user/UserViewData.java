@@ -132,19 +132,20 @@ public class UserViewData {
 	@PostMapping("/UserData")
 	String udEditApply(
 		@Valid EditUserDataForm form,
-	   	@LoggedIn Optional<UserAccount> account,
-	   	Errors result,
-	   	Model model,
-	   	HttpServletRequest request,
-	   	HttpServletResponse response
+		@LoggedIn Optional<UserAccount> account,
+		Errors result,
+		Model model,
+		HttpServletRequest request,
+		HttpServletResponse response
 	) {
 		Assert.notNull(form, "EditUserData form must not be null!");
 
-		if(result.hasErrors()) {
-			return "userdata";
-		}
+		String viewName = "userdata";
+		boolean isEditing = false;
 
-		if(account.isPresent()) {
+		if (result.hasErrors()) {
+			isEditing = true;
+		} else if (account.isPresent()) {
 			var user = userRepository.findByUserAccount(account.get())
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
@@ -154,48 +155,51 @@ public class UserViewData {
 
 			if (emailChanged && userAccountManagement.findByUsername(form.getEmail()).isPresent()) {
 				result.rejectValue("email", "userdata.email.alreadyExists");
-				model.addAttribute("editing", true);
-				model.addAttribute("showRoleInfoIcon", false);
-				return "userdata";
-			}
+				isEditing = true;
+			} else {
+				// Apply changes
+				user.setName(form.getUsername());
+				account.get().setUsername(form.getEmail());
 
-			user.setName(form.getUsername());
-			account.get().setUsername(form.getEmail());
+				if (form.getRole() != null && !form.getRole().isEmpty()) {
+					account.get().remove(Role.of("STUDENT"));
+					account.get().remove(Role.of("EMPLOYEE"));
+					account.get().remove(Role.of("EXTERNAL"));
+					account.get().remove(Role.of("USER"));
 
-			if (form.getRole() != null && !form.getRole().isEmpty()) {
-				account.get().remove(Role.of("STUDENT"));
-				account.get().remove(Role.of("EMPLOYEE"));
-				account.get().remove(Role.of("EXTERNAL"));
-				account.get().remove(Role.of("USER"));
+					account.get().add(Role.of(form.getRole()));
+				}
 
-				account.get().add(Role.of(form.getRole()));
-			}
+				userManagement.saveUserAccount(account.get());
+				user.setUserAccount(account.get());
+				userRepository.save(user);
+				userManagement.saveUserAccount(account.get());
 
-			userManagement.saveUserAccount(account.get());
-			user.setUserAccount(account.get());
-			userRepository.save(user);
-			userManagement.saveUserAccount(account.get());
+				// If email changed, logout and redirect to login
+				if (emailChanged) {
+					try {
+						request.getSession().invalidate();
+						request.logout();
+						SecurityContextHolder.clearContext();
 
-			// If email changed, logout and redirect to login
-			if (emailChanged) {
-				try {
-					request.getSession().invalidate();
-					request.logout();
-					SecurityContextHolder.clearContext();
+						viewName = "redirect:/login?emailChanged=true";
+					} catch (ServletException e) {
+						// If logout fails, continue normally
+					}
+				}
 
-					return "redirect:/login?emailChanged=true";
-				} catch (ServletException e) {
-					// If logout fails, continue normally
+				// Add PIN data only if not redirecting
+				if (!viewName.startsWith("redirect:")) {
+					user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+					int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+					model.addAttribute("pinRemainingUses", remainingUses);
 				}
 			}
-
-			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
-			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
-			model.addAttribute("pinRemainingUses", remainingUses);
 		}
 
-		model.addAttribute("editing", false);
+		model.addAttribute("editing", isEditing);
 		model.addAttribute("showRoleInfoIcon", false);
-		return "userdata";
+
+		return viewName;
 	}
 }
