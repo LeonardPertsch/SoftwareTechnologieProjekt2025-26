@@ -1,7 +1,6 @@
 package canteen.user;
 
 import canteen.user.pin.UserPin;
-import canteen.user.pin.UserPinRepository;
 import jakarta.servlet.ServletException;
 import jakarta.validation.Valid;
 import org.salespointframework.useraccount.Role;
