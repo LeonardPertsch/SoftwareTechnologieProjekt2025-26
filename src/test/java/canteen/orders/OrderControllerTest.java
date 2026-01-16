@@ -26,11 +26,10 @@ class OrderControllerTest {
 
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 	UserManagement userManagement = mock(UserManagement.class);
-	TimeManagement timeManagement = mock(TimeManagement.class);
 
 	private MockedStatic<TimeManagement> mockedTimeManagement;
 
-	OrderController controller = new OrderController(orderManagement, userManagement, timeManagement);
+	OrderController controller = new OrderController(orderManagement, userManagement);
 
 	UserAccount mockUserAccount = mock(UserAccount.class);
 	MenuEntry mockMenuEntry = mock(MenuEntry.class);

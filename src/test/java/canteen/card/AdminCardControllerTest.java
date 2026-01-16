@@ -41,9 +41,9 @@ class AdminCardControllerTest {
 	private AdminCardController adminCardController;
 
 	// --- Konstanten ---
-	private final String TEST_REQUEST_ID_STRING = UUID.randomUUID().toString();
-	private final String MOCK_NEW_ID = "9876543210";
-	private final String TEST_USER_EMAIL = "admin@weissbachkueche.de";
+	private final String testRequestIdString = UUID.randomUUID().toString();
+	private final String mockNewId = "9876543210";
+	private final String testUserEmail = "admin@weissbachkueche.de";
 	private Optional<UserAccount> optionalAdmin;
 
 	@BeforeEach
@@ -97,7 +97,7 @@ class AdminCardControllerTest {
 	void approveRequest_Success() {
 		// Act
 		String viewName =
-			adminCardController.approveRequest(TEST_REQUEST_ID_STRING, optionalAdmin, redirectAttributes);
+			adminCardController.approveRequest(testRequestIdString, optionalAdmin, redirectAttributes);
 
 		// Assert
 		// KORREKT: Verifizierung der Methode mit UUID
@@ -119,7 +119,7 @@ class AdminCardControllerTest {
 
 		// Act
 		String viewName =
-			adminCardController.approveRequest(TEST_REQUEST_ID_STRING, optionalAdmin, redirectAttributes);
+			adminCardController.approveRequest(testRequestIdString, optionalAdmin, redirectAttributes);
 
 		// Assert
 		verify(cardService).approveAndProcessRequestByUUID(any(UUID.class), eq(mockAdminAccount));
@@ -139,7 +139,7 @@ class AdminCardControllerTest {
 		// Act & Assert
 		assertThrows(IllegalStateException.class,
 			() -> adminCardController.approveRequest(
-				TEST_REQUEST_ID_STRING, emptyAdmin, redirectAttributes));
+				testRequestIdString, emptyAdmin, redirectAttributes));
 
 		// KORREKT: Verifizierung der Methode mit UUID
 		verify(cardService, never()).approveAndProcessRequestByUUID(any(UUID.class), any());

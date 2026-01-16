@@ -1,5 +1,7 @@
 package canteen.menu;
 
+import canteen.orders.Subscription;
+import canteen.orders.SubscriptionRepository;
 import canteen.time.Day;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.awt.*;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.List;
@@ -29,11 +32,12 @@ import java.util.List;
  * Controls the program flow of the menu system
  */
 @Controller
-@SessionAttributes({"week", "selectedDishID", "dishSearch"})
+@SessionAttributes({"week", "selectedDishID", "dishSearch", "postError"})
 public class MenuController {
 	private final MenuManagement menuManagement;
 
 	private final MenuOrderManagement menuOrderManagement;
+	private final SubscriptionRepository subscriptionRepository;
 
 	/**
 	 * Creates a new MenuController with a given {@link MenuManagement}.
@@ -41,7 +45,7 @@ public class MenuController {
 	 * @param menuManagement {@link MenuManagement} object that provides functionality for managing the menu
 	 * including {@link MenuEntry} and {@link Dish} objects. Must not be {@literal  null}
 	 */
-	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement) {
+	MenuController(MenuManagement menuManagement, MenuOrderManagement menuOrderManagement, SubscriptionRepository subscriptionRepository) {
 		if(menuManagement == null) {
 			throw new NullPointerException("Failed to create MenuController. menuManagement must not be null");
 		}
@@ -51,42 +55,67 @@ public class MenuController {
 
 		this.menuManagement = menuManagement;
 		this.menuOrderManagement = menuOrderManagement;
+		this.subscriptionRepository = subscriptionRepository;
 	}
 
+	/**
+	 * Creates a new Week model attribute initialized with the current date.
+	 *
+	 * @return a new Week object for the current date
+	 */
 	@ModelAttribute("week")
 	public Week createWeek() {
 		return new Week(LocalDate.now());
 	}
 
+
+	/**
+	 * Creates an empty Optional for the selected dish ID model attribute.
+	 *
+	 * @return an empty Optional for the selected dish ID
+	 */
 	@ModelAttribute("selectedDishID")
 	public Optional<Product.ProductIdentifier> createSelectedDishID() {
 		return Optional.empty();
 	}
 
+
+	/**
+	 * Creates a new DishSearch model attribute with an empty query.
+	 *
+	 * @return a new DishSearch object with empty search query
+	 */
 	@ModelAttribute("dishSearch")
 	public DishSearch createDishSearch() {
 		return new DishSearch("");
 	}
 
+	@ModelAttribute("postError")
+	public String createPostError() {
+		return "";
+	}
+
 	/**
 	 * Redirects the user to the current week's menu when arriving at the /menu url.
 	 *
-	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek currently selected {@link Week} selected in menu. Stored per session
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@GetMapping("/menu")
-	String menu(@ModelAttribute("week") Week currentWeek, Model model){
+	String menu(@ModelAttribute("week") Week currentWeek){
 		return "redirect:/menu/" + currentWeek.toString();
 	}
 
 	/**
 	 * Redirects the user to the current week's menu when arriving at the /menu url.
 	 *
-	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek currently selected {@link Week} selected in menu. Stored per session
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PostMapping("/menu")
-	String enterMenu(@ModelAttribute("week") Week currentWeek, Model model){
+	String enterMenu(@ModelAttribute("week") Week currentWeek){
 		return "redirect:/menu/" + currentWeek.toString();
 	}
 
@@ -116,11 +145,21 @@ public class MenuController {
 		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
-			if(subStrings[2].equals("next")) {
-				currentWeek.increment();
-			}else if(subStrings[2].equals("prev")) {
-				currentWeek.decrement();
+			switch (subStrings[2]) {
+				case "next" -> {
+					currentWeek.increment();
+				}
+				case "prev" -> {
+					currentWeek.decrement();
+				}
+				case "now" -> {
+					Week now = new Week(TimeManagement.getCurrentDate());
+					currentWeek.setYear(now.getYear());
+					currentWeek.setCalendarWeek(now.getCalendarWeek());
+				}
 			}
+
+			model.addAttribute("postError", "");
 
 			return "redirect:/menu";
 		}
@@ -128,6 +167,7 @@ public class MenuController {
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
 		boolean[] canRequest = new boolean[days.length];
 		boolean[] canOrder = new boolean[days.length];
+		boolean[] canEdit = new boolean[days.length];
 
 		int rowCount = 0;
 		List<AbstractMap.SimpleEntry<String, ArrayList<MenuEntry>>> menu = new ArrayList<>(5);
@@ -140,6 +180,8 @@ public class MenuController {
 				!TimeManagement.inOrderDeadline(day.getDate());
 
 			canOrder[i] = TimeManagement.inOrderDeadline(day.getDate());
+
+			canEdit[i] = !day.getDate().isBefore(TimeManagement.getCurrentDate());
 
 			rowCount = Math.max(rowCount, menu.get(i).getValue().size());
 		}
@@ -159,9 +201,14 @@ public class MenuController {
 
 			model.addAttribute("needsProfileCompletion", needsProfileCompletion);
 			model.addAttribute("isSubscribed", menuOrderManagement.isSubscribed(userAccount.get()));
+
+			Subscription subscription = subscriptionRepository.findByUserAccount(account).orElse(null);
+			model.addAttribute("vegetarian",
+				subscription != null && subscription.isVegetarian());
 		}else{
 			model.addAttribute("needsProfileCompletion", false);
 			model.addAttribute("isSubscribed", false);
+			model.addAttribute("vegetarian", false);
 		}
 
 		model.addAttribute("week", currentWeek);
@@ -175,6 +222,7 @@ public class MenuController {
 		model.addAttribute("requestedEntries", requestedEntries);
 		model.addAttribute("canOrder", canOrder);
 		model.addAttribute("canRequest", canRequest);
+		model.addAttribute("canEdit", canEdit);
 
 		return "menu";
 	}
@@ -249,24 +297,16 @@ public class MenuController {
 		MenuForm menuForm,
 		HttpServletRequest request
 	){
-		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
+		LocalDate date = createEntryServeDate(currentWeek, dayIndex);
 
-		if(prefilledForm != null){
-			menuForm = prefilledForm;
+		if(date == null){
+			return "redirect:/menu";
 		}
 
-		LocalDate date;
-		int day = 0;
-		if(dayIndex != null && !dayIndex.isEmpty()) {
-			try {
-				day = Integer.parseInt(dayIndex);
-			} catch (NumberFormatException e) {
-				return "redirect:/menu";
-			}
-
-			date = new Day(day, currentWeek).getDate();
-		}else{
-			date = LocalDate.now();
+		if(selectedDishId.isPresent()){
+			selectedDishId.flatMap(menuManagement::findDishById).ifPresent(
+				selectedDish -> menuForm.fromDish(selectedDish, date)
+			);
 		}
 
 		menuForm.setServeDate(date);
@@ -274,14 +314,49 @@ public class MenuController {
 		model.addAttribute("request", request);
 		model.addAttribute("menuForm", menuForm);
 		model.addAttribute("editing", false);
-		model.addAttribute("dayIndex", day <= 0 ? "" : "/" + day);
+		model.addAttribute("dayIndex",
+			(dayIndex == null || dayIndex.isEmpty()) ? "" : "/" + date.getDayOfWeek().getValue());
 		model.addAttribute("dishes", menuManagement.findAllDishes().stream().filter(dish ->
 			dish.getName().toLowerCase().contains(dishSearch.query.toLowerCase()) ||
 			dish.getDescription().toLowerCase().contains(dishSearch.query.toLowerCase()))
 		);
-		model.addAttribute("selectedDish", selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
+		model.addAttribute("selectedDish",
+			selectedDishId.flatMap(menuManagement::findDishById).orElse(null));
 
 		return "menuForm";
+	}
+
+	/**
+	 * returns the initial serve date when creating a new entry
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param dayIndex index of the week day as a String ("1" is monday, "5" is friday)
+	 * @return the serve date as a {@link LocalDate}. Returns {@literal null} if the dayIndex String couldn't be parsed
+	 */
+	private LocalDate createEntryServeDate(Week currentWeek, String dayIndex){
+		LocalDate date;
+		int day = 0;
+		if(dayIndex != null && !dayIndex.isEmpty()) {
+			try {
+				day = Integer.parseInt(dayIndex);
+			} catch (NumberFormatException e) {
+				return null;
+			}
+
+			date = new Day(day, currentWeek).getDate();
+		}else {
+			if (currentWeek.getDate().isBefore(TimeManagement.getCurrentDate())) {
+				if (new Day(TimeManagement.getCurrentDate()).getWeekDay() > 5) {
+					date = new Week(TimeManagement.getCurrentDate()).getDate().plusWeeks(1);
+				} else {
+					date = TimeManagement.getCurrentDate();
+				}
+			} else {
+				date = currentWeek.getDate();
+			}
+		}
+
+		return date;
 	}
 
 	/**
@@ -304,10 +379,10 @@ public class MenuController {
 		MenuForm menuForm,
 		HttpServletRequest request
 	) {
-		MenuForm prefilledForm = (MenuForm)model.getAttribute("menuForm");
-
-		if(prefilledForm != null){
-			menuForm = prefilledForm;
+		if(selectedDishId.isPresent()){
+			selectedDishId.flatMap(menuManagement::findDishById).ifPresent(
+				selectedDish -> menuForm.fromDish(selectedDish, entry.getDate())
+			);
 		}
 
 		menuForm.fromEntry(entry);
@@ -346,6 +421,7 @@ public class MenuController {
 	 * to the {@link MenuForm}
 	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been
 	 * submitted to determine if a new entry needs to be created or an exiting entry edited
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -374,6 +450,15 @@ public class MenuController {
 			bindingResult.reject("menu.form.error.entryWithSameDishExists");
 		}
 
+		if(
+			menuForm.getServeDate() != null &&
+			(menuForm.getServeDate().isBefore(TimeManagement.getCurrentDate()) ||
+			menuForm.getServeDate().getDayOfWeek().equals(DayOfWeek.SATURDAY) ||
+			menuForm.getServeDate().getDayOfWeek().equals(DayOfWeek.SUNDAY))
+		){
+			bindingResult.rejectValue("serveDate", "menu.form.date", "menu.form.date.invalid");
+		}
+
 		if(!action.equals("cancel") && bindingResult.hasErrors()) {
 			if(entry == null) {
 				return createDish(currentWeek, dishSearch, selectedDishId, dayIndex, model, menuForm, request);
@@ -384,16 +469,28 @@ public class MenuController {
 		model.addAttribute("selectedDishID", Optional.empty());
 		model.addAttribute("dishSearch", new DishSearch(""));
 
-		createDish(entry, selectedDish, menuForm, model, action);
+		createEntry(entry, selectedDish, menuForm, model, action);
 
 		return "redirect:/menu";
 	}
 
 	/**
-	 * handles dish creation to reduce complexity of dishCreated method
+	 * handles entry creation/modification to reduce complexity of dishCreated method
+	 *
+	 * @param entry {@link MenuEntry} that gets modified. Can be {@literal null} if a new entry should be created.
+	 * @param selectedDish currently selected {@link Dish} in the entry editing/creation view.
+	 * Can be {@literal null} if a no dish is selected.
+	 * @param menuForm {@link MenuForm} containing the dish/entry creation info entered by the admin
+	 * @param model {@link Model} storing the current view's data
+	 * @param action {@link String} specifying with which action ("create", "save" or "to_new") the form has been
+	 * submitted to determine if a new entry needs to be created or an exiting entry edited
 	 */
-	private void createDish(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
-		if(entry == null && action.equals("create")) {
+	private void createEntry(MenuEntry entry, Dish selectedDish, MenuForm menuForm, Model model, String action){
+		if(entry == null) {
+			if(!action.equals("create")){
+				return;
+			}
+
 			Dish dish;
 			if(selectedDish != null) {
 				selectedDish.fromForm(menuForm);
@@ -427,9 +524,26 @@ public class MenuController {
 
 	/**
 	 * sets the currently selected dish
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param entry optional {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of
+	 * the menu entry's id when an existing entry is edited
+	 * @param dayIndex optional {@link String} path variable storing a string representation of the index of the day
+	 * in the current week when a dish should be created (1 = Monday, 5 = Friday)
+	 * @param dish {@link Dish} that got selected
+	 * @param model {@link Model} storing the current view's data
+	 * @param menuForm the {@link MenuForm} containing the data to create or edit an entry
+	 * @param action {@link String} specifying with which action ("select", "clear") the form has been
+	 * submitted to determine if a dish has been selected or if the selection has been cleared
+	 *
+	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
-	@PostMapping({"/menu/create/set_dish/{dish}", "/menu/create/{dayIndex}/set_dish/{dish}", "/menu/edit/{entry}/set_dish/{dish}"})
+	@PostMapping({
+		"/menu/create/set_dish/{dish}",
+		"/menu/create/{dayIndex}/set_dish/{dish}",
+		"/menu/edit/{entry}/set_dish/{dish}"
+	})
 	public String setDish(
 		@ModelAttribute("week") Week currentWeek,
 		@PathVariable(required = false) MenuEntry entry,
@@ -470,24 +584,49 @@ public class MenuController {
 		return "redirect:" + request.getRequestURI().substring(0, request.getRequestURI().lastIndexOf("/set_dish"));
 	}
 
+	/**
+	 * Helper class for storing dish search queries.
+	 */
 	public static class DishSearch{
 		private String query;
 
+		/**
+		 * Constructs a DishSearch with the given query string.
+		 *
+		 * @param query the search query string
+		 */
 		public DishSearch(String query){
 			this.query = query;
 		}
 
+		/**
+		 * Returns the current search query.
+		 *
+		 * @return the search query string
+		 */
 		public String getQuery(){
 			return query;
 		}
 
+		/**
+		 * Sets the search query.
+		 *
+		 * @param query the search query string to set
+		 */
 		public void setQuery(String query){
 			this.query = query;
 		}
 	}
 
 	/**
-	 * handles dish search
+	 * handles searching for a dish in the menu entry creation/editing view
+	 *
+	 * @param search {@link DishSearch} containing the search query
+	 * @param action {@link String} specifying with which action ("clear") the form has been
+	 * submitted to determine if the search should be cleared or kept (any other action other than "clear")
+	 * @param model {@link Model} storing the current view's data
+	 *
+	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping({"/menu/create/search_dish", "/menu/create/*/search_dish", "/menu/edit/*/search_dish"})
@@ -511,6 +650,7 @@ public class MenuController {
 	 *
 	 * @param entry {@link MenuEntry.MenuEntryIdentifier} path variable storing a string representation of the menu
 	 * entry's id that needs to be deleted
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -524,12 +664,19 @@ public class MenuController {
 	 * Removes a {@link Dish}
 	 * Can only be called for users with the role ADMIN.
 	 *
-	 * @param dish {@link Product.ProductIdentifier} path variable storing a string representation of the
-	 * dish's id that needs to be deleted
+	 * @param selectedDishId {@link Optional} of {@link org.salespointframework.catalog.Product.ProductIdentifier}
+	 * containing the currently selected dish's identifier or empty if no dish is selected
+	 * @param dish {@link Dish} that needs to be deleted
+	 * @param model {@link Model} storing the current view's data
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
-	@PostMapping({"/menu/create/delete_dish/{dish}", "/menu/create/*/delete_dish/{dish}", "/menu/edit/*/delete_dish/{dish}"})
+	@PostMapping({
+		"/menu/create/delete_dish/{dish}",
+		"/menu/create/*/delete_dish/{dish}",
+		"/menu/edit/*/delete_dish/{dish}"
+	})
 	public String deleteDish(
 		@ModelAttribute("selectedDishID") Optional<Product.ProductIdentifier> selectedDishId,
 		@PathVariable Dish dish,
@@ -549,18 +696,32 @@ public class MenuController {
 	 * Posts the current week's menu so it isn't in editing mode and can be seen by non Admin users.
 	 * Can only be called for users with the role ADMIN.
 	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param currentWeek the week of the menu that is currently being looked at
+	 * @param bindingResult {@link BindingResult} containing potential errors when posting the menu
+	 *
 	 * @return a {@link String} containing the redirect path
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/menu/post")
-	public String postMenu(@ModelAttribute("week") Week currentWeek){
-		menuManagement.postMenu(currentWeek);
+	public String postMenu(Model model, @ModelAttribute("week") Week currentWeek, BindingResult bindingResult){
+		String result = menuManagement.postMenu(currentWeek);
+
+		if(!result.isEmpty()){
+			bindingResult.reject(result);
+			model.addAttribute("postError", result);
+		}else{
+			model.addAttribute("postError", "");
+		}
+
 		return "redirect:/menu";
 	}
 
 	/**
 	 * Sets the current week's menu into editing mode so it can be edited and not be seen by non Admin users.
 	 * Can only be called for users with the role ADMIN.
+	 *
+	 * @param currentWeek the week of the menu that is currently being looked at
 	 *
 	 * @return a {@link String} containing the redirect path
 	 */

@@ -143,9 +143,22 @@
     </div>
 </div>
 
-<div class="opening-text-section">
-    <h1 th:text="#{home.opening.header}">Welcome to Weissbach-Kitchen</h1>
-    <p th:text="#{home.hero}">Your campus dining destination offering delicious, affordable meals for students, staff, and visitors. Enjoy fresh, locally-sourced ingredients prepared daily by our culinary team.</p>
+<div class="opening-text-section" style="position: relative; overflow: hidden;">
+    <img th:src="@{/images/weissbach-logo-weiss.png}"
+         alt="Weißbach Logo"
+         style="position: absolute; right: 20px; top: 50%;
+                transform: translateY(-25%); width: 250px;
+                height: 250px; opacity: 0.5; pointer-events: none;">
+    <h1 style="position: relative; z-index: 1;"
+        th:text="#{home.opening.header}">
+        Welcome to Weissbach-Kitchen
+    </h1>
+    <p style="position: relative; z-index: 1;"
+       th:text="#{home.hero}">
+        Your campus dining destination offering delicious, affordable meals
+        for students, staff, and visitors. Enjoy fresh, locally-sourced
+        ingredients prepared daily by our culinary team.
+    </p>
 </div>
 
 <div class="error warning" th:if="${needsProfileCompletion}">

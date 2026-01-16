@@ -45,29 +45,63 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 		this.date = day.getDate();
 	}
 
+	/**
+	 * Default constructor for JPA.
+	 */
 	public MenuEntry() {
 	}
 
+	/**
+	 * Returns the unique identifier of this menu entry.
+	 *
+	 * @return the menu entry identifier
+	 */
 	public MenuEntryIdentifier getId() {
 		return id;
 	}
 
+	/**
+	 * Returns the dish served in this menu entry.
+	 *
+	 * @return the dish
+	 */
 	public Dish getDish() {
 		return dish;
 	}
 
+	/**
+	 * Sets the dish for this menu entry.
+	 *
+	 * @param dish the dish to set
+	 */
 	public void setDish(Dish dish) {
 		this.dish = dish;
 	}
 
+	/**
+	 * Returns the day on which this dish is served.
+	 *
+	 * @return the serving day
+	 */
 	public Day getServeDay() {
 		return new Day(date);
 	}
 
+	/**
+	 * Sets the day on which this dish is served.
+	 *
+	 * @param day the serving day to set
+	 */
 	public void setServeDay(Day day) {
 		this.date = day.getDate();
 	}
 
+
+	/**
+	 * Returns the date on which this dish is served.
+	 *
+	 * @return the serving date
+	 */
 	public LocalDate getDate() { return date; }
 
 	@Override
@@ -136,6 +170,11 @@ public class MenuEntry extends AbstractAggregateRoot<MenuEntry.MenuEntryIdentifi
 			return Objects.equals(this.identifier, other.identifier);
 		}
 
+		/**
+		 * Returns the underlying UUID identifier.
+		 *
+		 * @return the UUID identifier
+		 */
 		public UUID getIdentifier() {
 			return identifier;
 		}

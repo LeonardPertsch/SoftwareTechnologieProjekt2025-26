@@ -2,6 +2,7 @@ package canteen.menu;
 
 import canteen.orders.MenuOrderManagement;
 import canteen.orders.OrderRequestRepository;
+import canteen.orders.SubscriptionRepository;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,10 +30,10 @@ class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
-	OrderRequestRepository orderRequestRepository = mock(OrderRequestRepository.class);
+	SubscriptionRepository subscriptionRepository = mock(SubscriptionRepository.class);
 	HttpServletRequest request = mock(HttpServletRequest.class);
 
-	MenuController controller = new MenuController(menuManagement, orderManagement);
+	MenuController controller = new MenuController(menuManagement, orderManagement, subscriptionRepository);
 
 	BusinessTime businessTime = mock(BusinessTime.class);
 	TimeManagement timeManagement = new TimeManagement(businessTime);
@@ -46,8 +47,7 @@ class MenuControllerTest {
 	void getMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
 
-		Model model = new ConcurrentModel();
-		var result = controller.menu(week, model);
+		var result = controller.menu(week);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
@@ -56,8 +56,7 @@ class MenuControllerTest {
 	void postMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
 
-		Model model = new ConcurrentModel();
-		var result = controller.enterMenu(week, model);
+		var result = controller.enterMenu(week);
 
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}

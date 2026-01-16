@@ -381,24 +381,25 @@ class OrderManagementTest {
 	}
 
 	@Test
-	void unsubscribeDeletesSubscription(){
+	void unsubscribeDeactivatesSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
 		Subscription subscription = new Subscription();
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(subscription));
 
 		menuOrderManagement.unsubscribe(testAccount);
 
-		verify(subscriptionRepository, times(1)).delete(subscription);
+		verify(subscriptionRepository, times(1)).save(subscription);
+		assertThat(subscription.isActive()).isFalse();
 	}
 
 	@Test
-	void unsubscribeDoesntDeleteWhenNoSubscription(){
+	void unsubscribeDoesntSaveWhenNoSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
 
 		menuOrderManagement.unsubscribe(testAccount);
 
-		verify(subscriptionRepository, never()).delete(any(Subscription.class));
+		verify(subscriptionRepository, never()).save(any(Subscription.class));
 	}
 
 	@Test
@@ -412,14 +413,21 @@ class OrderManagementTest {
 
 	@Test
 	void isSubscribedReturnsTrueWhenUserIsSubscribed(){
-		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription()));
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, true)));
 
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isTrue();
 	}
 
 	@Test
-	void isSubscribedReturnsFalseWhenUserIsNotSubscribed(){
+	void isSubscribedReturnsFalseWhenNoSubscription(){
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
+
+		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
+	}
+
+	@Test
+	void isSubscribedReturnsFalseWhenSubscriptionInactive(){
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, false)));
 
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
 	}

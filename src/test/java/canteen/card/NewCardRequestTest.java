@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @ExtendWith(MockitoExtension.class)
 class NewCardRequestTest {
 
-	private final String TEST_CARD_IDENTIFIER = "1234567890";
+	private final String testCardIdentifier = "1234567890";
 
 	@Mock
 	private UserAccount mockUserAccount;
@@ -25,7 +25,7 @@ class NewCardRequestTest {
 	@BeforeEach
 	void setUp() {
 		// Erstellung einer NewCardRequest Instanz vor jedem Test
-		request = new NewCardRequest(mockUserAccount, TEST_CARD_IDENTIFIER);
+		request = new NewCardRequest(mockUserAccount, testCardIdentifier);
 	}
 
 	// --- Tests für die NewCardRequest Klasse ---
@@ -38,7 +38,7 @@ class NewCardRequestTest {
 		// Prüfen der Initialwerte
 		assertEquals(mockUserAccount, request.getRequestingUser(),
 			"Der anfragende Benutzer sollte korrekt gesetzt sein.");
-		assertEquals(TEST_CARD_IDENTIFIER, request.getNewCodeIdentifier(),
+		assertEquals(testCardIdentifier, request.getNewCodeIdentifier(),
 			"Der neue Code-Identifier sollte korrekt gesetzt sein.");
 		assertEquals(CardRequestStatus.PENDING, request.getStatus(),
 			"Der Initialstatus sollte PENDING sein.");
@@ -101,6 +101,6 @@ class NewCardRequestTest {
 
 		// 3. Randfälle
 		assertNotEquals(id1, null);
-		assertNotEquals(id1, TEST_CARD_IDENTIFIER);
+		assertNotEquals(id1, testCardIdentifier);
 	}
 }

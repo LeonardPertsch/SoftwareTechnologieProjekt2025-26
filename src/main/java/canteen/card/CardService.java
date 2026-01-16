@@ -10,6 +10,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Service for managing card requests and card operations.
+ * Handles creation, approval, and processing of card requests.
+ */
 @Service
 @Transactional
 public class CardService {
@@ -17,6 +21,12 @@ public class CardService {
 	private final NewCardRequestRepository requestRepository;
 	private final UserManagement userManagement;
 
+	/**
+	 * Constructs a CardService with the required dependencies.
+	 *
+	 * @param requestRepository the repository for card requests
+	 * @param userManagement the user management service
+	 */
 	public CardService(NewCardRequestRepository requestRepository,
 					   UserManagement userManagement) {
 		this.requestRepository = requestRepository;

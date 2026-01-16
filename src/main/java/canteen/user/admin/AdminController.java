@@ -167,17 +167,17 @@ public class AdminController {
 		Map<LocalDate, Double> revenuePerDay = statisticsService.getRevenuePerDay(start, end);
 		model.addAttribute("revenuePerDay", revenuePerDay);
 
-		// Dish counts per week
-		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsPerWeek(date);
+		// Dish counts per week/month
+		Map<Dish, Long> dishCountsPerWeek = statisticsService.getDishCountsForPeriod(start, end);
 		model.addAttribute("dishcountsperweek", dishCountsPerWeek);
 
-		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "STUDENT");
+		Map<Dish, Long> studentDishCountsPerWeek = statisticsService.getDishCountsForPeriodByRole(start, end, "STUDENT");
 		model.addAttribute("studentdishcountsperweek", studentDishCountsPerWeek);
 
-		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EMPLOYEE");
+		Map<Dish, Long> employeeDishCountsPerWeek = statisticsService.getDishCountsForPeriodByRole(start, end, "EMPLOYEE");
 		model.addAttribute("employeedishcountsperweek", employeeDishCountsPerWeek);
 
-		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsPerWeekByRole(date, "EXTERNAL");
+		Map<Dish, Long> externalDishCountsPerWeek = statisticsService.getDishCountsForPeriodByRole(start, end, "EXTERNAL");
 		model.addAttribute("externaldishcountsperweek", externalDishCountsPerWeek);
 
 		// User Statistics
@@ -198,14 +198,19 @@ public class AdminController {
 		model.addAttribute("externalCount", externalCount);
 
 		// Pickup Heatmap
-		model.addAttribute("pickupHeatmapTotal", statisticsService.getWeeklyPickupHeatmap(date));
-		model.addAttribute("pickupHeatmapStudents", statisticsService.getWeeklyPickupHeatmapByRole(date, "STUDENT"));
-		model.addAttribute("pickupHeatmapEmployees", statisticsService.getWeeklyPickupHeatmapByRole(date, "EMPLOYEE"));
-		model.addAttribute("pickupHeatmapExternal", statisticsService.getWeeklyPickupHeatmapByRole(date, "EXTERNAL"));
-
+		model.addAttribute("pickupHeatmapTotal", statisticsService.getPickupHeatmapForPeriod(start, end));
+		model.addAttribute("pickupHeatmapStudents", statisticsService.getPickupHeatmapForPeriodByRole(start, end, "STUDENT"));
+		model.addAttribute("pickupHeatmapEmployees", statisticsService.getPickupHeatmapForPeriodByRole(start, end, "EMPLOYEE"));
+		model.addAttribute("pickupHeatmapExternal", statisticsService.getPickupHeatmapForPeriodByRole(start, end, "EXTERNAL"));
 		return "admin";
 	}
 
+	/**
+	 * Exports dish count statistics for a specific week as a CSV file.
+	 *
+	 * @param date Any date within the desired week (defaults to current date if null)
+	 * @return {@link ResponseEntity} containing the CSV file as a downloadable resource
+	 */
 	@GetMapping("/statistics/export-dish-counts")
 	public ResponseEntity<Resource> exportDishCounts(
 		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
@@ -235,6 +240,12 @@ public class AdminController {
 			.body(resource);
 	}
 
+	/**
+	 * Exports dish count statistics broken down by user category (student, employee, external) as a CSV file.
+	 *
+	 * @param date Any date within the desired week (defaults to current date if null)
+	 * @return {@link ResponseEntity} containing the CSV file as a downloadable resource
+	 */
 	@GetMapping("/statistics/export-dish-counts-by-category")
 	public ResponseEntity<Resource> exportDishCountsByCategory(
 		@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date

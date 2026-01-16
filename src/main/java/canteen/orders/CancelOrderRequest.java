@@ -31,9 +31,17 @@ public class CancelOrderRequest {
 	@CreatedDate
 	private LocalDateTime createdDate;
 
-	// Constructors
+	/**
+	 * Default constructor for JPA.
+	 */
 	public CancelOrderRequest() {}
 
+	/**
+	 * Creates a new cancel order request with pending status.
+	 *
+	 * @param user the user requesting the cancellation
+	 * @param orderToCancel the menu order to be cancelled
+	 */
 	public CancelOrderRequest(User user, MenuOrder orderToCancel) {
 		this.user = user;
 		this.orderToCancel = orderToCancel;
@@ -41,27 +49,56 @@ public class CancelOrderRequest {
 		this.createdDate = LocalDateTime.now();
 	}
 
-	// Getters and Setters
+	/**
+	 * Returns the status of this cancel request.
+	 *
+	 * @return the request status
+	 */
 	public OrderRequestStatus getRequestStatus() {
 		return requestStatus;
 	}
 
+	/**
+	 * Sets the status of this cancel request.
+	 *
+	 * @param requestStatus the new request status
+	 */
 	public void setStatus(OrderRequestStatus requestStatus) {
 		this.requestStatus = requestStatus;
 	}
 
+	/**
+	 * Returns the user who created this cancel request.
+	 *
+	 * @return the requesting user
+	 */
 	public User getUser() {
 		return user;
 	}
 
+	/**
+	 * Returns the order that should be cancelled.
+	 *
+	 * @return the menu order to cancel
+	 */
 	public MenuOrder getOrderToCancel() {
 		return orderToCancel;
 	}
 
+	/**
+	 * Returns the unique identifier of this cancel request.
+	 *
+	 * @return the request ID
+	 */
 	public Long getId() {
 		return id;
 	}
 
+	/**
+	 * Returns the timestamp when this request was created.
+	 *
+	 * @return the creation timestamp
+	 */
 	public LocalDateTime getCreatedDate() {
 		return createdDate;
 	}

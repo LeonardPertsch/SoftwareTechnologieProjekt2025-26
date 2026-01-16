@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Service class for generating various statistical data and analytics related to canteen operations.
+ * Provides methods for revenue analysis, dish popularity tracking, pickup time heatmaps, and user registration metrics.
+ */
 @Service
 public class StatisticsService {
 	private final MenuOrderRepository menuOrderRepository;
@@ -30,8 +34,21 @@ public class StatisticsService {
 		this.userRepository = userRepository;
 	}
 
+	/**
+	 * Represents a date range for a complete week from Monday to Sunday.
+	 *
+	 * @param start Monday of the week
+	 * @param end Sunday of the week
+	 */
 	private record WeekRange(LocalDate start, LocalDate end) {}
 
+
+	/**
+	 * Calculates the week range (Monday to Sunday) for any given date within that week.
+	 *
+	 * @param anyDayInWeek Any date within the desired week
+	 * @return WeekRange containing the Monday and Sunday of that week
+	 */
 	private WeekRange getWeekRange(LocalDate anyDayInWeek) {
 		return new WeekRange(
 			anyDayInWeek.with(DayOfWeek.MONDAY),
@@ -39,6 +56,12 @@ public class StatisticsService {
 		);
 	}
 
+
+	/**
+	 * Initializes an empty heatmap structure with all days of the week and all 24 hours set to zero.
+	 *
+	 * @return Empty heatmap with all values initialized to 0
+	 */
 	private Map<DayOfWeek, Map<Integer, Long>> initializeEmptyHeatmap() {
 		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
 
@@ -53,6 +76,15 @@ public class StatisticsService {
 		return heatmap;
 	}
 
+	/**
+	 * Builds a heatmap from a collection of orders within a specified date range.
+	 * Counts how many orders were received at each hour of each day of the week.
+	 *
+	 * @param orders Iterable collection of menu orders to analyze
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @return Nested map with days of week as keys, each containing a map of hours (0-23) to pickup counts
+	 */
 	private Map<DayOfWeek, Map<Integer, Long>> buildHeatmap(Iterable<MenuOrder> orders, LocalDate start, LocalDate end) {
 		Map<DayOfWeek, Map<Integer, Long>> heatmap = initializeEmptyHeatmap();
 
@@ -75,6 +107,14 @@ public class StatisticsService {
 		return heatmap;
 	}
 
+	/**
+	 * Calculates the daily revenue within a specified date range.
+	 * Missing dates are filled with 0.0 to ensure complete data representation.
+	 *
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @return Map containing each date in the range mapped to its total revenue
+	 */
 	public Map<LocalDate, Double> getRevenuePerDay(LocalDate start, LocalDate end) {
 		// Get revenue for days that have orders
 		Map<LocalDate, Double> revenueMap = menuOrderRepository.findByServeDateBetween(start, end)
@@ -95,6 +135,107 @@ public class StatisticsService {
 		return completeRevenueMap;
 	}
 
+	/**
+	 * Retrieves the count of orders for each dish within a specified period.
+	 *
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @return Map containing dishes mapped to their order counts
+	 */
+	public Map<Dish, Long> getDishCountsForPeriod(LocalDate start, LocalDate end) {
+		return menuOrderRepository.findByServeDateBetween(start, end)
+			.stream()
+			.collect(Collectors.groupingBy(
+				MenuOrder::getDish,
+				Collectors.counting()
+			));
+	}
+
+
+	/**
+	 * Retrieves the count of orders for each dish within a specified period, filtered by user role.
+	 *
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @param roleName Name of the role to filter by (e.g., "STUDENT", "EMPLOYEE", "EXTERNAL")
+	 * @return Map containing dishes mapped to their order counts for users with the specified role
+	 */
+	public Map<Dish, Long> getDishCountsForPeriodByRole(LocalDate start, LocalDate end, String roleName) {
+		return menuOrderRepository.findByServeDateBetween(start, end)
+			.stream()
+			.filter(order -> {
+				var userId = order.getUserAccountIdentifier();
+				var user = userRepository.findByUserAccountId(userId);
+
+				if (user == null) {
+					return false;
+				}
+
+				return user.getUserAccount().getRoles()
+					.stream()
+					.anyMatch(role -> role.getName().equals(roleName));
+			})
+			.collect(Collectors.groupingBy(
+				MenuOrder::getDish,
+				Collectors.counting()
+			));
+	}
+
+	/**
+	 * Generates a heatmap of order pickup times by day of week and hour within a specified period.
+	 * The heatmap shows how many orders were picked up at each hour of each day of the week.
+	 *
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @return Nested map with days of week as keys, each containing a map of hours (0-23) to pickup counts
+	 */
+	public Map<DayOfWeek, Map<Integer, Long>> getPickupHeatmapForPeriod(LocalDate start, LocalDate end) {
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		return buildHeatmap(
+			menuOrderRepository.findAll(),
+			start,
+			end
+		);
+	}
+
+	/**
+	 * Generates a heatmap of order pickup times by day of week and hour within a specified period,
+	 * filtered by user role.
+	 *
+	 * @param start Start date of the period (inclusive)
+	 * @param end End date of the period (inclusive)
+	 * @param roleName Name of the role to filter by (e.g., "STUDENT", "EMPLOYEE", "EXTERNAL")
+	 * @return Nested map with days of week as keys, each containing a map of hours (0-23) to pickup counts
+	 */
+	public Map<DayOfWeek, Map<Integer, Long>> getPickupHeatmapForPeriodByRole(
+		LocalDate start,
+		LocalDate end,
+		String roleName
+	) {
+		if (USE_FAKE_HEATMAP_DATA) {
+			return generateFakeHeatmap();
+		}
+
+		Iterable<MenuOrder> filteredOrders = menuOrderRepository.findAll().stream()
+			.filter(order -> {
+				var user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+				return user != null && user.getUserAccount().getRoles().stream()
+					.anyMatch(r -> r.getName().equals(roleName));
+			})
+			.toList();
+
+		return buildHeatmap(filteredOrders, start, end);
+	}
+
+	/**
+	 * Retrieves the count of orders for each dish within a specific week.
+	 *
+	 * @param dayInWeek Any date within the desired week
+	 * @return Map containing dishes mapped to their order counts for that week
+	 */
 	public Map<Dish, Long> getDishCountsPerWeek(LocalDate dayInWeek) {
 
 		WeekRange range = getWeekRange(dayInWeek);
@@ -107,6 +248,14 @@ public class StatisticsService {
 			));
 	}
 
+
+	/**
+	 * Retrieves the count of orders for each dish within a specific week, filtered by user role.
+	 *
+	 * @param dayInWeek Any date within the desired week
+	 * @param roleName Name of the role to filter by (e.g., "STUDENT", "EMPLOYEE", "EXTERNAL")
+	 * @return Map containing dishes mapped to their order counts for users with the specified role
+	 */
 	public Map<Dish, Long> getDishCountsPerWeekByRole(LocalDate dayInWeek, String roleName) {
 
 		WeekRange range = getWeekRange(dayInWeek);
@@ -198,6 +347,12 @@ public class StatisticsService {
 		return result;
 	}
 
+	/**
+	 * Generates a heatmap of order pickup times for a specific week.
+	 *
+	 * @param anyDayInWeek Any date within the desired week
+	 * @return Nested map with days of week as keys, each containing a map of hours (0-23) to pickup counts
+	 */
 	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmap(LocalDate anyDayInWeek) {
 
 		if (USE_FAKE_HEATMAP_DATA) {
@@ -213,6 +368,13 @@ public class StatisticsService {
 		);
 	}
 
+	/**
+	 * Generates a heatmap of order pickup times for a specific week, filtered by user role.
+	 *
+	 * @param anyDayInWeek Any date within the desired week
+	 * @param roleName Name of the role to filter by (e.g., "STUDENT", "EMPLOYEE", "EXTERNAL")
+	 * @return Nested map with days of week as keys, each containing a map of hours (0-23) to pickup counts
+	 */
 	public Map<DayOfWeek, Map<Integer, Long>> getWeeklyPickupHeatmapByRole(
 		LocalDate anyDayInWeek,
 		String roleName
@@ -235,6 +397,12 @@ public class StatisticsService {
 		return buildHeatmap(filteredOrders, range.start(), range.end());
 	}
 
+	/**
+	 * Generates fake heatmap data for testing purposes.
+	 * Creates simulated pickup patterns with peak hours between 11:00 and 13:00.
+	 *
+	 * @return Heatmap with artificial data for testing
+	 */
 	private Map<DayOfWeek, Map<Integer, Long>> generateFakeHeatmap() {
 		Map<DayOfWeek, Map<Integer, Long>> heatmap = new LinkedHashMap<>();
 
@@ -253,7 +421,14 @@ public class StatisticsService {
 		return heatmap;
 	}
 
-	/*Helper method for the generateFakeHeatmap so sonarqube doenst complain about complexity */
+	/**
+	 * Helper method for generateFakeHeatmap to calculate peak hour values.
+	 * Prevents SonarQube complexity warnings by extracting the switch logic.
+	 *
+	 * @param day Day of the week
+	 * @param hour Hour of the day (0-23)
+	 * @return Calculated value for the given day and hour
+	 */
 	private long getPeakHourValue(DayOfWeek day, int hour) {
 		return switch (day) {
 			case MONDAY -> 10 + hour;
