@@ -157,6 +157,9 @@ public class MenuController {
 					currentWeek.setYear(now.getYear());
 					currentWeek.setCalendarWeek(now.getCalendarWeek());
 				}
+				default -> {
+					// Invalid week navigation parameter - do nothing
+				}
 			}
 
 			model.addAttribute("postError", "");
