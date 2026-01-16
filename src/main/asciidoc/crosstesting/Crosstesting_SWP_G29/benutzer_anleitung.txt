@@ -1,0 +1,32 @@
+Benutzer-Anleitung
+==================
+
+FUNKTIONALITÄT
+--------------
+
+ERST-ANMELDUNG bzw. REGISTRIERUNG
+.................................
+- ADMIN muss vorher ein Registrierungs-Brief erstellt haben
+- Einmaliges Passwort (6-stellig) und andere Benutzerdaten eingeben
+- Registrierung senden
+
+PROFIL VERVOLLSTÄNDIGEN
+.......................
+- Entweder über Hinweise-Banner bei der Start-Seite oder über Profil-Button zum Profil wechseln
+- Wenn über Profil-Button, dann in Editier-Modus wechseln (gelber Stift)
+- Bei Status eine der 3 Auswahlmöglichkeiten wählen
+- Editier-Modus verlassen (grüner Haken)
+
+MENU EINSEHEN
+.............
+- Über Navigationsleiste zu Menu wechseln
+- Über Pfeil-Buttons über dem Eintrag "Montag" lässt sich die Woche verändern
+- Wenn Admin Menu bearbeitet, dann ist die Woche, welche gerade in Bearbeitung ist, nicht einsehbar für den User
+
+BESTELLUNG
+..........
+- Abo-Bestellung bestellt automatisch das 1. Essen des Tages für den nächsten Zeitraum
+- Bestellung nur direkt möglich, wenn das Bestelldatum 2 Wochen in der Zukunft, direktes Abbestellen möglich in dem Szenario
+- Wenn Bestelldatum innerhalb nächster 2 Wochen, dann Anfrage-Button und Admin bekommt Anfrage, Abbestellung erfolgt auch über Anfrage
+- Anfragen unter "Meine Anfragen" ersichtlich
+

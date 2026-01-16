@@ -1,0 +1,76 @@
+= Protokoll Gruppe 29
+
+Treffen am 06.01.2026
+
+Ort:      MER/0E23/U  +
+Beginn:   13:46 Uhr +
+Ende:     14:20 Uhr
+
+__Schriftführer:__ Leonard Pertsch
+
+*Nächstes Treffen:* +
+13.01.2026, 13:45 Uhr, MER/0E23/U
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
+- Fahri
+- Gordian
+- Iain (Protokoll)
+- Leonard (Protokoll)
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+- am 20.1. ist ein weiteres Gruppentreffen
+- Protokoll 8 und Protokoll 9 Sprints nachreichen
+- Tutor (Christoph) nun als Reviewer vom Pflichtenheft-Pull requests eintragen
+- Optional bis Freitag 12:00 Email an Tutor -> grobe Überprüfung des Pflichtenhefts und Development-Dokumenation
+- Finale Abgabe 18.1.
+* Evaluation Sheet mit je mindestens einem Satz zu jedem Punkt (auch anonym möglich)
+- Terminvorschläge für Verteidigung von unserer Seite
+* Montag 4.DS
+* Dienstag 4.DS
+* Dienstag 6.DS
+
+=== Kundengespräch
+==== Spontaner Kundenwunsch
+- Bestellung ohne Karte auch über PIN (5 Stellen) soll realisiert werden
+- 3-malige Anwendung im Monat, bei Überschreitung optionale Essensausgabe
+- PIN automatisch generiert und einmalig pro Benutzer
+
+=== Tutorengespräch
+- GitHub-Projekt ist gut aufgeräumt aber mittlerweile wieder veraltet
+- Wiederholung der 3 Testarten (Unittest, Integrationtest, Componenttest) -> uns fehlen Unittests und Componenttests
+
+
+
+
+=== Bis nächstes Treffen
+- Crosstesting abarbeiten
+* Rollenzugehörigkeit bei Registrierung hinzufügen
+* F0210 Bilder hochladen für Gerichte ist Randkriterium und nicht verpflichtend
+- Tests (reicht bisher für bestanden)
+- Pflichtenheft und Development Documentation nachtragen
+- Beginn des spontanen Kundenwunsches
+
+
+== Retrospektive des letzten Sprints
+
+- Crosstesting-Report
+
+
+== Aktueller Stand
+- Pflichtenheft und Development-Dokumentation nicht aktuell
+- GitHub-Projekt nacharbeiten
+
+== Planung des nächsten Sprints
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#174     |Bestellung mit PIN     |Spontaner Wunsch des Kunden |Iain |ready
+|#175 | Bearbeitung des Crosstesting Feedbacks | Dieses Issue beinhaltet die komplette Abarbeitung (vorher Evaluierung was relevant für unsere Aufgabenstellung) des Crosstesting Feedbacks der Gruppe 19| Leonard & Gordian| ready
+|===

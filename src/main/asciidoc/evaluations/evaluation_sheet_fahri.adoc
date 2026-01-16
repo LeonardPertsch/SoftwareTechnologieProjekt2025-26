@@ -1,0 +1,51 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2025/26
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Fahri Eren Ögütlü
+
+**Gruppe:** 29
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+
+Im Rahmen des Praktikums habe ich tiefgehende technische Kenntnisse erworben. Besonders hervorzuheben ist meine Arbeit an den Klassen `Dish` und `OrderRequest` sowie meine Unterstützung im Bereich `MenuEntry`.
+
+* **Testing & Qualitätssicherung:** Den größten Lernzuwachs sehe ich im Bereich Software-Testing. Ich habe gelernt, wie essenziell Unit-Tests (JUnit 5, AssertJ) für die Stabilität des Systems sind. Durch die Nutzung von **SonarQube** habe ich verstanden, wie man Code-Quality-Metriken interpretiert und "Clean Code" schreibt, um technische Schulden zu vermeiden.
+* **Frameworks & Tools:** Der Umgang mit **Spring Boot** und **Maven** ist mir vertrauter geworden. Ich habe Konzepte wie Dependency Injection und die Verwaltung von Beans (Singleton Scopes) in der Praxis angewendet.
+* **Entwurfsmuster:** Ich konnte sehen, wie Design Patterns (z. B. Factory-Methoden oder Singleton-Muster im Spring-Kontext) helfen, den Code strukturierter zu gestalten.
+
+Da ich mich stark auf die Logik der Bestellungen und Gerichte konzentriert habe, habe ich weniger Einblick in andere Module erhalten, die meine Teamkollegen bearbeitet haben (z. B. komplexe Frontend-Logik oder spezifische Finanzfeatures von SalesPoint). Hier hätte ich durch Code-Reviews anderer Module vielleicht noch mehr lernen können.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+
+Die Zusammenarbeit im Team war eine sehr lehrreiche Erfahrung.
+
+* **Positives:** Es war beeindruckend zu sehen, dass wir als Gruppe von sechs Personen auch unter hohem Zeitdruck und in kurzen Sprints funktionierenden Code produzieren konnten. Die Hilfsbereitschaft untereinander war groß.
+* **Herausforderungen & Learnings:** Ich habe gelernt, wie wichtig **Zeitmanagement** und **Kommunikation** sind. Da Module oft voneinander abhängen (Dependencies), wurde mir klar, dass ich meinen Code so schreiben muss, dass er für andere verständlich und wiederverwendbar ist (Lesbarkeit vor Komplexität).
+* **Verbesserungspotenzial:** Für zukünftige Projekte nehme ich mit, dass wir in der Entwurfsphase noch mehr Wert auf gemeinsame Diagramme (UML) legen sollten.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+Die Arbeit mit **SalesPoint** und Spring war ambivalent, aber insgesamt sehr positiv.
+
+* **Positiv:** Das Framework hat uns extrem viel Arbeit abgenommen (z. B. User-Management, Katalog-System), sodass wir uns auf die Geschäftslogik konzentrieren konnten. Es hat mir gezeigt, wie mächtig Frameworks sind und wie flexibel man sie einsetzen kann, wenn man sie einmal verstanden hat.
+* **Herausforderungen:** Das Schreiben von Tests für Framework-abhängigen Code war teilweise mühsam und komplex. Zudem wurde mir bewusst, wie viel Zeit man in das **Lesen von Dokumentationen** investieren muss, um die Funktionen korrekt zu nutzen. Es erfordert Geduld, sich in eine so mächtige Bibliothek einzuarbeiten.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+
+Ich fühlte mich durch unseren Tutor hervorragend betreut.
+
+* **Positiv:** Man hat gemerkt, dass er viel Zeit und Mühe investiert hat, um unseren Code zu prüfen und nicht nur oberflächliche Fehler, sondern echte Architektur-Schwächen aufzuzeigen. Sein Engagement hat maßgeblich zur Verbesserung unseres Projekts beigetragen.
+* **Kommunikation:** Die Kommunikation war stets vorbildlich. Über Raumänderungen, Zeitverschiebungen oder Deadlines wurden wir immer rechtzeitig und klar informiert. 
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
+Insgesamt war das Softwarepraktikum eine intensive, aber sehr wertvolle Erfahrung, die mich sowohl technisch als auch in meinen Soft Skills (Teamarbeit, Kommunikation) stark weitergebracht hat.

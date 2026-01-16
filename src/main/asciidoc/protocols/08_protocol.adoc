@@ -9,12 +9,13 @@ Ende:     14:25 Uhr
 __Schriftführer:__ Leonard Pertsch
 
 *Nächstes Treffen:* +
-06.01.2026, 13:45 Uhr, MER/0E23/U
+16.12.2025, 13:45 Uhr, MER/0E23/U
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Christoph Baitis (Kunde)
+- Simon (Scrum-Master)
 - Fahri
 - Maria (Protokoll)
 - Gordian
@@ -71,7 +72,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|#162     |the user is supposed to login with a temporary password and the assigned registration code       |done      |…
 |===
 
 
@@ -88,4 +89,7 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
 |#34|Request new Chipcard     | The user wants to request a new chipcard ([UC0300]) |Simon und Leonard              | in progress
 |#35| Issue a new Chipcard for a user|Issue a new chip card for a user, which automatically invalidates the old card ([UC0310]).|Simon und Leonard | in progress
+|#176|Statistics|In the adminsite there should be statistics covering data of users and orders|Iain und Leonard| In progress
+|#94|Late Order|If no orders are found by the staff in the terminal for the current day, give the option to place a late order. |Maria| in progress
+|#83|Subscription choose meal automatically|When an admin posts a new menu each active order subscription should automatically order the first meal for each day with a meal in that menu.|Maria und Gordian|in progress
 |===

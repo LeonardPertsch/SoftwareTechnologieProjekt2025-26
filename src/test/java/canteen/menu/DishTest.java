@@ -149,7 +149,7 @@ public class DishTest{
 		BigDecimal price = new BigDecimal("10.50");
 		ArrayList<String> allergens = new ArrayList<>();
 		allergens.add("GLUTEN");
-		Dish dish = new Dish();
+		Dish dish = createValidDish();
 		MenuForm menuFormDish = new MenuForm("Yoghurtsuppe", "Suppe mit Yogurth", price, LocalDate.now(),
 			Dish.DishClassification.VEGETARIAN );
 		menuFormDish.setAllergens(allergens);
@@ -164,7 +164,7 @@ public class DishTest{
 
 	@Test
 	void testFromFormThrowsExceptionWhenFormIsNull() {
-		Dish dish = new Dish();
+		Dish dish = createValidDish();
 		assertThatThrownBy(() -> {
 			dish.fromForm(null);
 		})
