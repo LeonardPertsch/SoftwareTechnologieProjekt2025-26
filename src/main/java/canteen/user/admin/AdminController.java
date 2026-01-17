@@ -460,7 +460,9 @@ public class AdminController {
 						role = user.getUserAccount().getRoles()
 							.stream()
 							.map(r -> r.getName())
-							.filter(name -> name.equals("STUDENT") || name.equals("EMPLOYEE") || name.equals("EXTERNAL"))
+							.filter(name -> name.equals("STUDENT") || name.equals("EMPLOYEE") || name.equals("EXTERNAL")
+							|| name.equals("KITCHEN_STAFF")
+							|| name.equals("ADMIN"))
 							.findFirst()
 							.orElse("USER");
 					}
