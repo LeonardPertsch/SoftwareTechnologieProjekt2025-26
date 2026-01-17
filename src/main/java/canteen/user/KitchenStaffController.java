@@ -4,6 +4,7 @@ import canteen.menu.MenuEntry;
 import canteen.menu.MenuManagement;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
+import canteen.time.TimeManagement;
 import canteen.user.pin.UserPin;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -90,7 +91,7 @@ public class KitchenStaffController {
     public String showOrdersForCurrentWeek(Model model) {
         model.addAttribute("view", "vieworders");
 
-        LocalDate today = LocalDate.now();
+        LocalDate today = TimeManagement.getCurrentDate();
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
@@ -125,7 +126,7 @@ public class KitchenStaffController {
 	 */
     @GetMapping("/vieworders/export")
     public ResponseEntity<Resource> exportOrdersForCurrentWeek() throws IOException {
-        LocalDate today = LocalDate.now();
+        LocalDate today = TimeManagement.getCurrentDate();
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
@@ -255,28 +256,38 @@ public class KitchenStaffController {
     }
 
 	/**
-	 * Searches for a specific order by card ID and date.
+	 * Searches for a specific order by card ID or pin and date.
 	 *
 	 * @param cardID the card ID to search for
+	 * @param pin the pin to search for
 	 * @param date the date to search for
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping("/searchorder")
-	public String searchOrderByCardID(
+	public String searchOrderByCardIDOrPin(
 		@RequestParam(required = false) String cardID,
 		@RequestParam(required = false) String pin,
 		@RequestParam(required = false) String date,
 		Model model) {
 
+		date = date != null ? date : TimeManagement.getCurrentDate().toString();
+
 		// Set default values for view
 		model.addAttribute("searchCardID", cardID);
 		model.addAttribute("searchPin", pin);
-		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
+		int remainingUses = resolveUser(cardID, pin).map(
+			user -> user.getUserPin().map(UserPin::getRemainingUses).orElse(-1)
+		).orElse(-1);
+		model.addAttribute("remainingPinUsages", remainingUses);
+		model.addAttribute("searchDate", date);
+		model.addAttribute("currentDate", TimeManagement.getCurrentDate());
 
 		// Only process if required params are present
-		if (cardID != null && (date != null || pin != null)) {
+		if ((cardID != null && !cardID.isBlank()) || (pin != null && !pin.isBlank())) {
 			processSearch(cardID, pin, date, model);
+		}else{
+			model.addAttribute("searchError", "CardID oder PIN angeben");
 		}
 
 		return "searchorder";
@@ -297,7 +308,7 @@ public class KitchenStaffController {
 
 			User user = userOptional.get();
 
-			if (validatePinAndSetError(pin, user, model)) {
+			if ((cardID == null || cardID.isBlank()) && validatePinAndSetError(pin, user, model)) {
 				return;
 			}
 
@@ -464,13 +475,12 @@ public class KitchenStaffController {
 			.findFirst();
 	}
 
-
-
 	/**
 	 * Completes an order by marking it as paid and received.
 	 *
 	 * @param orderId The order identifier
 	 * @param cardID The card ID for redirect purposes
+	 * @param pin The pin for updating pin usages
 	 * @param date The date for redirect purposes
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
@@ -481,6 +491,7 @@ public class KitchenStaffController {
     public String completeOrder(
             @PathVariable String orderId,
             @RequestParam String cardID,
+            @RequestParam String pin,
             @RequestParam String date,
             Model model) {
 
@@ -496,7 +507,12 @@ public class KitchenStaffController {
 
                 orderManagement.getOrderManagement().completeOrder(order);
 
-				userManagement.getUserRepository().findByCardID(cardID).flatMap(User::getUserPin).ifPresent(UserPin::use);
+				if(resolveUser(cardID, null).isEmpty()){
+					var optionalUser = resolveUser(null, pin);
+					optionalUser.flatMap(User::getUserPin).ifPresent(UserPin::use);
+
+					cardID = optionalUser.map(User::getCardID).orElse(null);
+				}
 
 				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
             }

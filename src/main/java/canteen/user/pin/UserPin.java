@@ -1,6 +1,7 @@
 package canteen.user.pin;
 
 
+import canteen.time.TimeManagement;
 import canteen.user.User;
 import jakarta.persistence.*;
 import org.springframework.util.Assert;
@@ -55,7 +56,7 @@ public class UserPin {
 
 		this.user = user;
 		this.pin = pin;
-		this.validMonth = YearMonth.now();
+		this.validMonth = YearMonth.from(TimeManagement.getCurrentDate());
 		this.usesThisMonth = 0;
 	}
 
@@ -90,7 +91,7 @@ public class UserPin {
 	 * Resets the usage counter and updates the valid month if a new month has started.
 	 */
 	private void resetCounterIfNewMonth() {
-		YearMonth currentMonth = YearMonth.now();
+		YearMonth currentMonth = YearMonth.from(TimeManagement.getCurrentDate());
 		if(!currentMonth.equals(this.validMonth)) {
 			this.validMonth = currentMonth;
 			this.usesThisMonth = 0;
