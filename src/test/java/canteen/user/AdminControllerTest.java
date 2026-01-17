@@ -38,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * AT0019 ADMIN CREATES REGISTRATION LETTER
  * AT0020 VALID REGISTRATION
  * AT0029 SHOW USER LIST
+ * AT0141 EXPORT ORDERS
  */
 @ExtendWith(MockitoExtension.class)
 class AdminControllerTest {
@@ -219,5 +220,36 @@ class AdminControllerTest {
 
 		assertThrows(NullPointerException.class, () ->
 			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, userRepository, null));
+	}
+
+	@Test
+	void testShowExport() throws Exception {
+		// Mock MenuOrderRepository
+		canteen.orders.MenuOrderRepository mockRepository = mock(canteen.orders.MenuOrderRepository.class);
+		when(menuOrderManagement.getRepository()).thenReturn(mockRepository);
+		when(mockRepository.findAll()).thenReturn(org.springframework.data.util.Streamable.empty());
+
+		mockMvc.perform(get("/admin/export"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("admin"))
+			.andExpect(model().attribute("view", "export"))
+			.andExpect(model().attributeExists("monthlyOrderCounts"));
+
+		verify(menuOrderManagement).getRepository();
+	}
+
+	@Test
+	void testExportOrdersForCurrentMonth_NoOrders() throws Exception {
+		// Mock empty order list
+		canteen.orders.MenuOrderRepository mockRepository = mock(canteen.orders.MenuOrderRepository.class);
+		when(menuOrderManagement.getRepository()).thenReturn(mockRepository);
+		when(mockRepository.findAll()).thenReturn(org.springframework.data.util.Streamable.empty());
+
+		mockMvc.perform(get("/admin/orders/export-month"))
+			.andExpect(status().isOk())
+			.andExpect(header().string("Content-Disposition", containsString("attachment; filename=Bestellungen_")))
+			.andExpect(content().contentType(MediaType.TEXT_PLAIN))
+			.andExpect(content().string(containsString("Keine Bestellungen"))) //Umlaute bringen den test sonst zum failen
+			.andExpect(content().string(containsString("diesen Monat vorhanden")));
 	}
 }
