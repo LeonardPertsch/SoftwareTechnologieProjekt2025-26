@@ -28,21 +28,25 @@
         }
 
         .admin-card-grid {
-
-
-
-
-
             gap: 2rem;
-
             justify-content: center;
-
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-
-
-            max-width: 700px;
+            grid-template-columns: repeat(6, 1fr);
+            max-width: 1100px;
             margin: 0 auto;
+        }
+
+
+        .admin-card-grid a:nth-child(1),
+        .admin-card-grid a:nth-child(2),
+        .admin-card-grid a:nth-child(3) {
+            grid-column: span 2;
+        }
+        .admin-card-grid a:nth-child(4) {
+            grid-column: 2 / 4;
+        }
+        .admin-card-grid a:nth-child(5) {
+            grid-column: 4 / 6; /
         }
 
         .admin-nav-card {
@@ -226,6 +230,12 @@
             <h2 th:text="#{admin.card.statistics}">Statistics</h2>
             <p th:text="#{admin.card.statisticstext}">Review and export statistics.</p>
         </a>
+
+        <a href="/admin/export" class="admin-nav-card">
+            <div class="nav-icon">🛅</div>
+            <h2 th:text="#{admin.card.export}">Export Orders</h2>
+            <p th:text="#{admin.card.exporttext}">Export orders into machine readable code.</p>
+        </a>
     </div>
 
     <div class="row" th:if="${view == 'users'}">
@@ -342,6 +352,50 @@
                     </table>
                 </div>
             </th:block>
+        </div>
+    </div>
+
+
+    <!-- Export Orders Section -->
+    <div class="row" th:if="${view == 'export'}">
+        <div class="card card-wide">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.export.title}">Bestellungen Exportieren</h2>
+            <p style="margin-bottom: 30px; color: grey;" th:text="#{admin.export.description}">
+                Exportieren Sie Bestellungen nach Monat als Textdatei.
+                Die Datei enthält für jede Bestellung den Benutzernamen, die Gruppenzugehörigkeit und das bestellte Gericht.
+            </p>
+
+            <div class="customer-table-wrapper">
+                <table class="customer-table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{admin.export.table.time}">Zeitraum</th>
+                        <th th:text="#{admin.export.table.format}">Format</th>
+                        <th th:text="#{admin.export.table.count}">Anzahl</th>
+                        <th th:text="#{admin.export.table.action}">Aktion</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="monthData : ${monthlyOrderCounts}">
+                        <td th:text="${monthData.displayName}">Januar 2026</td>
+                        <td>TXT</td>
+                        <td th:text="${monthData.count} + ' ' + #{admin.export.order}">0 Bestellungen</td>
+                        <td>
+                            <a th:href="@{/admin/orders/export-month(year=${monthData.year}, month=${monthData.month})}"
+                               class="ui user btn">
+                                <i class="fa-solid fa-download" style="margin-right: 8px;"></i>
+                                Export
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${monthlyOrderCounts == null || monthlyOrderCounts.isEmpty()}">
+                        <td colspan="4" style="text-align: center; color: grey;" th:text="#{admin.export.noexport}">
+                            Keine Bestellungen vorhanden
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 

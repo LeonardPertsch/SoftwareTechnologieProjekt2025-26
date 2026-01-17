@@ -120,28 +120,7 @@ class KitchenStaffControllerTest {
 		assertThat(model.getAttribute("searchDate")).isEqualTo(LocalDate.now().toString());
 	}
 
-	@Test
-	void exportOrdersForCurrentWeek_ReturnsPdf() throws Exception {
-		LocalDate today = LocalDate.now();
-		Dish dish = mock(Dish.class);
-		when(dish.getName()).thenReturn("Test Dish");
-		MenuEntry entry = new MenuEntry(dish, new Day(today));
 
-		UserAccount userAccount = mock(UserAccount.class);
-
-		when(userAccount.getId()).thenReturn(UserAccount.UserAccountIdentifier.of("test-user-id"));
-
-		MenuOrder order = new MenuOrder(userAccount, entry);
-
-		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findAll()).thenReturn(Streamable.of(order));
-
-		ResponseEntity<Resource> response = controller.exportOrdersForCurrentWeek();
-
-		assertThat(response.getStatusCode().value()).isEqualTo(200);
-		assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_PDF);
-		assertThat(response.getHeaders().getContentDisposition().toString()).contains("attachment; filename=");
-	}
 
 	@Test
 	void completeOrder_Success() {

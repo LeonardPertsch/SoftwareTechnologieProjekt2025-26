@@ -1,6 +1,7 @@
 package canteen.user;
 
 import canteen.menu.Dish;
+import canteen.orders.MenuOrderManagement;
 import canteen.statistics.StatisticsService;
 import canteen.user.UserRepository;
 import canteen.user.admin.AdminController;
@@ -55,6 +56,9 @@ class AdminControllerTest {
 	@Mock
 	private UserRepository userRepository;
 
+	@Mock
+	private MenuOrderManagement menuOrderManagement;
+
 	@InjectMocks
 	private AdminController adminController;
 
@@ -65,7 +69,7 @@ class AdminControllerTest {
 		viewResolver.setSuffix(".html");
 
 		mockMvc = MockMvcBuilders.standaloneSetup(adminController)
-			.setViewResolvers(viewResolver) // <-- ÇÖZÜM BURASI
+			.setViewResolvers(viewResolver)
 			.build();
 	}
 
@@ -202,9 +206,18 @@ class AdminControllerTest {
 	@Test
 	void testConstructor_NullChecks() {
 		assertThrows(NullPointerException.class, () ->
-			new AdminController(null, statisticsService, registrationCodeRepository, userRepository));
+			new AdminController(null, statisticsService, registrationCodeRepository, userRepository, menuOrderManagement));
 
 		assertThrows(NullPointerException.class, () ->
-			new AdminController(registrationCodeService, null, registrationCodeRepository, userRepository));
+			new AdminController(registrationCodeService, null, registrationCodeRepository, userRepository, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, null, userRepository, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, null, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, userRepository, null));
 	}
 }
