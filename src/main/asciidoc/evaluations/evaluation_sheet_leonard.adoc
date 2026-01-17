@@ -10,45 +10,51 @@
 == Was habe ich gelernt / was habe ich nicht gelernt?
 // Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
 
-Im Rahmen des Softwarepraktikums habe ich vielerlei Eindrücke bekommen, wie es ist eine "größere" Application zu programmieren / designen / dokumentieren.
-Ich möchte besonders betonen, dass mir es sehr gut gefallen hat wie offen die Aufgabenverteilung und die Vielzahl unterschiedlicher Aufgaben in diesem Projekt ist.
-Ich hatte anfangs kaum Programmiererfahrungen (außer kleinere Projekte) und so gelang es mir in jeden Teilbereich, sei es Frontend-Design oder die Implementierung von Features im Backend-Code
-Erfahrungen und Eindrücke zu sammeln. Ich muss aber auch zugeben, dass ich kaum (bis gar nicht) an der Implementierung von Tests beteiligt war und ich so in dem Bereich keine Erfahrung gesammelt habe, was ich mir aber auch selbst zuzuschreiben habe, obwohl die Möglichkeit dazu da war.
-Eine negative Sichtweise habe ich bezüglich des Zeitaufwands. Zugegebener maße ist es aber auch schwer ein Universitätsprojekt in der Informatik zu entwerfen, welches alle Student;innen (von Programmieranfängern bis Programmmierprofis (oder auch Vorwissen in UML und der Astah-Software))
-einen gleichen Zeitaufwand abverlangt. Trotzdem fand ich den Zeitaufwand etwas zu hoch, aber dies ist rein subjektiv, da ich kein Vorwissen im Softwaredesign habe.
-Nichts desto trotz war es ein interessantes und spannendes Projekt (wo ich an der Stelle das 1. Mal unseren Tutor loben muss).
+Im Rahmen des Softwarepraktikums konnte ich vielfältige Eindrücke darüber gewinnen, wie es ist, eine „größere“ Anwendung zu programmieren, zu designen und zu dokumentieren. Besonders positiv hervorheben möchte ich die offene Aufgabenverteilung sowie die Vielzahl unterschiedlicher Tätigkeitsbereiche innerhalb des Projekts.
 
+Zu Beginn verfügte ich nur über geringe Programmiererfahrungen, abgesehen von kleineren Projekten. Dennoch hatte ich im Verlauf des Praktikums die Möglichkeit, in nahezu allen Teilbereichen – sei es im Frontend-Design oder bei der Implementierung von Features im Backend – Erfahrungen zu sammeln und neue Einblicke zu gewinnen.
+
+Gleichzeitig muss ich jedoch einräumen, dass ich kaum bis gar nicht an der Implementierung von Tests beteiligt war und in diesem Bereich entsprechend keine praktischen Erfahrungen sammeln konnte. Dies ist jedoch auch mir selbst zuzuschreiben, da die Möglichkeit hierzu grundsätzlich bestanden hätte.
+
+Kritisch sehe ich den insgesamt hohen Zeitaufwand des Projekts. Zwar ist mir bewusst, dass es schwierig ist, ein universitäres Informatikprojekt zu konzipieren, das Studierenden mit sehr unterschiedlichen Vorkenntnissen – von Programmieranfänger*innen bis hin zu sehr erfahrenen Programmierer*innen (teilweise auch mit Vorwissen in UML und der Software Astah) – einen vergleichbaren Arbeitsaufwand abverlangt. Dennoch empfand ich den zeitlichen Umfang als etwas zu hoch. Diese Einschätzung ist jedoch subjektiv und sicherlich auch darauf zurückzuführen, dass ich über kein Vorwissen im Bereich Softwaredesign verfügte.
+
+Nichtsdestotrotz war das Projekt insgesamt interessant und spannend. An dieser Stelle möchte ich zudem erstmals ausdrücklich unseren Tutor loben, der wesentlich zu einer positiven Projekterfahrung beigetragen hat.
 
 
 
 == Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
 // Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
 
-Ich habe erfahren, dass Kommunikation und transparente Planung das sind, worauf es in einer Gruppenarbeit am meisten ankommt.
-Mir war immer klar, dass wenn ich ein Problem (sei es bei der Implementierung oder der Dokumentation) hatte ich auf meine Teammitglieder zukommen konnte und ich hilfe bekam.
-An einigen Stellen hat unsere Kommunikation dennoch gehakt oder wir hatten auch einige Male wo wir nicht wirklich eine klare Planung unseres Vorgehens vorher ausgemacht haben, was uns dann auf die Füße viel.
-So etwas gehört aber immer dazu und man lernt daraus, sodass ich behaupten würde, dass ich das nächste Mal mehr wert darauf legen würde wie Dinge geplant und Aufgaben verteilt werden.
+Im Laufe des Projekts habe ich gelernt, dass Kommunikation und transparente Planung die entscheidenden Faktoren für eine erfolgreiche Gruppenarbeit sind. Mir war jederzeit bewusst, dass ich mich bei Problemen – sei es bei der Implementierung oder bei der Dokumentation – an meine Teammitglieder wenden konnte und dort Unterstützung erhielt.
+
+Dennoch gab es auch Situationen, in denen unsere Kommunikation nicht reibungslos verlief oder wir unser Vorgehen nicht ausreichend klar im Voraus geplant hatten. In solchen Fällen zeigte sich im Nachhinein, dass sich fehlende Absprachen negativ auf den Arbeitsprozess ausgewirkt haben.
+
+Gleichzeitig gehören solche Erfahrungen zu jeder Gruppenarbeit dazu. Man lernt aus ihnen, sodass ich rückblickend sagen würde, dass ich bei zukünftigen Projekten deutlich mehr Wert auf eine strukturierte Planung sowie eine klare Aufgabenverteilung legen werde.
+
 
 == Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
 // Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
 
-Ich fand es immer wieder überraschend wie viel Implementation Spring oder Salespoint einem abnimmt. Demzufolge hat es Spaß gemacht mit den Bibliotheken / Frameworks zu arbeiten, da dies vieles vereinheitlicht und übersichtlicher gemacht hat und für eine schnelle Implementierung gesorgt hat.
-Zwischenzeitlich fand ich es schwierig die Salespoint-Dokumentation (und Springboot) zu lesen und zu verstehen, da manche Bereiche aus laienhafter Sicht zu undetailliert dokumentiert waren. Nachträglich fand ich aber die Arbeit mit der Dokumentation doch ganz gut und man gewöhnte sich schnell dran.
+Ich fand es immer wieder überraschend, wie viel Implementationsarbeit einem durch Spring beziehungsweise Salespoint abgenommen wird. Entsprechend hat mir die Arbeit mit den Bibliotheken und Frameworks insgesamt Spaß gemacht, da viele Prozesse vereinheitlicht wurden, der Code dadurch übersichtlicher blieb und eine vergleichsweise schnelle Implementierung ermöglicht wurde.
+
+Zwischenzeitlich empfand ich es jedoch als schwierig, die Dokumentation von Salespoint (sowie von Spring Boot) zu lesen und vollständig zu verstehen. Aus einer eher laienhaften Perspektive wirkten einige Bereiche zu knapp oder nicht ausreichend detailliert beschrieben. Rückblickend empfand ich die Arbeit mit der Dokumentation dennoch als hilfreich, da man sich mit der Zeit gut an deren Struktur gewöhnte und effizienter damit arbeiten konnte.
+
 
 == Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
 // Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
 
-Ich hatte die Idee, dass man eventuell als Tutor für Sorgen kann (oder dazu anregt), dass Student;innen in jedem Teilbereich des Projektes tätig sein sollen . (Darauf achtet, dass auch wirklich
-jeder / jede UML-Diagramme, Tests, Dokumentation, Frontend und Backend implementiert). Dies führt dazu, dass man überall Erfahrungen sammelt und man sich nicht versteift auf eine Aufgabe.
-Ich bin mir aber auch bewusst, dass dies nur mehr Arbeitsaufwand für den Tutor ist.
+Ich hatte die Idee, dass man seitens der Tutor*innen eventuell dafür sorgen könnte – oder zumindest dazu anregen sollte –, dass Studierende in jedem Teilbereich des Projekts tätig werden. Dazu würde gehören, dass tatsächlich jede Person Erfahrungen mit UML-Diagrammen, Tests, Dokumentation sowie Frontend- und Backend-Implementierung sammelt. Auf diese Weise ließe sich vermeiden, dass man sich frühzeitig auf nur einen Aufgabenbereich festlegt, und stattdessen ein umfassenderes Verständnis für den gesamten Entwicklungsprozess gewinnt.
+
+Gleichzeitig ist mir bewusst, dass ein solches Vorgehen einen zusätzlichen organisatorischen und zeitlichen Aufwand für die Tutor*innen bedeuten würde.
 
 == Feedback für den Tutor
 // Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
 
-Ich bin sehr glücklich über den uns zugewiesenen Tutor Christoph Baitis.
-Die Gruppentreffen-Atmosphere war super und er wirkte immer interessiert und außerordentlich hilfsbereit, wenn wir Probleme hatte.
-Zusätzlich möchte ich Loben, dass Christoph Baitis außerhalb von Gruppentreffen zur Kommuniktation bereit war und schnell auf Fragen per Mail antwortete (was nicht selbstverständlich ist).
-Anmerken möchte ich außerdem, dass es mir gut gefallen hat, dass Christoph darauf bestand beim Crosstesting auch besonders auf Lob der anderen Gruppe zu achten, was auch für eine gute Arbeitsatmosphere gesorgt hat.
+Ich bin sehr glücklich über den uns zugewiesenen Tutor Christoph Baitis. Die Atmosphäre während der Gruppentreffen war durchweg sehr angenehm, und er wirkte interessiert sowie hilfsbereit, insbesondere wenn wir auf Probleme gestoßen sind.
+
+Besonders positiv hervorheben möchte ich zudem, dass Christoph Baitis auch außerhalb der Gruppentreffen jederzeit zur Kommunikation bereit war und auf Fragen per E-Mail schnell reagierte – was keineswegs selbstverständlich ist.
+
+Außerdem hat mir sehr gut gefallen, dass Christoph beim Crosstesting darauf bestand, nicht nur Kritik, sondern auch ausdrücklich positives Feedback gegenüber der jeweils anderen Gruppe zu formulieren. Dies hat zu einer respektvollen Arbeitsatmosphäre beigetragen.
 
 == Sonstiges und Anmerkungen
 // Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
