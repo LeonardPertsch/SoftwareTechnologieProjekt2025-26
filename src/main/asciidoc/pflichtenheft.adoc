@@ -1222,12 +1222,15 @@ He issues a new registration letter.
 - _Email:_ test@example.de
 - _Password:_ TestPassword (correctly entered twice)
 - _Card ID:_ 0123456789
+- _Registration Code:_ bbbbbb (the 6-character code from the registration letter)
 
 Finally, he presses "Submit" to send the information.
 
 |{Result}     a|
 - The initial account is updated
-- It is possible to authenticate with the new credentials the customer has entered
+- The initial account is updated with the new user data
+- It is possible to authenticate with the new credentials (email + password) the customer has entered
+- The user is automatically logged in or redirected to the login page
 |===
 
 [[AT0021]]

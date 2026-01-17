@@ -16,6 +16,10 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0300 REQUEST CHIP CARD
+ * AT0310 ACCEPT CHIP CARD REQUEST
+ */
 @ExtendWith(MockitoExtension.class)
 class CardServiceTest {
 

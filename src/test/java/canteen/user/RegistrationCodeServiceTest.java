@@ -14,6 +14,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0019 ADMIN CREATES REGISTRATION LETTER
+ */
 @ExtendWith(MockitoExtension.class)
 class RegistrationCodeServiceTest {
 

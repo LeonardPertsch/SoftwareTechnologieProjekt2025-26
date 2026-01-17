@@ -10,6 +10,7 @@ import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
@@ -22,6 +23,7 @@ import static org.salespointframework.core.Currencies.*;
  */
 @Component
 @Order(10)
+@Profile("!test")
 public class MenuDataInitializer implements DataInitializer {
 
 	private static final Logger LOG = LoggerFactory.getLogger(MenuDataInitializer.class);
