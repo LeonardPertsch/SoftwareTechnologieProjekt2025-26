@@ -4,6 +4,7 @@ import jakarta.annotation.PostConstruct;
 import org.salespointframework.time.BusinessTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
@@ -133,15 +134,20 @@ public class TimeManagement{
 	/**
 	 * listens to command line inputs on a separate thread allowing time manipulation commands to work
 	 */
+	@Profile("!test")  // Nicht im Test-Profil ausführen
 	@PostConstruct
 	public void listenToCommandLine() {
 		Thread thread = new Thread(() -> {
 			Scanner scanner = new Scanner(System.in);
-			while (true) {
-				String line = scanner.nextLine();
-
-				manipulateTime(line);
+			while (!Thread.currentThread().isInterrupted()) {
+				try {
+					String line = scanner.nextLine();
+					manipulateTime(line);
+				} catch (Exception e) {
+					break;
+				}
 			}
+			scanner.close();
 		});
 		thread.setDaemon(true);
 		thread.start();
