@@ -4,11 +4,38 @@ image:https://img.shields.io/badge/SonarQube-checked-blue?logo=sonarqube["SonarQ
 // Hi there! We've already included some generally useful information in here.
 // Feel free to edit the first section to add a short description of your task and your project.
 
-= Kickstart
 
-The canteen module is a template project to bootstrap the Java project in the Software Engineering lab.
-Each group's repository is initialized with this template.
-It contains the following features:
+= Canteen Management System
+
+A comprehensive web-based canteen management system developed as part of the Software Engineering Lab at TU Dresden. This application provides an integrated platform for managing meal planning, ordering, inventory, and user administration in a canteen environment.
+
+== Project Overview
+This system streamlines canteen operations by connecting customers, kitchen staff, and administrators through a unified web interface. Built with Spring Boot and the Salespoint framework, it offers a robust foundation for managing daily canteen workflows from meal creation to order fulfillment.
+
+=== Core Features
+For Customers
+
+- Browse weekly meal plans with detailed nutritional information
+- Place and track orders with real-time status updates
+- Access order history and expense tracking
+- Filter meals by dietary preferences (vegetarian, vegan, allergen-free)
+- Manage personal profile and payment methods
+
+For Kitchen Staff
+
+- View and process daily meal orders
+- Manage ingredient inventory with automatic alerts
+- Generate shopping lists based on upcoming meal plans
+- Track meal production and waste statistics
+- Update meal availability in real-time
+
+For Administrators
+
+- Complete user and role management
+- Meal catalog administration with pricing
+- System-wide analytics and reporting
+- Configuration of business rules and parameters
+- Monitor system health and performance
 
 * a skeleton Java 21 web application based on Spring Boot and Salespoint framework (see `src/main/java` and `src/test/java`)
 * Asciidoc documentation templates in `src/main/asciidoc`
