@@ -32,6 +32,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+
+/**
+ * AT0019 ADMIN CREATES REGISTRATION LETTER
+ * AT0020 VALID REGISTRATION
+ * AT0029 SHOW USER LIST
+ */
 @ExtendWith(MockitoExtension.class)
 class AdminControllerTest {
 

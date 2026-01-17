@@ -9,6 +9,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
+/**
+ * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+ * AT0122 PIN LIMIT EXCEEDED
+ * AT0131 LATE ORDER WITH PIN
+ * AT0132 LATE ORDER WITH PIN (invalid cause pin limit)
+ */
 class UserPinTest {
 
 	@Test

@@ -24,6 +24,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * AT0032 CHANGE PASSWORD
+ * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+ */
 @WebMvcTest(
 	controllers = UserChangePasswordController.class,
 	excludeFilters = @ComponentScan.Filter(

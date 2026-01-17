@@ -15,6 +15,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.*;
 
+/**
+ * AT0010 LOGIN
+ * AT0020 VALID REGISTRATION
+ * AT0021 FAILED REGISTRATION
+ * AT0029 SHOW USER LIST
+ * AT0032 CHANGE PASSWORD
+ * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+ */
 public class UserManagementTest {
 
 	@Test

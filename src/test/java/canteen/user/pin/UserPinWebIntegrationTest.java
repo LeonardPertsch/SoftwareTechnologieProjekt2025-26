@@ -28,6 +28,9 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

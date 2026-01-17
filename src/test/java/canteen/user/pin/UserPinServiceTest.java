@@ -12,6 +12,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+ */
 @ExtendWith(MockitoExtension.class)
 class UserPinServiceTest {
 
