@@ -197,6 +197,17 @@ public class MenuController {
 
 			var account = userAccount.get();
 
+			Day currentDay = new Day(TimeManagement.getCurrentDate());
+			if(
+				currentDay.getWeek().equals(currentWeek) &&
+				menuOrderManagement.findBy(account.getId()).stream().anyMatch(order ->
+					order.getServeDate().equals(TimeManagement.getCurrentDate()) &&
+					order.isCompleted()
+				)
+			){
+				canRequest[currentDay.getWeekDay() - 1] = false;
+			}
+
 			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
 				!account.hasRole(UserManagement.STUDENT) &&
 				!account.hasRole(UserManagement.EMPLOYEE) &&
