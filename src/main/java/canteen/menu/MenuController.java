@@ -169,6 +169,9 @@ public class MenuController {
 				currentWeek.setYear(now.getYear());
 				currentWeek.setCalendarWeek(now.getCalendarWeek());
 			}
+			default -> {
+				// Invalid action
+			}
 		}
 	}
 

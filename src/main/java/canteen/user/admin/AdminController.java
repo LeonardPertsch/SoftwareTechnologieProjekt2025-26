@@ -479,13 +479,26 @@ public class AdminController {
 				User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
 				if (user != null) {
 					username = user.getName();
-					role = user.getUserAccount().getRoles()
-						.stream()
-						.map(r -> r.getName())
-						.filter(name -> name.equals("STUDENT") || name.equals("EMPLOYEE") || name.equals("EXTERNAL")
-							|| name.equals("KITCHEN_STAFF") || name.equals("ADMIN"))
-						.findFirst()
-						.orElse("USER");
+
+					boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
+					boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
+					boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
+					boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
+					boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
+
+					if (isStudent) {
+						role = "STUDENT";
+					} else if (isEmployee) {
+						role = "EMPLOYEE";
+					} else if (isExternal) {
+						role = "EXTERNAL";
+					} else if (isKitchen) {
+						role = "KITCHEN_STAFF";
+					} else if (isAdmin) {
+						role = "ADMIN";
+					} else {
+						role = "USER";
+					}
 				}
 			} catch (Exception e) {
 				// Fallback to unknown if user cannot be found
