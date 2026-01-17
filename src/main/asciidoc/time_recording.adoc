@@ -18,15 +18,19 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |9  |570   |1530    |1080    |720    |890    |360    |45
 |10  |180  |360    |240    |270   |220   |240    |45
 |11  |300  |300    |600    |…    |210    |300    |45
-|12  |…   |…    |…    |…    |…    |…    |…    
+|12  |…   |…    |…    |…    |…    |…    |…
+|Summe|||||||
+|Arbeitsstunden pro Woche|||||||
 |===
 
+
+
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:
-Summe der Arbeitsstunden pro Student:
+Summe der Arbeitsstunden pro Student: siehe Tabelle
 
 SUMME(SPALTE(DevX))
 
-Arbeitsstunden pro Woche pro Student:
+Arbeitsstunden pro Woche pro Student: siehe tabelle
 
 SUMME(SPALTE(DevX)) / 12
 
