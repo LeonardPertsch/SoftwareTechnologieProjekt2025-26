@@ -168,56 +168,65 @@ public class TimeManagement{
 	 * @param command command string
 	 */
 	private void manipulateTime(String command){
-		if(command.startsWith("date") && TimeManagement.getBusinessTime() != null) {
-			String dateString;
-			try {
-				dateString = command.split(" ")[1].trim();
-			}catch(ArrayIndexOutOfBoundsException e) {
-				System.out.println("missing argument");
-				return;
-			}
+		if(!command.startsWith("date") || TimeManagement.getBusinessTime() == null) {
+			return;
+		}
 
-			// reset business time to real time
-			if(dateString.equals("reset")) {
-				TimeManagement.getBusinessTime().reset();
-				System.out.println("date reset");
-			}
-			// add n days to business time
-			else if(dateString.startsWith("+")) {
-				try {
-					long days = Integer.parseInt(dateString.substring(1));
-					TimeManagement.getBusinessTime().forward(Duration.ofDays(days));
+		String dateString;
+		try {
+			dateString = command.split(" ")[1].trim();
+		}catch(ArrayIndexOutOfBoundsException e) {
+			System.out.println("missing argument");
+			return;
+		}
 
-					System.out.println("added " + days + " days");
-				} catch (NumberFormatException e) {
-					System.out.println("invalid number");
-				}
-			}
-			// subtract n days from business time
-			else if(dateString.startsWith("-")) {
-				try {
-					long days = -Integer.parseInt(dateString.substring(1));
-					TimeManagement.getBusinessTime().forward(Duration.ofDays(days));
+		if(dateString.equals("reset")) {
+			handleReset();
+		} else if(dateString.startsWith("+") || dateString.startsWith("-")) {
+			handleDayOffset(dateString);
+		} else {
+			handleDateSet(dateString);
+		}
+	}
 
-					System.out.println("subtracted " + -days + " days");
-				} catch (NumberFormatException e) {
-					System.out.println("invalid number");
-				}
-			}
-			// set business time to specified date
-			else {
-				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-				formatter = formatter.withLocale(Locale.GERMANY);
-				try {
-					LocalDate date = LocalDate.parse(dateString, formatter);
+	/**
+	 * Helper Method
+	 */
+	private void handleReset() {
+		TimeManagement.getBusinessTime().reset();
+		System.out.println("date reset");
+	}
 
-					TimeManagement.getBusinessTime().forward(
-						Duration.between(TimeManagement.getCurrentDate().atStartOfDay(), date.atStartOfDay()));
-					System.out.println("set date to " + date);
-				} catch (DateTimeParseException e) {
-					System.out.println("invalid date");
-				}
+	/**
+	 * Helper Method
+	 * @param dateString
+	 */
+	private void handleDayOffset(String dateString) {
+		try {
+			long days = Integer.parseInt(dateString.substring(1));
+			if(dateString.startsWith("-")) {
+				days = -days;
 			}
+			TimeManagement.getBusinessTime().forward(Duration.ofDays(days));
+			System.out.println((days > 0 ? "added " : "subtracted ") + Math.abs(days) + " days");
+		} catch (NumberFormatException e) {
+			System.out.println("invalid number");
+		}
+	}
+
+	/**
+	 * Helper Method
+	 * @param dateString
+	 */
+	private void handleDateSet(String dateString) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy").withLocale(Locale.GERMANY);
+		try {
+			LocalDate date = LocalDate.parse(dateString, formatter);
+			TimeManagement.getBusinessTime().forward(
+				Duration.between(TimeManagement.getCurrentDate().atStartOfDay(), date.atStartOfDay()));
+			System.out.println("set date to " + date);
+		} catch (DateTimeParseException e) {
+			System.out.println("invalid date");
 		}
 	}
 }
