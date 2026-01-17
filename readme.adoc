@@ -7,7 +7,7 @@ image:https://img.shields.io/badge/SonarQube-checked-blue?logo=sonarqube["SonarQ
 
 = Canteen Management System
 
-A comprehensive web-based canteen management system developed as part of the Software Engineering Lab at TU Dresden. This application provides an integrated platform for managing meal planning, ordering, inventory, and user administration in a canteen environment.
+A comprehensive web-based canteen management system developed as part of the Software Engineering Lab at TU Dresden. This application provides an integrated platform for managing meal planning, ordering, and user administration in a canteen environment.
 
 == Project Overview
 This system streamlines canteen operations by connecting customers, kitchen staff, and administrators through a unified web interface. Built with Spring Boot and the Salespoint framework, it offers a robust foundation for managing daily canteen workflows from meal creation to order fulfillment.
@@ -19,27 +19,20 @@ image::./src/main/asciidoc/images/Homepage_prototype.png[Homepage, 100%, 100%, p
 === Core Features
 For Customers
 
-- Browse weekly meal plans with detailed nutritional information
-- Place and track orders with real-time status updates
-- Access order history and expense tracking
-- Filter meals by dietary preferences (vegetarian, vegan, allergen-free)
-- Manage personal profile and payment methods
+- Browse weekly meal plans with allergenic information
+- Place orders with 14-day deadline, if deadline has passed request orders
+- Manage personal profile
 
 For Kitchen Staff
 
-- View and process daily meal orders
-- Manage ingredient inventory with automatic alerts
-- Generate shopping lists based on upcoming meal plans
-- Track meal production and waste statistics
-- Update meal availability in real-time
+- View  daily meal orders
+- Distribute meals at the terminal
 
 For Administrators
 
-- Complete user and role management
+- User and request management
 - Meal catalog administration with pricing
-- System-wide analytics and reporting
-- Configuration of business rules and parameters
-- Monitor system health and performance
+- Statistics system concerning orders and users and food pickup distribution
 
 
 == Technology Stack
