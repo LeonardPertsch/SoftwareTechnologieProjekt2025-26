@@ -134,9 +134,13 @@ public class TimeManagement{
 	/**
 	 * listens to command line inputs on a separate thread allowing time manipulation commands to work
 	 */
-	@Profile("!test")  // Nicht im Test-Profil ausführen
 	@PostConstruct
 	public void listenToCommandLine() {
+		// Nicht im Test-Modus starten
+		if (System.getProperty("surefire.test.class.path") != null) {
+			return;
+		}
+
 		Thread thread = new Thread(() -> {
 			Scanner scanner = new Scanner(System.in);
 			while (!Thread.currentThread().isInterrupted()) {
