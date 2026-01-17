@@ -4,6 +4,7 @@ import jakarta.annotation.PostConstruct;
 import org.salespointframework.time.BusinessTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
@@ -135,13 +136,22 @@ public class TimeManagement{
 	 */
 	@PostConstruct
 	public void listenToCommandLine() {
+		// Nicht im Test-Modus starten
+		if (System.getProperty("surefire.test.class.path") != null) {
+			return;
+		}
+
 		Thread thread = new Thread(() -> {
 			Scanner scanner = new Scanner(System.in);
-			while (true) {
-				String line = scanner.nextLine();
-
-				manipulateTime(line);
+			while (!Thread.currentThread().isInterrupted()) {
+				try {
+					String line = scanner.nextLine();
+					manipulateTime(line);
+				} catch (Exception e) {
+					break;
+				}
 			}
+			scanner.close();
 		});
 		thread.setDaemon(true);
 		thread.start();
