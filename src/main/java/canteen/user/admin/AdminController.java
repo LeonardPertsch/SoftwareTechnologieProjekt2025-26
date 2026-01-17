@@ -2,6 +2,7 @@ package canteen.user.admin;
 
 import canteen.menu.Dish;
 import canteen.statistics.StatisticsService;
+import canteen.time.TimeManagement;
 import canteen.user.admin.RegistrationLetter.LetterForm;
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
@@ -97,6 +98,9 @@ public class AdminController {
 		}
 		if(userRepository == null) {
 			throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		}
+		if(menuOrderManagement == null) {
+			throw new NullPointerException("Failed to create AdminController. menuOrderManagement must not be null");
 		}
 
 		this.registrationCodeService = registrationCodeService;
@@ -410,7 +414,7 @@ public class AdminController {
 		@RequestParam(required = false) Integer year,
 		@RequestParam(required = false) Integer month
 	) {
-		LocalDate today = LocalDate.now();
+		LocalDate today = TimeManagement.getCurrentDate();
 
 		// Verwende übergebene Parameter oder aktuelles Datum
 		int targetYear = (year != null) ? year : today.getYear();
