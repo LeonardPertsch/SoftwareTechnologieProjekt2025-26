@@ -35,6 +35,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verify;
 
+/**
+ * AT0100 ORDER DISH
+ * AT0101 CANCEL REQUEST
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ * AT0103 CANCEL REQUEST AFTER DEADLINE
+ * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+ * AT0111 CANCEL SUBSCRIPTION
+ * AT0112 ACTIVATE SUBSCRIPTION
+ * AT0113 SUBSCRIPTION AUTOMATIC VEG. ORDER
+ */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT) // FIX: Behebt UnnecessaryStubbing
 class OrderManagementTest {

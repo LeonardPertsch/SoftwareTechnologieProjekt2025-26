@@ -24,6 +24,9 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.salespointframework.core.Currencies.EURO;
 
+/**
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ */
 @SpringBootTest
 @Transactional
 @AutoConfigureTestEntityManager

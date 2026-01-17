@@ -15,6 +15,9 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * AT0019 ADMIN CREATES REGISTRATION LETTER
+ */
 public class LetterFormTest {
 	private static ValidatorFactory factory;
 	private static Validator validator;

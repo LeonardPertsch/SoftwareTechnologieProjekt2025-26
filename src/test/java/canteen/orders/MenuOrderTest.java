@@ -16,6 +16,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * AT0100 ORDER DISH
+ * AT0120 COLLECT DISH WITH CHIP CARD
+ */
 class MenuOrderTest {
 
 	@Test

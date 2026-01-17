@@ -25,6 +25,9 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0310 ACCEPT CHIP CARD REQUEST
+ */
 @ExtendWith(MockitoExtension.class)
 class AdminCardControllerTest {
 

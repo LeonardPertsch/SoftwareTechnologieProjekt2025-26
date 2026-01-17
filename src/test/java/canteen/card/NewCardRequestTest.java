@@ -12,6 +12,9 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * AT0310 ACCEPT CHIP CARD REQUEST
+ */
 @ExtendWith(MockitoExtension.class)
 class NewCardRequestTest {
 

@@ -14,6 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+ */
 @SpringBootTest
 @Transactional
 class UserPinRepositoryTest {
