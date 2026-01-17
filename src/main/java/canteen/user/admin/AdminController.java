@@ -401,6 +401,7 @@ public class AdminController {
 	}
 
 
+
 	/**
 	 * Exports all orders from a specific month as a TXT file.
 	 * Each line contains one order with username and user role.
@@ -416,7 +417,6 @@ public class AdminController {
 	) {
 		LocalDate today = TimeManagement.getCurrentDate();
 
-		// Verwende übergebene Parameter oder aktuelles Datum
 		int targetYear = (year != null) ? year : today.getYear();
 		int targetMonth = (month != null) ? month : today.getMonthValue();
 
@@ -424,74 +424,81 @@ public class AdminController {
 		LocalDate firstDayOfMonth = targetDate.withDayOfMonth(1);
 		LocalDate lastDayOfMonth = targetDate.withDayOfMonth(targetDate.lengthOfMonth());
 
-		DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-		DateTimeFormatter fileNameFormatter = DateTimeFormatter.ofPattern("yyyy-MM");
+		StringBuilder txtBuilder = buildExportContent(targetDate, firstDayOfMonth, lastDayOfMonth, today);
 
-		StringBuilder txtBuilder = new StringBuilder();
-
-		// Header
-		txtBuilder.append("Bestellübersicht - ").append(targetDate.format(DateTimeFormatter.ofPattern("MMMM yyyy"))).append("\n");
-		txtBuilder.append("Zeitraum: ").append(firstDayOfMonth.format(dateFormatter))
-			.append(" - ").append(lastDayOfMonth.format(dateFormatter)).append("\n");
-		txtBuilder.append("Erstellt am: ").append(today.format(dateFormatter)).append("\n");
-
-		// Get all orders for specified month
-		List<MenuOrder> monthOrders = menuOrderManagement.getRepository().findAll().stream()
-			.filter(order -> order.getServeDate() != null)
-			.filter(order -> !order.getServeDate().isBefore(firstDayOfMonth)
-				&& !order.getServeDate().isAfter(lastDayOfMonth))
-			.sorted(Comparator.comparing(MenuOrder::getServeDate))
-			.toList();
-
-		if (monthOrders.isEmpty()) {
-			txtBuilder.append("Keine Bestellungen für diesen Monat vorhanden.\n");
-		} else {
-			LocalDate currentDate = null;
-
-			for (MenuOrder order : monthOrders) {
-				// Print date header when date changes
-				if (currentDate == null || !currentDate.equals(order.getServeDate())) {
-					currentDate = order.getServeDate();
-					txtBuilder.append("\n").append(currentDate.format(dateFormatter)).append("\n");
-				}
-				String username = "Unbekannt";
-				String role = "UNKNOWN";
-
-				try {
-					User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
-					if (user != null) {
-						username = user.getName();
-						role = user.getUserAccount().getRoles()
-							.stream()
-							.map(r -> r.getName())
-							.filter(name -> name.equals("STUDENT") || name.equals("EMPLOYEE") || name.equals("EXTERNAL")
-							|| name.equals("KITCHEN_STAFF")
-							|| name.equals("ADMIN"))
-							.findFirst()
-							.orElse("USER");
-					}
-				} catch (Exception e) {
-					// Fallback to unknown if user cannot be found
-				}
-
-				// Format: Dish | Username | Role
-				txtBuilder.append(String.format("%-30s | %-25s | %s\n",
-					order.getDish().getName(),
-					username,
-					role));
-			}
-
-			// Summary
-			txtBuilder.append("\n");
-			txtBuilder.append("Gesamt: ").append(monthOrders.size()).append(" Bestellungen\n");
-		}
-		// Convert to resource
 		ByteArrayResource resource = new ByteArrayResource(txtBuilder.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		DateTimeFormatter fileNameFormatter = DateTimeFormatter.ofPattern("yyyy-MM");
 		String filename = "Bestellungen_" + targetDate.format(fileNameFormatter) + ".txt";
+
 		return ResponseEntity.ok()
 			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
 			.contentType(MediaType.TEXT_PLAIN)
 			.body(resource);
+	}
+
+	private StringBuilder buildExportContent(LocalDate targetDate, LocalDate firstDay, LocalDate lastDay, LocalDate today) {
+		StringBuilder txtBuilder = new StringBuilder();
+		DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+		// Header
+		txtBuilder.append("Bestellübersicht - ").append(targetDate.format(DateTimeFormatter.ofPattern("MMMM yyyy"))).append("\n");
+		txtBuilder.append("Zeitraum: ").append(firstDay.format(dateFormatter))
+			.append(" - ").append(lastDay.format(dateFormatter)).append("\n");
+		txtBuilder.append("Erstellt am: ").append(today.format(dateFormatter)).append("\n");
+
+		// Get orders
+		List<MenuOrder> monthOrders = menuOrderManagement.getRepository().findAll().stream()
+			.filter(order -> order.getServeDate() != null)
+			.filter(order -> !order.getServeDate().isBefore(firstDay) && !order.getServeDate().isAfter(lastDay))
+			.sorted(Comparator.comparing(MenuOrder::getServeDate))
+			.toList();
+
+		// Build order list
+		if (monthOrders.isEmpty()) {
+			txtBuilder.append("Keine Bestellungen für diesen Monat vorhanden.\n");
+		} else {
+			appendOrderList(txtBuilder, monthOrders, dateFormatter);
+		}
+
+		return txtBuilder;
+	}
+
+	private void appendOrderList(StringBuilder txtBuilder, List<MenuOrder> monthOrders, DateTimeFormatter dateFormatter) {
+		LocalDate currentDate = null;
+
+		for (MenuOrder order : monthOrders) {
+			if (currentDate == null || !currentDate.equals(order.getServeDate())) {
+				currentDate = order.getServeDate();
+				txtBuilder.append("\n").append(currentDate.format(dateFormatter)).append("\n");
+			}
+
+			String username = "Unbekannt";
+			String role = "UNKNOWN";
+
+			try {
+				User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+				if (user != null) {
+					username = user.getName();
+					role = user.getUserAccount().getRoles()
+						.stream()
+						.map(r -> r.getName())
+						.filter(name -> name.equals("STUDENT") || name.equals("EMPLOYEE") || name.equals("EXTERNAL")
+							|| name.equals("KITCHEN_STAFF") || name.equals("ADMIN"))
+						.findFirst()
+						.orElse("USER");
+				}
+			} catch (Exception e) {
+				// Fallback to unknown if user cannot be found
+			}
+
+			txtBuilder.append(String.format("%-30s | %-25s | %s\n",
+				order.getDish().getName(),
+				username,
+				role));
+		}
+
+		txtBuilder.append("\n");
+		txtBuilder.append("Gesamt: ").append(monthOrders.size()).append(" Bestellungen\n");
 	}
 
 	/**
