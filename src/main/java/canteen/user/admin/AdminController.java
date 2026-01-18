@@ -473,36 +473,7 @@ public class AdminController {
 			}
 
 			String username = "Unbekannt";
-			String role = "UNKNOWN";
-
-			try {
-				User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
-				if (user != null) {
-					username = user.getName();
-
-					boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
-					boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
-					boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
-					boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
-					boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
-
-					if (isStudent) {
-						role = "STUDENT";
-					} else if (isEmployee) {
-						role = "EMPLOYEE";
-					} else if (isExternal) {
-						role = "EXTERNAL";
-					} else if (isKitchen) {
-						role = "KITCHEN_STAFF";
-					} else if (isAdmin) {
-						role = "ADMIN";
-					} else {
-						role = "USER";
-					}
-				}
-			} catch (Exception e) {
-				// Fallback to unknown if user cannot be found
-			}
+			String role = getUserRole(order);
 
 			txtBuilder.append(String.format("%-30s | %-25s | %s\n",
 				order.getDish().getName(),
@@ -512,6 +483,37 @@ public class AdminController {
 
 		txtBuilder.append("\n");
 		txtBuilder.append("Gesamt: ").append(monthOrders.size()).append(" Bestellungen\n");
+	}
+
+	private String getUserRole(MenuOrder order) {
+		try {
+			User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+			if (user == null) {
+				return "UNKNOWN";
+			}
+
+			boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
+			boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
+			boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
+			boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
+			boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
+
+			if (isStudent) {
+				return "STUDENT";
+			} else if (isEmployee) {
+				return "EMPLOYEE";
+			} else if (isExternal) {
+				return "EXTERNAL";
+			} else if (isKitchen) {
+				return "KITCHEN_STAFF";
+			} else if (isAdmin) {
+				return "ADMIN";
+			} else {
+				return "USER";
+			}
+		} catch (Exception e) {
+			return "UNKNOWN";
+		}
 	}
 
 	/**
