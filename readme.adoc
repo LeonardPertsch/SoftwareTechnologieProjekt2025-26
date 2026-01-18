@@ -16,6 +16,32 @@ This system streamlines canteen operations by connecting customers, kitchen staf
 [[homepage_image]]
 image::./src/main/asciidoc/images/Homepage_prototype.png[Homepage, 100%, 100%, pdfwidth=50%, , align=center]
 
+== Login details
+
+following details can be used to log into the admin and kitchen staff accounts as well as into an already created user account that can be used for testing purposes.
+
+[options="header"]
+|===
+|user type |email |password
+|Admin | admin@weissbachkueche.de | 123
+|Kitchen staff | kitchen.staff@weissbachkueche.de |123
+|User | alice@gmail.com | 123
+|===
+
+== Time manipulation
+
+* To make testing the application easier a few console commands to manipulate the internal application time are provided. This allows for example ordering a dish as a user then forwarding the time to the serving date of that order and receiving the ordered dish at the terminal.
+* The following commands can be entered in the console while the application is running:
+
+[options="header"]
+|===
+|command | description
+|date reset | resets the internal application time to the real world time
+|date +n | forwards the application time by n days (n must be an integer)
+|date -n | reverses the application time by n days (n must be an integer)
+|date dd.MM.yyyy | sets the application time to the given date in dd.MM.yyyy format
+|===
+
 === Core Features
 For Customers
 
@@ -33,7 +59,6 @@ For Administrators
 - User and request management
 - Meal catalog administration with pricing
 - Statistics system concerning orders and users and food pickup distribution
-
 
 == Technology Stack
 
