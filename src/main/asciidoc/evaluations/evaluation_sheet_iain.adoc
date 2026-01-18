@@ -1,0 +1,36 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Iain Müller
+
+**Gruppe:** 29
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Ich habe in diesem Praktikum zum einen gelernt, wie man eine browserbasierte Software schreibt. Ich hatte dies im vorhinein schon öfters versucht, bin aber eher daran gescheitert. Der Arbeitsaufwand war zu hoch und die Lernkurve zu steil. Hier war ich aber mehr oder weniger dazu gezwungen, diese Lernkurve zu überwinden. Dabei war das Videoshop-Projekt vor allem am Anfang eine große Hilfe, da sie viele Orientierungsstellen in der Organisation und des Schreibens von Code gegeben hat.
+
+Zudem habe ich mehr Erfahrungen darin gesammelt, wie man ein größeres Projekt gut zeitlich und in einem Team aufteilt. Außerdem habe ich mich damit auseinandersetzen müssen, wie man Arbeitsprozesse von Benutzern gut angeht, vom Workflow bis zu der Anordnung von Buttons und Textfeldern.
+
+Was ich nicht so sehr gelernt habe, ist das Schreiben von Tests, aber vor allem die Organisation des Codes, den man später schreibt, im Diagramm. Die Lernkurve war am Anfang so steil, dass die Diagrammdarstellung einem eher am Lernprozess gehindert hat als es einem geholfen hat, Spring und SalesPoint zu verstehen. Erst in den letzten vier Wochen fiel dieser Prozess einfacher, da der Großteil der Infrastruktur schon vorhanden war.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+Ich hatte stark unterschätzt, wie gut ein Team aus sechs Leuten zusammenarbeiten kann, wenn es sich im Vorhinein abspricht und kommuniziert. Zudem lief das Konzept der Sprints besser als ich gedacht hätte.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+Die Steilheit der Lernkurve lag meiner Meinung nach vor allem an SalesPoint. Die Umgebung ist erst dann gut, wenn man schon Erfahrung gesammelt hat, aber nicht sehr gut, wenn es darum geht, schnell im ersten Sprint schon Resultate zu bieten. Die vorgefertigten Umgebungen (wie das Katalog-System und die UserAccounts) waren jedoch sehr praktisch.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+Meiner Meinung nach ist am Praktikum die Lernkurve das größte Problem. Die bereitgestellten Ressourcen außerhalb der Dokumentationen haben mir persönlich nicht geholfen, den Anfang gut zu meistern. Vor allem haben mir am Anfang Schritt-für-Schritt Tutorials etwas gebracht, vor allem um die Verknüpfungen zwischen Java, Thymeleaf und HTML zu verstehen. Der Rest des Praktikums fand ich gut organisiert. Die Meilensteine mitsamt ihren Deadlines waren fair und sinnvoll angelegt.
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+Ich habe an unseren Tutor keine Verbesserungsvorschläge. Sein Feedback war immer fair und konstruktiv und seine Hilfsbereitschaft und Optimismus bei Problemen hat sehr zu einer reibungslosen Projektentwicklung beigetragen.
+
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?

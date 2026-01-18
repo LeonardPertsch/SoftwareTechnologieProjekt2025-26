@@ -146,8 +146,11 @@ public class KitchenStaffController {
 		// Only process if required params are present
 		if ((cardID != null && !cardID.isBlank()) || (pin != null && !pin.isBlank())) {
 			processSearch(cardID, pin, date, model);
-		}else{
-			model.addAttribute("searchError", "CardID oder PIN angeben");
+		} else {
+
+			if (cardID != null || pin != null) {
+				model.addAttribute("searchError", "CardID oder PIN angeben");
+			}
 		}
 
 		return "searchorder";

@@ -225,8 +225,8 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Precondition(s)           a|User must have received an initial registration letter 
 |Essential Steps           a|
 1. User presses "Register" in the navigation bar
-2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
-3. The customer enters the login details of the letter, their username, email address and group classification (external, employee, student) in a data form provided.
+2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated temporary password for the initial registration.
+3. The customer enters the login details of the letter, their username, email address and group classification (external, employee, student) and their password in a data form provided.
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
@@ -1024,6 +1024,7 @@ The menu allows the admin to publish new meals for a week, reuse existing menu e
 [[profile_image]]
 image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
 * User is able to edit own user data including the password
+* User can see the PIN-Card uses he / she has left
 
 image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
 * User is able to request a new chip card
@@ -1054,6 +1055,11 @@ image::./images/RegLetterFilled.png[Admin, 50%, 25%, pdfwidth=25%, title= "Regis
 * A pdf with specific user data that is locked for editing after download
 
 The admin can access this part of the site from the navigation bar to view users and issue registration letters, manage order requests, send chip cards or view business statistics.
+
+image::./images/admin_export.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin Export Orders", align=center]
+image::./images/export_file.png[Admin, 50%, 25%, pdfwidth=25%, title= "Example of exported orders", align=center]
+
+The admin can export orders for all months which contain orders to a machine-readable format (txt in our case) which is automatically downloaded.
 
 **Statistics**
 [[statistics_image]]
@@ -1089,9 +1095,10 @@ image::./images/Admin_chipcard_issue.png[Chipcard, 50%, 50%, pdfwidth=50%, title
 **Staff Page**
 [[staff_image]]
 image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
-image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal", align=center]
+image::./images/terminal_withpin.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal with PIN or CardID option", align=center]
+image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal with found order", align=center]
 
-* Form to enter card ID - shows the placed order for the day, if ordered
+* Form to enter card ID or PIN - shows the placed order for the day, if ordered
 
 image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title= "Late order", align=center]
 
@@ -1100,13 +1107,6 @@ image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title=
 image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "View orders", align=center]
 
 * List of dishes for the week and how many orders were placed for them
-
-image::./images/Bestellübersicht_KW_2025-12-15-1.png[Staff, 50%, 50%, pdfwidth=50%, title= "Exported order overview", align=center]
-
-* The staff can export the orders
-
-The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
-
 
 == Data Model
 
