@@ -18,10 +18,10 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |9  |570   |1530    |1080    |720    |890    |360    |45
 |10  |180  |360    |240    |270   |220   |240    |45
 |11  |300  |300    |600    |300    |210    |300    |45
-|12  |480   |…    |…    |250    |120   |180   |0
-|Summe|4560|||4440|6940|6240|
-|Arbeitsminuten pro Woche|380|||370|578|520|
-|Arbeitsstunden pro Woche|6.3|||6.2|9.6|8.7|
+|12  |480   |…    |1680    |250    |120   |180   |0
+|Summe|4560||10530|4440|6940|6240|
+|Arbeitsminuten pro Woche|380||877|370|578|520|
+|Arbeitsstunden pro Woche|6.3||14,6|6.2|9.6|8.7|
 |===
 
 
