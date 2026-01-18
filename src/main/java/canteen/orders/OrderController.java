@@ -16,18 +16,23 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Controls the program flow of the order system
+ * Controls the program flow of the order system.
+ * Handles ordering, cancelling, requesting, and managing orders.
  */
 @Controller
 public class OrderController {
 	private final MenuOrderManagement orderManagement;
 	private final UserManagement userManagement;
-	private final TimeManagement timeManagement;
 
-	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement, TimeManagement timeManagement) {
+	/**
+	 * Constructs an OrderController with the required dependencies.
+	 *
+	 * @param orderManagement menu order management service
+	 * @param userManagement user management service
+	 */
+	OrderController(MenuOrderManagement orderManagement, UserManagement userManagement) {
 		this.orderManagement = orderManagement;
 		this.userManagement = userManagement;
-		this.timeManagement = timeManagement;
 	}
 
 	/**
@@ -38,7 +43,9 @@ public class OrderController {
 	 */
 	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/subscribe")
-	public String subscribe(@LoggedIn Optional<UserAccount> userAccount){
+	public String subscribe(
+		@LoggedIn Optional<UserAccount> userAccount
+	) {
 		userAccount.ifPresent(orderManagement::subscribe);
 
 		return "redirect:/menu";
@@ -59,6 +66,24 @@ public class OrderController {
 	}
 
 	/**
+	 * Disables the subscription order for the logged-in {@link UserAccount}
+	 *
+	 * @param userAccount logged-in {@link UserAccount}
+	 * @return a {@link String} containing the redirect path
+	 */
+	@PreAuthorize("isAuthenticated()")
+	@PostMapping("/set-vegetarian/{vegetarianString}")
+	public String setVegetarianSubscription(
+		@PathVariable String vegetarianString,
+		@LoggedIn Optional<UserAccount> userAccount
+	){
+		boolean vegetarian = vegetarianString.equals("true");
+		userAccount.ifPresent(account -> orderManagement.vegetarianSubscription(account, vegetarian));
+
+		return "redirect:/menu";
+	}
+
+	/**
 	 * Orders a {@link Dish} for the current user.
 	 * Can only be called for users that are logged in.
 	 *
@@ -73,7 +98,9 @@ public class OrderController {
 				MenuOrder menuOrder = new MenuOrder(account, entry);
 				try {
 					orderManagement.save(menuOrder);
-				} catch (IllegalArgumentException ignored) {}
+				} catch (IllegalArgumentException ignored) {
+					// Intentionally ignored: Duplicate orders are silently rejected
+				}
 			}
 		});
 		return "redirect:/menu";
@@ -96,7 +123,9 @@ public class OrderController {
 				if (menuOrder != null) {
 					try {
 						orderManagement.delete(menuOrder);
-					} catch (IllegalArgumentException ignored) {}
+					} catch (IllegalArgumentException ignored) {
+						// Intentionally ignored
+					}
 				}
 			}
 		});

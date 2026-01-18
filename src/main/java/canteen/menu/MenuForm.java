@@ -61,22 +61,47 @@ public class MenuForm {
 		this.classification = classification;
 	}
 
+	/**
+	 * Sets the allergens for this menu form.
+	 *
+	 * @param allergens list of allergen names as strings
+	 */
 	public void setAllergens(ArrayList<String> allergens) {
 		this.allergens = allergens;
 	}
 
+	/**
+	 * Returns the name of the dish.
+	 *
+	 * @return the dish name
+	 */
 	public String getName(){
 		return name;
 	}
 
+	/**
+	 * Sets the name of the dish.
+	 *
+	 * @param name the dish name to set
+	 */
 	public void setName(String name) {
 		this.name = name;
 	}
 
+	/**
+	 * Returns the description of the dish.
+	 *
+	 * @return the dish description
+	 */
 	public String getDescription(){
 		return description;
 	}
 
+	/**
+	 * Returns the price as a BigDecimal.
+	 *
+	 * @return the price value
+	 */
 	public BigDecimal getPrice() { return price; }
 
 	/**
@@ -86,18 +111,40 @@ public class MenuForm {
 	 */
 	public Money getPriceAsMoney() { return Money.of(price, EURO); }
 
+
+	/**
+	 * Returns the serving date.
+	 *
+	 * @return the date on which the dish is served
+	 */
 	public LocalDate getServeDate(){
 		return serveDate;
 	}
 
+	/**
+	 * Sets the serving date.
+	 *
+	 * @param serveDate the serving date to set
+	 */
 	public void setServeDate(LocalDate serveDate){
 		this.serveDate = serveDate;
 	}
 
+	/**
+	 * Returns the list of allergen names.
+	 *
+	 * @return list of allergen names as strings
+	 */
 	public ArrayList<String> getAllergens(){
 		return allergens;
 	}
 
+
+	/**
+	 * Returns the classification of the dish.
+	 *
+	 * @return the dish classification
+	 */
 	public Dish.DishClassification getClassification(){
 		return classification;
 	}

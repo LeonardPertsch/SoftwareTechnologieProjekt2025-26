@@ -22,15 +22,20 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0100 ORDER DISH
+ * AT0101 CANCEL REQUEST
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ * AT0103 CANCEL REQUEST AFTER DEADLINE
+ */
 class OrderControllerTest {
 
 	MenuOrderManagement orderManagement = mock(MenuOrderManagement.class);
 	UserManagement userManagement = mock(UserManagement.class);
-	TimeManagement timeManagement = mock(TimeManagement.class);
 
 	private MockedStatic<TimeManagement> mockedTimeManagement;
 
-	OrderController controller = new OrderController(orderManagement, userManagement, timeManagement);
+	OrderController controller = new OrderController(orderManagement, userManagement);
 
 	UserAccount mockUserAccount = mock(UserAccount.class);
 	MenuEntry mockMenuEntry = mock(MenuEntry.class);

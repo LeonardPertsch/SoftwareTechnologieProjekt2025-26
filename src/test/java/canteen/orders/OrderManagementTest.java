@@ -6,7 +6,6 @@ import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
 import canteen.time.TimeManagement;
 import canteen.time.Week;
-import canteen.orders.OrderRequest.RequestStatus;
 import canteen.user.User;
 import canteen.user.UserManagement;
 import org.javamoney.moneta.Money;
@@ -36,6 +35,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verify;
 
+/**
+ * AT0100 ORDER DISH
+ * AT0101 CANCEL REQUEST
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ * AT0103 CANCEL REQUEST AFTER DEADLINE
+ * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+ * AT0111 CANCEL SUBSCRIPTION
+ * AT0112 ACTIVATE SUBSCRIPTION
+ * AT0113 SUBSCRIPTION AUTOMATIC VEG. ORDER
+ */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT) // FIX: Behebt UnnecessaryStubbing
 class OrderManagementTest {
@@ -215,13 +224,13 @@ class OrderManagementTest {
 	@Test
 	void createCancelRequest_shouldResetStatusToPending_whenExistingRequestFound() {
 		CancelOrderRequest existingRequest = new CancelOrderRequest(testUser, testOrder);
-		existingRequest.setStatus(RequestStatus.REJECTED);
+		existingRequest.setStatus(OrderRequestStatus.REJECTED);
 
 		when(cancelOrderRequestRepository.findByUserAndOrderToCancel(testUser, testOrder)).thenReturn(Optional.of(existingRequest));
 
 		menuOrderManagement.createCancelRequest(testUser, testOrder);
 
-		assertThat(existingRequest.getRequestStatus()).isEqualTo(RequestStatus.PENDING);
+		assertThat(existingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.PENDING);
 		verify(cancelOrderRequestRepository, times(1)).save(existingRequest);
 	}
 
@@ -234,7 +243,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.approveCancelRequest(requestId);
 
-		assertThat(pendingRequest.getRequestStatus()).isEqualTo(RequestStatus.APPROVED);
+		assertThat(pendingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.APPROVED);
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
 
 		verify(cancelOrderRequestRepository, times(1)).delete(pendingRequest);
@@ -259,7 +268,7 @@ class OrderManagementTest {
 	void approveCancelRequest_shouldDoNothing_whenAlreadyApproved() {
 		Long requestId = 1L;
 		CancelOrderRequest approvedRequest = new CancelOrderRequest(testUser, testOrder);
-		approvedRequest.setStatus(RequestStatus.APPROVED);
+		approvedRequest.setStatus(OrderRequestStatus.APPROVED);
 		when(cancelOrderRequestRepository.findById(requestId)).thenReturn(Optional.of(approvedRequest));
 
 		menuOrderManagement.approveCancelRequest(requestId);
@@ -279,7 +288,7 @@ class OrderManagementTest {
 
 		menuOrderManagement.rejectCancelRequest(requestId);
 
-		assertThat(pendingRequest.getRequestStatus()).isEqualTo(RequestStatus.REJECTED);
+		assertThat(pendingRequest.getRequestStatus()).isEqualTo(OrderRequestStatus.REJECTED);
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
 	}
 
@@ -382,24 +391,25 @@ class OrderManagementTest {
 	}
 
 	@Test
-	void unsubscribeDeletesSubscription(){
+	void unsubscribeDeactivatesSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
 		Subscription subscription = new Subscription();
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(subscription));
 
 		menuOrderManagement.unsubscribe(testAccount);
 
-		verify(subscriptionRepository, times(1)).delete(subscription);
+		verify(subscriptionRepository, times(1)).save(subscription);
+		assertThat(subscription.isActive()).isFalse();
 	}
 
 	@Test
-	void unsubscribeDoesntDeleteWhenNoSubscription(){
+	void unsubscribeDoesntSaveWhenNoSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
 
 		menuOrderManagement.unsubscribe(testAccount);
 
-		verify(subscriptionRepository, never()).delete(any(Subscription.class));
+		verify(subscriptionRepository, never()).save(any(Subscription.class));
 	}
 
 	@Test
@@ -413,14 +423,21 @@ class OrderManagementTest {
 
 	@Test
 	void isSubscribedReturnsTrueWhenUserIsSubscribed(){
-		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription()));
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, true)));
 
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isTrue();
 	}
 
 	@Test
-	void isSubscribedReturnsFalseWhenUserIsNotSubscribed(){
+	void isSubscribedReturnsFalseWhenNoSubscription(){
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
+
+		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
+	}
+
+	@Test
+	void isSubscribedReturnsFalseWhenSubscriptionInactive(){
+		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, false)));
 
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
 	}

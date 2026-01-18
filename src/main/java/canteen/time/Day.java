@@ -46,15 +46,25 @@ public class Day {
 
 		fromDate(date);
 	}
-
+	/**
+	 * Default constructor creating an uninitialized Day object.
+	 */
 	public Day() {
 
 	}
 
+	/**
+	 * Returns the week this day belongs to.
+	 *
+	 * @return The week of this day
+	 */
 	public Week getWeek() {
 		return week;
 	}
 
+	/**
+	 * @return day of the week (starting at 1 (Monday) and going to 7(Sunday))
+	 */
 	public byte getWeekDay() {
 		return weekDay;
 	}
@@ -92,6 +102,10 @@ public class Day {
 			.with(weekFields.dayOfWeek(), weekDay);
 	}
 
+	/*
+	 * (non-Javadoc)
+	 * @see java.lang.Object#equals(java.lang.Object)
+	 */
 	@Override
 	public boolean equals(Object o) {
 		if (o == null || getClass() != o.getClass()) {

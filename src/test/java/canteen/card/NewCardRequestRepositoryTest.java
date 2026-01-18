@@ -15,9 +15,10 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// KEIN @DataJpaTest MEHR
-// KEIN @Transactional MEHR
-// KEIN @Import MEHR
+
+/**
+ * AT0310 ACCEPT CHIP CARD REQUEST
+ */
 @SpringBootTest
 class NewCardRequestRepositoryTest {
 
@@ -32,8 +33,8 @@ class NewCardRequestRepositoryTest {
 	private UserAccount userRejected;
 	private NewCardRequest pendingRequest;
 	private NewCardRequest processedRequest;
-	private final String PENDING_CODE = "PENDING123";
-	private final String PROCESSED_CODE = "PROCESSED456";
+	private final String pendingCode = "PENDING123";
+	private final String processedCode = "PROCESSED456";
 
 	@BeforeEach
 	void setUp() {
@@ -57,17 +58,17 @@ class NewCardRequestRepositoryTest {
 		// 2. Erstellen und Speichern der NewCardRequest Entitäten
 
 		// PENDING Request
-		pendingRequest = new NewCardRequest(userPending, PENDING_CODE);
+		pendingRequest = new NewCardRequest(userPending, pendingCode);
 		newCardRequestRepository.save(pendingRequest);
 
 		// PROCESSED Request
-		processedRequest = new NewCardRequest(userProcessed, PROCESSED_CODE);
-		processedRequest.setStatus(RequestStatus.PROCESSED);
+		processedRequest = new NewCardRequest(userProcessed, processedCode);
+		processedRequest.setStatus(CardRequestStatus.PROCESSED);
 		newCardRequestRepository.save(processedRequest);
 
 		// REJECTED Request
 		NewCardRequest rejectedRequest = new NewCardRequest(userRejected, "REJECTED789");
-		rejectedRequest.setStatus(RequestStatus.REJECTED);
+		rejectedRequest.setStatus(CardRequestStatus.REJECTED);
 		newCardRequestRepository.save(rejectedRequest);
 	}
 
@@ -75,7 +76,7 @@ class NewCardRequestRepositoryTest {
 
 	@Test
 	void findByStatus_Pending_ReturnsCorrectList() {
-		List<NewCardRequest> pendingList = newCardRequestRepository.findByStatus(RequestStatus.PENDING);
+		List<NewCardRequest> pendingList = newCardRequestRepository.findByStatus(CardRequestStatus.PENDING);
 
 		assertNotNull(pendingList);
 		assertEquals(1, pendingList.size(), "Es sollte genau ein PENDING Request gefunden werden.");
@@ -84,7 +85,7 @@ class NewCardRequestRepositoryTest {
 
 	@Test
 	void findByStatus_Processed_ReturnsCorrectList() {
-		List<NewCardRequest> processedList = newCardRequestRepository.findByStatus(RequestStatus.PROCESSED);
+		List<NewCardRequest> processedList = newCardRequestRepository.findByStatus(CardRequestStatus.PROCESSED);
 
 		assertNotNull(processedList);
 		assertEquals(1, processedList.size(), "Es sollte genau ein PROCESSED Request gefunden werden.");
@@ -93,7 +94,7 @@ class NewCardRequestRepositoryTest {
 
 	@Test
 	void findByStatus_NoMatch_ReturnsEmptyList() {
-		List<NewCardRequest> approvedList = newCardRequestRepository.findByStatus(RequestStatus.APPROVED);
+		List<NewCardRequest> approvedList = newCardRequestRepository.findByStatus(CardRequestStatus.APPROVED);
 
 		assertNotNull(approvedList);
 		assertTrue(approvedList.isEmpty(), "Es sollten keine APPROVED Requests gefunden werden.");
@@ -104,7 +105,7 @@ class NewCardRequestRepositoryTest {
 	@Test
 	void findByRequestingUserAndStatus_PendingUser_ReturnsRequest() {
 		Optional<NewCardRequest> foundRequest =
-			newCardRequestRepository.findByRequestingUserAndStatus(userPending, RequestStatus.PENDING);
+			newCardRequestRepository.findByRequestingUserAndStatus(userPending, CardRequestStatus.PENDING);
 
 		assertTrue(foundRequest.isPresent(), "Request sollte für den PENDING User gefunden werden.");
 		assertEquals(pendingRequest.getId(), foundRequest.get().getId());
@@ -113,7 +114,7 @@ class NewCardRequestRepositoryTest {
 	@Test
 	void findByRequestingUserAndStatus_MismatchStatus_ReturnsEmpty() {
 		Optional<NewCardRequest> foundRequest =
-			newCardRequestRepository.findByRequestingUserAndStatus(userProcessed, RequestStatus.PENDING);
+			newCardRequestRepository.findByRequestingUserAndStatus(userProcessed, CardRequestStatus.PENDING);
 
 		assertTrue(foundRequest.isEmpty(), "Request sollte bei Status-Mismatch nicht gefunden werden.");
 	}

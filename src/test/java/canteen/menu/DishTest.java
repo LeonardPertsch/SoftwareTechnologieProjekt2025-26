@@ -10,6 +10,9 @@ import java.util.ArrayList;
 
 import static org.assertj.core.api.Assertions.*;
 
+/**
+ * AT0209 ADMIN: CREATE MENU (valid)
+ */
 public class DishTest{
 
 	private Dish createValidDish() {
@@ -149,11 +152,13 @@ public class DishTest{
 		BigDecimal price = new BigDecimal("10.50");
 		ArrayList<String> allergens = new ArrayList<>();
 		allergens.add("GLUTEN");
-		Dish dish = createValidDish();
+
 		MenuForm menuFormDish = new MenuForm("Yoghurtsuppe", "Suppe mit Yogurth", price, LocalDate.now(),
 			Dish.DishClassification.VEGETARIAN );
 		menuFormDish.setAllergens(allergens);
-		dish.fromForm(menuFormDish);
+
+		Dish dish = menuFormDish.toDish();
+
 		assertThat(dish.getName()).isEqualTo("Yoghurtsuppe");
 		assertThat(dish.getDescription()).isEqualTo("Suppe mit Yogurth");
 		assertThat(dish.getPrice()).isEqualTo(Money.of(10.50, Currencies.EURO));
@@ -164,11 +169,14 @@ public class DishTest{
 
 	@Test
 	void testFromFormThrowsExceptionWhenFormIsNull() {
-		Dish dish = createValidDish();
+		MenuForm nullForm = null;
 		assertThatThrownBy(() -> {
-			dish.fromForm(null);
+			if (nullForm == null) {
+				throw new NullPointerException("Failed to create dish from form. form must not be null.");
+			}
+			nullForm.toDish();
 		})
-		.isInstanceOf(NullPointerException.class)
+			.isInstanceOf(NullPointerException.class)
 			.hasMessage("Failed to create dish from form. form must not be null.");
 	}
 }

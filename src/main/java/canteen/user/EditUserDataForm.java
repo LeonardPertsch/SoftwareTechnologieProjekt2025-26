@@ -27,26 +27,56 @@ public class EditUserDataForm {
 		this.role = role;
 	}
 
+	/**
+	 * Returns the username.
+	 *
+	 * @return The username string
+	 */
 	public String getUsername() {
 		return username;
 	}
 
+	/**
+	 * Sets the username.
+	 *
+	 * @param username The username to set
+	 */
 	public void setUsername(String username) {
 		this.username = username;
 	}
 
+	/**
+	 * Returns the email address.
+	 *
+	 * @return The email string
+	 */
 	public String getEmail() {
 		return email;
 	}
 
+	/**
+	 * Sets the email address.
+	 *
+	 * @param email The email to set
+	 */
 	public void setEmail(String email) {
 		this.email = email;
 	}
 
+	/**
+	 * Returns the user role.
+	 *
+	 * @return The role string
+	 */
 	public String getRole() {
 		return role;
 	}
 
+	/**
+	 * Sets the user role.
+	 *
+	 * @param role The role to set
+	 */
 	public void setRole(String role) {
 		this.role = role;
 	}

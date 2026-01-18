@@ -24,9 +24,21 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.Optional;
 
+/**
+ * Controller for handling the welcome/home page of the application.
+ */
 @Controller
 public class WelcomeController {
 
+	/**
+	 * Displays the home page and checks if the logged-in user needs to complete their profile.
+	 * A user needs profile completion if they only have the USER role without a specific role
+	 * (STUDENT, EMPLOYEE, or EXTERNAL).
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @param userAccount {@link Optional} containing the {@link UserAccount} of the currently logged-in user
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping("/")
 	String home(Model model, @LoggedIn Optional<UserAccount> userAccount) {
 		if (userAccount.isPresent()) {

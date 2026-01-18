@@ -114,8 +114,9 @@
 
         <div class="input-group">
             <label class="label"th:text="#{login.password}" for="password"  >Password</label>
-            <input autocomplete="off" name="password" id="password" class="input" type="password">
-            </div>
+            <input autocomplete="off" name="password" id="password" class="input" type="password" maxlength="15" required
+                   pattern="^\S+$" title="Das Passwort darf keine Leerzeichen enthalten">
+        </div>
 
 
 
@@ -136,12 +137,7 @@
 
 
 
-        <p style="margin-top:20px; color: grey;">
-            <strong>Already existing users for testing:</strong><br>
-            admin@weissbachkueche.de — 123<br>
-            alice@gmail.com — 123 <br>
-            kitchen.staff@weissbachkueche.de — 123
-        </p>
+
 
 
     </form>

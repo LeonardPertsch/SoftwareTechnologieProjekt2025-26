@@ -10,6 +10,7 @@ import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
@@ -22,12 +23,18 @@ import static org.salespointframework.core.Currencies.*;
  */
 @Component
 @Order(10)
+@Profile("!test")
 public class MenuDataInitializer implements DataInitializer {
 
 	private static final Logger LOG = LoggerFactory.getLogger(MenuDataInitializer.class);
 
 	private final MenuManagement menuManagement;
 
+	/**
+	 * Constructs a MenuDataInitializer with the required menu management.
+	 *
+	 * @param menuManagement the menu management service for initializing menu data
+	 */
 	MenuDataInitializer(MenuManagement menuManagement) {
 
 		Assert.notNull(menuManagement, "MenuManagement must not be null!");
@@ -70,7 +77,8 @@ public class MenuDataInitializer implements DataInitializer {
 				new MenuEntry(spaghettiDish, new Day(3, week)),
 				new MenuEntry(spaghettiDish, new Day(4, week)),
 				new MenuEntry(dish4, new Day(4, week)),
-				new MenuEntry(spaghettiDish, new Day(5, week))
+				new MenuEntry(spaghettiDish, new Day(5, week)),
+				new MenuEntry(dish3, new Day(5, week))
 			).forEach(menuManagement::saveEntry);
 
 			menuManagement.postMenu(week);

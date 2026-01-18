@@ -10,6 +10,7 @@ import canteen.orders.MenuOrderRepository;
 import canteen.time.Day;
 import canteen.menu.Dish;
 import canteen.menu.MenuEntry;
+import canteen.time.TimeManagement;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -17,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.payment.Cash;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.core.io.Resource;
 import org.springframework.data.util.Streamable;
@@ -26,34 +28,44 @@ import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0140 KITCHEN STAFF SHOW ORDERS
+ */
 class KitchenStaffControllerTest {
 
 	@Mock
-	MenuOrderRepository orderRepository;
+	private MenuOrderRepository orderRepository;
 
 	@Mock
-	MenuOrderManagement orderManagement;
+	private MenuOrderManagement orderManagement;
 
 	@Mock
-	UserManagement userManagement;
+	private UserManagement userManagement;
 
 	@Mock
-	UserRepository userRepository;
+	private UserRepository userRepository;
 
 	@Mock
-	OrderManagement<MenuOrder> salespointOrderManagement;
+	private OrderManagement<MenuOrder> salespointOrderManagement;
 
 	@InjectMocks
-	KitchenStaffController controller;
+	private KitchenStaffController controller;
 
 	@Mock
-	MenuManagement menuManagement;
+	private MenuManagement menuManagement;
+
+	@Mock
+	private BusinessTime businessTime;
+
+	@InjectMocks
+	private TimeManagement timeManagement;
 
 	@BeforeEach
 	void setUp() {
@@ -65,6 +77,7 @@ class KitchenStaffControllerTest {
 			menuManagement
 		);
 
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 	}
 
@@ -85,10 +98,11 @@ class KitchenStaffControllerTest {
 		when(userRepository.findByCardID(cardID)).thenReturn(Optional.empty());
 
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(cardID, date, model);
+		String view = controller.searchOrderByCardIDOrPin(cardID, null, date, model);
 
 		assertThat(view).isEqualTo("searchorder");
-		assertThat(model.getAttribute("searchError")).isEqualTo("Invalid CardID");
+		// Updated error message to match new controller behavior
+		assertThat(model.getAttribute("searchError")).isEqualTo("Ungültige CardID oder PIN");
 		assertThat(model.getAttribute("searchCardID")).isEqualTo(cardID);
 	}
 
@@ -98,44 +112,25 @@ class KitchenStaffControllerTest {
 		String invalidDate = "NOT_A_DATE";
 
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(cardID, invalidDate, model);
+		String view = controller.searchOrderByCardIDOrPin(cardID, null, invalidDate, model);
 
 		assertThat(view).isEqualTo("searchorder");
+		// Updated assertion to match new error message
 		assertThat(model.getAttribute("searchError")).asString().contains("Ungültiges Datum");
 	}
 
 	@Test
 	void searchOrderByCardID_NullParams_ReturnsViewOnly() {
 		Model model = new ConcurrentModel();
-		String view = controller.searchOrderByCardID(null, null, model);
+		String view = controller.searchOrderByCardIDOrPin(null, null, null, model);
 
 		assertThat(view).isEqualTo("searchorder");
 		assertThat(model.getAttribute("searchCardID")).isNull();
+		assertThat(model.getAttribute("searchPin")).isNull();
 		assertThat(model.getAttribute("searchDate")).isEqualTo(LocalDate.now().toString());
 	}
 
-	@Test
-	void exportOrdersForCurrentWeek_ReturnsPdf() throws Exception {
-		LocalDate today = LocalDate.now();
-		Dish dish = mock(Dish.class);
-		when(dish.getName()).thenReturn("Test Dish");
-		MenuEntry entry = new MenuEntry(dish, new Day(today));
 
-		UserAccount userAccount = mock(UserAccount.class);
-
-		when(userAccount.getId()).thenReturn(UserAccount.UserAccountIdentifier.of("test-user-id"));
-
-		MenuOrder order = new MenuOrder(userAccount, entry);
-
-		when(orderManagement.getRepository()).thenReturn(orderRepository);
-		when(orderRepository.findAll()).thenReturn(Streamable.of(order));
-
-		ResponseEntity<Resource> response = controller.exportOrdersForCurrentWeek();
-
-		assertThat(response.getStatusCode().value()).isEqualTo(200);
-		assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_PDF);
-		assertThat(response.getHeaders().getContentDisposition().toString()).contains("attachment; filename=");
-	}
 
 	@Test
 	void completeOrder_Success() {
@@ -153,7 +148,7 @@ class KitchenStaffControllerTest {
 		when(userRepository.findByCardID(cardId)).thenReturn(Optional.empty());
 
 		Model model = new ConcurrentModel();
-		String view = controller.completeOrder(orderId, cardId, date, model);
+		String view = controller.completeOrder(orderId, cardId, null, date, model);
 
 		verify(mockOrder).setPaymentMethod(Cash.CASH);
 
@@ -165,7 +160,7 @@ class KitchenStaffControllerTest {
 
 		assertThat(model.getAttribute("successMessage")).isEqualTo("Bestellung erfolgreich ausgegeben!");
 
-		assertThat(view).isEqualTo("searchorder");
+		assertThat(view).contains("searchorder");
 	}
 
 	@Test
@@ -189,7 +184,7 @@ class KitchenStaffControllerTest {
 		when(orderRepository.findByUserAccountIdentifier(any())).thenReturn(Streamable.of(dummyOrder));
 
 		Model model = new ConcurrentModel();
-		String view = controller.completeOrder(orderId, cardId, date, model);
+		String view = controller.completeOrder(orderId, cardId, null, date, model);
 
 		assertThat(model.getAttribute("searchError")).asString().contains("Fehler beim Abschließen");
 

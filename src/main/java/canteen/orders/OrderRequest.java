@@ -28,11 +28,14 @@ public class OrderRequest {
 	private LocalDate serveDate;
 
 	@Enumerated(EnumType.STRING)
-	private RequestStatus requestStatus;
+	private OrderRequestStatus requestStatus;
 
 	@CreatedDate
 	private LocalDateTime createdDate;
 
+	/**
+	 * Default constructor for JPA.
+	 */
 	public OrderRequest() {}
 
 	/**
@@ -46,30 +49,67 @@ public class OrderRequest {
 		this.user = user;
 		this.dish = dish;
 		this.serveDate = serveDate;
-		this.requestStatus = RequestStatus.PENDING;
+		this.requestStatus = OrderRequestStatus.PENDING;
 		this.createdDate = LocalDateTime.now();
 	}
 
 	/**
-	 * @return the {@link RequestStatus} of the OrderRequest.
+	 * @return the {@link OrderRequestStatus} of the OrderRequest.
 	 * Possible values: <br/>
 	 * PENDING (waiting for action from admin) <br/>
 	 * APPROVED (request approved by admin) <br/>
 	 * REJECTED (request rejected by admin) <br/>
 	 */
-	public RequestStatus getRequestStatus() {
+	public OrderRequestStatus getRequestStatus() {
 		return requestStatus;
 	}
 
-	public void setStatus(RequestStatus requestStatus){this.requestStatus = requestStatus;}
+	/**
+	 * Sets the status of this order request.
+	 *
+	 * @param requestStatus the new request status
+	 */
+	public void setStatus(OrderRequestStatus requestStatus){this.requestStatus = requestStatus;}
+
+	/**
+	 * Sets the dish for this order request.
+	 *
+	 * @param dish the dish to be ordered
+	 */
 	public void setDish(Dish dish) {this.dish = dish;}
 
+	/**
+	 * Returns the user who created this request.
+	 *
+	 * @return the requesting user
+	 */
 	public User getUser() {return user;}
-	public Dish getDish() {return dish;}
-	public LocalDate getServeDate() {return serveDate;}
-	public Long  getId() {return id;}
-	public LocalDateTime getCreatedDate() {return createdDate;}
 
-	//ENUM
-	public enum RequestStatus {PENDING, APPROVED, REJECTED}
+	/**
+	 * Returns the dish that was requested.
+	 *
+	 * @return the requested dish
+	 */
+	public Dish getDish() {return dish;}
+
+	/**
+	 * Returns the date on which the dish should be served.
+	 *
+	 * @return the serving date
+	 */
+	public LocalDate getServeDate() {return serveDate;}
+
+	/**
+	 * Returns the unique identifier of this request.
+	 *
+	 * @return the request ID
+	 */
+	public Long  getId() {return id;}
+
+	/**
+	 * Returns the timestamp when this request was created.
+	 *
+	 * @return the creation timestamp
+	 */
+	public LocalDateTime getCreatedDate() {return createdDate;}
 }

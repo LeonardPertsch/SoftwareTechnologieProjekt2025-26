@@ -3,22 +3,29 @@ package canteen.user;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement; // Import hinzugefügt
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
-
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
+/**
+ * AT0030 USER SHOW PROFILE
+ */
 class UserViewDataTest {
 
 	@Test
 	void redirectsToLoginIfNoUserLoggedIn() {
-		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserManagement management = Mockito.mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserRepository repo = mock(UserRepository.class);
+		UserManagement management = mock(UserManagement.class);
+		UserAccountManagement accMgmt = mock(UserAccountManagement.class); // Mock erstellt
+
+		UserViewData controller = new UserViewData(repo, management, accMgmt); // Konstruktor angepasst
 
 		Model model = new ConcurrentModel();
 		var result = controller.ud(Optional.empty(), model);
@@ -28,36 +35,34 @@ class UserViewDataTest {
 
 	@Test
 	void throwsExceptionIfUserNotFoundInRepository() {
-		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserManagement management = Mockito.mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserRepository repo = mock(UserRepository.class);
+		UserManagement management = mock(UserManagement.class);
+		UserAccountManagement accMgmt = mock(UserAccountManagement.class); // Mock erstellt
 
-		UserAccount account = Mockito.mock(UserAccount.class);
+		UserViewData controller = new UserViewData(repo, management, accMgmt); // Konstruktor angepasst
+
+		UserAccount account = mock(UserAccount.class);
 		when(repo.findByUserAccount(account)).thenReturn(Optional.empty());
 
 		Model model = new ConcurrentModel();
 
-		IllegalStateException exception = assertThrows(IllegalStateException.class, ()->{
+		IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
 			controller.ud(Optional.of(account), model);
 		});
 
 		assertThat(exception.getMessage()).isEqualTo("Kein User für eingeloggten Account gefunden.");
-
-//		try {
-//			controller.ud(Optional.of(account), model);
-//		} catch (IllegalStateException e) {
-//			assertThat(e.getMessage()).contains("Kein User");
-//		}
 	}
 
 	@Test
 	void returnsUdViewWhenLoggedInUserExists() {
-		UserRepository repo = Mockito.mock(UserRepository.class);
-		UserManagement management = Mockito.mock(UserManagement.class);
-		UserViewData controller = new UserViewData(repo, management);
+		UserRepository repo = mock(UserRepository.class);
+		UserManagement management = mock(UserManagement.class);
+		UserAccountManagement accMgmt = mock(UserAccountManagement.class); // Mock erstellt
 
-		UserAccount account = Mockito.mock(UserAccount.class);
-		User user = Mockito.mock(User.class);
+		UserViewData controller = new UserViewData(repo, management, accMgmt); // Konstruktor angepasst
+
+		UserAccount account = mock(UserAccount.class);
+		User user = mock(User.class);
 
 		when(repo.findByUserAccount(account)).thenReturn(Optional.of(user));
 
@@ -66,5 +71,33 @@ class UserViewDataTest {
 
 		assertThat(result).isEqualTo("userdata");
 		assertThat(model.getAttribute("user")).isEqualTo(user);
+	}
+
+	@Test
+	void redirectsToLoginWhenEmailIsChanged() throws Exception {
+		UserRepository repo = mock(UserRepository.class);
+		UserManagement management = mock(UserManagement.class);
+		UserAccountManagement accMgmt = mock(UserAccountManagement.class); // Mock erstellt
+
+		UserViewData controller = new UserViewData(repo, management, accMgmt); // Konstruktor angepasst
+
+		UserAccount account = mock(UserAccount.class);
+		User user = mock(User.class);
+		HttpServletRequest request = mock(HttpServletRequest.class);
+		HttpServletResponse response = mock(HttpServletResponse.class);
+
+		EditUserDataForm form = new EditUserDataForm("Max", "neu@test.de", "USER");
+
+		when(account.getUsername()).thenReturn("alt@test.de");
+		when(repo.findByUserAccount(account)).thenReturn(Optional.of(user));
+		when(request.getSession()).thenReturn(mock(jakarta.servlet.http.HttpSession.class));
+
+		// Da wir prüfen wollen, ob die E-Mail geändert werden kann,
+		// darf accMgmt.findByUsername hier Optional.empty() liefern (Standard bei Mocks)
+
+		String result = controller.udEditApply(form, Optional.of(account), mock(org.springframework.validation.Errors.class), new ConcurrentModel(), request, response);
+
+		assertThat(result).isEqualTo("redirect:/login?emailChanged=true");
+		verify(request).logout();
 	}
 }

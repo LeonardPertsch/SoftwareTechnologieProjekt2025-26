@@ -19,6 +19,9 @@ public class RegistrationCode {
 
 	private String password;
 
+	/**
+	 * Default constructor for JPA. Should not be used directly.
+	 */
 	protected RegistrationCode() {}
 
 	/**
@@ -43,8 +46,25 @@ public class RegistrationCode {
 		this.password = password;
 	}
 
+	/**
+	 * Returns the unique database ID of this registration code.
+	 *
+	 * @return The database ID
+	 */
 	public Long getId() { return id; }
+
+	/**
+	 * Returns the 10-digit registration code string.
+	 *
+	 * @return The registration code
+	 */
 	public String getCode() { return code; }
+
+	/**
+	 * Returns the password associated with this registration code.
+	 *
+	 * @return The password string
+	 */
 	public String getPassword() {
 		return password;
 	}
