@@ -241,6 +241,8 @@ table td {
 .equal-length{
     flex: 1 !important;
     margin: 0 2vmax !important;
+    width: 30vw !important;
+    max-width: 30vw !important;
 }
 
 .hide-overflow{
@@ -251,7 +253,7 @@ table td {
     margin-top: 8px;
     overflow-y: auto !important;
     border-radius: 0.5vmax;
-    height: 35vmax;
+    max-height: 70vh;
 }
 
 .button{
@@ -363,13 +365,15 @@ table td {
 }
 
 .dish-name {
-    font-size:1.2vw;
-    line-height:1.4vw;
+    font-size:1.0vw;
+    line-height:1.2vw;
     text-align:left;
     position:absolute;
     top:0;
     word-break: break-word;
-    max-width:10vw;
+    overflow-y: auto;
+    max-width:13vw;
+    height: 2.5vmax;
 }
 
 .dish-desc {
@@ -393,45 +397,49 @@ table td {
 .dish-delete {
     margin:0;
     position: absolute;
-    right:0;
-    top:0;
+    left:2.5vmax;
+    bottom:0;
 }
 
 .dish-edit {
     margin:0;
     position: absolute;
-    right:2.5vmax;
-    top:0;
+    left:0;
+    bottom:0;
 }
 
 .dish-order {
     margin:0;
     position: absolute;
-    right:0;
-    top:0;
-    width:8vw;
+    left:0;
+    bottom:0;
+    width:6vw;
 }
 
 .dish-order-text{
-    margin-right:0.5vw;
+    font-size:0.8vw;
+    margin-right:0.2vw;
 }
 
 .dish-allergens{
-    font-size:0.9vmax;
-    line-height:1.1vmax;
+    font-size:0.8vmax;
+    line-height:1.0vmax;
     text-align:right;
     position:absolute;
     right:0.2vw;
     bottom:0;
-    max-width:11vw;
+    max-width:10vw;
+    max-height:1.5vmax;
     word-break: break-word;
+    overflow-y: auto;
 }
 
 .dish-foot{
     color:var(--green);
     position:absolute;
-    bottom:0;
-    font-size:1.5vw;
+    top: 0;
+    right: 0;
+    font-size:1.2vw;
     line-height:1.5vw;
 }
 
@@ -446,7 +454,7 @@ table td {
     line-height:1.0vmax;
     border-radius:0.5vmax;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    height:5.5vmax;
+    height:5vmax;
 }
 
 .dish-select{
@@ -456,9 +464,21 @@ table td {
 .dish-content{
     position: relative;
     margin: 8px 8px 8px 8px;
-    padding-top: 32px;
+    padding-top: 2.5vmax;
     width: 100%;
-    height: 32px;
+    height: 2.5vmax;
+}
+
+.dish-sel-name {
+    font-size:1.0vw;
+    line-height:1.2vw;
+    text-align:left;
+    position:absolute;
+    top:0;
+    word-break: break-word;
+    overflow-y: auto;
+    width: 75%;
+    height: 2.5vmax;
 }
 
 .dish-sel-desc{
@@ -469,7 +489,27 @@ table td {
     word-break: break-word;
     overflow-y: auto;
     width: 100%;
-    height: 3vmax;
+    height: 2vmax;
+}
+
+.dish-sel-veg{
+    color:var(--green);
+    position:absolute;
+    text-align: right;
+    top: 0;
+    right: 0;
+    font-size:1.2vw;
+    line-height:1.5vw;
+    width: 25%;
+}
+
+.dish-input{
+    max-width: 92% !important;
+    width: 92% !important;
+    height: 3.5vmin !important;
+    max-height: 7vmin !important;
+    font-size:1.8vmin !important;
+    line-height:2.1vmin !important;
 }
 
 .legend{
@@ -486,9 +526,6 @@ table td {
 .green{
     color:var(--green);
 }
-
-
-
 
 .card {
     border: 1px solid grey;
