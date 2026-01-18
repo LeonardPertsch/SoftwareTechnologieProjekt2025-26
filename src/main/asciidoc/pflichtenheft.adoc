@@ -1055,6 +1055,11 @@ image::./images/RegLetterFilled.png[Admin, 50%, 25%, pdfwidth=25%, title= "Regis
 
 The admin can access this part of the site from the navigation bar to view users and issue registration letters, manage order requests, send chip cards or view business statistics.
 
+image::./images/admin_export.png[Admin, 50%, 25%, pdfwidth=25%, title= "Admin Export Orders", align=center]
+image::./images/export_file.png[Admin, 50%, 25%, pdfwidth=25%, title= "Example of exported orders", align=center]
+
+The admin can export orders for all months which contain orders to a machine-readable format (txt in our case) which is automatically downloaded.
+
 **Statistics**
 [[statistics_image]]
 image::./images/wireframe_statistics.png[Statistics, 50%, 50%, pdfwidth=50%, title= "View statistics", align=center]
@@ -1100,13 +1105,6 @@ image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title=
 image::./images/staff_orders_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "View orders", align=center]
 
 * List of dishes for the week and how many orders were placed for them
-
-image::./images/Bestellübersicht_KW_2025-12-15-1.png[Staff, 50%, 50%, pdfwidth=50%, title= "Exported order overview", align=center]
-
-* The staff can export the orders
-
-The staff can access this view from the navigation bar when logged in. They can check if there is an order placed for a specific card ID or what dishes were ordered and how many in total for the week.
-
 
 == Data Model
 
