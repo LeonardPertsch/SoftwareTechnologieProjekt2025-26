@@ -146,6 +146,13 @@ The following table shows the previous defined quality demands and solution appr
 * *Time Behavior (Latency)* Response time at the dispensing terminal when scanning an RFID chip is under 500ms to prevent queues. Database queries for the meal plan are optimized through indexing.
 * *Resource Utilization* Efficient memory usage through implementation of caching mechanisms (e.g., Hibernate 2nd Level Cache) for frequently accessed data such as meal plans to minimize database load.
 * *Capacity (Throughput)* The system is designed to handle peak times (e.g., lunch time with high concurrency rate) through connection pooling (HikariCP) and optimized server configurations without performance degradation.
+|Structural a|
+* **Data Transfer Object (DTO)** Plain Java objects used to transfer data between View and Controller (e.g., `RegistrationForm`, `MenuForm`).
+* **Repository** Abstraction of the data access layer (e.g., `OrderRequestRepository`).
+* **Proxy** Used via **Mockito** in the test suite to create mock objects of repositories (e.g., `UserRepository` in `StatisticsServiceTest`) for isolated unit testing.
+|Behavioral a|
+* **Builder** Used for complex formatting (`AmountFormatQueryBuilder`) and within **AssertJ** fluent assertions in the test suite.
+* **Strategy** Implemented in `StatisticsService` to apply different calculation logics for various time ranges (day, week, month).
 |===
 
 === Software Architecture
