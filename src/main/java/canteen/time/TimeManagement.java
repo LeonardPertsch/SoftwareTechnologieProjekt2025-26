@@ -167,8 +167,9 @@ public class TimeManagement{
 	 *
 	 * @param command command string
 	 */
-	private void manipulateTime(String command){
+	public void manipulateTime(String command){
 		if(!command.startsWith("date") || TimeManagement.getBusinessTime() == null) {
+			System.out.println("invalid command");
 			return;
 		}
 
