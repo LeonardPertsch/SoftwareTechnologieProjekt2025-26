@@ -1095,9 +1095,10 @@ image::./images/Admin_chipcard_issue.png[Chipcard, 50%, 50%, pdfwidth=50%, title
 **Staff Page**
 [[staff_image]]
 image::./images/staff_overview_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Staff page", align=center]
-image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal", align=center]
+image::./images/terminal_withpin.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal with PIN or CardID option", align=center]
+image::./images/terminal_prototype.png[Staff, 50%, 50%, pdfwidth=50%, title= "Terminal with found order", align=center]
 
-* Form to enter card ID - shows the placed order for the day, if ordered
+* Form to enter card ID or PIN - shows the placed order for the day, if ordered
 
 image::./images/kitchenstaff_lateorder.png[Staff, 50%, 50%, pdfwidth=50%, title= "Late order", align=center]
 
