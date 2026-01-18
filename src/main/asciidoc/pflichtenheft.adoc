@@ -1024,6 +1024,7 @@ The menu allows the admin to publish new meals for a week, reuse existing menu e
 [[profile_image]]
 image::./images/Profile_user_prototype.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Profile", align=center]
 * User is able to edit own user data including the password
+* User can see the PIN-Card uses he / she has left
 
 image::./images/Profile_card_request.png[Profile, 50%, 25%, pdfwidth=25%, title= "View of Request new Chip Card", align=center]
 * User is able to request a new chip card
