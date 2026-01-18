@@ -33,6 +33,9 @@ class NewCardRequestTest {
 
 	// --- Tests für die NewCardRequest Klasse ---
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void newCardRequest_ConstructorInitializesFieldsCorrectly() {
 		assertNotNull(request, "Die Anfrage sollte nicht null sein.");
@@ -50,12 +53,18 @@ class NewCardRequestTest {
 		// Fügen Sie den Getter hinzu, um diese Prüfung zu aktivieren!
 	}
 
+	/**
+	 * kein AT
+	 */
 	@Test
 	void newCardRequest_IsAggregateRoot() {
 		assertTrue(request instanceof org.jmolecules.ddd.types.AggregateRoot,
 			"NewCardRequest sollte das AggregateRoot Interface implementieren.");
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void newCardRequest_StatusCanBeUpdated() {
 		// Status von PENDING auf PROCESSED ändern
@@ -71,6 +80,9 @@ class NewCardRequestTest {
 
 	// --- Tests für die NewCardRequestId Klasse ---
 
+	/**
+	 * kein AT
+	 */
 	@Test
 	void newCardRequestId_ofMethodCreatesCorrectId() {
 		UUID testUuid = UUID.randomUUID();
@@ -86,6 +98,9 @@ class NewCardRequestTest {
 			"NewCardRequestId.of sollte eine korrekte ID mit der gegebenen UUID erstellen.");
 	}
 
+	/**
+	 * kein AT
+	 */
 	@Test
 	void newCardRequestId_equalsAndHashCodeAreCorrect() {
 		UUID sharedUuid = UUID.randomUUID();

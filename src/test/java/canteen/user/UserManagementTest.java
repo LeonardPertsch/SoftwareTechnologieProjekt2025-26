@@ -16,15 +16,13 @@ import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.*;
 
 /**
- * AT0010 LOGIN
- * AT0020 VALID REGISTRATION
- * AT0021 FAILED REGISTRATION
- * AT0029 SHOW USER LIST
- * AT0032 CHANGE PASSWORD
- * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+ * AT0020 REGISTER SUCCESSFUL
  */
 public class UserManagementTest {
 
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void createsUserAccountWhenCreatingAUser() {
 

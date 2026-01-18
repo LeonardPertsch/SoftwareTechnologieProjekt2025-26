@@ -8,10 +8,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
 /**
- * AT0020 VALID REGISTRATION
+ * AT0020 REGISTER SUCCESSFUL
  */
 public class UserTest {
 
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void createsUserWithValidAccount() {
 		// GIVEN
@@ -24,7 +27,9 @@ public class UserTest {
 		assertThat(user.getUserAccount()).isSameAs(ua);
 		assertThat(user.getId()).isNotNull();
 	}
-
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void identifierIsStable() {
 		// GIVEN
@@ -38,7 +43,9 @@ public class UserTest {
 		// THEN
 		assertThat(firstId).isSameAs(secondId);
 	}
-
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void throwsWhenNoUserAccount() {
 		// GIVEN
@@ -47,7 +54,9 @@ public class UserTest {
 		// WHEN + THEN
 		assertThatThrownBy(() -> new User(ua)).isInstanceOf(IllegalArgumentException.class);
 	}
-
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void twoUsersHaveDifferentIdentifiers() {
 		// GIVEN

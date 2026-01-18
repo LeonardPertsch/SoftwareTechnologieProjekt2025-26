@@ -50,6 +50,9 @@ class CardServiceTest {
 		testUserWithCard = new User(mockUserAccount, "Max Mustermann", activeCardId);
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void startNewCardRequest_SuccessfullyCreatesRequest() {
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
@@ -68,6 +71,9 @@ class CardServiceTest {
 		verify(requestRepository, times(1)).save(any(NewCardRequest.class));
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void startNewCardRequest_ThrowsExceptionIfPendingRequestExists() {
 		NewCardRequest existingRequest = new NewCardRequest(mockUserAccount, newCardId);
@@ -81,6 +87,9 @@ class CardServiceTest {
 		verify(requestRepository, never()).save(any());
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void startNewCardRequest_ThrowsExceptionIfNewCodeIsAlreadyActive() {
 		User existingUserWithCode = new User(mock(UserAccount.class), "Existing", newCardId);
@@ -97,6 +106,9 @@ class CardServiceTest {
 		verify(requestRepository, never()).save(any());
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void approveAndProcessRequest_SuccessfullyProcessesRequest() {
 		Long requestId = 1L;
@@ -122,6 +134,9 @@ class CardServiceTest {
 		verify(requestRepository, times(1)).save(requestToProcess);
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void approveAndProcessRequest_ThrowsExceptionIfRequestNotFound() {
 		when(requestRepository.findByLongId(anyLong()))
@@ -131,6 +146,9 @@ class CardServiceTest {
 			() -> cardService.approveAndProcessRequest(99L, mockAdminAccount));
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void findActiveCardId_ReturnsActiveCardIdFromDomainUser() {
 		when(userManagement.findUser(mockUserAccount))
@@ -145,6 +163,9 @@ class CardServiceTest {
 			.findUser(mockUserAccount);
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void findActiveCardId_ReturnsEmptyIfUserHasNoCard() {
 		User userWithoutCard = new User(mockUserAccount, "Max OhneKarte");
@@ -160,6 +181,10 @@ class CardServiceTest {
 			.findUser(mockUserAccount);
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void generateNewCardId_ReturnsTenDigitString() {
 		String newId = cardService.generateNewCardId();

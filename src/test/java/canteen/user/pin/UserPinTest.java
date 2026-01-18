@@ -17,6 +17,9 @@ import static org.mockito.Mockito.mock;
  */
 class UserPinTest {
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit) and AT0122 PIN LIMIT EXCEEDED
+	 */
 	@Test
 	@DisplayName("Unit: PIN Nutzungslimit von 3 muss eingehalten werden")
 	void pinUsageLimits() {
@@ -33,6 +36,9 @@ class UserPinTest {
 		assertThrows(IllegalStateException.class, pin::use);
 	}
 
+	/**
+	 * kein AT
+	 */
 	@Test
 	@DisplayName("Unit: Null-Checks im Konstruktor")
 	void constructorNullChecks() {

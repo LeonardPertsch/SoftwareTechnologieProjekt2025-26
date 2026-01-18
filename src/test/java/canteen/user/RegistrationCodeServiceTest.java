@@ -26,6 +26,9 @@ class RegistrationCodeServiceTest {
 	@InjectMocks
 	private RegistrationCodeService registrationCodeService;
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void generateRegistrationCode_generatesUniqueCodeAndSaves() {
 		when(registrationCodeRepository.existsByCode(any(String.class)))
@@ -47,6 +50,9 @@ class RegistrationCodeServiceTest {
 		assertTrue(result.getPassword().matches("[a-zA-Z]{6}"));
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void generateRegistrationCode_firstAttemptIsUnique() {
 		when(registrationCodeRepository.existsByCode(any(String.class)))

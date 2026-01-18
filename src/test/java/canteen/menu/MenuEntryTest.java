@@ -17,6 +17,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 class MenuEntryTest {
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void settersWorkCorrectly() {
 		Dish initialDish = new Dish(
@@ -51,6 +54,9 @@ class MenuEntryTest {
 		assertThat(entry.getDate()).isEqualTo(tomorrow);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void constructorThrowsExceptionForNullArguments() {
 		Dish dish = new Dish(
@@ -72,6 +78,9 @@ class MenuEntryTest {
 			.hasMessageContaining("day must not be null");
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void equalsAndHashCodeWorkCorrectly() {
 		Dish dish = new Dish(
