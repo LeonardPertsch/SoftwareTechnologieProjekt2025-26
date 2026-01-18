@@ -225,8 +225,8 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Precondition(s)           a|User must have received an initial registration letter 
 |Essential Steps           a|
 1. User presses "Register" in the navigation bar
-2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
-3. The customer enters the login details of the letter, their username, email address and group classification (external, employee, student) in a data form provided.
+2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated temporary password for the initial registration.
+3. The customer enters the login details of the letter, their username, email address and group classification (external, employee, student) and their password in a data form provided.
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
