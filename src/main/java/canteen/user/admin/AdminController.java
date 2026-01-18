@@ -436,6 +436,14 @@ public class AdminController {
 			.body(resource);
 	}
 
+	/**
+	 * Helper Method
+	 * @param targetDate
+	 * @param firstDay
+	 * @param lastDay
+	 * @param today
+	 * @return
+	 */
 	private StringBuilder buildExportContent(LocalDate targetDate, LocalDate firstDay, LocalDate lastDay, LocalDate today) {
 		StringBuilder txtBuilder = new StringBuilder();
 		DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -463,6 +471,12 @@ public class AdminController {
 		return txtBuilder;
 	}
 
+	/**
+	 * Helper Method
+	 * @param txtBuilder
+	 * @param monthOrders
+	 * @param dateFormatter
+	 */
 	private void appendOrderList(StringBuilder txtBuilder, List<MenuOrder> monthOrders, DateTimeFormatter dateFormatter) {
 		LocalDate currentDate = null;
 
@@ -473,36 +487,7 @@ public class AdminController {
 			}
 
 			String username = "Unbekannt";
-			String role = "UNKNOWN";
-
-			try {
-				User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
-				if (user != null) {
-					username = user.getName();
-
-					boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
-					boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
-					boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
-					boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
-					boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
-
-					if (isStudent) {
-						role = "STUDENT";
-					} else if (isEmployee) {
-						role = "EMPLOYEE";
-					} else if (isExternal) {
-						role = "EXTERNAL";
-					} else if (isKitchen) {
-						role = "KITCHEN_STAFF";
-					} else if (isAdmin) {
-						role = "ADMIN";
-					} else {
-						role = "USER";
-					}
-				}
-			} catch (Exception e) {
-				// Fallback to unknown if user cannot be found
-			}
+			String role = getUserRole(order);
 
 			txtBuilder.append(String.format("%-30s | %-25s | %s\n",
 				order.getDish().getName(),
@@ -512,6 +497,44 @@ public class AdminController {
 
 		txtBuilder.append("\n");
 		txtBuilder.append("Gesamt: ").append(monthOrders.size()).append(" Bestellungen\n");
+	}
+
+	/**
+	 * Helper Method
+	 * @param order
+	 * @return
+	 */
+	private String getUserRole(MenuOrder order) {
+		String role = "UNKNOWN";
+
+		try {
+			User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+			if (user != null) {
+				boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
+				boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
+				boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
+				boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
+				boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
+
+				if (isStudent) {
+					role = "STUDENT";
+				} else if (isEmployee) {
+					role = "EMPLOYEE";
+				} else if (isExternal) {
+					role = "EXTERNAL";
+				} else if (isKitchen) {
+					role = "KITCHEN_STAFF";
+				} else if (isAdmin) {
+					role = "ADMIN";
+				} else {
+					role = "USER";
+				}
+			}
+		} catch (Exception e) {
+			// Fallback to "UNKNOWN"
+		}
+
+		return role;
 	}
 
 	/**
