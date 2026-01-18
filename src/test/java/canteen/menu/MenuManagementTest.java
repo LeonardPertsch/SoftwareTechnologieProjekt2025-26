@@ -12,6 +12,14 @@ import java.util.ArrayList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0200 SHOW MENU
+ * AT0209 ADMIN: CREATE MENU (valid)
+ * AT0210 ADMIN: CREATE MENU (invalid - no veg. option)
+ * AT0211 ADMIN: EDIT MENU (valid)
+ * AT0212 ADMIN: EDIT MENU (invalid)
+ * AT0213 ADMIN: CREATE MENU (invalid - to many or little dish)
+ */
 class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);
@@ -87,12 +95,16 @@ class MenuManagementTest {
 	void postMenuSetsPosted() {
 		Week week = new Week(LocalDate.now());
 		MenuEntry entry = mock(MenuEntry.class);
-		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		when(dish.isVegetarian()).thenReturn(true);
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry, entry));
 		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
 		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
 
-		management.postMenu(week);
+		String result = management.postMenu(week);
 
+		assertThat(result).isEqualTo("");
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.POSTED);
 	}
 
@@ -100,13 +112,75 @@ class MenuManagementTest {
 	void postMenuPublishesEvent() {
 		Week week = new Week(LocalDate.now());
 		MenuEntry entry = mock(MenuEntry.class);
-		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		when(dish.isVegetarian()).thenReturn(true);
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry, entry));
 		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
 		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
 
 		management.postMenu(week);
 
 		verify(eventPublisher).publishEvent(any(MenuManagement.MenuPostEvent.class));
+	}
+
+	@Test
+	void postMenuDoesntPostWhenNoVegetarian() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		// set vegetarian to false
+		when(dish.isVegetarian()).thenReturn(false);
+
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry, entry));
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		String result = management.postMenu(week);
+
+		assertThat(result).isEqualTo("menu.post.error.vegetarianNeeded");
+		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
+	}
+
+	@Test
+	void postMenuDoesntPostWhenNotEnoughEntries() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		when(dish.isVegetarian()).thenReturn(true);
+
+		// only return one entry per day
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry));
+
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		String result = management.postMenu(week);
+
+		assertThat(result).isEqualTo("menu.post.error.invalidEntryAmount");
+		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
+	}
+
+	@Test
+	void postMenuDoesntPostWhenTooManyEntries() {
+		Week week = new Week(LocalDate.now());
+		MenuEntry entry = mock(MenuEntry.class);
+		Dish dish = mock(Dish.class);
+		when(entry.getDish()).thenReturn(dish);
+		when(dish.isVegetarian()).thenReturn(true);
+
+		// return five entries per day which is more than the maximum of four
+		when(entryRepo.findByDate(any(), any())).thenReturn(Streamable.of(entry, entry, entry, entry, entry));
+
+		when(entryRepo.findAll()).thenReturn(Streamable.of(entry));
+		when(entry.getServeDay()).thenReturn(new Day(week.getDate()));
+
+		String result = management.postMenu(week);
+
+		assertThat(result).isEqualTo("menu.post.error.invalidEntryAmount");
+		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
 	}
 
 	@Test

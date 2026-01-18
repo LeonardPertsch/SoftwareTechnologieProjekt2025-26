@@ -27,7 +27,21 @@ public interface UserRepository extends CrudRepository<User, User.UserIdentifier
 	Optional<User> findByUserAccount(UserAccount userAccount);
 
 
+	/**
+	 * Finds a user by their card ID.
+	 *
+	 * @param cardID The card ID to search for
+	 * @return {@link Optional} containing the {@link User} if found
+	 */
 	Optional<User> findByCardID(String cardID);
 
+	Optional<User> findByUserPin_Pin(String userPin);
+
+	/**
+	 * Finds a user by their user account identifier.
+	 *
+	 * @param id The {@link UserAccount.UserAccountIdentifier} to search for
+	 * @return The {@link User} associated with the identifier, or null if not found
+	 */
 	User findByUserAccountId(UserAccount.UserAccountIdentifier id);
 }

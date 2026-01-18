@@ -8,6 +8,7 @@ import canteen.time.TimeManagement;
 import canteen.time.Week;
 import canteen.user.User;
 import canteen.user.UserManagement;
+import jakarta.persistence.EntityTransaction;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
@@ -16,16 +17,18 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-import canteen.orders.OrderRequest.RequestStatus;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static canteen.orders.OrderRequest.RequestStatus.APPROVED;
-import static canteen.orders.OrderRequest.RequestStatus.PENDING;
-import static canteen.orders.OrderRequest.RequestStatus.REJECTED;
+import static canteen.orders.OrderRequestStatus.APPROVED;
+import static canteen.orders.OrderRequestStatus.PENDING;
+import static canteen.orders.OrderRequestStatus.REJECTED;
 
+/**
+ * Service for managing menu orders, order requests, cancel requests, and subscriptions.
+ * Handles creation, approval, and processing of orders and related requests.
+ */
 @Service
 @Transactional
 public class MenuOrderManagement {
@@ -38,6 +41,17 @@ public class MenuOrderManagement {
 	private final UserManagement userManagement;
 	private final MenuManagement menuManagement;
 
+	/**
+	 * Constructs a MenuOrderManagement with the required dependencies.
+	 *
+	 * @param orderRepository repository for menu orders
+	 * @param orderManagement SalesPoint order management
+	 * @param orderRequestRepository repository for order requests
+	 * @param cancelOrderRequestRepository repository for cancel order requests
+	 * @param subscriptionRepository repository for subscriptions
+	 * @param userManagement user management service
+	 * @param menuManagement menu management service
+	 */
 	public MenuOrderManagement(
 		MenuOrderRepository orderRepository,
 		OrderManagement<MenuOrder> orderManagement,
@@ -256,7 +270,7 @@ public class MenuOrderManagement {
 				request.getUser().getUserAccount().getId().equals(userIdentifier) &&
 					request.getDish().equals(menuEntry.getDish())&&
 					request.getServeDate().equals(menuEntry.getDate())&&
-					request.getRequestStatus()== RequestStatus.PENDING);
+					request.getRequestStatus()== OrderRequestStatus.PENDING);
 	}
 
 	/**
@@ -276,7 +290,7 @@ public class MenuOrderManagement {
 				cancelRequest.getUser().getUserAccount().getId().equals(userIdentifier) &&
 				cancelRequest.getOrderToCancel().getDish().equals(menuEntry.getDish())&&
 				cancelRequest.getOrderToCancel().getServeDate().equals(menuEntry.getDate())&&
-				cancelRequest.getRequestStatus()== RequestStatus.PENDING);
+				cancelRequest.getRequestStatus()== OrderRequestStatus.PENDING);
 	}
 
 	/**
@@ -310,7 +324,11 @@ public class MenuOrderManagement {
 	 */
 	public void subscribe(UserAccount userAccount){
 		if(userManagement.findUser(userAccount).isPresent()) {
-			subscriptionRepository.save(new Subscription(userAccount));
+			Subscription subscription = subscriptionRepository.findByUserAccount(userAccount)
+				.orElse(new Subscription(userAccount, false, true));
+			subscription.setActive(true);
+
+			subscriptionRepository.save(subscription);
 
 			for(Week week : menuManagement.getMenuStatuses().keySet()){
 				if(menuManagement.getMenuStatuses().get(week).equals(MenuManagement.MenuStatus.POSTED)){
@@ -321,17 +339,41 @@ public class MenuOrderManagement {
 	}
 
 	/**
+	 * sets if the {@link Subscription} only orders vegetarian dishes or not.
+	 *
+	 * @param userAccount {@link UserAccount} for which the subscription should be changed
+	 * @param vegetarian decides if the subscription should only order vegetarian dishes or not.
+	 */
+	public void vegetarianSubscription(UserAccount userAccount, boolean vegetarian){
+		if(userManagement.findUser(userAccount).isPresent()) {
+			Subscription subscription = subscriptionRepository.findByUserAccount(userAccount).orElse(null);
+
+			if(subscription == null){
+				subscriptionRepository.save(new Subscription(userAccount, vegetarian, false));
+			}else{
+				subscription.setVegetarian(vegetarian);
+				subscriptionRepository.save(subscription);
+			}
+		}
+	}
+
+	/**
 	 * Automatically orders the first entry for each day of the given {@link Week} for the given {@link User} if there
 	 * is an entry and no order for that day.
 	 * Only works if the User has an active subscription.
+	 * If the subscription is vegetarian only vegetarian dishes get ordered.
 	 *
 	 * @param week {@link Week} for which the automatic orders should be created
 	 * @param account {@link UserAccount} for which the automatic orders should be created
 	 */
 	private void automaticOrder(Week week, UserAccount account){
-		if(subscriptionRepository.findByUserAccount(account).isEmpty()){
+		var subscription = subscriptionRepository.findByUserAccount(account);
+
+		if(subscription.isEmpty() || !subscription.get().isActive()){
 			return;
 		}
+
+		boolean vegetarianOnly = subscription.get().isVegetarian();
 
 		for(int i = 0; i < 5; i++){
 			LocalDate date = week.getDate().plusDays(i);
@@ -344,7 +386,10 @@ public class MenuOrderManagement {
 
 			if(!entries.isEmpty() && orderRepository.findByUserAccountIdentifier(account.getId()).stream().noneMatch(
 				order -> order.getServeDate().equals(date))){
-				save(new MenuOrder(account, entries.getFirst()));
+				entries.stream().filter(
+					e ->
+						!vegetarianOnly || (e.getDish().isVegan() || e.getDish().isVegetarian())
+				).findFirst().ifPresent(entry -> save(new MenuOrder(account, entry)));
 			}
 		}
 	}
@@ -357,7 +402,10 @@ public class MenuOrderManagement {
 	public void unsubscribe(UserAccount userAccount){
 		var subscription = subscriptionRepository.findByUserAccount(userAccount);
 
-		subscription.ifPresent(subscriptionRepository::delete);
+		subscription.ifPresent(sub -> {
+			sub.setActive(false);
+			subscriptionRepository.save(sub);
+		});
 	}
 
 	/**
@@ -367,7 +415,9 @@ public class MenuOrderManagement {
 	 * @return true if the given {@link UserAccount} has an active subscription. Else returns false.
 	 */
 	public boolean isSubscribed(UserAccount userAccount){
-		return subscriptionRepository.findByUserAccount(userAccount).isPresent();
+		var subscription = subscriptionRepository.findByUserAccount(userAccount);
+
+		return subscription.map(Subscription::isActive).orElse(false);
 	}
 
 	/**
@@ -526,10 +576,20 @@ public class MenuOrderManagement {
 		return cancelOrderRequestRepository.findAllByRequestStatus(PENDING);
 	}
 
+	/**
+	 * Returns the menu order repository.
+	 *
+	 * @return the order repository
+	 */
 	public MenuOrderRepository getRepository() {
 		return orderRepository;
 	}
 
+	/**
+	 * Returns the SalesPoint order management.
+	 *
+	 * @return the order management
+	 */
 	public OrderManagement<MenuOrder> getOrderManagement() {
 		return orderManagement;
 	}

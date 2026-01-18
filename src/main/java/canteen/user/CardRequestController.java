@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.Optional;
 
+/**
+ * Controller for handling card requests and viewing card information.
+ */
 @Controller
 @RequestMapping("/card-request")
 @PreAuthorize("isAuthenticated()")
@@ -20,6 +23,12 @@ public class CardRequestController {
 	private final CardService cardService;
 	private final UserRepository userRepository;
 
+	/**
+	 * Creates a new CardRequestController with the specified services.
+	 *
+	 * @param cardService {@link CardService} for managing card operations
+	 * @param userRepository {@link UserRepository} for accessing user data
+	 */
 	public CardRequestController(
 
 		CardService cardService,
@@ -30,6 +39,13 @@ public class CardRequestController {
 		this.userRepository = userRepository;
 	}
 
+	/**
+	 * Shows view of card and if there is a request
+	 *
+	 * @param userAccount logged-in user
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
 	@GetMapping
 	public String showMyRequests(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 

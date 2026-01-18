@@ -114,8 +114,9 @@
 
         <div class="input-group">
             <label class="label"th:text="#{login.password}" for="password"  >Password</label>
-            <input autocomplete="off" name="password" id="password" class="input" type="password">
-            </div>
+            <input autocomplete="off" name="password" id="password" class="input" type="password" maxlength="15" required
+                   pattern="^\S+$" title="Das Passwort darf keine Leerzeichen enthalten">
+        </div>
 
 
 

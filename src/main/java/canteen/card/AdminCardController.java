@@ -16,19 +16,29 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Controller for managing card requests in the admin area.
+ * Handles approval and rejection of new card requests.
+ */
 @Controller
 @RequestMapping("/admin/card")
 @PreAuthorize("hasRole('ROLE_ADMIN')")
 public class AdminCardController {
 
 	private final CardService cardService;
-	private final UserAccountManagement userAccountManagement; // KORRIGIERT: Für die findByUsername-Suche im Test
+	private final UserAccountManagement userAccountManagement;
 	private final NewCardRequestRepository newCardRequestRepository;
 
-	// Aktualisierter Konstruktor mit allen Abhängigkeiten
+	/**
+	 * Constructs an AdminCardController with the required dependencies.
+	 *
+	 * @param cardService the service for card-related operations
+	 * @param userAccountManagement the user account management service
+	 * @param newCardRequestRepository the repository for card requests
+	 */
 	public AdminCardController(
 		CardService cardService,
-		UserAccountManagement userAccountManagement, // KORRIGIERT: Salespoint Manager injizieren
+		UserAccountManagement userAccountManagement,
 		NewCardRequestRepository newCardRequestRepository
 	) {
 		this.cardService = cardService;
@@ -37,7 +47,7 @@ public class AdminCardController {
 	}
 
 	/**
-	 * Zeigt die Liste aller ausstehenden (PENDING) Chipkarten-Anfragen an.
+	 * Shows a list of all pending {@link NewCardRequest} objects
 	 */
 	@GetMapping("/requests")
 	public String showPendingRequests(Model model) {
@@ -45,13 +55,17 @@ public class AdminCardController {
 		List<NewCardRequest> pendingRequests = cardService.findPendingRequests();
 
 		model.addAttribute("requests", pendingRequests);
-		model.addAttribute("view", "card requests"); // WICHTIG: Setzt den view-Parameter
+		model.addAttribute("view", "card requests");
 
-		return "admin"; // Verwendet das bestehende admin.html Template
+		return "admin";
 	}
 
 	/**
-	 * Verarbeitet die Genehmigung und den Tausch des Chipkarten-Codes.
+	 * Handles approving a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param adminAccount {@link UserAccount} of the logged-in admin
+	 * @param redirectAttributes used for storing error or success messages
 	 */
 	@PostMapping("/approve")
 	public String approveRequest(@RequestParam("requestId") String requestIdString,
@@ -83,34 +97,38 @@ public class AdminCardController {
 
 		return "redirect:/admin/card/requests";
 	}
-
 	/**
-	 * TEMPORÄR: Erstellt einen NewCardRequest zum Testen der Admin-Funktionalität.
-	 * MUSS NACH ERFOLGREICHEM TEST ENTFERNT WERDEN!
+	 * Handles rejecting a {@link NewCardRequest}.
+	 *
+	 * @param requestIdString id of the request in String form
+	 * @param redirectAttributes used for storing error or success messages
 	 */
-	@GetMapping("/test-create-request")
-	public String createTestRequest(RedirectAttributes redirectAttributes) {
-		// Wir verwenden userAccountManagement, um den UserAccount zu finden,
-		// da dies die unter der Haube verwendete Methode ist.
-		UserAccount testUserAccount = userAccountManagement.findByUsername("admin@weissbachkueche.de")
-			.orElseThrow(() -> new IllegalStateException("Test-User (admin@weissbachkueche.de) nicht gefunden!"));
-
+	@PostMapping("/reject")
+	public String rejectRequest(@RequestParam("requestId") String requestIdString,
+								RedirectAttributes redirectAttributes) {
 		try {
-			// 1. Hole den neuen, eindeutigen Code vom Service
-			String uniqueNewCode = cardService.generateNewCardId();
+			UUID requestId = UUID.fromString(requestIdString);
 
-			// 2. Erstelle das Request-Objekt (muss den UserAccount übergeben)
-			NewCardRequest testRequest = new NewCardRequest(testUserAccount, uniqueNewCode);
+			Optional<NewCardRequest> requestOpt = newCardRequestRepository.findById(NewCardRequest.NewCardRequestId.of(requestId));
 
-			// 3. Speichere es in der DB
-			newCardRequestRepository.save(testRequest);
+			if (requestOpt.isEmpty()) {
+				redirectAttributes.addFlashAttribute("errorMessage",
+					"Anfrage nicht gefunden."
+				);
+			} else {
+				newCardRequestRepository.delete(requestOpt.get());
+				redirectAttributes.addFlashAttribute("successMessage",
+					"Anfrage erfolgreich abgelehnt und gelöscht."
+				);
+			}
 
-			redirectAttributes.addFlashAttribute("successMessage",
-				"Test-Anfrage für " + testUserAccount.getEmail() + " mit neuem Code " + uniqueNewCode + " erfolgreich erstellt."
+		} catch (IllegalArgumentException e) {
+			redirectAttributes.addFlashAttribute("errorMessage",
+				"Ungültige Anfrage-ID: " + e.getMessage()
 			);
 		} catch (Exception e) {
 			redirectAttributes.addFlashAttribute("errorMessage",
-				"Fehler bei der Test-Anfrage-Erstellung: " + e.getMessage()
+				"Fehler beim Ablehnen der Anfrage: " + e.getMessage()
 			);
 		}
 

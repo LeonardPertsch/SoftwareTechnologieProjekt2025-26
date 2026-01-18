@@ -79,38 +79,63 @@
 <div class="search-container" th:classappend="${searchError != null and todaysMenuList != null} ? 'has-late-order' : ''">
     <div class="card">
         <form th:action="@{/kitchenstaff/searchorder}" method="get">
-            <div class="input-group">
-                <label class="label" for="cardID">CardID:</label>
-                <input class="input" type="text" id="cardID" name="cardID" maxlength="10" pattern="\d{10}" th:value="${searchCardID != null ? searchCardID : ''}" required/>
-            </div>
 
             <div class="input-group">
                 <label class="label" for="date">Datum:</label>
                 <input class="input" type="date" id="date" name="date" th:value="${searchDate}" required/>
             </div>
 
-            <div th:if="${searchError != null}" class="error">
+            <!-- Flex container for CardID + PIN -->
+            <div class="search-container" style="
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        ">
+
+                <!-- CardID row -->
+                <div class="input-group" style="display: flex; flex-direction: column; flex: 1 1 200px; min-width: 150px;">
+                    <label class="label" for="cardID">CardID:</label>
+                    <input class="input" type="text" id="cardID" name="cardID" maxlength="10" pattern="\d{10}" />
+                    <button type="submit" class="ui user btn">Suchen mit CardID</button>
+                </div>
+
+                <!-- PIN row -->
+                <div class="input-group" style="display: flex; flex-direction: column; flex: 1 1 200px; min-width: 150px;">
+                    <label class="label" for="pin">PIN:</label>
+                    <input class="input" type="text" id="pin" name="pin" maxlength="5" pattern="\d{5}" />
+                    <button type="submit" class="ui user btn">Suchen mit PIN</button>
+                </div>
+
+            </div>
+
+            <!-- Error display -->
+            <div th:if="${searchError != null}" class="error" style="margin-top: 1rem;">
                 <div class="error__icon"></div>
                 <div class="error__title" th:text="${searchError}">Fehler</div>
             </div>
-            <button type="submit" class="ui user btn">Suchen</button>
         </form>
 
-        <div th:if="${specificOrder != null}" style="margin-top: 20px;">
+        <div th:if="${specificOrder != null}" style="margin-top: 0px;">
+            <div th:if="${remainingPinUsages >= 0} and ${searchPin != null} and !${searchPin.isEmpty()}" style="font-weight: bold; margin-bottom: 5px" >
+                <span>
+                    Verbleibende Pin-Nutzungen:
+                </span>
+                <span th:text="${remainingPinUsages}"></span>
+            </div>
 
-            <form th:if="${specificOrder.isOpen() and specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}"
+            <form th:if="${specificOrder.isOpen() and specificOrder.serveDate.isEqual(currentDate)}"
                   th:action="@{/kitchenstaff/completeorder/{id}(id=${specificOrder.id})}"
                   method="post"
                   style="margin-bottom: 20px;">
                 <input type="hidden" name="cardID" th:value="${searchCardID}" />
+                <input type="hidden" name="pin" th:value="${searchPin}" />
                 <input type="hidden" name="date" th:value="${searchDate}" />
                 <button type="submit" class="ui user btn btn-green">
                     Ausgeben
                 </button>
             </form>
 
-
-            <div th:if="${specificOrder.isOpen() and !specificOrder.serveDate.isEqual(T(java.time.LocalDate).now())}" style="margin-bottom: 20px;">
+            <div th:if="${specificOrder.isOpen() and !specificOrder.serveDate.isEqual(currentDate)}" style="margin-bottom: 20px;">
                 <span style="color: var(--yellow); font-weight: bold;">
                     Ausgabe nur am Servierdatum möglich
                 </span>

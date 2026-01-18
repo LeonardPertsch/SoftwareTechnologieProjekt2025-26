@@ -1,7 +1,9 @@
 package canteen.user;
 
 import canteen.menu.Dish;
+import canteen.orders.MenuOrderManagement;
 import canteen.statistics.StatisticsService;
+import canteen.time.TimeManagement;
 import canteen.user.UserRepository;
 import canteen.user.admin.AdminController;
 import canteen.user.admin.RegistrationLetter.LetterForm;
@@ -14,6 +16,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.salespointframework.time.BusinessTime;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
@@ -21,6 +25,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.Map;
 
@@ -32,6 +37,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+
+/**
+ * AT0019 ADMIN CREATES REGISTRATION LETTER
+ * AT0020 VALID REGISTRATION
+ * AT0029 SHOW USER LIST
+ * AT0141 EXPORT ORDERS
+ */
 @ExtendWith(MockitoExtension.class)
 class AdminControllerTest {
 
@@ -49,6 +61,9 @@ class AdminControllerTest {
 	@Mock
 	private UserRepository userRepository;
 
+	@Mock
+	private MenuOrderManagement menuOrderManagement;
+
 	@InjectMocks
 	private AdminController adminController;
 
@@ -59,7 +74,7 @@ class AdminControllerTest {
 		viewResolver.setSuffix(".html");
 
 		mockMvc = MockMvcBuilders.standaloneSetup(adminController)
-			.setViewResolvers(viewResolver) // <-- ÇÖZÜM BURASI
+			.setViewResolvers(viewResolver)
 			.build();
 	}
 
@@ -99,13 +114,13 @@ class AdminControllerTest {
 		LocalDate testDate = LocalDate.of(2025, 12, 15);
 
 		when(statisticsService.getRevenuePerDay(any(), any())).thenReturn(Map.of());
-		when(statisticsService.getDishCountsPerWeek(any())).thenReturn(Map.of());
-		when(statisticsService.getDishCountsPerWeekByRole(any(), anyString())).thenReturn(Map.of());
+		when(statisticsService.getDishCountsForPeriod(any(), any())).thenReturn(Map.of());
+		when(statisticsService.getDishCountsForPeriodByRole(any(), any(), anyString())).thenReturn(Map.of());
 		when(statisticsService.getUserRegistrationsPerDay(any(), any())).thenReturn(Map.of());
 		when(statisticsService.getCumulativeUserCount(any(), any())).thenReturn(Map.of());
 		when(statisticsService.getCumulativeUserCountByRole(any(), any(), anyString())).thenReturn(Map.of());
-		when(statisticsService.getWeeklyPickupHeatmap(any())).thenReturn(Map.of());
-		when(statisticsService.getWeeklyPickupHeatmapByRole(any(), anyString())).thenReturn(Map.of());
+		when(statisticsService.getPickupHeatmapForPeriod(any(), any())).thenReturn(Map.of());
+		when(statisticsService.getPickupHeatmapForPeriodByRole(any(), any(), anyString())).thenReturn(Map.of());
 
 		mockMvc.perform(get("/admin/statistics")
 				.param("date", testDate.toString())
@@ -189,16 +204,61 @@ class AdminControllerTest {
 			mockMvc.perform(post("/admin/registration-letter-download")
 				.flashAttr("letterForm", form));
 		} catch (Exception e) {
-
+			// Intentionally ignored
 		}
 	}
 
 	@Test
 	void testConstructor_NullChecks() {
 		assertThrows(NullPointerException.class, () ->
-			new AdminController(null, statisticsService, registrationCodeRepository, userRepository));
+			new AdminController(null, statisticsService, registrationCodeRepository, userRepository, menuOrderManagement));
 
 		assertThrows(NullPointerException.class, () ->
-			new AdminController(registrationCodeService, null, registrationCodeRepository, userRepository));
+			new AdminController(registrationCodeService, null, registrationCodeRepository, userRepository, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, null, userRepository, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, null, menuOrderManagement));
+
+		assertThrows(NullPointerException.class, () ->
+			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, userRepository, null));
+	}
+
+	@Test
+	void testShowExport() throws Exception {
+		// Mock MenuOrderRepository
+		canteen.orders.MenuOrderRepository mockRepository = mock(canteen.orders.MenuOrderRepository.class);
+		when(menuOrderManagement.getRepository()).thenReturn(mockRepository);
+		when(mockRepository.findAll()).thenReturn(org.springframework.data.util.Streamable.empty());
+
+		mockMvc.perform(get("/admin/export"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("admin"))
+			.andExpect(model().attribute("view", "export"))
+			.andExpect(model().attributeExists("monthlyOrderCounts"));
+
+		verify(menuOrderManagement).getRepository();
+	}
+
+	@Test
+	void testExportOrdersForCurrentMonth_NoOrders() throws Exception {
+		// Mock empty order list
+		canteen.orders.MenuOrderRepository mockRepository = mock(canteen.orders.MenuOrderRepository.class);
+		when(menuOrderManagement.getRepository()).thenReturn(mockRepository);
+		when(mockRepository.findAll()).thenReturn(org.springframework.data.util.Streamable.empty());
+
+		BusinessTime businessTime = mock(BusinessTime.class);
+		TimeManagement timeManagement = new TimeManagement(businessTime);
+
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
+
+		mockMvc.perform(get("/admin/orders/export-month"))
+			.andExpect(status().isOk())
+			.andExpect(header().string("Content-Disposition", containsString("attachment; filename=Bestellungen_")))
+			.andExpect(content().contentType(MediaType.TEXT_PLAIN))
+			.andExpect(content().string(containsString("Keine Bestellungen"))) //Umlaute bringen den test sonst zum failen
+			.andExpect(content().string(containsString("diesen Monat vorhanden")));
 	}
 }

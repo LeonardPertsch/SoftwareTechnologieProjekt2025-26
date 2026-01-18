@@ -6,9 +6,9 @@
     <title>Admin Dashboard</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}" type="text/css" />
+    <script th:src="@{/js/chart.js}"></script>
+    <script th:src="@{/js/chartjs_chart_matrix.js}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         .row {
@@ -28,21 +28,25 @@
         }
 
         .admin-card-grid {
-
-
-
-
-
             gap: 2rem;
-
             justify-content: center;
-
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-
-
-            max-width: 700px;
+            grid-template-columns: repeat(6, 1fr);
+            max-width: 1100px;
             margin: 0 auto;
+        }
+
+
+        .admin-card-grid a:nth-child(1),
+        .admin-card-grid a:nth-child(2),
+        .admin-card-grid a:nth-child(3) {
+            grid-column: span 2;
+        }
+        .admin-card-grid a:nth-child(4) {
+            grid-column: 2 / 4;
+        }
+        .admin-card-grid a:nth-child(5) {
+            grid-column: 4 / 6; /
         }
 
         .admin-nav-card {
@@ -226,6 +230,12 @@
             <h2 th:text="#{admin.card.statistics}">Statistics</h2>
             <p th:text="#{admin.card.statisticstext}">Review and export statistics.</p>
         </a>
+
+        <a href="/admin/export" class="admin-nav-card">
+            <div class="nav-icon">🛅</div>
+            <h2 th:text="#{admin.card.export}">Export Orders</h2>
+            <p th:text="#{admin.card.exporttext}">Export orders into machine readable code.</p>
+        </a>
     </div>
 
     <div class="row" th:if="${view == 'users'}">
@@ -266,6 +276,7 @@
             </div>
         </div>
 
+        <!--Card Requests -->
         <div class="card">
             <h2 th:text="#{admin.userview.registration.headline}">Registration Codes</h2>
             <div class="registration-section">
@@ -322,10 +333,16 @@
                                     <form method="post" th:action="@{/admin/card/approve}">
 
                                         <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
-
-
                                         <button type="submit" class="button btn-green">
-                                            <i class="fa-solid fa-check"></i> Genehmigen
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" th:action="@{/admin/card/reject}">
+
+                                        <input type="hidden" name="requestId" th:value="${request.id.toUUID()}"/>
+
+                                        <button type="submit" class="button btn-red">
+                                            <i class="fa-solid fa-x"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -337,6 +354,52 @@
             </th:block>
         </div>
     </div>
+
+
+    <!-- Export Orders Section -->
+    <div class="row" th:if="${view == 'export'}">
+        <div class="card card-wide">
+            <h2 style="margin-bottom: 20px;" th:text="#{admin.export.title}">Bestellungen Exportieren</h2>
+            <p style="margin-bottom: 30px; color: grey;" th:text="#{admin.export.description}">
+                Exportieren Sie Bestellungen nach Monat als Textdatei.
+                Die Datei enthält für jede Bestellung den Benutzernamen, die Gruppenzugehörigkeit und das bestellte Gericht.
+            </p>
+
+            <div class="customer-table-wrapper">
+                <table class="customer-table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{admin.export.table.time}">Zeitraum</th>
+                        <th th:text="#{admin.export.table.format}">Format</th>
+                        <th th:text="#{admin.export.table.count}">Anzahl</th>
+                        <th th:text="#{admin.export.table.action}">Aktion</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="monthData : ${monthlyOrderCounts}">
+                        <td th:text="${monthData.displayName}">Januar 2026</td>
+                        <td>TXT</td>
+                        <td th:text="${monthData.count} + ' ' + #{admin.export.order}">0 Bestellungen</td>
+                        <td>
+                            <a th:href="@{/admin/orders/export-month(year=${monthData.year}, month=${monthData.month})}"
+                               class="ui user btn">
+                                <i class="fa-solid fa-download" style="margin-right: 8px;"></i>
+                                Export
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${monthlyOrderCounts == null || monthlyOrderCounts.isEmpty()}">
+                        <td colspan="4" style="text-align: center; color: grey;" th:text="#{admin.export.noexport}">
+                            Keine Bestellungen vorhanden
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order-Requests -->
     <div th:if="${view == 'requests'}">
         <div class="card card-wide">
             <h2 style="margin-bottom: 20px;" th:text="#{admin.request.headline}">Pending Order Requests (Bestellen)</h2>
@@ -344,7 +407,7 @@
 
             <th:block th:if="${orderRequests == null || orderRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.descriptionempty}">No pending order requests (UC0102) at the moment.</p>
+                    <p th:text="#{admin.request.descriptionempty}">No pending order requests at the moment.</p>
                 </div>
             </th:block>
 
@@ -396,7 +459,7 @@
 
             <th:block th:if="${cancelRequests == null || cancelRequests.isEmpty()}">
                 <div class="no-requests-msg">
-                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests (UC0103) at the moment.</p>
+                    <p th:text="#{admin.request.cancel.descriptionempty}">No pending cancel requests at the moment.</p>
                 </div>
             </th:block>
 
@@ -461,10 +524,10 @@
                 </div>
                 <div class="revenue-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)})}"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})}"> < </a>
 
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)})}"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})}"> > </a>
                 </div>
 
             </div>
@@ -526,9 +589,9 @@
                 </div>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})} + '#userstats-card'"> < </a>
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})} + '#userstats-card'"> > </a>
                 </div>
             </div>
 
@@ -649,13 +712,22 @@
             <h3 style="text-align: center; color: var(--accent); margin-bottom: 2vmax;"
                 th:text="${dateRangeDisplay}">14.10.2024 - 20.10.2024</h3>
             <div class="groups-section">
-
                 <h2 style="margin-bottom: 20px;" th:text="#{admin.statisticsview.groups.title}">Group Overview</h2>
+                <div class="revenue-center-group">
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='month')} + '#groupstats-card'"
+                       th:classappend="${mode == 'month'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.month}"
+                       class="ui user btn">Month</a>
+                    <a th:href="@{/admin/statistics(date=${selectedDate}, mode='week')} + '#groupstats-card'"
+                       th:classappend="${mode == 'week'} ? 'active' : ''"
+                       th:text="#{admin.statisticsview.revenue.week}"
+                       class="ui user btn">Week</a>
+                </div>
                 <div class="numordersweek-nav-group">
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.minusMonths(1) : selectedDate.minusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> < </a>
                     <a class="ui user btn"
-                       th:href="@{/admin/statistics(date=${selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
+                       th:href="@{/admin/statistics(date=${mode == 'month' ? selectedDate.plusMonths(1) : selectedDate.plusWeeks(1)}, mode=${mode})} + '#groupstats-card'"> > </a>
                 </div>
             </div>
             <div class="card card-wide">

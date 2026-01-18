@@ -24,6 +24,9 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.salespointframework.core.Currencies.EURO;
 
+/**
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ */
 @SpringBootTest
 @Transactional
 @AutoConfigureTestEntityManager
@@ -87,15 +90,15 @@ class OrderRequestRepositoryTest {
 	@Test
 	void shouldFindOnlyPendingRequests() {
 		OrderRequest req1 = new OrderRequest(testUser, testDish, testDate);
-		req1.setStatus(OrderRequest.RequestStatus.PENDING);
+		req1.setStatus(OrderRequestStatus.PENDING);
 
 		OrderRequest req2 = new OrderRequest(testUser, testDish, testDate.plusDays(1));
-		req2.setStatus(OrderRequest.RequestStatus.APPROVED);
+		req2.setStatus(OrderRequestStatus.APPROVED);
 
 		orderRequestRepository.save(req1);
 		orderRequestRepository.save(req2);
 
-		Iterable<OrderRequest> pendingRequests = orderRequestRepository.findAllByRequestStatus(OrderRequest.RequestStatus.PENDING);
+		Iterable<OrderRequest> pendingRequests = orderRequestRepository.findAllByRequestStatus(OrderRequestStatus.PENDING);
 
 		assertThat(pendingRequests).hasSize(1);
 		assertThat(pendingRequests).contains(req1);

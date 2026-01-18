@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * AT0209 ADMIN: CREATE MENU (valid)
+ */
 class MenuEntryTest {
 
 	@Test

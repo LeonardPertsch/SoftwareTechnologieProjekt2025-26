@@ -10,6 +10,9 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.assertj.core.api.Assertions.within;
 
+/**
+ * AT0102 ORDER REQUEST AFTER DEADLINE
+ */
 class OrderRequestTest {
 
 	private final User mockUser = mock(User.class);
@@ -36,7 +39,7 @@ class OrderRequestTest {
 		assertThat(request.getDish()).isEqualTo(mockDish);
 		assertThat(request.getServeDate()).isEqualTo(serveDate);
 
-		assertThat(request.getRequestStatus()).isEqualTo(OrderRequest.RequestStatus.PENDING);
+		assertThat(request.getRequestStatus()).isEqualTo(OrderRequestStatus.PENDING);
 
 		assertThat(request.getCreatedDate()).isNotNull().isCloseTo(LocalDateTime.now(), within(5, java.time.temporal.ChronoUnit.SECONDS));
 	}
@@ -47,10 +50,10 @@ class OrderRequestTest {
 		User newUser = mock(User.class);
 		Dish newDish = mock(Dish.class);
 
-		request.setStatus(OrderRequest.RequestStatus.APPROVED);
+		request.setStatus(OrderRequestStatus.APPROVED);
 		request.setDish(newDish);
 
-		assertThat(request.getRequestStatus()).isEqualTo(OrderRequest.RequestStatus.APPROVED);
+		assertThat(request.getRequestStatus()).isEqualTo(OrderRequestStatus.APPROVED);
 		assertThat(request.getDish()).isEqualTo(newDish);
 
 		assertThat(request.getUser()).isNull();
