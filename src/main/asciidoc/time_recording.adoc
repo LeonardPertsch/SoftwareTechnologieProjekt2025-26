@@ -25,8 +25,11 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |===
 
 
+Durchschnittliche Arbeitzeit aller Studenten pro Woche: **587,2**
 
 
+
+---
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:
 Summe der Arbeitsstunden pro Student: siehe Tabelle
 
@@ -36,6 +39,6 @@ Arbeitsstunden pro Woche pro Student: siehe tabelle
 
 SUMME(SPALTE(DevX)) / 12
 
-Durchschnittliche Arbeitzeit aller Studenten pro Woche:
+Durchschnittliche Arbeitzeit aller Studenten pro Woche: siehe oben
 
 (SUMME(SPALTE(Dev1)) + SUMME(SPALTE(Dev2)) + SUMME(SPALTE(Dev3)) + SUMME(SPALTE(Dev4)) + SUMME(SPALTE(Dev5)) +SUMME(SPALTE(Dev6))) / 6
