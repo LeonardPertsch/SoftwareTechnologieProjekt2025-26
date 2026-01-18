@@ -1,6 +1,5 @@
-package canteen.menu;
+package canteen.time;
 
-import canteen.time.Week;
 import org.junit.jupiter.api.Test;
 
 import java.time.DayOfWeek;
