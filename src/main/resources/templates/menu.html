@@ -170,7 +170,7 @@
     <thead>
     <tr>
         <th th:each="column : ${#numbers.sequence(0, 4)}">
-            <h2 th:text="#{menu.day.__${menu[column].getKey()}__}"></h2>
+            <h2 style="margin-bottom: 0.5vmax" th:text="#{menu.day.__${menu[column].getKey()}__}"></h2>
             <div th:text="${week.dateString(column)}"></div>
         </th>
     </tr>
@@ -223,7 +223,7 @@
                 <form th:if="${canRequest[column]} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} and ${requestedEntries.get(column) == null} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" class="ui form" method="post" th:action="@{/order/cancel/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" style="background-color: #c0392b !important; color: white;">
                         <span class="dish-order-text" th:text="#{menu.order.cancelRequest}">Cancel Request</span>
-                        <i class="fa-solid fa-envelope"></i>
+<!--                        <i class="fa-solid fa-envelope"></i>-->
                     </button>
                 </form>
 

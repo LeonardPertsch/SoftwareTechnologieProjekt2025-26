@@ -1,0 +1,30 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Simon-Louis Schroth**
+
+**Gruppe: 29**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Im Softwarepraktikum habe ich gelernt, Tests zu schreiben, bestehende Software zu erweitern und neue Features zu implementieren. Dabei habe ich einen guten Einblick in den Ablauf eines größeren Softwareprojekts erhalten, insbesondere darin, wie einzelne Aufgaben zusammenhängen und aufeinander aufbauen.
+Besonders wichtig war für mich die Erfahrung, wie entscheidend Teamabsprache für den Projekterfolg ist. Ich habe gelernt, dass klare Kommunikation und regelmäßiger Austausch notwendig sind, um effizient arbeiten zu können. Außerdem war der Kontakt mit dem Kunden eine neue und wertvolle Erfahrung: Ich habe gelernt, Anforderungen zu erfragen, auf Wünsche einzugehen und diese sinnvoll umzusetzen.
+Weniger habe ich mich mit einigen anderen Bereichen, wie z. B. tiefergehenden Frontend-Themen, beschäftigt, da mein Fokus stärker auf der Implementierung von Tests und Funktionalitäten lag.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Die Zusammenarbeit im Team verlief insgesamt gut. Aufgaben wurden, wenn nötig, gemeinsam besprochen und anschließend verteilt, wodurch wir strukturiert und effizient arbeiten konnten. Dabei habe ich gemerkt, wie hilfreich es ist, sich bei Problemen auf andere Teammitglieder verlassen zu können.
+Verbesserungswürdig war, dass die Aufgaben zu Beginn teilweise noch klarer hätten geplant und priorisiert werden können, da es mir zeitweise schwerfiel, den Überblick zu behalten. Für zukünftige Projekte würde ich daher früher entscheiden, wer welche Aufgaben übernimmt, und noch stärker auf regelmäßige kurze Absprachen setzen.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Die Arbeit mit den bereitgestellten Frameworks, insbesondere SalesPoint, war insgesamt positiv. Viele grundlegende Funktionen waren bereits vorhanden, sodass ich mich auf die Erweiterung der Anwendung und die Implementierung neuer Features konzentrieren konnte.
+Gleichzeitig empfand ich die Arbeit mit SalesPoint anfangs als etwas gewöhnungsbedürftig, da ich normalerweise lieber freier arbeite und weniger durch vorgegebene Strukturen eingeschränkt bin. Mit Hilfe der Dokumentation und vorhandener Beispiele konnte ich mich jedoch nach und nach einarbeiten, wodurch die Nutzung des Frameworks zunehmend leichter fiel.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Eine mögliche Verbesserung wäre, wichtige Einführungsveranstaltungen – etwa zu Spring und SalesPoint – verpflichtend anzubieten oder zusätzlich einen Ausweichtermin bereitzustellen. Da diese Inhalte für den Einstieg in das Projekt zentral sind, würde dies helfen, allen Teilnehmenden von Anfang an einen besseren Überblick zu verschaffen.
+
+== Feedback für den Tutor
+ch fand unseren Tutor sehr gut und habe mich immer auf die Treffen gefreut. Positiv war, dass er uns regelmäßig gelobt, aber auch konstruktiv kritisiert hat, wenn es notwendig war. Besonders gut fand ich, dass er hohe Ansprüche an bestimmte Aspekte hatte, die von anderen Tutoren möglicherweise lockerer gesehen worden wären, da mich das dazu gebracht hat, sorgfältiger und strukturierter zu arbeiten.
+
+== Sonstiges und Anmerkungen
+Eigentlich gibt es keine weiteren Punkte, die bisher nicht erwähnt wurden.

@@ -81,7 +81,7 @@
                     <div class="field input-group">
                         <label class="label" th:for="name" th:text="#{menu.form.name}">Title</label>
                         <input id="name"
-                               class="input"
+                               class="input dish-input"
                                type="text"
                                th:field="*{name}"
                                required="required"
@@ -97,8 +97,10 @@
                     <div class="field input-group">
                         <label class="label" th:for="description" th:text="#{menu.form.description}">Description</label>
                         <textarea id="description"
-                                  class="input"
+                                  class="input dish-input"
+                                  style="height: 7vmin !important;"
                                   rows="3"
+                                  maxlength="255"
                                   th:field="*{description}"
                                   required="required"
                                   th:errorclass="invalid-field"></textarea>
@@ -112,7 +114,7 @@
                     <!-- Price -->
                     <div class="field input-group">
                         <label class="label" th:for="price" th:text="#{menu.form.price}">Price</label>
-                        <input class="input"
+                        <input class="input dish-input"
                                type="number"
                                th:field="*{price}"
                                step="0.01" min="0"
@@ -131,7 +133,7 @@
                                th:if="${!editing}"
                                th:for="serveDate"
                                th:text="#{menu.form.serveDate}">Date</label>
-                        <input class="input"
+                        <input class="input dish-input"
                                th:type="${editing} ? 'hidden' : 'date'"
                                th:field="*{serveDate}"
                                required="required"
@@ -205,11 +207,13 @@
 
                     <h3 th:text="#{menu.form.vegan_or_vegetarian}">Vegan/Vegetarian</h3>
 
-                    <select id="role" th:class="input" style="margin: 0.25vmax" th:field="*{classification}">
+                    <select id="role" class="input dish-input" style="margin-bottom: 1vmax" th:field="*{classification}">
                         <option value="NOT_VEGETARIAN" th:text="#{menu.form.notVegetarian}">not vegetarian</option>
                         <option value="VEGETARIAN" th:text="#{menu.form.vegetarian}">vegetarian</option>
                         <option value="VEGAN" th:text="#{menu.form.vegan}">vegan</option>
                     </select>
+
+                    <br/>
 
                     <button th:if="${!editing}" name="action" value="create" type="submit" th:text="#{menu.form.create}" class="ui button btn-green">Create Meal</button>
                     <button th:if="${editing}" name="action" value="save" type="submit" th:text="#{menu.form.save}" class="ui button btn-green">Create Meal</button>
@@ -236,10 +240,9 @@
                         </form>
                     </div>
                     <div class="dish-content">
-                        <div class="dish-name left top" th:text="${selectedDish.getName()}"></div>
+                        <div class="dish-sel-name left top" th:text="${selectedDish.getName()}"></div>
                         <div class="dish-sel-desc left" th:text="${selectedDish.getDescription()}"></div>
-                        <div class="dish-price right top" th:text="${selectedDish.getPriceString()}"></div>
-                        <div class="dish-foot horiz-center top">
+                        <div class="dish-sel-veg">
                             <i th:if="${selectedDish.isVegetarian()}" class="fa-solid fa-leaf"></i>
                             <i th:if="${selectedDish.isVegan()}" class="fa-solid fa-leaf"></i>
                         </div>
@@ -276,10 +279,9 @@
                             </form>
                         </div>
                         <div class="dish-content">
-                            <div class="dish-name left top" th:text="${dish.getName()}"></div>
+                            <div class="dish-sel-name left top" th:text="${dish.getName()}"></div>
                             <div class="dish-sel-desc left" th:text="${dish.getDescription()}"></div>
-                            <div class="dish-price right top" th:text="${dish.getPriceString()}"></div>
-                            <div class="dish-foot horiz-center top">
+                            <div class="dish-sel-veg">
                                 <i th:if="${dish.isVegetarian()}" class="fa-solid fa-leaf"></i>
                                 <i th:if="${dish.isVegan()}" class="fa-solid fa-leaf"></i>
                             </div>

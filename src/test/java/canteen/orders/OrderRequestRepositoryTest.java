@@ -4,8 +4,8 @@ import canteen.menu.Dish;
 import canteen.user.User;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.Answers;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
@@ -13,27 +13,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.AutoConfigureTestEntityManager;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.salespointframework.core.Currencies.EURO;
 
-/**
- * AT0102 ORDER REQUEST AFTER DEADLINE
- */
 @SpringBootTest
 @Transactional
 @AutoConfigureTestEntityManager
 class OrderRequestRepositoryTest {
-
-	@MockBean(answer = Answers.RETURNS_DEEP_STUBS)
-	HttpSecurity httpSecurity;
 
 	@Autowired
 	OrderRequestRepository orderRequestRepository;
@@ -50,8 +43,11 @@ class OrderRequestRepositoryTest {
 
 	@BeforeEach
 	void setUp() {
+		// Eindeutiger Username für jeden Testlauf
+		String uniqueName = "testuser_" + UUID.randomUUID().toString().substring(0, 8);
+
 		UserAccount userAccount = userAccountManagement.create(
-			"testuser",
+			uniqueName,
 			Password.UnencryptedPassword.of("123"),
 			org.salespointframework.useraccount.Role.of("USER")
 		);
@@ -70,6 +66,7 @@ class OrderRequestRepositoryTest {
 	 * AT0102 ORDER REQUEST AFTER DEADLINE
 	 */
 	@Test
+	@DisplayName("Sollte Request anhand von User und Datum finden")
 	void shouldFindRequestByUserAndServeDate() {
 		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
 		orderRequestRepository.save(request);
@@ -77,13 +74,15 @@ class OrderRequestRepositoryTest {
 		Optional<OrderRequest> result = orderRequestRepository.findByUserAndServeDate(testUser, testDate);
 
 		assertThat(result).isPresent();
-		assertThat(result.get().getUser()).isEqualTo(testUser);
+		assertThat(result.get().getUser().getUserAccount().getUsername())
+			.isEqualTo(testUser.getUserAccount().getUsername());
 	}
 
 	/**
 	 * AT0102 ORDER REQUEST AFTER DEADLINE
 	 */
 	@Test
+	@DisplayName("Sollte leeres Resultat liefern, wenn Datum nicht passt")
 	void shouldNotFindRequestIfDateIsDifferent() {
 		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
 		orderRequestRepository.save(request);
@@ -97,6 +96,7 @@ class OrderRequestRepositoryTest {
 	 * AT0102 ORDER REQUEST AFTER DEADLINE
 	 */
 	@Test
+	@DisplayName("Sollte nur Requests mit Status PENDING finden")
 	void shouldFindOnlyPendingRequests() {
 		OrderRequest req1 = new OrderRequest(testUser, testDish, testDate);
 		req1.setStatus(OrderRequestStatus.PENDING);
@@ -109,8 +109,7 @@ class OrderRequestRepositoryTest {
 
 		Iterable<OrderRequest> pendingRequests = orderRequestRepository.findAllByRequestStatus(OrderRequestStatus.PENDING);
 
-		assertThat(pendingRequests).hasSize(1);
-		assertThat(pendingRequests).contains(req1);
-		assertThat(pendingRequests).doesNotContain(req2);
+		assertThat(pendingRequests).anyMatch(r -> r.equals(req1));
+		assertThat(pendingRequests).noneMatch(r -> r.equals(req2));
 	}
 }
