@@ -27,6 +27,8 @@ import static org.mockito.Mockito.*;
  * AT0101 CANCEL REQUEST
  * AT0102 ORDER REQUEST AFTER DEADLINE
  * AT0103 CANCEL REQUEST AFTER DEADLINE
+ * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+ * AT0111 CANCEL SUBSCRIPTION
  */
 class OrderControllerTest {
 
@@ -56,6 +58,9 @@ class OrderControllerTest {
 		mockedTimeManagement.close();
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void orderDishCreatesOrder() {
 		var result = controller.orderDish(mockMenuEntry, Optional.of(mockUserAccount));
@@ -64,6 +69,9 @@ class OrderControllerTest {
 		verify(orderManagement).save(any());
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void orderDishDoesntCreateOrderAfterDeadline() {
 		mockedTimeManagement.when(() -> TimeManagement.inOrderDeadline(any(LocalDate.class))).thenReturn(false);
@@ -74,6 +82,9 @@ class OrderControllerTest {
 		verify(orderManagement, never()).save(any());
 	}
 
+	/**
+	 * AT0101 CANCEL REQUEST
+	 */
 	@Test
 	void cancelOrderRemovesOrder() {
 		when(orderManagement.getOpenOrder(mockAccountId, mockMenuEntry)).thenReturn(mock(MenuOrder.class));
@@ -84,6 +95,9 @@ class OrderControllerTest {
 		verify(orderManagement).delete(any());
 	}
 
+	/**
+	 * AT0101 CANCEL REQUEST
+	 */
 	@Test
 	void cancelOrderDoesntRemoveOrderAfterDeadline() {
 		when(orderManagement.getOpenOrder(mockAccountId, mockMenuEntry)).thenReturn(mock(MenuOrder.class));
@@ -95,6 +109,9 @@ class OrderControllerTest {
 		verify(orderManagement, never()).delete(any());
 	}
 
+	/**
+	 * AT0101 CANCEL REQUEST
+	 */
 	@Test
 	void cancelOrderDoesntRemoveNonExistentOrder() {
 		when(orderManagement.getOpenOrder(mockAccountId, mockMenuEntry)).thenReturn(null);
@@ -105,6 +122,10 @@ class OrderControllerTest {
 		verify(orderManagement, never()).delete(any());
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 * AT0111 CANCEL SUBSCRIPTION
+	 */
 	@Test
 	void subscriptionMethodsCallManagement() {
 		var subscribeResult = controller.subscribe(Optional.of(mockUserAccount));
@@ -116,6 +137,9 @@ class OrderControllerTest {
 		verify(orderManagement).unsubscribe(mockUserAccount);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void requestOrderCreatesRequestAfterDeadline() {
 		User mockUser = mock(User.class);
@@ -128,6 +152,9 @@ class OrderControllerTest {
 		verify(orderManagement).createRequest(mockUser, mockMenuEntry);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void requestOrderDoesNotCreateRequestBeforeDeadline() {
 		when(userManagement.findUser(mockUserAccount)).thenReturn(Optional.of(mock(User.class)));
@@ -138,6 +165,9 @@ class OrderControllerTest {
 		verify(orderManagement, never()).createRequest(any(), any());
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void requestCancelOrderCreatesRequestAfterDeadline() {
 		User mockUser = mock(User.class);
@@ -153,6 +183,10 @@ class OrderControllerTest {
 		verify(orderManagement).createCancelRequest(mockUser, mockOrder);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void viewRequestsAddsPendingRequestsToModel() {
 		Model model = new ConcurrentModel();
@@ -175,6 +209,10 @@ class OrderControllerTest {
 		assertThat((Iterable<?>) model.getAttribute("cancelRequests")).containsExactlyElementsOf((Iterable) pendingCancelsList);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void showUserRequestsAddsUserRequestsToModel() {
 		Model model = new ConcurrentModel();
@@ -199,6 +237,10 @@ class OrderControllerTest {
 		assertThat((Iterable<?>) model.getAttribute("cancelRequests")).containsExactlyElementsOf((Iterable) userCancelRequestsList);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void showUserRequestsHandlesEmptyUserAccount() {
 		Model model = new ConcurrentModel();
@@ -210,6 +252,10 @@ class OrderControllerTest {
 		verifyNoInteractions(orderManagement);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void showUserRequestsThrowsIfUserNotFound() {
 		Model model = new ConcurrentModel();
@@ -221,6 +267,10 @@ class OrderControllerTest {
 			.hasMessageContaining("User not found!");
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void adminActionsRedirectAndCallManagement() {
 		Long requestId = 123L;

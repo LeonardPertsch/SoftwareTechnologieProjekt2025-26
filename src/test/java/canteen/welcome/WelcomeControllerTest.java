@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 /**
- * could be counted for AT0030 PROFILE COMPLETION
+ * AT0030 PROFILE COMPLETION
  */
 @WebMvcTest(
 	controllers = WelcomeController.class,
@@ -53,6 +53,9 @@ public class WelcomeControllerTest {
 		return Stream.of(UserManagement.STUDENT, UserManagement.EXTERNAL, UserManagement.EMPLOYEE);
 	}
 
+	/**
+	 * AT0030 PROFILE COMPLETION
+	 */
 	@Test
 	@WithMockUser(username = "hans")
 	void testNeedsProfileCompletion() throws Exception {
@@ -69,6 +72,9 @@ public class WelcomeControllerTest {
 			.andExpect(model().attribute("needsProfileCompletion", true));
 	}
 
+	/**
+	 * AT0030 PROFILE COMPLETION
+	 */
 	@ParameterizedTest
 	@MethodSource("provideRolesForCompletion")
 	@WithMockUser(username = "testuser")
@@ -84,6 +90,9 @@ public class WelcomeControllerTest {
 			.andExpect(model().attribute("needsProfileCompletion", false));
 	}
 
+	/**
+	 *kein AT
+	 */
 	@Test
 	void testGuestAccess() throws Exception {
 		mockMvc.perform(get("/"))

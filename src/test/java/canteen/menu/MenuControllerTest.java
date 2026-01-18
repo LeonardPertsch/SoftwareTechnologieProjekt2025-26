@@ -48,6 +48,7 @@ class MenuControllerTest {
 	private static final BigDecimal PRICE = BigDecimal.ONE;
 	private static final Dish.DishClassification CLASSIFICATION = Dish.DishClassification.NOT_VEGETARIAN;
 
+
 	private MenuForm createForm(LocalDate serveDate) {
 		return new MenuForm("name", "desc", PRICE, serveDate, CLASSIFICATION);
 	}
@@ -80,6 +81,9 @@ class MenuControllerTest {
 		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void getMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
@@ -89,6 +93,9 @@ class MenuControllerTest {
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void postMenuRedirectsToCurrentWeek() {
 		Week week = new Week(LocalDate.of(2025, 1, 1));
@@ -98,6 +105,9 @@ class MenuControllerTest {
 		assertThat(result).isEqualTo("redirect:/menu/" + week.toString());
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void menuInvalidWeekStringRedirects() {
 		Model model = new ConcurrentModel();
@@ -105,6 +115,9 @@ class MenuControllerTest {
 		assertThat(result).isEqualTo("redirect:/menu");
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void menuWeekStringParsesCorrectly() {
 		when(menuManagement.getMenuStatus(any())).thenReturn(MenuManagement.MenuStatus.EMPTY);
@@ -118,6 +131,9 @@ class MenuControllerTest {
 		assertThat(model.getAttribute("menu")).isInstanceOf(List.class);
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void menuNextRedirects() {
 
@@ -127,6 +143,9 @@ class MenuControllerTest {
 		assertThat(result).startsWith("redirect:/menu");
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void menuPrevRedirects() {
 		Model model = new ConcurrentModel();
@@ -135,6 +154,9 @@ class MenuControllerTest {
 		assertThat(result).startsWith("redirect:/menu");
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void getCreateDishRendersForm() {
 		MenuForm form = new MenuForm("n", "d", BigDecimal.ONE,
@@ -149,6 +171,9 @@ class MenuControllerTest {
 		assertThat(model.getAttribute("menuForm")).isEqualTo(form);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void postCreateDishValidCreatesDish() {
 		MenuForm form = new MenuForm("Name", "Desc", BigDecimal.TEN,
@@ -166,6 +191,9 @@ class MenuControllerTest {
 		verify(menuManagement).saveEntry(any());
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void postCreateDishInvalidReturnsToForm() {
 		MenuForm form = new MenuForm("Name", "Desc", BigDecimal.TEN,
@@ -182,6 +210,9 @@ class MenuControllerTest {
 		assertThat(result).isEqualTo("menuForm");
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void setDishSelectOnCreateSetsSelectedDishAndRedirects() {
 		Week week = new Week(LocalDate.of(2025, 1, 6));
@@ -204,6 +235,9 @@ class MenuControllerTest {
 		verify(redirect).addFlashAttribute(eq("menuForm"), any(MenuForm.class));
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void setDishSelectWithDayIndexSetsServeDate() {
 		Week week = new Week(LocalDate.of(2025, 1, 6));
@@ -226,6 +260,9 @@ class MenuControllerTest {
 		verify(redirect).addFlashAttribute(eq("menuForm"), any(MenuForm.class));
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void setDishSelectOnEditUsesEntryDate() {
 		Dish dish = mockDish();
@@ -248,6 +285,9 @@ class MenuControllerTest {
 		verify(redirect).addFlashAttribute(eq("menuForm"), any(MenuForm.class));
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void setDishClearRemovesSelectedDish() {
 		Dish dish = mockDish();
@@ -269,6 +309,9 @@ class MenuControllerTest {
 		verifyNoInteractions(redirect);
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void setDishInvalidDayIndexRedirectsToMenu() {
 		Dish dish = mockDish();
@@ -284,6 +327,9 @@ class MenuControllerTest {
 		assertThat(result).isEqualTo("redirect:/menu");
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void editDishWithoutPreviouslySelectedDishInitializesForm() {
 		Dish dish = mockDish();
@@ -313,6 +359,9 @@ class MenuControllerTest {
 		assertThat(model.getAttribute("selectedDish")).isEqualTo(dish);
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void editDishWithPreviouslySelectedDishKeepsSelection() {
 		Dish originalDish = mockDish();
@@ -341,6 +390,9 @@ class MenuControllerTest {
 		assertThat(model.getAttribute("editingDish")).isEqualTo(originalDish);
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void editDishFiltersDishesBySearchQuery() {
 		Dish pasta = mockDish();

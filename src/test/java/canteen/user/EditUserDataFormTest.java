@@ -16,6 +16,9 @@ class EditUserDataFormTest {
 	private static final String NEW_EMAIL = "new@example.com";
 	private static final String NEW_ROLE = "STAFF";
 
+	/**
+	 * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+	 */
 	@Test
 	void parameterizedConstructorAndGettersWork() {
 		EditUserDataForm form = new EditUserDataForm(USERNAME, EMAIL, ROLE);
@@ -25,6 +28,9 @@ class EditUserDataFormTest {
 		assertThat(form.getRole()).isEqualTo(ROLE);
 	}
 
+	/**
+	 * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+	 */
 	@Test
 	void settersWorkCorrectly() {
 		EditUserDataForm form = new EditUserDataForm(USERNAME, EMAIL, ROLE);
@@ -38,6 +44,9 @@ class EditUserDataFormTest {
 		assertThat(form.getRole()).isEqualTo(NEW_ROLE);
 	}
 
+	/**
+	 * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+	 */
 	@Test
 	void canHandleNullRole() {
 		EditUserDataForm form = new EditUserDataForm(USERNAME, EMAIL, null);

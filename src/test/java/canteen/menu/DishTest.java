@@ -29,6 +29,9 @@ public class DishTest{
 		);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void testDishCreationSuccessfully() {
 		Dish dish = createValidDish();
@@ -46,6 +49,9 @@ public class DishTest{
 		assertThat(dish.getId()).isNotNull();
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void testVeganDishIsAlwaysVegetarian() {
 		Money price = Money.of(8.00, "EUR");
@@ -75,6 +81,9 @@ public class DishTest{
 		assertThat(vegetarianDish.isVegan()).isFalse();
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void testConstructorValidations() {
 		Money price = Money.of(10, "EUR");
@@ -131,6 +140,9 @@ public class DishTest{
 			.hasMessage("Failed to create dish. to many allergens given");
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void getPriceStringTest(){
 		Money price = Money.of(8.00, "EUR");
@@ -147,6 +159,9 @@ public class DishTest{
 		assertThat(veganDish.getPriceString()).isEqualTo("8,00 €");
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void fromFormTest(){
 		BigDecimal price = new BigDecimal("10.50");
@@ -167,6 +182,9 @@ public class DishTest{
 		assertThat(dish.isVegan()).isFalse();
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void testFromFormThrowsExceptionWhenFormIsNull() {
 		MenuForm nullForm = null;

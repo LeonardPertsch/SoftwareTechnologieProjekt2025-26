@@ -8,6 +8,9 @@ import java.time.temporal.WeekFields;
 
 import static org.assertj.core.api.Assertions.*;
 
+/**
+ * no AT
+ */
 class WeekTest {
 
 	private static final LocalDate BASE_DATE = LocalDate.of(2025, 12, 1);

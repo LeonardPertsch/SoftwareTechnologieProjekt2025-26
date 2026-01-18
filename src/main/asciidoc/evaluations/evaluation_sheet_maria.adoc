@@ -1,0 +1,63 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Maria Hempel
+
+**Gruppe:** 29
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+
+Während des Praktikums konnte ich vor allem viel Erfahrung im Projektmanagement sammeln. Zuvor hatte ich nur an kleineren
+Projekten gearbeitet, bei denen deutlich weniger Planung und Vorbereitung vor dem Beginn nötig war.
+Ich habe gelernt, wie man sich im Vorraus eine Projektstruktur überlegt, die man im weiteren Verlauf anpasst und erweitert,
+wie man sich seine Zeit sinnvoll einteilt und wie man sich innerhalb des Team organisiert, um das Projekt umzusetzen.
+
+Vor allem haben sich meine Programmierfähigkeiten deutlich verbessert, insbesondere im Backend, da das der Bereich war, auf
+den ich mich hauptsächlich konzentriert habe.
+Neben der Verknüpfung des bereits vorher bekannten Wissens aus der Softwaretechnologie mit dem
+neugewonnenen Wissen über die projektrelevanten Frameworks und Bibliotheken in einer fremden Entwicklungsumgebung, war es zumindest
+am Anfang eine kleine Schwierigkeit, meinen Code so aufzubuen, dass dieser auch für andere Teammitglieder leicht verständlich
+und erweiterbar ist, um die Arbeit im weiteren Verlauf zu erleichtern.
+
+Weniger habe ich mich mit dem Frontend auseinandergesetzt, da ich mehr an der Funktionaltät der einzelnen Features gearbeitet habe,
+als am User Interface und auch mit dem Schreiben von Tests, worum sich hauptsächlich andere Leute im Team gekümmert haben.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+
+Einen großen Teil des Projekts machte auch die Teamarbeit aus: Auch wenn mir der Großteil des Teams vor dem Projekt unbekannt war, hab
+ich früh verstanden, dass ich mich immer auf die anderen Teammitglieder verlassen kann, und Fragen und Probleme jederzeit offen ansprechen kann.
+Es hat sich im Verlauf des Projekts gezeigt, wie wichtig Kommunikation und Absprachen sind, um größere Probleme wie Zeitdruck und Hektik
+insbesondere vor den Meilenstein-Abgaben zu vermeiden.
+Zusammenfassend kann ich aber behaupten, dass die Zusammenarbeit im Team allgemein sehr gut lief, gerade weil sich alle bemüht haben,
+ihr Bestes zum Projekt beizutragen.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+Die Arbeit mit den unbekannten Frameworks und Bibliotheken erwies sich zunächst als schwieriger als gedacht, da man sich zunächst
+sehr viel Wissen in den Dokumentationen anlesen musste. Viele Dokumentationen waren etwas kompliziert zu navigieren, sobald man
+sich allerdings etwas zurechtgefunden hatte, war dies kein allzu großes Problem mehr, da es grundsätzlich zu allen von uns
+benutzten Frameworks und Bibliotheken genug Lektüre gab. Die Verwendung von Spring Boot war sehr angenehm und hat viel Arbeit abgenommen.
+Die Nutzung von SalesPoint fand ich etwas schwieriger, da wir viele bereitgestellte Funktionalitäten erweitern mussten,
+um sie auf unsere Application zuzuschneiden, die Diagramme in der Dokumentation haben den Prozess aber sehr erleichtert.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+-
+
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+
+Ich war sehr zufrieden mit dem uns bereitgestellten Tutor. Die Gruppentreffen mit ihm waren immer sehr hilf- und lehrreich und
+haben einen großen Beitrag dazu geleistet, dass unser Projektfortschritt reibungslos ablief. Wir haben sehr viel Unterstützung
+und Tipps erhalten und wurden frühzeitig informiert, wenn es Anzeichen dafür gab, dass es bei einer Abgabe zu Problemen kommen
+könnte.
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
+-

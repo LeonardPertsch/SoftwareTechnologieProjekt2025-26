@@ -22,6 +22,9 @@ import static org.mockito.Mockito.when;
  */
 class MenuOrderTest {
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void constructorStoresUserDishAndDate() {
 		UserAccount acc = mock(UserAccount.class);
@@ -37,6 +40,10 @@ class MenuOrderTest {
 		assertThat(order.getServeDate()).isEqualTo(entry.getDate());
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 * AT0120 COLLECT DISH WITH CHIP CARD
+	 */
 	@Test
 	void getServeDateDelegatesToEntryServeDate() {
 		UserAccount acc = mock(UserAccount.class);

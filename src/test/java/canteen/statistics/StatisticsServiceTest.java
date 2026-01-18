@@ -40,6 +40,9 @@ class StatisticsServiceTest {
 	private final LocalDate today = LocalDate.now();
 	private final LocalDate yesterday = today.minusDays(1);
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testGetRevenuePerDay() {
 		Dish dish1 = mock(Dish.class);
@@ -66,6 +69,9 @@ class StatisticsServiceTest {
 		assertEquals(5.0, result.get(today));
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testGetRevenuePerDay_FillsMissingDatesWithZero() {
 		LocalDate day1 = LocalDate.of(2023, 1, 1);
@@ -90,6 +96,9 @@ class StatisticsServiceTest {
 		assertEquals(0.0, result.get(day3));
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testGetDishCountsPerWeek() {
 		LocalDate monday = LocalDate.of(2023, 10, 2);
@@ -112,6 +121,9 @@ class StatisticsServiceTest {
 		assertEquals(1, result.get(salad));
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testGetUserRegistrationsPerDay() {
 		LocalDate start = LocalDate.of(2023, 1, 1);
@@ -134,6 +146,9 @@ class StatisticsServiceTest {
 		assertFalse(result.containsKey(end.plusDays(10)));
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testGetCumulativeUserCount() {
 		LocalDate day1 = LocalDate.of(2023, 1, 1);

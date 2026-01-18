@@ -28,6 +28,9 @@ public class LetterFormTest {
 		validator = factory.getValidator();
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void testLetterForm() {
 
@@ -44,6 +47,9 @@ public class LetterFormTest {
 
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void validFormHasNoViolations() {
 		LetterForm form = new LetterForm("123", "pass123");
@@ -52,6 +58,9 @@ public class LetterFormTest {
 	}
 
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void emptyFieldsCauseViolations() {
 		LetterForm invalidForm = new LetterForm("", "");
@@ -62,6 +71,9 @@ public class LetterFormTest {
 			.containsExactlyInAnyOrder("cardID", "password");
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void nullFieldsCauseViolations() {
 		LetterForm invalidForm = new LetterForm(null, null);
