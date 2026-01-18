@@ -3,6 +3,7 @@ package canteen.user;
 import canteen.menu.Dish;
 import canteen.orders.MenuOrderManagement;
 import canteen.statistics.StatisticsService;
+import canteen.time.TimeManagement;
 import canteen.user.UserRepository;
 import canteen.user.admin.AdminController;
 import canteen.user.admin.RegistrationLetter.LetterForm;
@@ -15,6 +16,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.salespointframework.time.BusinessTime;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
@@ -22,6 +25,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.Map;
 
@@ -244,6 +248,11 @@ class AdminControllerTest {
 		canteen.orders.MenuOrderRepository mockRepository = mock(canteen.orders.MenuOrderRepository.class);
 		when(menuOrderManagement.getRepository()).thenReturn(mockRepository);
 		when(mockRepository.findAll()).thenReturn(org.springframework.data.util.Streamable.empty());
+
+		BusinessTime businessTime = mock(BusinessTime.class);
+		TimeManagement timeManagement = new TimeManagement(businessTime);
+
+		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
 
 		mockMvc.perform(get("/admin/orders/export-month"))
 			.andExpect(status().isOk())
