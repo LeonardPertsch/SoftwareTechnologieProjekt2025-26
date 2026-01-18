@@ -132,70 +132,84 @@ public class UserViewData {
 	@PostMapping("/UserData")
 	String udEditApply(
 		@Valid EditUserDataForm form,
-	   	@LoggedIn Optional<UserAccount> account,
-	   	Errors result,
-	   	Model model,
-	   	HttpServletRequest request,
-	   	HttpServletResponse response
+		@LoggedIn Optional<UserAccount> account,
+		Errors result,
+		Model model,
+		HttpServletRequest request,
+		HttpServletResponse response
 	) {
 		Assert.notNull(form, "EditUserData form must not be null!");
 
-		if(result.hasErrors()) {
-			return "userdata";
-		}
+		String viewName = "userdata";
+		boolean isEditing = result.hasErrors();
 
-		if(account.isPresent()) {
+		if (!result.hasErrors() && account.isPresent()) {
 			var user = userRepository.findByUserAccount(account.get())
 				.orElseThrow(() -> new IllegalStateException("Kein User für eingeloggten Account gefunden."));
 			model.addAttribute("user", user);
 
-			// Check if email (username) has changed
 			boolean emailChanged = !account.get().getUsername().equals(form.getEmail());
 
 			if (emailChanged && userAccountManagement.findByUsername(form.getEmail()).isPresent()) {
 				result.rejectValue("email", "userdata.email.alreadyExists");
-				model.addAttribute("editing", true);
-				model.addAttribute("showRoleInfoIcon", false);
-				return "userdata";
+				isEditing = true;
+			} else {
+				applyUserDataChanges(form, account.get(), user);
+				viewName = handlePostSaveActions(emailChanged, request, user, model);
 			}
+		}
 
-			user.setName(form.getUsername());
-			account.get().setUsername(form.getEmail());
+		model.addAttribute("editing", isEditing);
+		model.addAttribute("showRoleInfoIcon", false);
 
-			if (form.getRole() != null && !form.getRole().isEmpty()) {
-				account.get().remove(Role.of("STUDENT"));
-				account.get().remove(Role.of("EMPLOYEE"));
-				account.get().remove(Role.of("EXTERNAL"));
-				account.get().remove(Role.of("USER"));
+		return viewName;
+	}
 
-				account.get().add(Role.of(form.getRole()));
-			}
+	/**
+	 * Applies the user data changes from the form to the user account and user entity. Helper Method for udEditApply
+	 */
+	private void applyUserDataChanges(EditUserDataForm form, UserAccount account, User user) {
+		user.setName(form.getUsername());
+		account.setUsername(form.getEmail());
 
-			userManagement.saveUserAccount(account.get());
-			user.setUserAccount(account.get());
-			userRepository.save(user);
-			userManagement.saveUserAccount(account.get());
+		if (form.getRole() != null && !form.getRole().isEmpty()) {
+			account.remove(Role.of("STUDENT"));
+			account.remove(Role.of("EMPLOYEE"));
+			account.remove(Role.of("EXTERNAL"));
+			account.remove(Role.of("USER"));
+			account.add(Role.of(form.getRole()));
+		}
 
-			// If email changed, logout and redirect to login
-			if (emailChanged) {
-				try {
-					request.getSession().invalidate();
-					request.logout();
-					SecurityContextHolder.clearContext();
+		userManagement.saveUserAccount(account);
+		user.setUserAccount(account);
+		userRepository.save(user);
+		userManagement.saveUserAccount(account);
+	}
 
-					return "redirect:/login?emailChanged=true";
-				} catch (ServletException e) {
-					// If logout fails, continue normally
-				}
-			}
-
+	/**
+	 * Handles post-save actions including email change logout and PIN data update. Helper method for udEditApply
+	 *
+	 * @return the view name to render (either "userdata" or redirect to login)
+	 */
+	private String handlePostSaveActions(boolean emailChanged, HttpServletRequest request, User user, Model model) {
+		if (!emailChanged) {
 			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
 			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
 			model.addAttribute("pinRemainingUses", remainingUses);
+			return "userdata";
 		}
 
-		model.addAttribute("editing", false);
-		model.addAttribute("showRoleInfoIcon", false);
-		return "userdata";
+		try {
+			request.getSession().invalidate();
+			request.logout();
+			SecurityContextHolder.clearContext();
+			return "redirect:/login?emailChanged=true";
+		} catch (ServletException e) {
+			// If logout fails, add PIN data and continue normally
+			user.getUserPin().map(UserPin::getPin).ifPresent(pin -> model.addAttribute("pin", pin));
+			int remainingUses = user.getUserPin().map(UserPin::getRemainingUses).orElse(0);
+			model.addAttribute("pinRemainingUses", remainingUses);
+			return "userdata";
+		}
 	}
 }

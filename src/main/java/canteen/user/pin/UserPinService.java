@@ -1,6 +1,8 @@
 package canteen.user.pin;
 
 import canteen.user.User;
+import org.salespointframework.time.BusinessTime;
+import org.springframework.context.event.EventListener;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +40,9 @@ public class UserPinService {
 		for (int i = 0; i < 10; i++) {
 			try {
 				return userPinRepository.save(new UserPin(user, generatePin()));
-			} catch (DataIntegrityViolationException ignored) {}
+			} catch (DataIntegrityViolationException ignored) {
+				//fill
+			}
 		}
 		throw new IllegalStateException("Could not generate unique PIN");
 	}

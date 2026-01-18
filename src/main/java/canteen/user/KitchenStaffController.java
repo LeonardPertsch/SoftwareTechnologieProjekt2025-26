@@ -4,12 +4,8 @@ import canteen.menu.MenuEntry;
 import canteen.menu.MenuManagement;
 import canteen.orders.MenuOrder;
 import canteen.orders.MenuOrderManagement;
+import canteen.time.TimeManagement;
 import canteen.user.pin.UserPin;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.salespointframework.payment.Cash;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
@@ -90,7 +86,7 @@ public class KitchenStaffController {
     public String showOrdersForCurrentWeek(Model model) {
         model.addAttribute("view", "vieworders");
 
-        LocalDate today = LocalDate.now();
+        LocalDate today = TimeManagement.getCurrentDate();
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
@@ -117,187 +113,63 @@ public class KitchenStaffController {
         return "kitchenstaff";
     }
 
-	/**
-	 * Exports the current week's orders as a PDF document.
-	 *
-	 * @return {@link ResponseEntity} containing the PDF as a downloadable resource
-	 * @throws IOException if PDF generation fails
-	 */
-    @GetMapping("/vieworders/export")
-    public ResponseEntity<Resource> exportOrdersForCurrentWeek() throws IOException {
-        LocalDate today = LocalDate.now();
-        LocalDate monday = today.with(DayOfWeek.MONDAY);
-        LocalDate friday = today.with(DayOfWeek.FRIDAY);
 
-        List<OrderRow> orders = orderManagement.getRepository().findAll().stream()
-                .filter(order -> order.getServeDate() != null)
-                .filter(order -> !order.getServeDate().isBefore(monday) && !order.getServeDate().isAfter(friday))
-                .collect(Collectors.groupingBy(
-                        MenuOrder::getServeDate,
-                        Collectors.groupingBy(MenuOrder::getDish, Collectors.counting())
-                )).entrySet().stream().flatMap(dateEntry -> dateEntry.getValue().entrySet().stream()
-                        .map(dishEntry -> new OrderRow(
-                                dateEntry.getKey(),
-                                dishEntry.getKey().getName(),
-                                dishEntry.getValue()
-                        ))
-                )
-                .sorted(Comparator.comparing(OrderRow::serveDate).thenComparing(OrderRow::dishName)).toList();
-
-        // ab hier pdf
-        PDDocument document = new PDDocument();
-        PDPage page = new PDPage();
-        document.addPage(page);
-        PDPageContentStream contentStream = new PDPageContentStream(document, page);
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-        float yPosition = 750;
-
-        // Header
-        contentStream.beginText();
-        contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 14);
-        contentStream.newLineAtOffset(50, yPosition);
-        contentStream.showText("Weissbach-Küche");
-        contentStream.endText();
-        yPosition -= 30;
-
-        // Titel
-        contentStream.beginText();
-        contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 12);
-        contentStream.newLineAtOffset(50, yPosition);
-        contentStream.showText("Bestellübersicht");
-        contentStream.endText();
-        yPosition -= 30;
-
-        // Zeitraum
-        contentStream.beginText();
-        contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
-        contentStream.newLineAtOffset(50, yPosition);
-        contentStream.showText("Zeitraum: " + monday.format(formatter) + " - " + friday.format(formatter));
-        contentStream.endText();
-        yPosition -= 30;
-
-        // Trennlinie
-        contentStream.moveTo(50, yPosition);
-        contentStream.lineTo(550, yPosition);
-        contentStream.stroke();
-        yPosition -= 20;
-
-        // Bestellungen
-        contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-
-        if (orders.isEmpty()) {
-            contentStream.beginText();
-            contentStream.newLineAtOffset(50, yPosition);
-            contentStream.showText("Keine Bestellungen für diese Woche vorhanden.");
-            contentStream.endText();
-        } else {
-            LocalDate currentDate = null;
-
-            for (OrderRow order : orders) {
-                // neue Seite wenn benötigt
-                if (yPosition < 50) {
-                    contentStream.close();
-                    page = new PDPage();
-                    document.addPage(page);
-                    contentStream = new PDPageContentStream(document, page);
-                    contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-                    yPosition = 750;
-                }
-
-                // Datum
-                if (currentDate == null || !currentDate.equals(order.serveDate())) {
-                    currentDate = order.serveDate();
-                    yPosition -= 10;
-
-                    contentStream.beginText();
-                    contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 10);
-                    contentStream.newLineAtOffset(50, yPosition);
-                    contentStream.showText(currentDate.format(formatter));
-                    contentStream.endText();
-                    yPosition -= 15;
-
-                    contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 10);
-                }
-
-                // Bestellzeile
-                contentStream.beginText();
-                contentStream.newLineAtOffset(70, yPosition);
-                String line = String.format("%s: %d Mal", order.dishName(), order.count());
-                contentStream.showText(line);
-                contentStream.endText();
-                yPosition -= 15;
-            }
-        }
-
-        // Footer
-        yPosition = 50;
-        contentStream.beginText();
-        contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 9);
-        contentStream.newLineAtOffset(50, yPosition);
-        contentStream.showText("Erstellt am: " + LocalDate.now().format(formatter));
-        contentStream.endText();
-
-        contentStream.close();
-
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        document.save(baos);
-        document.close();
-
-        ByteArrayResource pdf = new ByteArrayResource(baos.toByteArray());
-
-        String filename = "Bestellübersicht_KW_" + monday.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + ".pdf";
-
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
-                .contentType(MediaType.APPLICATION_PDF)
-                .body(pdf);
-    }
 
 	/**
-	 * Searches for a specific order by card ID and date.
+	 * Searches for a specific order by card ID or pin and date.
 	 *
 	 * @param cardID the card ID to search for
+	 * @param pin the pin to search for
 	 * @param date the date to search for
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the view name
 	 */
 	@GetMapping("/searchorder")
-	public String searchOrderByCardID(
+	public String searchOrderByCardIDOrPin(
 		@RequestParam(required = false) String cardID,
 		@RequestParam(required = false) String pin,
 		@RequestParam(required = false) String date,
 		Model model) {
 
+		date = date != null ? date : TimeManagement.getCurrentDate().toString();
+
 		// Set default values for view
 		model.addAttribute("searchCardID", cardID);
 		model.addAttribute("searchPin", pin);
-		model.addAttribute("searchDate", date != null ? date : LocalDate.now().toString());
+		int remainingUses = resolveUser(cardID, pin).map(
+			user -> user.getUserPin().map(UserPin::getRemainingUses).orElse(-1)
+		).orElse(-1);
+		model.addAttribute("remainingPinUsages", remainingUses);
+		model.addAttribute("searchDate", date);
+		model.addAttribute("currentDate", TimeManagement.getCurrentDate());
 
-		// Early return if required params are missing
-		if (cardID == null || (date == null && pin == null)) {
-			return "searchorder";
+		// Only process if required params are present
+		if ((cardID != null && !cardID.isBlank()) || (pin != null && !pin.isBlank())) {
+			processSearch(cardID, pin, date, model);
+		}else{
+			model.addAttribute("searchError", "CardID oder PIN angeben");
 		}
 
+		return "searchorder";
+	}
+
+	/**
+	 * Processes the search request and updates the model with results or errors. HELPERMETHOD for searchorderByCardID
+	 */
+	private void processSearch(String cardID, String pin, String date, Model model) {
 		try {
 			LocalDate searchDate = LocalDate.parse(date);
-
 			Optional<User> userOptional = resolveUser(cardID, pin);
 
-			if(userOptional.isEmpty()) {
+			if (userOptional.isEmpty()) {
 				model.addAttribute("searchError", "Ungültige CardID oder PIN");
-				return "searchorder";
+				return;
 			}
 
 			User user = userOptional.get();
 
-			if (pin != null && !pin.isBlank()) {
-				Optional<UserPin> userPin = user.getUserPin();
-
-				if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
-					model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
-					return "searchorder";
-				}
+			if ((cardID == null || cardID.isBlank()) && validatePinAndSetError(pin, user, model)) {
+				return;
 			}
 
 			processOrderSearch(user, searchDate, model);
@@ -305,8 +177,24 @@ public class KitchenStaffController {
 		} catch (Exception e) {
 			model.addAttribute("searchError", "Ungültiges Datum oder andere Fehler.");
 		}
+	}
 
-		return "searchorder";
+	/**
+	 * Validates the PIN if provided and sets error message if invalid. HELPER METHOD for searchOrderByCardID
+	 *
+	 * @return true if PIN is invalid (processing should stop), false otherwise
+	 */
+	private boolean validatePinAndSetError(String pin, User user, Model model) {
+		if (pin != null && !pin.isBlank()) {
+			Optional<UserPin> userPin = user.getUserPin();
+
+			if (userPin.isEmpty() || !userPin.get().canBeUsed()) {
+				model.addAttribute("searchError", "PIN wurde bereits 3-mal verwendet");
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private Optional<User> resolveUser(String cardID, String pin) {
@@ -324,7 +212,6 @@ public class KitchenStaffController {
 	/**
 	 * Processes the order search logic for a specific card ID and date.
 	 *
-	 * @param cardID The card ID to search for
 	 * @param searchDate The date to search for
 	 * @param model {@link Model} storing the current view's data
 	 */
@@ -448,13 +335,12 @@ public class KitchenStaffController {
 			.findFirst();
 	}
 
-
-
 	/**
 	 * Completes an order by marking it as paid and received.
 	 *
 	 * @param orderId The order identifier
 	 * @param cardID The card ID for redirect purposes
+	 * @param pin The pin for updating pin usages
 	 * @param date The date for redirect purposes
 	 * @param model {@link Model} storing the current view's data
 	 * @return a {@link String} containing the redirect path
@@ -465,6 +351,7 @@ public class KitchenStaffController {
     public String completeOrder(
             @PathVariable String orderId,
             @RequestParam String cardID,
+            @RequestParam String pin,
             @RequestParam String date,
             Model model) {
 
@@ -480,7 +367,12 @@ public class KitchenStaffController {
 
                 orderManagement.getOrderManagement().completeOrder(order);
 
-				userManagement.getUserRepository().findByCardID(cardID).flatMap(User::getUserPin).ifPresent(UserPin::use);
+				if(resolveUser(cardID, null).isEmpty()){
+					var optionalUser = resolveUser(null, pin);
+					optionalUser.flatMap(User::getUserPin).ifPresent(UserPin::use);
+
+					cardID = optionalUser.map(User::getCardID).orElse(null);
+				}
 
 				model.addAttribute("successMessage", "Bestellung erfolgreich ausgegeben!");
             }

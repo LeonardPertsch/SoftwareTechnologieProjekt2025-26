@@ -3,6 +3,9 @@ package canteen.user;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 
+/**
+ * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
+ */
 class EditUserDataFormTest {
 
 	private static final String USERNAME = "testUser";

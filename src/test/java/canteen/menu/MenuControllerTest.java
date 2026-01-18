@@ -26,6 +26,11 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0200 SHOW MENU
+ * AT0209 ADMIN: CREATE MENU (valid)
+ * AT0211 ADMIN: EDIT MENU (valid)
+ */
 class MenuControllerTest {
 
 	MenuManagement menuManagement = mock(MenuManagement.class);

@@ -15,9 +15,10 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// KEIN @DataJpaTest MEHR
-// KEIN @Transactional MEHR
-// KEIN @Import MEHR
+
+/**
+ * AT0310 ACCEPT CHIP CARD REQUEST
+ */
 @SpringBootTest
 class NewCardRequestRepositoryTest {
 

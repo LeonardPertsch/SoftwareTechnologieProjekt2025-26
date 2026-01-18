@@ -1,21 +1,28 @@
 package canteen.time;
 
+import jakarta.annotation.PostConstruct;
 import org.salespointframework.time.BusinessTime;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.WeekFields;
+import java.util.Locale;
+import java.util.Scanner;
 
 /**
  * Service class for managing and querying business time in the canteen application.
  * Provides utility methods for date calculations, week handling, and order deadline checks.
  */
 @Service
-public class TimeManagement {
+public class TimeManagement{
 
 	private static BusinessTime businessTime;
 
@@ -122,5 +129,104 @@ public class TimeManagement {
 	@EventListener
 	void on(BusinessTime.MonthHasPassed event) {
 		System.out.println("month passed");
+	}
+
+	/**
+	 * listens to command line inputs on a separate thread allowing time manipulation commands to work
+	 */
+	@PostConstruct
+	public void listenToCommandLine() {
+		// Nicht im Test-Modus starten
+		if (System.getProperty("surefire.test.class.path") != null) {
+			return;
+		}
+
+		Thread thread = new Thread(() -> {
+			Scanner scanner = new Scanner(System.in);
+			while (!Thread.currentThread().isInterrupted()) {
+				try {
+					String line = scanner.nextLine();
+					manipulateTime(line);
+				} catch (Exception e) {
+					break;
+				}
+			}
+			scanner.close();
+		});
+		thread.setDaemon(true);
+		thread.start();
+	}
+
+	/**
+	 * Allows manipulation of {@link BusinessTime} with a String command starting with "date"
+	 * commands:
+	 * 	date reset (resets the business time to the actual date)
+	 * 	date +n (adds n days to the business time)
+	 * 	date -n (subtracts n days from the business time)
+	 * 	date dd.MM.yyyy (sets the business time to the specified date)
+	 *
+	 * @param command command string
+	 */
+	private void manipulateTime(String command){
+		if(!command.startsWith("date") || TimeManagement.getBusinessTime() == null) {
+			return;
+		}
+
+		String dateString;
+		try {
+			dateString = command.split(" ")[1].trim();
+		}catch(ArrayIndexOutOfBoundsException e) {
+			System.out.println("missing argument");
+			return;
+		}
+
+		if(dateString.equals("reset")) {
+			handleReset();
+		} else if(dateString.startsWith("+") || dateString.startsWith("-")) {
+			handleDayOffset(dateString);
+		} else {
+			handleDateSet(dateString);
+		}
+	}
+
+	/**
+	 * Helper Method
+	 */
+	private void handleReset() {
+		TimeManagement.getBusinessTime().reset();
+		System.out.println("date reset");
+	}
+
+	/**
+	 * Helper Method
+	 * @param dateString
+	 */
+	private void handleDayOffset(String dateString) {
+		try {
+			long days = Integer.parseInt(dateString.substring(1));
+			if(dateString.startsWith("-")) {
+				days = -days;
+			}
+			TimeManagement.getBusinessTime().forward(Duration.ofDays(days));
+			System.out.println((days > 0 ? "added " : "subtracted ") + Math.abs(days) + " days");
+		} catch (NumberFormatException e) {
+			System.out.println("invalid number");
+		}
+	}
+
+	/**
+	 * Helper Method
+	 * @param dateString
+	 */
+	private void handleDateSet(String dateString) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy").withLocale(Locale.GERMANY);
+		try {
+			LocalDate date = LocalDate.parse(dateString, formatter);
+			TimeManagement.getBusinessTime().forward(
+				Duration.between(TimeManagement.getCurrentDate().atStartOfDay(), date.atStartOfDay()));
+			System.out.println("set date to " + date);
+		} catch (DateTimeParseException e) {
+			System.out.println("invalid date");
+		}
 	}
 }

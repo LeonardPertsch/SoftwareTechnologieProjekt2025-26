@@ -3,6 +3,9 @@ package canteen.user;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 
+/**
+ * AT0032 CHANGE PASSWORD
+ */
 class ChangePasswordFormTest {
 
 	private static final String VALID_PASSWORD = "secure_password_123";

@@ -53,7 +53,7 @@ _Weißteich-Fachhochschule_ is a small technical college with currently 17 degre
 approximately 40 students per semester. 
 In addition, there are lecturers, other employees, and external guests at the university who are also expected to order their meals through the system.
 Customers should receive a letter with access data in the beginning, which they can use to log in for the first time. When logging in for the first time,
- customers should be able to enter their name, group assignment, and password
+ customers should be able to enter their username, group assignment, and password
 independently, after which they can then order their meal.
 The letter with the access data also includes an RFID chip card on which a unique, permanently
 assigned 10-digit numerical code is stored. The chip card should be used for easier dispensing at the
@@ -226,7 +226,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |Essential Steps           a|
 1. User presses "Register" in the navigation bar
 2. User must register with the login details included in the initial registration letter. The login details in the letter are the 10 digit number code associated with the user's chip card and a randomly generated password for the initial registration that can later be changed by the user
-3. The customer enters the login details of the letter, their first and last name, email address and group classification (external, employee, student) in a data form provided.
+3. The customer enters the login details of the letter, their username, email address and group classification (external, employee, student) in a data form provided.
 4. The user is authenticated and can proceed with ordering.
 
 |Extensions                 |-
@@ -258,7 +258,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0030>>**
 |Name                       |View Customer data
-|Description                |An admin should be able to view the entire list of customers of the application and the associated data (name, email address, group classification).
+|Description                |An admin should be able to view the entire list of customers of the application and the associated data (username, email address, group classification).
 |Actors                     |Admin
 |Trigger                    |Admin wants to view customer information.
 |Precondition(s)           a|User has role "ADMIN"
@@ -266,7 +266,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1.  User is logged into account with role "ADMIN"
 2.  Can select menu point "View customers"
 3.  Is presented with an overview of all authenticated users and their data:
-- name
+- username
 - email address
 - group classification
 
@@ -279,7 +279,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0031>>**
 |Name                       |View own user data
-|Description                |An Authenticated User should be able to view their associated user data (name, email address, group classification).
+|Description                |An Authenticated User should be able to view their associated user data (username, email address, group classification, pin).
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated User wants to view his own user data
 |Precondition(s)           a|
@@ -287,9 +287,10 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1.  User is logged into their account
 2.  Can select menu point "View profile"
 3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
-- name
+- username
 - email address
 - group classification
+- unique 5-digit pin and amount of uses left for it this month
 
 |Extensions                 |-
 |Functional Requirements    | <<F0031>>
@@ -300,7 +301,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 |===
 |ID                         |**<<UC0032>>**
 |Name                       |Edit own user data
-|Description                |An Authenticated User should be able to edit their associated user data (name, email address, group classification, password).
+|Description                |An Authenticated User should be able to edit their associated user data (username, email address, group classification, password).
 |Actors                     |Authenticated User
 |Trigger                    |Authenticated User wants to edit his own user data
 |Precondition(s)           a|
@@ -308,7 +309,7 @@ image::models/analysis/use_case.png[alt="use-case diagram of Online-Canteen", wi
 1.  User is logged into their account
 2.  Can select menu point "View profile"
 3.  Is presented with an overview of all of their data (the password is not shown for security reasons):
-- name
+- username
 - email address
 - group classification
 4. There is an edit button next to each data field and an edit password button that the user can press
@@ -499,7 +500,7 @@ Alternative if the user forgot his chip card (replaces original step 1 and 2):
 |===
 |ID                         |**<<UC0141>>**
 |Name                       |Export orders
-|Description                |An Admin can export a machine readable list of all orders for a certain month containing the users's name, group, for which day the order is and what dish has been ordered
+|Description                |An Admin can export a machine readable list of all orders for a certain month containing the users's username, group, for which day the order is and what dish has been ordered
 |Actors                     |Admin
 |Trigger                    |Admin wants to see all orders for a month e.g. for billing purposes
 |Precondition(s)           a|There are orders in the system
@@ -674,8 +675,7 @@ Received from the initial registration letter (<<F0022>>)
 
 User fills out this information on their own:
 
-* First Name
-* Last Name
+* Username 
 * Email
 * Group classification
 
@@ -699,13 +699,13 @@ The system must be able to generate unique login details consisting of a unique 
 |v0.1
 |View own user data
 a|
-The system shall provide an authenticated user the functionality to view their individual data registered in the system. This information includes first and last name, group classification and email address.
+The system shall provide an authenticated user the functionality to view their individual data registered in the system. This information includes username, group classification and email address.
 
 |[[F0032]]<<F0032>>
 |v0.1
 |Edit own user data
 a|
-The system shall provide an authenticated user the functionality to edit their individual data registered in the system. The changeable information includes first and last name, group classification, email address as well as the password.
+The system shall provide an authenticated user the functionality to edit their individual data registered in the system. The changeable information includes username, group classification, email address as well as the password.
 
 |[[F0100]]<<F0100>>
 |v0.1
@@ -801,7 +801,7 @@ Anforderungen die das Programm leisten können soll, aber für den korrekten Bet
 |v0.1
 |View customer data
 a|
-The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes first and last name, group classification and email address.
+The system shall provide an admin the functionality to view the individual data of a customer registered in the system. This information includes username, group classification and email address.
 
 |[[F0102]]<<F0102>>
 |v0.2
@@ -849,7 +849,7 @@ The system shall provide an authenticated user the option to order a dish at the
 |v0.2
 |Export orders
 a|
-The system shall provide an admin the functionality to export a machine readable list of all orders for a certain month containing the users’s name, group, for which day the order is and what dish has been ordered
+The system shall provide an admin the functionality to export a machine readable list of all orders for a certain month containing the users’s username, group, for which day the order is and what dish has been ordered
 
 |[[F0211]]<<F0211>>
 |v0.1
@@ -1222,12 +1222,15 @@ He issues a new registration letter.
 - _Email:_ test@example.de
 - _Password:_ TestPassword (correctly entered twice)
 - _Card ID:_ 0123456789
+- _Registration Code:_ bbbbbb (the 6-character code from the registration letter)
 
 Finally, he presses "Submit" to send the information.
 
 |{Result}     a|
 - The initial account is updated
-- It is possible to authenticate with the new credentials the customer has entered
+- The initial account is updated with the new user data
+- It is possible to authenticate with the new credentials (email + password) the customer has entered
+- The user is automatically logged in or redirected to the login page
 |===
 
 [[AT0021]]
@@ -1258,7 +1261,7 @@ Finally, he presses "Submit" to send the information.
 |{Event}      a|The admin presses "Manage users" in the Admin panel. 
 
 |{Result}     a|
-- He is presented with a table of all registered users, listing their name, email, card ID and role.
+- He is presented with a table of all registered users, listing their username, email, card ID and role.
 |===
 
 [[AT0030]]
@@ -1270,7 +1273,7 @@ Finally, he presses "Submit" to send the information.
 |{Event}      a|The user presses "profile" in the navigation bar. 
 
 |{Result}     a|
-- The user is presented with a view of his name, email, his password (hidden for security reasons) and his group classification
+- The user is presented with a view of his username, email, his password (hidden for security reasons) and his group classification
 - There is also an edit button if the user want to change any of his data <<F0032>>
 |===
 

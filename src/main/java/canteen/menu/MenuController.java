@@ -145,25 +145,43 @@ public class MenuController {
 		model.addAttribute("week", currentWeek);
 
 		if(subStrings.length == 3) {
-			switch (subStrings[2]) {
-				case "next" -> {
-					currentWeek.increment();
-				}
-				case "prev" -> {
-					currentWeek.decrement();
-				}
-				case "now" -> {
-					Week now = new Week(TimeManagement.getCurrentDate());
-					currentWeek.setYear(now.getYear());
-					currentWeek.setCalendarWeek(now.getCalendarWeek());
-				}
-			}
-
+			handleWeekNavigation(currentWeek, subStrings[2]);
 			model.addAttribute("postError", "");
-
 			return "redirect:/menu";
 		}
 
+		prepareMenuData(model, currentWeek, userAccount);
+
+		return "menu";
+	}
+
+	/**
+	 * Helper Method
+	 * @param currentWeek
+	 * @param action
+	 */
+	private void handleWeekNavigation(Week currentWeek, String action) {
+		switch (action) {
+			case "next" -> currentWeek.increment();
+			case "prev" -> currentWeek.decrement();
+			case "now" -> {
+				Week now = new Week(TimeManagement.getCurrentDate());
+				currentWeek.setYear(now.getYear());
+				currentWeek.setCalendarWeek(now.getCalendarWeek());
+			}
+			default -> {
+				// Invalid action
+			}
+		}
+	}
+
+	/**
+	 * Helper method
+	 * @param model
+	 * @param currentWeek
+	 * @param userAccount
+	 */
+	private void prepareMenuData(Model model, Week currentWeek, Optional<UserAccount> userAccount) {
 		String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday"};
 		boolean[] canRequest = new boolean[days.length];
 		boolean[] canOrder = new boolean[days.length];
@@ -177,7 +195,7 @@ public class MenuController {
 
 			canRequest[i] =
 				!day.getDate().isBefore(TimeManagement.getCurrentDate()) &&
-				!TimeManagement.inOrderDeadline(day.getDate());
+					!TimeManagement.inOrderDeadline(day.getDate());
 
 			canOrder[i] = TimeManagement.inOrderDeadline(day.getDate());
 
@@ -193,6 +211,17 @@ public class MenuController {
 			fillOrdersAndRequests(userAccount.get(), currentWeek, orderedEntries, requestedEntries);
 
 			var account = userAccount.get();
+
+			Day currentDay = new Day(TimeManagement.getCurrentDate());
+			if(
+				currentDay.getWeek().equals(currentWeek) &&
+					menuOrderManagement.findBy(account.getId()).stream().anyMatch(order ->
+						order.getServeDate().equals(TimeManagement.getCurrentDate()) &&
+							order.isCompleted()
+					)
+			){
+				canRequest[currentDay.getWeekDay() - 1] = false;
+			}
 
 			boolean needsProfileCompletion = account.hasRole(UserManagement.USER_ROLE) &&
 				!account.hasRole(UserManagement.STUDENT) &&
@@ -223,8 +252,6 @@ public class MenuController {
 		model.addAttribute("canOrder", canOrder);
 		model.addAttribute("canRequest", canRequest);
 		model.addAttribute("canEdit", canEdit);
-
-		return "menu";
 	}
 
 	/**

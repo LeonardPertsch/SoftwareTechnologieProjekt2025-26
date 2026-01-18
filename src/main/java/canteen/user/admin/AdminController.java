@@ -2,6 +2,7 @@ package canteen.user.admin;
 
 import canteen.menu.Dish;
 import canteen.statistics.StatisticsService;
+import canteen.time.TimeManagement;
 import canteen.user.admin.RegistrationLetter.LetterForm;
 import canteen.user.admin.RegistrationLetter.RegistrationCode;
 import canteen.user.admin.RegistrationLetter.RegistrationCodeRepository;
@@ -38,6 +39,18 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
+
+// imports for the export order thingy
+
+import java.util.List;
+import java.util.Comparator;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import canteen.orders.MenuOrder;
+import canteen.orders.MenuOrderManagement;
+
+
 /**
  * Controls the program flow of admin-exclusive parts of the system.
  */
@@ -50,6 +63,8 @@ public class AdminController {
 	private final StatisticsService statisticsService;
 	private final RegistrationCodeRepository registrationRepository;
 	private final UserRepository userRepository;
+
+	private final MenuOrderManagement menuOrderManagement;
 
 	/**
 	 * Creates a new AdminController with a given {@link RegistrationCodeService} and
@@ -67,8 +82,9 @@ public class AdminController {
 		RegistrationCodeService registrationCodeService,
 		StatisticsService statisticsService,
 		RegistrationCodeRepository repository,
-		UserRepository userRepository
+		UserRepository userRepository, MenuOrderManagement menuOrderManagement
 	) {
+		this.menuOrderManagement = menuOrderManagement;
 		if(registrationCodeService == null) {
 			throw new NullPointerException(
 				"Failed to create AdminController. registrationCodeService must not be null"
@@ -82,6 +98,9 @@ public class AdminController {
 		}
 		if(userRepository == null) {
 			throw new NullPointerException("Failed to create AdminController. userRepository must not be null");
+		}
+		if(menuOrderManagement == null) {
+			throw new NullPointerException("Failed to create AdminController. menuOrderManagement must not be null");
 		}
 
 		this.registrationCodeService = registrationCodeService;
@@ -379,5 +398,201 @@ public class AdminController {
 				"attachment; filename=Registration_Letter.pdf")
 			.contentType(MediaType.APPLICATION_PDF)
 			.body(pdf);
+	}
+
+
+
+	/**
+	 * Exports all orders from a specific month as a TXT file.
+	 * Each line contains one order with username and user role.
+	 *
+	 * @param year The year (optional, defaults to current year)
+	 * @param month The month (optional, defaults to current month)
+	 * @return {@link ResponseEntity} containing the TXT file as a downloadable resource
+	 */
+	@GetMapping("/orders/export-month")
+	public ResponseEntity<Resource> exportOrdersForCurrentMonth(
+		@RequestParam(required = false) Integer year,
+		@RequestParam(required = false) Integer month
+	) {
+		LocalDate today = TimeManagement.getCurrentDate();
+
+		int targetYear = (year != null) ? year : today.getYear();
+		int targetMonth = (month != null) ? month : today.getMonthValue();
+
+		LocalDate targetDate = LocalDate.of(targetYear, targetMonth, 1);
+		LocalDate firstDayOfMonth = targetDate.withDayOfMonth(1);
+		LocalDate lastDayOfMonth = targetDate.withDayOfMonth(targetDate.lengthOfMonth());
+
+		StringBuilder txtBuilder = buildExportContent(targetDate, firstDayOfMonth, lastDayOfMonth, today);
+
+		ByteArrayResource resource = new ByteArrayResource(txtBuilder.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		DateTimeFormatter fileNameFormatter = DateTimeFormatter.ofPattern("yyyy-MM");
+		String filename = "Bestellungen_" + targetDate.format(fileNameFormatter) + ".txt";
+
+		return ResponseEntity.ok()
+			.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
+			.contentType(MediaType.TEXT_PLAIN)
+			.body(resource);
+	}
+
+	/**
+	 * Helper Method
+	 * @param targetDate
+	 * @param firstDay
+	 * @param lastDay
+	 * @param today
+	 * @return
+	 */
+	private StringBuilder buildExportContent(LocalDate targetDate, LocalDate firstDay, LocalDate lastDay, LocalDate today) {
+		StringBuilder txtBuilder = new StringBuilder();
+		DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+		// Header
+		txtBuilder.append("Bestellübersicht - ").append(targetDate.format(DateTimeFormatter.ofPattern("MMMM yyyy"))).append("\n");
+		txtBuilder.append("Zeitraum: ").append(firstDay.format(dateFormatter))
+			.append(" - ").append(lastDay.format(dateFormatter)).append("\n");
+		txtBuilder.append("Erstellt am: ").append(today.format(dateFormatter)).append("\n");
+
+		// Get orders
+		List<MenuOrder> monthOrders = menuOrderManagement.getRepository().findAll().stream()
+			.filter(order -> order.getServeDate() != null)
+			.filter(order -> !order.getServeDate().isBefore(firstDay) && !order.getServeDate().isAfter(lastDay))
+			.sorted(Comparator.comparing(MenuOrder::getServeDate))
+			.toList();
+
+		// Build order list
+		if (monthOrders.isEmpty()) {
+			txtBuilder.append("Keine Bestellungen für diesen Monat vorhanden.\n");
+		} else {
+			appendOrderList(txtBuilder, monthOrders, dateFormatter);
+		}
+
+		return txtBuilder;
+	}
+
+	/**
+	 * Helper Method
+	 * @param txtBuilder
+	 * @param monthOrders
+	 * @param dateFormatter
+	 */
+	private void appendOrderList(StringBuilder txtBuilder, List<MenuOrder> monthOrders, DateTimeFormatter dateFormatter) {
+		LocalDate currentDate = null;
+
+		for (MenuOrder order : monthOrders) {
+			if (currentDate == null || !currentDate.equals(order.getServeDate())) {
+				currentDate = order.getServeDate();
+				txtBuilder.append("\n").append(currentDate.format(dateFormatter)).append("\n");
+			}
+
+			String username = "Unbekannt";
+			String role = getUserRole(order);
+
+			txtBuilder.append(String.format("%-30s | %-25s | %s\n",
+				order.getDish().getName(),
+				username,
+				role));
+		}
+
+		txtBuilder.append("\n");
+		txtBuilder.append("Gesamt: ").append(monthOrders.size()).append(" Bestellungen\n");
+	}
+
+	/**
+	 * Helper Method
+	 * @param order
+	 * @return
+	 */
+	private String getUserRole(MenuOrder order) {
+		String role = "UNKNOWN";
+
+		try {
+			User user = userRepository.findByUserAccountId(order.getUserAccountIdentifier());
+			if (user != null) {
+				boolean isStudent = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("STUDENT"));
+				boolean isEmployee = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EMPLOYEE"));
+				boolean isExternal = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("EXTERNAL"));
+				boolean isKitchen = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("KITCHEN_STAFF"));
+				boolean isAdmin = user.getUserAccount().getRoles().stream().anyMatch(r -> r.getName().equals("ADMIN"));
+
+				if (isStudent) {
+					role = "STUDENT";
+				} else if (isEmployee) {
+					role = "EMPLOYEE";
+				} else if (isExternal) {
+					role = "EXTERNAL";
+				} else if (isKitchen) {
+					role = "KITCHEN_STAFF";
+				} else if (isAdmin) {
+					role = "ADMIN";
+				} else {
+					role = "USER";
+				}
+			}
+		} catch (Exception e) {
+			// Fallback to "UNKNOWN"
+		}
+
+		return role;
+	}
+
+	/**
+	 * Shows the export orders page with all months that have orders.
+	 *
+	 * @param model {@link Model} storing the current view's data
+	 * @return a {@link String} containing the view name
+	 */
+	@GetMapping("/export")
+	public String showExport(Model model) {
+		model.addAttribute("view", "export");
+
+		// Gruppiere alle Bestellungen nach Monat
+		Map<LocalDate, Long> ordersByMonth = menuOrderManagement.getRepository().findAll().stream()
+			.filter(order -> order.getServeDate() != null)
+			.collect(Collectors.groupingBy(
+				order -> order.getServeDate().withDayOfMonth(1), // Ersten Tag des Monats als Schlüssel
+				Collectors.counting()
+			));
+
+		// Konvertiere zu MonthlyOrderData und sortiere absteigend
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM yyyy");
+		List<MonthlyOrderData> monthlyOrderCounts = ordersByMonth.entrySet().stream()
+			.filter(entry -> entry.getValue() > 0)
+			.map(entry -> new MonthlyOrderData(
+				entry.getKey().getYear(),
+				entry.getKey().getMonthValue(),
+				entry.getValue(),
+				entry.getKey().format(formatter)
+			))
+			.sorted(Comparator.comparing((MonthlyOrderData m) -> LocalDate.of(m.getYear(), m.getMonth(), 1)).reversed())
+			.toList();
+
+		model.addAttribute("monthlyOrderCounts", monthlyOrderCounts);
+
+		return "admin";
+	}
+
+
+	/**
+	 * Helper class for monthly order count data.
+	 */
+	public static class MonthlyOrderData {
+		private final int year;
+		private final int month;
+		private final long count;
+		private final String displayName;
+
+		public MonthlyOrderData(int year, int month, long count, String displayName) {
+			this.year = year;
+			this.month = month;
+			this.count = count;
+			this.displayName = displayName;
+		}
+
+		public int getYear() { return year; }
+		public int getMonth() { return month; }
+		public long getCount() { return count; }
+		public String getDisplayName() { return displayName; }
 	}
 }

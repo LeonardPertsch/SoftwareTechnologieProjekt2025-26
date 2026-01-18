@@ -12,6 +12,10 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * AT0020 VALID REGISTRATION
+ * AT0021 FAILED REGISTRATION
+ */
 class RegistrationFormValidationTest {
 
 	private static ValidatorFactory factory;

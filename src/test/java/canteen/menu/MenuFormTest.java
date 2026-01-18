@@ -11,6 +11,9 @@ import java.util.ArrayList;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * AT0209 ADMIN: CREATE MENU (valid)
+ */
 class MenuFormTest {
 
 	@Test

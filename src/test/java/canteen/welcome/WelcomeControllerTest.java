@@ -26,6 +26,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
+/**
+ * could be counted for AT0030 PROFILE COMPLETION
+ */
 @WebMvcTest(
 	controllers = WelcomeController.class,
 	excludeFilters = @ComponentScan.Filter(

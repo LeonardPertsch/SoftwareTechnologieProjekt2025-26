@@ -12,6 +12,14 @@ import java.util.ArrayList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
+/**
+ * AT0200 SHOW MENU
+ * AT0209 ADMIN: CREATE MENU (valid)
+ * AT0210 ADMIN: CREATE MENU (invalid - no veg. option)
+ * AT0211 ADMIN: EDIT MENU (valid)
+ * AT0212 ADMIN: EDIT MENU (invalid)
+ * AT0213 ADMIN: CREATE MENU (invalid - to many or little dish)
+ */
 class MenuManagementTest {
 
 	MenuEntryRepository entryRepo = mock(MenuEntryRepository.class);

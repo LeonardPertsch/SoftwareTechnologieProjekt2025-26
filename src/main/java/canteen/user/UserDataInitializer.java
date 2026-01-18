@@ -3,6 +3,7 @@ package canteen.user;
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +14,7 @@ import java.util.List;
  */
 @Component
 @Order(10)
+@Profile("!test")
 public class UserDataInitializer implements DataInitializer {
 	private static final Logger logger = LoggerFactory.getLogger(UserDataInitializer.class);
 
