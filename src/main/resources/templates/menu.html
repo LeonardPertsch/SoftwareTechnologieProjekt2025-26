@@ -30,7 +30,7 @@
             <a class="btn" th:href="@{/kitchenstaff}" th:text="#{nav.kitchenstaff}">KitchenStaff</a>
         </div>
         <a class="btn" th:href="@{/UserData}" th:text="#{nav.profile}">Profile</a>
-        <a class="btn" th:href="@{/my-requests}" th:text="#{nav.myRequests}">Meine Anfragen</a>
+        <a class="btn" th:href="@{/my-requests}" sec:authorize="!hasRole('KITCHEN_STAFF') and !hasRole('ADMIN') " th:text="#{nav.myRequests}">Meine Anfragen</a>
         <a class="lBtn" href="/logout">
 
             <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
@@ -132,7 +132,7 @@
         <p th:text="#{menu.week(${week.getCalendarWeekString()}, ${week.getYearString()}, ${week.dateString(0)}, ${week.dateString(6)}, ${today})}"></p>
     </div>
 
-    <div style="width: calc(20% - 0.25vmax); display: flex; margin-right: 0.25vmax; flex-direction: column;">
+    <div th:if="${!#authorization.expression('hasRole(''ADMIN'')') and !#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" style="width: calc(20% - 0.25vmax); display: flex; margin-right: 0.25vmax; flex-direction: column;">
         <div style="height: 1.7vmax; display: flex; align-items: center; justify-content: center">
             <h3 th:text="#{menu.subscription}">subscription</h3>
         </div>
@@ -192,35 +192,35 @@
                     </button>
                 </form>
 
-                <form th:if="${canOrder[column]} and ${!editing} and ${orderedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/{entryId}(entryId=${entry.getId()})}">
+                <form th:if="${canOrder[column]} and ${!editing} and ${orderedEntries.get(column) == null} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" class="ui form" method="post" th:action="@{/order/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" >
                         <span class="dish-order-text" th:text="#{menu.order}">Order</span>
                         <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </form>
 
-                <form th:if="${canOrder[column]} and ${!editing} and ${orderedEntries.get(column) == entry.getId()}" class="ui form" method="post" th:action="@{/order_cancel/{entryId}(entryId=${entry.getId()})}">
+                <form th:if="${canOrder[column]} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" class="ui form" method="post" th:action="@{/order_cancel/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" >
                         <span class="dish-order-text" th:text="#{menu.order.cancel}">Cancel</span>
                         <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </form>
 
-                <form th:if="${canRequest[column]} and ${!editing} and ${orderedEntries.get(column) == null} and ${requestedEntries.get(column) != entry.getId()}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
+                <form th:if="${canRequest[column]} and ${!editing} and ${orderedEntries.get(column) == null} and ${requestedEntries.get(column) != entry.getId()} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" class="ui form" method="post" th:action="@{/order/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-yellow dish-order" style="background-color: #e67e22 !important; color: white;">
                         <span class="dish-order-text" th:text="#{menu.order.request}">Request</span>
                         <i class="fa-solid fa-envelope"></i>
                     </button>
                 </form>
 
-                <button th:if="${canRequest[column]} and ${!editing} and ${requestedEntries.get(column) == entry.getId()}"
+                <button th:if="${canRequest[column]} and ${!editing} and ${requestedEntries.get(column) == entry.getId()} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}"
                         class="ui button dish-order disabled"
                         style="background-color: #95a5a6 !important; color: white !important; opacity: 1; cursor: default;">
                     <span class="dish-order-text" th:text="#{menu.order.pendingRequest}">pending</span>
                     <i class="fa-solid fa-hourglass-half"></i>
                 </button>
 
-                <form th:if="${canRequest[column]} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} and ${requestedEntries.get(column) == null}" class="ui form" method="post" th:action="@{/order/cancel/request/{entryId}(entryId=${entry.getId()})}">
+                <form th:if="${canRequest[column]} and ${!editing} and ${orderedEntries.get(column) == entry.getId()} and ${requestedEntries.get(column) == null} and ${!#authorization.expression('hasRole(''ADMIN'')')} and ${!#authorization.expression('hasRole(''KITCHEN_STAFF'')')}" class="ui form" method="post" th:action="@{/order/cancel/request/{entryId}(entryId=${entry.getId()})}">
                     <button type="submit" class="ui button btn-red dish-order" style="background-color: #c0392b !important; color: white;">
                         <span class="dish-order-text" th:text="#{menu.order.cancelRequest}">Cancel Request</span>
                         <i class="fa-solid fa-envelope"></i>

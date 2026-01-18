@@ -22,6 +22,9 @@ class UserPinServiceTest {
 	@Mock private User user;
 	@InjectMocks private UserPinService userPinService;
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+	 */
 	@Test
 	void shouldRetryUpToTenTimesOnCollision() {
 
@@ -42,6 +45,9 @@ class UserPinServiceTest {
 		verify(repository, times(10)).save(any(UserPin.class));
 	}
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+	 */
 	@Test
 	void shouldThrowExceptionAfterTenFailedAttempts() {
 		when(repository.save(any(UserPin.class)))

@@ -19,6 +19,9 @@ class OrderRequestTest {
 	private final Dish mockDish = mock(Dish.class);
 	private final LocalDate serveDate = LocalDate.now().plusDays(5);
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void defaultConstructorSetsInitialValues() {
 		OrderRequest request = new OrderRequest();
@@ -31,6 +34,9 @@ class OrderRequestTest {
 		assertThat(request.getCreatedDate()).isNull();
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void parameterizedConstructorSetsFieldsAndInitialStatusCorrectly() {
 		OrderRequest request = new OrderRequest(mockUser, mockDish, serveDate);
@@ -44,6 +50,9 @@ class OrderRequestTest {
 		assertThat(request.getCreatedDate()).isNotNull().isCloseTo(LocalDateTime.now(), within(5, java.time.temporal.ChronoUnit.SECONDS));
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void settersAndGettersCoverAllLines() {
 		OrderRequest request = new OrderRequest();

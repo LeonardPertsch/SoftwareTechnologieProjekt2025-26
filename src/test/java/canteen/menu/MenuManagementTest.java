@@ -28,6 +28,9 @@ class MenuManagementTest {
 
 	MenuManagement management = new MenuManagement(entryRepo, dishRepo, eventPublisher);
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void addEntrySetsStatusEditing() {
 		MenuEntry entry = mock(MenuEntry.class);
@@ -40,6 +43,9 @@ class MenuManagementTest {
 		verify(entryRepo).save(entry);
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void removeEntrySetsStatusEditing() {
 		MenuEntry entry = mock(MenuEntry.class);
@@ -54,6 +60,9 @@ class MenuManagementTest {
 		verify(entryRepo).delete(entry);
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void removeEntryPublishesEvent() {
 		MenuEntry entry = mock(MenuEntry.class);
@@ -67,6 +76,9 @@ class MenuManagementTest {
 		verify(eventPublisher).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
 	}
 
+	/**
+	 * AT0211 ADMIN: EDIT MENU (valid)
+	 */
 	@Test
 	void removeNonExistingEntryDoesntPublishEvent() {
 		MenuEntry entry = mock(MenuEntry.class);
@@ -80,6 +92,9 @@ class MenuManagementTest {
 		verify(eventPublisher, never()).publishEvent(any(MenuManagement.EntryDeletedEvent.class));
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void postMenuSetsEmpty() {
 		Week week = new Week(LocalDate.now());
@@ -91,6 +106,9 @@ class MenuManagementTest {
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.EMPTY);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void postMenuSetsPosted() {
 		Week week = new Week(LocalDate.now());
@@ -108,6 +126,9 @@ class MenuManagementTest {
 		assertThat(management.getMenuStatus(week)).isEqualTo(MenuManagement.MenuStatus.POSTED);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void postMenuPublishesEvent() {
 		Week week = new Week(LocalDate.now());
@@ -124,6 +145,9 @@ class MenuManagementTest {
 		verify(eventPublisher).publishEvent(any(MenuManagement.MenuPostEvent.class));
 	}
 
+	/**
+	 * AT0210 ADMIN: CREATE MENU (invalid - no veg. option)
+	 */
 	@Test
 	void postMenuDoesntPostWhenNoVegetarian() {
 		Week week = new Week(LocalDate.now());
@@ -143,6 +167,9 @@ class MenuManagementTest {
 		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
 	}
 
+	/**
+	 * AT0213 ADMIN: CREATE MENU (invalid - to many or little dish)
+	 */
 	@Test
 	void postMenuDoesntPostWhenNotEnoughEntries() {
 		Week week = new Week(LocalDate.now());
@@ -163,6 +190,9 @@ class MenuManagementTest {
 		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
 	}
 
+	/**
+	 * AT0213 ADMIN: CREATE MENU (invalid - to many or little dish)
+	 */
 	@Test
 	void postMenuDoesntPostWhenTooManyEntries() {
 		Week week = new Week(LocalDate.now());
@@ -183,6 +213,9 @@ class MenuManagementTest {
 		assertThat(management.getMenuStatus(week)).isNotEqualByComparingTo(MenuManagement.MenuStatus.POSTED);
 	}
 
+	/**
+	 * AT0200 SHOW MENU
+	 */
 	@Test
 	void entryListReturnsSortedList() {
 		MenuEntry e1 = mock(MenuEntry.class);

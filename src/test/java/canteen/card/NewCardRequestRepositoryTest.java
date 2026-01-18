@@ -74,6 +74,9 @@ class NewCardRequestRepositoryTest {
 
 	// --- Test: findByStatus ---
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findByStatus_Pending_ReturnsCorrectList() {
 		List<NewCardRequest> pendingList = newCardRequestRepository.findByStatus(CardRequestStatus.PENDING);
@@ -83,6 +86,9 @@ class NewCardRequestRepositoryTest {
 		assertEquals(pendingRequest.getId(), pendingList.get(0).getId());
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findByStatus_Processed_ReturnsCorrectList() {
 		List<NewCardRequest> processedList = newCardRequestRepository.findByStatus(CardRequestStatus.PROCESSED);
@@ -92,6 +98,9 @@ class NewCardRequestRepositoryTest {
 		assertEquals(processedRequest.getId(), processedList.get(0).getId());
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findByStatus_NoMatch_ReturnsEmptyList() {
 		List<NewCardRequest> approvedList = newCardRequestRepository.findByStatus(CardRequestStatus.APPROVED);
@@ -102,6 +111,9 @@ class NewCardRequestRepositoryTest {
 
 	// --- Test: findByRequestingUserAndStatus ---
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findByRequestingUserAndStatus_PendingUser_ReturnsRequest() {
 		Optional<NewCardRequest> foundRequest =
@@ -111,6 +123,9 @@ class NewCardRequestRepositoryTest {
 		assertEquals(pendingRequest.getId(), foundRequest.get().getId());
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findByRequestingUserAndStatus_MismatchStatus_ReturnsEmpty() {
 		Optional<NewCardRequest> foundRequest =
@@ -121,6 +136,9 @@ class NewCardRequestRepositoryTest {
 
 	// --- Test: findById (Basis-Repository-Methode) ---
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findById_ExistingId_ReturnsRequest() {
 		Optional<NewCardRequest> foundById = newCardRequestRepository.findById(pendingRequest.getId());
@@ -129,6 +147,9 @@ class NewCardRequestRepositoryTest {
 		assertEquals(pendingRequest.getId(), foundById.get().getId());
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void findById_NonExistingId_ReturnsEmpty() {
 		NewCardRequest.NewCardRequestId nonExistingId = NewCardRequest.NewCardRequestId.of(UUID.randomUUID());

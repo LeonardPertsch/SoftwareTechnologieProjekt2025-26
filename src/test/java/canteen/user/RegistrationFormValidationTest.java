@@ -32,6 +32,10 @@ class RegistrationFormValidationTest {
 		factory.close();
 	}
 
+
+	/**
+	 * AT0020 VALID REGISTRATION
+	 */
 	@Test
 	void validFormHasNoViolations() {
 		// --- GIVEN ---
@@ -45,6 +49,10 @@ class RegistrationFormValidationTest {
 		assertThat(violations).isEmpty();
 	}
 
+
+	/**
+	 * AT0021 FAILED REGISTRATION
+	 */
 	@Test
 	void emptyFieldsCauseViolations() {
 		// --- GIVEN ---
@@ -58,6 +66,9 @@ class RegistrationFormValidationTest {
 		assertThat(violations).hasSize(6); // name, email, password, passwordCheck, cardID, cardPassword all @NotEmpty
 	}
 
+	/**
+	 * AT0021 FAILED REGISTRATION
+	 */
 	@Test
 	void mismatchedPasswordsCauseViolation() {
 		// --- GIVEN ---

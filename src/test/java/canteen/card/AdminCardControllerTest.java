@@ -58,6 +58,9 @@ class AdminCardControllerTest {
 	// Tests für showPendingRequests (Beheben des View-Name Fehlers)
 	// ====================================================================
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void showPendingRequests_AddsPendingRequestsToModel() {
 		// Arrange
@@ -77,6 +80,9 @@ class AdminCardControllerTest {
 		verify(model).addAttribute("requests", pendingList);
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void showPendingRequests_HandlesEmptyRequestList() {
 		// Arrange
@@ -96,6 +102,9 @@ class AdminCardControllerTest {
 	// Tests für approveRequest (Beheben des UUID/Long Fehlers)
 	// ====================================================================
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void approveRequest_Success() {
 		// Act
@@ -110,6 +119,9 @@ class AdminCardControllerTest {
 		assertEquals("redirect:/admin/card/requests", viewName);
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void approveRequest_HandlesServiceExceptionGracefully() {
 		// Arrange
@@ -134,6 +146,9 @@ class AdminCardControllerTest {
 		assertEquals("redirect:/admin/card/requests", viewName);
 	}
 
+	/**
+	 * AT0310 ACCEPT CHIP CARD REQUEST
+	 */
 	@Test
 	void approveRequest_ThrowsExceptionIfAdminNotLoggedIn() {
 		// Arrange

@@ -274,7 +274,9 @@ image::models/design/class_diagram_user_pin.svg[alt="Class diagram for user.pin 
 |registrationCodeDataInitializer | Creates sample registration codes on program startup that can be used for testing purposes
 |LetterForm | contains the data contained in the registration letter
 |AdminController | Responsible for controlling admin-exclusive parts of the system (like viewing customers and statistics)
+|MonthlyOrderData | Stores monthly order count
 |KitchenStaffController | Responsible for controlling kitchen-staff-exclusive parts of the system (like viewing orders)
+|OrderRow | Represents a row in the order overview containing date, dish name, and count
 |CardRequestController | Resposible for showing requests for a new RFID card
 |UserPin | Represents a user's 5-digit PIN for canteen access. Valid for a specific month with a maximum of 3 uses per month. Automatically resets usage counter when a new month starts.
 |UserPinRepository | Repository for persistently storing and retrieving UserPin objects. Provides methods to find PINs by user or PIN string.
@@ -295,6 +297,7 @@ image::models/design/class_diagram_menu.svg[alt="Class diagram for menu package 
 |MenuEntryRepository | Repository for persistently storing and retrieving every MenuEntry object
 |MenuForm | Stores user inputed data for creating a MenuEntry
 |MenuController | Controls the program flow for menu related parts of the program like creating/removing menu entries, changing the week of which the menu is currently looked at, ...
+|DishSearch | stores the dish search query string
 |MenuManagement | Manages MenuEntry and Dish objects allowing to create, remove and retrieve them as well as managing the MenuStatus of the menu in each week
 |EntryDeletedEvent | event that is published when an entry gets deleted containing the deleted entry
 |MenuPostEvent | event that is published when a weekly menu gets posted, containing the date of the week and the entries in that menu
@@ -404,9 +407,6 @@ _The following table shows the Forward- and Backward Traceability from the Analy
 - canteen.orders.SubscriptionRepository
 |PIN                    a|
 - canteen.user.pin.UserPin
-- canteen.user.pin.UserPinRepository
-|PIN Management         a|
-- canteen.user.pin.UserPinService
 - canteen.user.pin.UserPinRepository
 |===
 

@@ -154,7 +154,7 @@ public class KitchenStaffController {
 	}
 
 	/**
-	 * Processes the search request and updates the model with results or errors. HELPERMETHOD for searchorderByCardID
+	 * Processes the search request and updates the model with results or errors. HELPER METHOD for searchorderByCardID
 	 */
 	private void processSearch(String cardID, String pin, String date, Model model) {
 		try {
@@ -197,6 +197,13 @@ public class KitchenStaffController {
 		return false;
 	}
 
+	/**
+	 * returns the {@link User} corresponding to the given cardId OR pin
+	 *
+	 * @param cardID user's cardId
+	 * @param pin user's pin
+	 * @return {@link Optional} of {@link User} containing the found user or empty when no user was found
+	 */
 	private Optional<User> resolveUser(String cardID, String pin) {
 
 		if(pin != null && !pin.isBlank()) {

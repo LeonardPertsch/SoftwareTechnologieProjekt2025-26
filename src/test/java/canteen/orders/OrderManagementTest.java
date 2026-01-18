@@ -101,6 +101,9 @@ class OrderManagementTest {
 		testOrder = createOrder(testAccount, 1);
 	}
 
+/**
+ * AT0100 ORDER DISH
+ */
 	@Test
 	void addOrderStoresOrderIfNoConflict() {
 		MenuOrder order = createOrder(testAccount, 1);
@@ -110,7 +113,9 @@ class OrderManagementTest {
 
 		verify(orderManagement).save(order);
 	}
-
+/**
+ * AT0100 ORDER DISH
+ */
 	@Test
 	void addOrderThrowsIfSameMenuEntryId() {
 		Dish dish = createDish();
@@ -128,6 +133,9 @@ class OrderManagementTest {
 		verify(orderManagement, never()).save(any());
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void addOrderThrowsIfSameServeDate() {
 		MenuOrder newOrder = createOrder(testAccount, 1);
@@ -142,6 +150,10 @@ class OrderManagementTest {
 		verify(orderManagement, never()).save(any());
 	}
 
+
+	/**
+	 * AT0101 CANCEL REQUEST
+	 */
 	@Test
 	void deleteOrderDeletesEntry() {
 		menuOrderManagement.delete(testOrder);
@@ -150,6 +162,9 @@ class OrderManagementTest {
 		verify(repo).delete(testOrder);
 	}
 
+	/**
+	 * AT0101 CANCEL REQUEST
+	 */
 	@Test
 	void deleteOrderDoesntThrowIfNonExistent() {
 		MenuOrder nonExistentOrder = createOrder(testAccount, 5);
@@ -160,6 +175,9 @@ class OrderManagementTest {
 		verify(repo).delete(nonExistentOrder);
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void hasOrderedReturnsTrueIfMatch() {
 		MenuOrder existing = createOrder(testAccount, 1);
@@ -171,6 +189,9 @@ class OrderManagementTest {
 		assertThat(result).isTrue();
 	}
 
+	/**
+	 * AT0100 ORDER DISH
+	 */
 	@Test
 	void hasOrderedReturnsFalseIfNoMatch() {
 		MenuOrder existing = createOrder(testAccount, 1);
@@ -183,6 +204,9 @@ class OrderManagementTest {
 		assertThat(result).isFalse();
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void createOrderRequest_shouldThrowException_whenServeDateInThePast() {
 		LocalDate date = TimeManagement.getCurrentDate().minusDays(1);
@@ -197,6 +221,9 @@ class OrderManagementTest {
 		verify(orderRequestRepository, never()).save(any(OrderRequest.class));
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void createCancelRequest_shouldCreateNewRequest_whenNoneExists() {
 		when(cancelOrderRequestRepository.findByUserAndOrderToCancel(testUser, testOrder)).thenReturn(Optional.empty());
@@ -206,6 +233,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, times(1)).save(any(CancelOrderRequest.class));
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void createCancelRequest_shouldThrowException_whenServeDateInThePast() {
 		LocalDate date = TimeManagement.getCurrentDate().minusDays(1);
@@ -221,6 +251,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, never()).save(any(CancelOrderRequest.class));
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void createCancelRequest_shouldResetStatusToPending_whenExistingRequestFound() {
 		CancelOrderRequest existingRequest = new CancelOrderRequest(testUser, testOrder);
@@ -234,6 +267,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, times(1)).save(existingRequest);
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void approveCancelRequest_shouldDeleteRequestAndOrder_whenPending() {
 		Long requestId = 1L;
@@ -252,6 +288,9 @@ class OrderManagementTest {
 		verify(repo, times(1)).delete(testOrder);
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void approveCancelRequest_shouldThrowException_whenRequestNotFound() {
 		Long requestId = 99L;
@@ -264,6 +303,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, never()).delete(any(CancelOrderRequest.class));
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void approveCancelRequest_shouldDoNothing_whenAlreadyApproved() {
 		Long requestId = 1L;
@@ -280,6 +322,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, never()).save(any(CancelOrderRequest.class));
 	}
 
+	/**
+	 * AT0103 CANCEL REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void rejectCancelRequest_shouldSetStatusToRejected() {
 		Long requestId = 1L;
@@ -292,6 +337,9 @@ class OrderManagementTest {
 		verify(cancelOrderRequestRepository, times(1)).save(pendingRequest);
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 */
 	@Test
 	void subscribeSavesSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
@@ -301,6 +349,9 @@ class OrderManagementTest {
 		verify(subscriptionRepository, times(1)).save(any(Subscription.class));
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 */
 	@Test
 	void subscribeDoesntSaveSubscriptionForInvalidUser(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.empty());
@@ -310,6 +361,9 @@ class OrderManagementTest {
 		verify(subscriptionRepository, never()).save(any(Subscription.class));
 	}
 
+		/**
+		 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+		 */
 	@Test
 	void subscribeOrdersFirstEntries() {
 		Week week = new Week(LocalDate.now().plusWeeks(4));
@@ -353,6 +407,9 @@ class OrderManagementTest {
 		assertThat(captor.getAllValues().get(1).getDish()).isEqualTo(dish1);
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 */
 	@Test
 	void subscribeOrdersOnlyWhenNoOrderPresent() {
 		Week week = new Week(LocalDate.now().plusWeeks(4));
@@ -390,6 +447,9 @@ class OrderManagementTest {
 		verify(repo, times(1)).save(any());
 	}
 
+	/**
+	 * AT0111 CANCEL SUBSCRIPTION
+	 */
 	@Test
 	void unsubscribeDeactivatesSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
@@ -402,6 +462,9 @@ class OrderManagementTest {
 		assertThat(subscription.isActive()).isFalse();
 	}
 
+	/**
+	 * AT0111 CANCEL SUBSCRIPTION
+	 */
 	@Test
 	void unsubscribeDoesntSaveWhenNoSubscription(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.of(testUser));
@@ -412,6 +475,9 @@ class OrderManagementTest {
 		verify(subscriptionRepository, never()).save(any(Subscription.class));
 	}
 
+	/**
+	 * AT0111 CANCEL SUBSCRIPTION
+	 */
 	@Test
 	void unsubscribeDoesntDeleteSubscriptionForInvalidUser(){
 		when(userManagement.findUser(testAccount)).thenReturn(Optional.empty());
@@ -421,6 +487,9 @@ class OrderManagementTest {
 		verify(subscriptionRepository, never()).delete(any(Subscription.class));
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 */
 	@Test
 	void isSubscribedReturnsTrueWhenUserIsSubscribed(){
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, true)));
@@ -428,6 +497,9 @@ class OrderManagementTest {
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isTrue();
 	}
 
+	/**
+	 * AT0110 SUBSCRIPTION AUTOMATIC ORDER WHEN NEW MENU
+	 */
 	@Test
 	void isSubscribedReturnsFalseWhenNoSubscription(){
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.empty());
@@ -435,6 +507,9 @@ class OrderManagementTest {
 		assertThat(menuOrderManagement.isSubscribed(testAccount)).isFalse();
 	}
 
+	/**
+	 * AT0111 CANCEL SUBSCRIPTION
+	 */
 	@Test
 	void isSubscribedReturnsFalseWhenSubscriptionInactive(){
 		when(subscriptionRepository.findByUserAccount(testAccount)).thenReturn(Optional.of(new Subscription(testAccount, false, false)));

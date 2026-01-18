@@ -66,6 +66,9 @@ class OrderRequestRepositoryTest {
 		entityManager.flush();
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void shouldFindRequestByUserAndServeDate() {
 		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
@@ -77,6 +80,9 @@ class OrderRequestRepositoryTest {
 		assertThat(result.get().getUser()).isEqualTo(testUser);
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void shouldNotFindRequestIfDateIsDifferent() {
 		OrderRequest request = new OrderRequest(testUser, testDish, testDate);
@@ -87,6 +93,9 @@ class OrderRequestRepositoryTest {
 		assertThat(result).isEmpty();
 	}
 
+	/**
+	 * AT0102 ORDER REQUEST AFTER DEADLINE
+	 */
 	@Test
 	void shouldFindOnlyPendingRequests() {
 		OrderRequest req1 = new OrderRequest(testUser, testDish, testDate);

@@ -28,6 +28,9 @@ class UserPinRepositoryTest {
 	@Autowired
 	private UserAccountManagement userAccountManagement;
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+	 */
 	@Test
 	void shouldPreventDuplicatePins() {
 		UserAccount acc1 = userAccountManagement.create(
