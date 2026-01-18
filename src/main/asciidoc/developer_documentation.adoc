@@ -146,13 +146,6 @@ The following table shows the previous defined quality demands and solution appr
 * *Time Behavior (Latency)* Response time at the dispensing terminal when scanning an RFID chip is under 500ms to prevent queues. Database queries for the meal plan are optimized through indexing.
 * *Resource Utilization* Efficient memory usage through implementation of caching mechanisms (e.g., Hibernate 2nd Level Cache) for frequently accessed data such as meal plans to minimize database load.
 * *Capacity (Throughput)* The system is designed to handle peak times (e.g., lunch time with high concurrency rate) through connection pooling (HikariCP) and optimized server configurations without performance degradation.
-|Structural a|
-* **Data Transfer Object (DTO)** Plain Java objects used to transfer data between View and Controller (e.g., `RegistrationForm`, `MenuForm`).
-* **Repository** Abstraction of the data access layer (e.g., `OrderRequestRepository`).
-* **Proxy** Used via **Mockito** in the test suite to create mock objects of repositories (e.g., `UserRepository` in `StatisticsServiceTest`) for isolated unit testing.
-|Behavioral a|
-* **Builder** Used for complex formatting (`AmountFormatQueryBuilder`) and within **AssertJ** fluent assertions in the test suite.
-* **Strategy** Implemented in `StatisticsService` to apply different calculation logics for various time ranges (day, week, month).
 |===
 
 === Software Architecture
@@ -170,37 +163,40 @@ Spring MVC
 [options="header"]
 |===
 |Architectural a|
-*Model-View-Controller (MVC) **	Used throughout the web layer.Model: MenuForm, Dish, MenuEntry carry data. View: Thymeleaf templates (implied by return strings like "menu" or "register"). Controller: MenuController and UserController handle HTTP requests (@GetMapping, @PostMapping) and update the Model.
+* **Model-View-Controller (MVC) **	Used throughout the web layer.Model: MenuForm, Dish, MenuEntry carry data. View: Thymeleaf templates (implied by return strings like "menu" or "register"). Controller: MenuController and UserController handle HTTP requests (@GetMapping, @PostMapping) and update the Model.
 
-*Layered Architecture **The code is strictly divided into: 1. Presentation Layer: (MenuController, UserController) 2. Service/Business Layer: (MenuManagement, OrderManagement, UserManagement) 3. Persistence Layer: (DishRepository, MenuOrderRepository).
+* **Front Controller** Realized by Spring's `DispatcherServlet`, which acts as a central entry point to handle all incoming web requests and delegates them to the respective `@Controller` beans.
+
+* **Layered Architecture **The code is strictly divided into: 1. Presentation Layer: (MenuController, UserController) 2. Service/Business Layer: (MenuManagement, OrderManagement, UserManagement) 3. Persistence Layer: (DishRepository, MenuOrderRepository).
 
 |Creational a|
-* Dependency Injection (DI) / IoC ** Spring manages the lifecycle of beans. Dependencies are injected via Constructor Injection. Example: MenuController receives MenuManagement via its constructor.
+* **Dependency Injection (DI) / IoC ** Spring manages the lifecycle of beans. Dependencies are injected via Constructor Injection. Example: MenuController receives MenuManagement via its constructor.
 
-* Singleton ** Service and Repository classes are instantiated once by the Spring Container and shared across the application. Example: MenuManagement, OrderManagement.
+* **Singleton ** Service and Repository classes are instantiated once by the Spring Container and shared across the application. Example: MenuManagement, OrderManagement.
 
-* Factory Method ** Used to create complex objects. Example: Money.of(4.20, EURO) creates monetary amounts; UUID.randomUUID() creates identifiers.
+* **Factory Method ** Used to create complex objects. Example: Money.of(4.20, EURO) creates monetary amounts; UUID.randomUUID() creates identifiers.
 
-* Builder ** Used to construct complex formatting logic. Example: AmountFormatQueryBuilder in Dish.getPriceString().
+* **Builder ** Used to construct complex formatting logic. Example: AmountFormatQueryBuilder in Dish.getPriceString().
 
 |Structural a|
-* Data Transfer Object (DTO) ** Plain Java objects used to transfer data between the View (HTML form) and the Controller, decoupling the database entities from the UI. Example: MenuForm and RegistrationForm.
+* **Data Transfer Object (DTO)** Plain Java objects used to transfer data between the View (HTML form) and the Controller, decoupling the database entities from the UI. Example: `MenuForm` and `RegistrationForm`.
 
-* Repository ** Abstraction of the data access layer, hiding the details of JPA/SQL. Example: DishRepository extends CrudRepository<Dish, DishIdentifier>.
+* **Repository** Abstraction of the data access layer, hiding the details of JPA/SQL. Example: `DishRepository` extends `CrudRepository<Dish, DishIdentifier>`.
+
+* **Proxy** Used via **Mockito** in the test suite to create mock objects of repositories (e.g., `UserRepository` in `StatisticsServiceTest`) for isolated unit testing. Also used by Spring for `@Transactional` and security handling.
 
 |Domain Driven a|
 * Aggregate Root ** Entities that control access to a cluster of associated objects and enforce invariants. Example: Dish, User, MenuEntry, and MenuOrder extend AbstractAggregateRoot.
 
 * Value Object ** Objects defined by their attributes rather than an identity. Example: DishIdentifier, MenuEntryIdentifier, and Money.
 
-Front Controller
-Builder
-Proxy
+|Behavioral a|
+* **Builder** Used for complex formatting (`AmountFormatQueryBuilder`) and within **AssertJ** fluent assertions in the test suite to create readable verification chains.
 
-* Persistence
-Spring Data JPA
+* **Strategy** Implemented in `StatisticsService` to apply different calculation logics for various time ranges (day, week, month) without changing the service's core structure.
 
-* User Interface
+|Persistence a|
+* **Spring Data JPA** High-level abstraction over Hibernate to simplify data access. Interfaces like `MenuOrderRepository` allow complex queries without writing implementation code.
 |===
 === Use of external frameworks
 
