@@ -15,10 +15,16 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 /**
+ * AT0011 LOGOUT
  * AT0030 USER SHOW PROFILE
+ * AT0031 UNAUTHENTICATED USER TRY OPEN PROFILE
+ * AT0033 USER CHANGES PROFILE DATA
  */
 class UserViewDataTest {
 
+	/**
+	 * AT0031 UNAUTHENTICATED USER TRY OPEN PROFILE
+	 */
 	@Test
 	void redirectsToLoginIfNoUserLoggedIn() {
 		UserRepository repo = mock(UserRepository.class);
@@ -33,6 +39,9 @@ class UserViewDataTest {
 		assertThat(result).isEqualTo("redirect:/login");
 	}
 
+	/**
+	 * AT0030 USER SHOW PROFILE
+	 */
 	@Test
 	void throwsExceptionIfUserNotFoundInRepository() {
 		UserRepository repo = mock(UserRepository.class);
@@ -53,6 +62,9 @@ class UserViewDataTest {
 		assertThat(exception.getMessage()).isEqualTo("Kein User für eingeloggten Account gefunden.");
 	}
 
+	/**
+	 * AT0030 USER SHOW PROFILE
+	 */
 	@Test
 	void returnsUdViewWhenLoggedInUserExists() {
 		UserRepository repo = mock(UserRepository.class);
@@ -73,6 +85,10 @@ class UserViewDataTest {
 		assertThat(model.getAttribute("user")).isEqualTo(user);
 	}
 
+	/**
+	 * AT0011 LOGOUT
+	 * AT0033 USER CHANGES PROFILE DATA
+	 */
 	@Test
 	void redirectsToLoginWhenEmailIsChanged() throws Exception {
 		UserRepository repo = mock(UserRepository.class);

@@ -37,6 +37,7 @@ import static org.mockito.Mockito.*;
 
 /**
  * AT0140 KITCHEN STAFF SHOW ORDERS
+ * AT0120 SCAN CARD AND COMPLETE ORDER
  */
 class KitchenStaffControllerTest {
 
@@ -81,6 +82,9 @@ class KitchenStaffControllerTest {
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
 	}
 
+	/**
+	 * AT0140 KITCHEN STAFF SHOW ORDERS
+	 */
 	@Test
 	void kitchenStaffDashboardReturnsCorrectView() {
 		Model model = new ConcurrentModel();
@@ -90,6 +94,9 @@ class KitchenStaffControllerTest {
 		assertThat(model.getAttribute("view")).isEqualTo("dashboard");
 	}
 
+	/**
+	 * AT0140 KITCHEN STAFF SHOW ORDERS
+	 */
 	@Test
 	void searchOrderByCardID_UserNotFound_ReturnsError() {
 		String cardID = "NON_EXISTENT_ID";
@@ -106,6 +113,9 @@ class KitchenStaffControllerTest {
 		assertThat(model.getAttribute("searchCardID")).isEqualTo(cardID);
 	}
 
+	/**
+	 * AT0140 KITCHEN STAFF SHOW ORDERS
+	 */
 	@Test
 	void searchOrderByCardID_InvalidDateFormat_ReturnsError() {
 		String cardID = "123456";
@@ -119,6 +129,9 @@ class KitchenStaffControllerTest {
 		assertThat(model.getAttribute("searchError")).asString().contains("Ungültiges Datum");
 	}
 
+	/**
+	 * AT0140 KITCHEN STAFF SHOW ORDERS
+	 */
 	@Test
 	void searchOrderByCardID_NullParams_ReturnsViewOnly() {
 		Model model = new ConcurrentModel();
@@ -131,7 +144,9 @@ class KitchenStaffControllerTest {
 	}
 
 
-
+	/**
+	 * AT0120 SCAN CARD AND COMPLETE ORDER
+	 */
 	@Test
 	void completeOrder_Success() {
 		String orderId = "order-123";
@@ -163,6 +178,9 @@ class KitchenStaffControllerTest {
 		assertThat(view).contains("searchorder");
 	}
 
+	/**
+	 * AT0120 SCAN CARD AND COMPLETE ORDER
+	 */
 	@Test
 	void completeOrder_OrderNotFound_ReturnsError() {
 		String orderId = "invalid-id";

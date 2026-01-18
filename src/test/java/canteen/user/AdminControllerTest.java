@@ -43,6 +43,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * AT0020 VALID REGISTRATION
  * AT0029 SHOW USER LIST
  * AT0141 EXPORT ORDERS
+ * AT0400 SHOW STATISTICS
  */
 @ExtendWith(MockitoExtension.class)
 class AdminControllerTest {
@@ -78,6 +79,9 @@ class AdminControllerTest {
 			.build();
 	}
 
+	/**
+	 * AT0029 SHOW USER LIST
+	 */
 	@Test
 	void testAdminDashboard() throws Exception {
 		mockMvc.perform(get("/admin"))
@@ -86,6 +90,9 @@ class AdminControllerTest {
 			.andExpect(model().attribute("view", "dashboard"));
 	}
 
+	/**
+	 * AT0029 SHOW USER LIST
+	 */
 	@Test
 	void testShowUsers() throws Exception {
 		when(registrationCodeRepository.findAll(any(Sort.class))).thenReturn(Collections.emptyList());
@@ -102,6 +109,9 @@ class AdminControllerTest {
 		verify(userRepository).findAll();
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testShowStatistics_NoDate_Redirects() throws Exception {
 		mockMvc.perform(get("/admin/statistics"))
@@ -109,6 +119,9 @@ class AdminControllerTest {
 			.andExpect(redirectedUrlPattern("/admin/statistics?date=*&mode=week"));
 	}
 
+	/**
+	 * AT0400 SHOW STATISTICS
+	 */
 	@Test
 	void testShowStatistics_WithDate_ReturnsData() throws Exception {
 		LocalDate testDate = LocalDate.of(2025, 12, 15);
@@ -133,6 +146,9 @@ class AdminControllerTest {
 			.andExpect(model().attributeExists("dishcountsperweek"));
 	}
 
+	/**
+	 * AT0141 EXPORT ORDERS
+	 */
 	@Test
 	void testExportDishCounts() throws Exception {
 		LocalDate testDate = LocalDate.of(2025, 12, 15);
@@ -151,6 +167,9 @@ class AdminControllerTest {
 			.andExpect(content().string(containsString("5")));
 	}
 
+	/**
+	 * AT0141 EXPORT ORDERS
+	 */
 	@Test
 	void testExportDishCountsByCategory() throws Exception {
 		LocalDate testDate = LocalDate.now();
@@ -169,6 +188,9 @@ class AdminControllerTest {
 			.andExpect(content().string(containsString("Pizza\",5,3,2,10")));
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void testCreateCodeAndRedirect() throws Exception {
 		mockMvc.perform(post("/admin/registration-codes"))
@@ -176,6 +198,9 @@ class AdminControllerTest {
 			.andExpect(redirectedUrl("/admin/registration-letter"));
 	}
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void testLetterForm() throws Exception {
 		RegistrationCode mockCode = mock(RegistrationCode.class);
@@ -193,6 +218,9 @@ class AdminControllerTest {
 	}
 
 
+	/**
+	 * AT0019 ADMIN CREATES REGISTRATION LETTER
+	 */
 	@Test
 	void testDownloadLetter_Validation() throws Exception {
 
@@ -208,6 +236,9 @@ class AdminControllerTest {
 		}
 	}
 
+	/**
+	 * kein AT
+	 */
 	@Test
 	void testConstructor_NullChecks() {
 		assertThrows(NullPointerException.class, () ->
@@ -226,6 +257,9 @@ class AdminControllerTest {
 			new AdminController(registrationCodeService, statisticsService, registrationCodeRepository, userRepository, null));
 	}
 
+	/**
+	 * AT0141 EXPORT ORDERS
+	 */
 	@Test
 	void testShowExport() throws Exception {
 		// Mock MenuOrderRepository
@@ -242,6 +276,9 @@ class AdminControllerTest {
 		verify(menuOrderManagement).getRepository();
 	}
 
+	/**
+	 * AT0141 EXPORT ORDERS
+	 */
 	@Test
 	void testExportOrdersForCurrentMonth_NoOrders() throws Exception {
 		// Mock empty order list

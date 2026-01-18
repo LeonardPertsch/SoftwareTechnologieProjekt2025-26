@@ -22,9 +22,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 /**
  * AT0010 LOGIN
- * AT0011 LOGOUT
- * AT0030 USER SHOW PROFILE
- * AT0031 REDIRECT IF UNAUTHENTICATED ACCESS
+ * AT0020 REGISTER SUCCESSFUL
+ * AT0021 REGISTER UNSUCCESSFUL
 */
 @WebMvcTest(
 	controllers = UserController.class,
@@ -50,6 +49,11 @@ public class UserControllerTest {
 	@MockBean
 	PasswordEncoder passwordEncoder;
 
+
+
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 */
 	@Test
 	void getRegisterReturnsRegisterView() throws Exception {
 		// GIVEN (keine, ruft einfach Seite auf)
@@ -60,6 +64,10 @@ public class UserControllerTest {
 			.andExpect(view().name("register"));
 	}
 
+	/**
+	 * AT0020 REGISTER SUCCESSFUL
+	 * AT0010 LOGIN
+	 */
 	@Test
 	void postRegistrationCreatesUserAndRedirects() throws Exception {
 		// GIVEN
@@ -113,6 +121,9 @@ public class UserControllerTest {
 		verify(registrationCodeRepository, times(1)).deleteByCode(cardID);
 	}
 
+	/**
+	 * AT0021 REGISTER UNSUCCESSFUL
+	 */
 	@Test
 	void testRegisterPost_InvalidCardId() throws Exception {
 		String invalidId = "INVALID_CODE";
@@ -134,6 +145,9 @@ public class UserControllerTest {
 		verify(userManagement, never()).createUser(any());
 	}
 
+	/**
+	 * AT0021 REGISTER UNSUCCESSFUL
+	 */
 	@Test
 	void testRegisterPost_WrongCardPassword() throws Exception {
 		String validCardId = "CODE123";
@@ -161,6 +175,9 @@ public class UserControllerTest {
 		verify(registrationCodeRepository, never()).deleteByCode(anyString());
 	}
 
+	/**
+	 * AT0021 REGISTER UNSUCCESSFUL
+	 */
 	@Test
 	void testRegisterPost_ValidationErrors() throws Exception {
 		mvc.perform(post("/register")

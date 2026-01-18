@@ -41,6 +41,9 @@ class CardControllerTest {
 	private final String mockCardId = "1234567890";
 	private final String generatedNewId = "9999999999";
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void cardRequestForm_UserHasActiveCardAndNoPendingRequest() {
 		when(cardService.findActiveCardId(mockUserAccount))
@@ -59,6 +62,9 @@ class CardControllerTest {
 			.addAttribute("hasPendingRequest", false);
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void cardRequestForm_UserHasNoActiveCard() {
 		when(cardService.findActiveCardId(mockUserAccount))
@@ -77,6 +83,9 @@ class CardControllerTest {
 			.addAttribute(eq("currentCardId"), anyString());
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void cardRequestForm_UserHasPendingRequest() {
 		when(cardService.findActiveCardId(mockUserAccount))
@@ -100,13 +109,18 @@ class CardControllerTest {
 			.addAttribute("hasPendingRequest", true);
 	}
 
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void cardRequestForm_ThrowsExceptionIfUserNotLoggedIn() {
 		assertThrows(IllegalStateException.class,
 			() -> cardController.cardRequestForm(Optional.empty(), model));
 		verifyNoInteractions(cardService);
 	}
-
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void processCardRequest_SuccessfullyStartsRequest() {
 		when(cardService.generateNewCardId())
@@ -127,7 +141,9 @@ class CardControllerTest {
 			.addFlashAttribute(
 				eq("successMessage"), contains(generatedNewId));
 	}
-
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void processCardRequest_HandlesIllegalStateExceptionFromService() {
 		String exceptionMessage =
@@ -148,7 +164,9 @@ class CardControllerTest {
 			.addFlashAttribute(
 				eq("errorMessage"), eq(exceptionMessage));
 	}
-
+	/**
+	 * AT0300 REQUEST CHIP CARD
+	 */
 	@Test
 	void processCardRequest_ThrowsExceptionIfUserNotLoggedIn() {
 		assertThrows(IllegalStateException.class,

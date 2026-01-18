@@ -5,6 +5,9 @@ import org.mockito.ArgumentCaptor;
 
 import static org.mockito.Mockito.*;
 
+/**
+ * kein AT
+ */
 public class UserDataInitializerTest {
 
 	@Test

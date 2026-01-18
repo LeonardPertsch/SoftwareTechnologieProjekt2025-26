@@ -16,6 +16,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class MenuFormTest {
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void toDishConvertsCorrectly() {
 		MenuForm form = new MenuForm(
@@ -33,6 +36,9 @@ class MenuFormTest {
 		assertThat(dish.getAllergens()).hasSize(1);
 	}
 
+	/**
+	 * AT0209 ADMIN: CREATE MENU (valid)
+	 */
 	@Test
 	void fromEntryCopiesValues() {
 		Dish dish = new Dish(

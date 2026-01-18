@@ -72,6 +72,9 @@ class UserPinWebIntegrationTest {
 			.build();
 	}
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+	 */
 	@Test
 	void testUserDataWithPin() throws Exception {
 		activeAccount = mock(UserAccount.class);
@@ -87,6 +90,9 @@ class UserPinWebIntegrationTest {
 			.andExpect(model().attribute("pin", "12345"));
 	}
 
+	/**
+	 * AT0121 COLLECT FOOD WITH PIN (in 3 use limit)
+	 */
 	@Test
 	void testUserDataWithoutPin() throws Exception {
 		activeAccount = mock(UserAccount.class);

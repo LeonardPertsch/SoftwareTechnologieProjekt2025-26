@@ -26,7 +26,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * AT0032 CHANGE PASSWORD
- * AT0033 CHANGE EMAIL WITH AUTO LOGOUT
  */
 @WebMvcTest(
 	controllers = UserChangePasswordController.class,
@@ -57,6 +56,9 @@ public class UserChangePasswordControllerTest {
 		user = new User(userAccount, "Name", "CardId123");
 	}
 
+	/**
+	 * AT0032 CHANGE PASSWORD
+	 */
 	@Test
 	@WithMockUser(username = "Jack")
 	void testChangePassword() throws Exception {
@@ -72,6 +74,9 @@ public class UserChangePasswordControllerTest {
 			.andExpect(model().attributeExists("changePasswordForm"));
 	}
 
+	/**
+	 * AT0032 CHANGE PASSWORD
+	 */
 	@Test
 	@WithMockUser(username = "user")
 	void changepasswordSuccess() throws Exception {
@@ -91,6 +96,9 @@ public class UserChangePasswordControllerTest {
 		verify(userManagement).changeUserPassword(any(),any());
 	}
 
+	/**
+	 * AT0032 CHANGE PASSWORD
+	 */
 	@Test
 	@WithMockUser(username = "user")
 	void changepasswordFail() throws Exception {
@@ -108,6 +116,9 @@ public class UserChangePasswordControllerTest {
 			.andExpect(model().hasErrors());
 	}
 
+	/**
+	 * AT0032 CHANGE PASSWORD
+	 */
 	@Test
 	@WithMockUser(username = "user")
 	void changepasswordSameAsBefore() throws Exception {

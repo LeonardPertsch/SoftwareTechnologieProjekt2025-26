@@ -1246,6 +1246,7 @@ Finally, he presses "Submit" to send the information.
 - _Email:_ test@example.de
 - _Password:_ TestPassword
 - _Card ID:_ 0123456789
+- _Registration Code:_ bbbbbb (the 6-character code from the registration letter)
 
 Finally, he presses "Submit" to send the information.
 
