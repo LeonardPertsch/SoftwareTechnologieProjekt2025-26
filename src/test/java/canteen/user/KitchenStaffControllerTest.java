@@ -29,6 +29,7 @@ import org.springframework.ui.Model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -80,6 +81,34 @@ class KitchenStaffControllerTest {
 
 		when(businessTime.getTime()).thenReturn(LocalDateTime.now());
 		when(userManagement.getUserRepository()).thenReturn(userRepository);
+		when(orderManagement.getRepository()).thenReturn(orderRepository);
+	}
+
+	/**
+	 * AT0140 KITCHEN STAFF SHOW ORDERS
+	 */
+	@Test
+	void showOrdersForCurrentWeekAddsCorrectModelAttributes(){
+		when(businessTime.getTime()).thenReturn(LocalDateTime.of(2026, 1, 1, 0, 0));
+		LocalDate monday = LocalDate.of(2025, 12, 29);
+		LocalDate friday = LocalDate.of(2026, 1, 2);
+
+		MenuOrder order = mock(MenuOrder.class);
+		Dish dish = mock(Dish.class);
+
+		when(order.getServeDate()).thenReturn(monday);
+		when(order.getDish()).thenReturn(dish);
+		when(dish.getName()).thenReturn("dish");
+		when(orderRepository.findAll()).thenReturn(Streamable.of(order));
+
+		Model model = new ConcurrentModel();
+		String view = controller.showOrdersForCurrentWeek(model);
+
+		assertThat(view).isEqualTo("kitchenstaff");
+		assertThat(model.getAttribute("orders"))
+			.isEqualTo(List.of(new KitchenStaffController.OrderRow(monday, dish.getName(), 1L)));
+		assertThat(model.getAttribute("monday")).isEqualTo(monday);
+		assertThat(model.getAttribute("friday")).isEqualTo(friday);
 	}
 
 	/**
