@@ -41,31 +41,31 @@ import static org.mockito.Mockito.*;
 class KitchenStaffControllerTest {
 
 	@Mock
-	MenuOrderRepository orderRepository;
+	private MenuOrderRepository orderRepository;
 
 	@Mock
-	MenuOrderManagement orderManagement;
+	private MenuOrderManagement orderManagement;
 
 	@Mock
-	UserManagement userManagement;
+	private UserManagement userManagement;
 
 	@Mock
-	UserRepository userRepository;
+	private UserRepository userRepository;
 
 	@Mock
-	OrderManagement<MenuOrder> salespointOrderManagement;
+	private OrderManagement<MenuOrder> salespointOrderManagement;
 
 	@InjectMocks
-	KitchenStaffController controller;
+	private KitchenStaffController controller;
 
 	@Mock
-	MenuManagement menuManagement;
+	private MenuManagement menuManagement;
 
 	@Mock
-	BusinessTime businessTime;
+	private BusinessTime businessTime;
 
 	@InjectMocks
-	TimeManagement timeManagement;
+	private TimeManagement timeManagement;
 
 	@BeforeEach
 	void setUp() {
