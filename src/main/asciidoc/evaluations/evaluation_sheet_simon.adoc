@@ -1,0 +1,26 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Simon-Louis Schroth**
+
+**Gruppe: 29**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Im Praktikum habe ich gelernt, Tests zu schreiben, Software zu erweitern und neue Features zu implementieren. Außerdem habe ich erfahren, wie wichtig Teamabsprache ist, um effizient zusammenzuarbeiten. Auch der Umgang mit Kunden war eine wertvolle Erfahrung: Ich habe gelernt, auf ihre Wünsche einzugehen und klar zu kommunizieren.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Die Zusammenarbeit im Team lief größtenteils gut: Aufgaben wurden gemeinsam besprochen und verteilt, wodurch wir effizient arbeiten konnten. Verbessern könnte man noch, dass die Aufgaben von Anfang an klarer geplant und priorisiert werden, damit man den Überblick behält. Beim nächsten Mal würde ich deshalb noch früher nachfragen, wer welche Aufgaben übernimmt, und regelmäßige kurze Absprachen einplanen.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Die Arbeit mit den bereitgestellten Frameworks, besonders SalesPoint, war größtenteils positiv. Viele Funktionen waren schon vorhanden, sodass ich mich auf die Erweiterung und Implementierung neuer Features konzentrieren konnte. Allerdings fand ich es etwas gewöhnungsbedürftig, da ich normalerweise lieber freier arbeite. Die Dokumentation und Beispiele haben den Einstieg erleichtert.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+
+== Feedback für den Tutor
+Ich fand unseren Tutor sehr gut und habe mich immer auf die Treffen gefreut. Positiv war, dass er uns oft gelobt hat, aber auch konstruktive Kritik geübt hat, wenn es nötig war. Besonders gut fand ich, dass er hohe Ansprüche an bestimmte Dinge hatte, die andere Tutoren oft lockerer gesehen hätten, da ich so gelernt habe, sorgfältiger und genauer zu arbeiten.
+
+== Sonstiges und Anmerkungen
+Eigentlich gibt es keine weiteren Punkte, die bisher nicht erwähnt wurden.
