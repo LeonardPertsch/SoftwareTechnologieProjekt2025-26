@@ -18,13 +18,18 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |9  |570   |1530    |1080    |720    |890    |360    |45
 |10  |180  |360    |240    |270   |220   |240    |45
 |11  |300  |300    |600    |300    |210    |300    |45
-|12  |480  |…    |…    |…    |…    |180   |…
-|Summe|4560|||||6240|
-|Arbeitsstunden pro Woche|380|||||520|
+|12  |480   |1500   |1680    |250    |120   |180   |0
+|Summe|4560|9570 |10530|4440|6940|6240|
+|Arbeitsminuten pro Woche|380|798|877|370|578|520|
+|Arbeitsstunden pro Woche|6.3|13,3|14,6|6.2|9.6|8.7|
 |===
 
 
+Durchschnittliche Arbeitzeit aller Studenten pro Woche: **587,2**
 
+
+
+---
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:
 Summe der Arbeitsstunden pro Student: siehe Tabelle
 
@@ -34,6 +39,6 @@ Arbeitsstunden pro Woche pro Student: siehe tabelle
 
 SUMME(SPALTE(DevX)) / 12
 
-Durchschnittliche Arbeitzeit aller Studenten pro Woche:
+Durchschnittliche Arbeitzeit aller Studenten pro Woche: siehe oben
 
 (SUMME(SPALTE(Dev1)) + SUMME(SPALTE(Dev2)) + SUMME(SPALTE(Dev3)) + SUMME(SPALTE(Dev4)) + SUMME(SPALTE(Dev5)) +SUMME(SPALTE(Dev6))) / 6
